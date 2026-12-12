@@ -57,12 +57,43 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
 .batch-cat{padding:10px 14px;background:#1f2937;display:flex;gap:8px;align-items:center}
 .batch-cat label{color:#e5e7eb;font-size:12px;margin:0;white-space:nowrap}
 .batch-cat select{flex:1;padding:8px 10px;font-size:14px}
-.batch-video{flex:0 0 28vh;position:relative;background:#000;overflow:hidden}
+
+.batch-video{flex:0 0 30vh;position:relative;background:#000;overflow:hidden}
 .batch-video video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Torch / Flashlight Button */
+.torch-btn{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.65);
+  border:2px solid rgba(255,255,255,0.8);
+  color:#fff;
+  font-size:20px;
+  display:none; /* Sirf tab show hoga jab phone flash support kare */
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:20;
+  box-shadow:0 2px 8px rgba(0,0,0,0.4);
+  transition:all 0.2s ease;
+}
+.torch-btn:active{transform:scale(0.92)}
+.torch-btn.active{
+  background:#f59e0b;
+  border-color:#fef08a;
+  box-shadow:0 0 16px #f59e0b;
+  transform:scale(1.05);
+}
+
 .scan-overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .scan-box{width:75%;height:55%;border:3px solid #22c55e;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.35);position:relative}
 .scan-box::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#22c55e;animation:scanline 1.4s ease-in-out infinite}
 @keyframes scanline{0%,100%{opacity:.3}50%{opacity:1}}
+
 .batch-lastscan{padding:14px;text-align:center;color:#fff;background:#4b5563;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .3s}
 .batch-lastscan .label{font-size:13px;opacity:.9;margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
 .batch-lastscan .number{font-size:38px;font-weight:900;letter-spacing:2px;line-height:1.1;word-break:break-all;font-family:'Courier New',Consolas,monospace;text-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff}
@@ -70,12 +101,14 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
 .batch-lastscan.success{background:#16a34a}
 .batch-lastscan.warn{background:#f59e0b}
 .batch-lastscan.error{background:#dc2626}
+
 .batch-list{flex:1;overflow-y:auto;background:#f3f4f6;padding:10px}
 .batch-list .empty-small{color:#9ca3af;text-align:center;font-size:13px;padding:20px}
 .scanned-row{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-left:3px solid #16a34a;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .scanned-row.warn{border-left-color:#f59e0b}
 .scanned-row .num{font-weight:600}
 .scanned-row .tag{font-size:10px;color:#f59e0b;margin-left:6px}
+
 .batch-done{padding:12px;background:#fff;border-top:1px solid #e5e7eb}
 .batch-done .btn{padding:16px;font-size:17px;font-weight:700}
 
@@ -94,7 +127,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
 
 <main class="container">
 
-<!-- HOME -->
+<!-- HOME TAB -->
 <section class="tab-content active" id="tab-home">
   <div class="stats-grid" id="statsGrid"></div>
   <div class="card">
@@ -108,7 +141,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
   </div>
 </section>
 
-<!-- ADD -->
+<!-- MANUAL ADD TAB -->
 <section class="tab-content" id="tab-add">
   <div class="card">
     <h2>Single Order (Manual)</h2>
@@ -129,7 +162,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
   </div>
 </section>
 
-<!-- LIST -->
+<!-- ORDER LIST TAB -->
 <section class="tab-content" id="tab-list">
   <input class="search-bar" id="searchInput" placeholder="🔍 Order number search..." oninput="renderList()">
   <div style="display:flex;gap:8px;margin-bottom:12px">
@@ -143,7 +176,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
   <div id="ordersList"></div>
 </section>
 
-<!-- REPORT -->
+<!-- REPORT TAB -->
 <section class="tab-content" id="tab-report">
   <div class="card no-print">
     <h2>Report Banayein</h2>
@@ -161,7 +194,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
   <div class="card" id="reportPreview"><div class="empty">Date range select karein</div></div>
 </section>
 
-<!-- SETTINGS -->
+<!-- SETTINGS TAB -->
 <section class="tab-content" id="tab-settings">
   <div class="card">
     <h2>Categories</h2>
@@ -184,7 +217,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
     <h2>Danger Zone</h2>
     <button class="btn btn-block btn-danger" onclick="clearAll()">🗑️ Sara Data Delete</button>
   </div>
-  <div class="card"><p style="font-size:11px;color:#6b7280;text-align:center">Order Manager v5.0 · Batch Scan + Word Export</p></div>
+  <div class="card"><p style="font-size:11px;color:#6b7280;text-align:center">Order Manager v6.0 · Batch Scan + Flashlight + Word Export</p></div>
 </section>
 
 </main>
@@ -197,7 +230,7 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
   <button class="nav-item" onclick="switchTab('settings')"><span class="icon">⚙️</span>Settings</button>
 </nav>
 
-<!-- BATCH SCANNER -->
+<!-- BATCH SCANNER MODAL -->
 <div id="batchModal" class="batch-modal">
   <div class="batch-header">
     <span>📷 Batch Scanner</span>
@@ -209,6 +242,8 @@ h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
   </div>
   <div class="batch-video">
     <video id="video" playsinline autoplay muted></video>
+    <!-- FLASH BUTTON -->
+    <button id="torchBtn" class="torch-btn" onclick="toggleTorch()" title="Toggle Flashlight">🔦</button>
     <div class="scan-overlay" id="scanOverlay">
       <div class="scan-box"></div>
     </div>
@@ -537,14 +572,17 @@ function clearAll(){
   state.orders=[];save();renderHome();renderList();
 }
 
-/* ===== BATCH SCANNER ===== */
+/* ===== BATCH SCANNER & FLASHLIGHT ===== */
 let stream=null;
+let videoTrack=null;
 let scanTimer=null;
 let detector=null;
 let lastScanValue='';
 let lastScanTime=0;
 let batchItems=[];
 let audioCtx=null;
+let isTorchOn=false;
+let torchSupported=false;
 
 function beep(freq,dur){
   try{
@@ -572,6 +610,12 @@ function openBatchScan(){
   doneBtn.disabled=true;
   doneBtn.textContent='✅ DONE — Save 0 Orders';
 
+  // Reset torch UI
+  isTorchOn=false;
+  const torchBtn=document.getElementById('torchBtn');
+  torchBtn.classList.remove('active');
+  torchBtn.style.display='none';
+
   document.getElementById('batchModal').classList.add('show');
   startBatchCamera();
 }
@@ -589,6 +633,10 @@ async function startBatchCamera(){
     });
     video.srcObject=stream;
     await video.play();
+
+    // Check flashlight support on this device
+    videoTrack = stream.getVideoTracks()[0];
+    checkTorchCapabilities();
 
     if(!('BarcodeDetector' in window)){
       lastEl.className='batch-lastscan error';
@@ -608,6 +656,44 @@ async function startBatchCamera(){
   }catch(e){
     lastEl.className='batch-lastscan error';
     lastEl.innerHTML='<div class="label">❌ Camera nahi khuli</div><div class="sub">'+esc(e.message)+'</div>';
+  }
+}
+
+function checkTorchCapabilities(){
+  const btn = document.getElementById('torchBtn');
+  torchSupported = false;
+  if (!videoTrack) return;
+  try {
+    const capabilities = videoTrack.getCapabilities ? videoTrack.getCapabilities() : {};
+    if (capabilities.torch) {
+      torchSupported = true;
+      btn.style.display = 'flex'; // Agar device me flash hai to button dikhao
+    } else {
+      btn.style.display = 'none';
+    }
+  } catch(e) {
+    btn.style.display = 'none';
+  }
+}
+
+async function toggleTorch(){
+  if (!videoTrack || !torchSupported) {
+    alert('Is camera par Flashlight support nahi hai');
+    return;
+  }
+  try {
+    isTorchOn = !isTorchOn;
+    await videoTrack.applyConstraints({
+      advanced: [{ torch: isTorchOn }]
+    });
+    const btn = document.getElementById('torchBtn');
+    if (isTorchOn) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  } catch(e) {
+    alert('Flashlight toggle nahi ho saki: ' + e.message);
   }
 }
 
@@ -717,6 +803,14 @@ function saveAllScanned(){
 function closeBatch(alreadySaved){
   if(scanTimer){clearTimeout(scanTimer);scanTimer=null}
   detector=null;
+
+  // Flashlight off
+  if(videoTrack && isTorchOn){
+    try { videoTrack.applyConstraints({ advanced: [{ torch: false }] }); } catch(e){}
+  }
+  isTorchOn=false;
+  videoTrack=null;
+
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   document.getElementById('batchModal').classList.remove('show');
   const v=document.getElementById('video');
