@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management Scanner</title>
+    <!-- Barcode Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 10px; background: #f4f6f9; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        h2 { text-align: center; margin-top: 0; color: #333; }
+        .categories { display: flex; gap: 8px; margin-bottom: 15px; }
+        .categories button { flex: 1; padding: 10px; border: 1px solid #ccc; background: #eee; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .categories button.active { background: #007bff; color: white; border-color: #007bff; }
+        #reader { width: 100%; border-radius: 8px; overflow: hidden; display: none; }
+        .btn { width: 100%; padding: 12px; margin: 5px 0; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-cam { background: #28a745; color: white; }
+        .btn-excel { background: #17a2b8; color: white; }
+        .btn-print { background: #6c757d; color: white; }
+        .btn-clear { background: #dc3545; color: white; }
+        .manual-box { display: flex; gap: 5px; margin: 10px 0; }
+        .manual-box input { flex: 1; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; }
+        .manual-box button { padding: 10px 15px; background: #333; color: white; border: none; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 8px; text-align: left; font-size: 14px; }
+        th { background: #eee; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card no-print">
+        <h2>Order Scanner</h2>
+        
+        <!-- Category Selection -->
+        <label><b>Category Select Karein:</b></label>
+        <div class="categories" id="catGroup">
+            <button class="active" onclick="setCategory('Dispatch', this)">Dispatch</button>
+            <button onclick="setCategory('Return', this)">Return</button>
+            <button onclick="setCategory('Replacement', this)">Replacement</button>
+        </div>
+
+        <!-- Camera Scanner -->
+        <button class="btn btn-cam" onclick="toggleCamera()">📷 Camera Scanner Open / Close</button>
+        <div id="reader"></div>
+
+        <!-- Manual Entry -->
+        <div class="manual-box">
+            <input type="text" id="manualInput" placeholder="Manual Order No likhein...">
+            <button onclick="addManual()">Add</button>
+        </div>
+    </div>
+
+    <!-- Actions (Export, Print) -->
+    <div class="card no-print">
+        <button class="btn btn-excel" onclick="exportToExcel()">📥 Excel Download Karein (.CSV)</button>
+        <button class="btn btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        <button class="btn btn-clear" onclick="clearData()">🗑️ Tamam Data Delete Karein</button>
+    </div>
+
+    <!-- Scanned List Table -->
+    <div class="card" id="printArea">
+        <h3>Orders List (<span id="totalCount">0</span>)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Order No</th>
+                    <th>Category</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody id="orderList">
+                <!-- Data yahan dynamic aayega -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let currentCategory = 'Dispatch';
+        let orders = JSON.parse(localStorage.getItem('myOrders')) || [];
+        let html5QrCode;
+        let isCameraRunning = false;
+
+        function updateUI() {
+            const list = document.getElementById('orderList');
+            list.innerHTML = '';
+            orders.forEach((item, index) => {
+                list.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><b>${item.orderNo}</b></td>
+                        <td>${item.category}</td>
+                        <td>${item.time}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('totalCount').innerText = orders.length;
+            localStorage.setItem('myOrders', JSON.stringify(orders));
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.categories button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function addOrder(orderNo) {
+            const exists = orders.some(item => item.orderNo === orderNo);
+            if (exists) {
+                alert('⚠️ Alert: Yeh order number pehle se add hai: ' + orderNo);
+                return;
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+            orders.unshift({
+                orderNo: orderNo,
+                category: currentCategory,
+                time: timeString
+            });
+
+            beep();
+            updateUI();
+        }
+
+        function addManual() {
+            const input = document.getElementById('manualInput');
+            if(input.value.trim() !== '') {
+                addOrder(input.value.trim());
+                input.value = '';
+            }
+        }
+
+        // New Smart Camera Function (Auto Camera Detect)
+        async function toggleCamera() {
+            const readerDiv = document.getElementById('reader');
+
+            if (!isCameraRunning) {
+                readerDiv.style.display = 'block';
+                html5QrCode = new Html5Qrcode("reader");
+
+                try {
+                    // Mobile ke tamaam cameras ki list hasil karein
+                    const devices = await Html5Qrcode.getCameras();
+                    
+                    if (devices && devices.length > 0) {
+                        // Agar back camera mil jaye toh wo lein, warna aakhri ya pehla camera
+                        let selectedCameraId = devices[devices.length - 1].id; 
+                        
+                        for (let device of devices) {
+                            if (device.label.toLowerCase().includes('back') || device.label.toLowerCase().includes('rear')) {
+                                selectedCameraId = device.id;
+                                break;
+                            }
+                        }
+
+                        // Camera Start karein
+                        await html5QrCode.start(
+                            selectedCameraId,
+                            {
+                                fps: 10,
+                                qrbox: { width: 250, height: 150 }
+                            },
+                            (decodedText) => {
+                                addOrder(decodedText);
+                            }
+                        );
+                        isCameraRunning = true;
+                    } else {
+                        alert("Aapke device mein koi camera detect nahi hua.");
+                    }
+                } catch (err) {
+                    alert("Camera Permission Error: Browser ko camera access ki ijazat dein ya file ko kisi local server par chalayein.\n\nDetail: " + err);
+                    readerDiv.style.display = 'none';
+                }
+            } else {
+                html5QrCode.stop().then(() => {
+                    readerDiv.style.display = 'none';
+                    isCameraRunning = false;
+                });
+            }
+        }
+
+        function beep() {
+            try {
+                let ctx = new (window.AudioContext || window.webkitAudioContext)();
+                let osc = ctx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, ctx.currentTime);
+                osc.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.1);
+            } catch(e) {}
+        }
+
+        function exportToExcel() {
+            if(orders.length === 0) return alert('Data khali hai!');
+            let csv = "Order No,Category,Date & Time\n";
+            orders.forEach(o => {
+                csv += `"${o.orderNo}","${o.category}","${o.time}"\n`;
+            });
+
+            let blob = new Blob([csv], { type: 'text/csv' });
+            let url = window.URL.createObjectURL(blob);
+            let a = document.createElement('a');
+            a.href = url;
+            a.download = `Orders_${new Date().toLocaleDateString().replace(/\//g, '-')}.csv`;
+            a.click();
+        }
+
+        function clearData() {
+            if(confirm('Kya aap waqai sara data delete karna chahte hain?')) {
+                orders = [];
+                updateUI();
+            }
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
