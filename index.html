@@ -78,13 +78,26 @@ main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
 .export-row{display:flex;gap:8px;margin-top:12px}
 .export-row .btn{margin-top:0;font-size:12.5px;padding:12px 4px}
 .rep-title{font-size:16px;font-weight:900;color:#1e40af;margin-bottom:4px}
-.rep-sub{font-size:11.5px;color:#64748b;margin-bottom:10px;line-height:1.6}
-.rep-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px}
-.rep-table th{background:#1e40af;color:#fff;padding:7px 8px;text-align:left;font-size:11px;font-weight:700}
-.rep-table td{padding:7px 8px;border-bottom:1px solid #e2e8f0;vertical-align:top}
-.rep-table .r{text-align:right}
-.rep-table .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
-.total-row td{background:#dbeafe;font-weight:900;color:#1e40af;border-bottom:none}
+.rep-sub{font-size:11.5px;color:#64748b;margin-bottom:12px;line-height:1.6}
+.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px}
+.cat-table th{color:#fff;font-size:10.5px;font-weight:800;padding:8px 3px;text-align:center;border:1px solid rgba(255,255,255,.45);word-break:break-word;line-height:1.2}
+.cat-table td{border:1px solid #cbd5e1;padding:6px 3px;text-align:center;vertical-align:middle;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;height:28px;word-break:break-all}
+.cat-table td.blank{background:#fafbfc}
+.cat-table td.retcol{background:#fef2f2}
+.cat-table tr.counts td{background:#f1f5f9;font-family:inherit;font-size:16px;font-weight:900;border-top:2.5px solid #94a3b8}
+.cat-table tr.counts td.retcnt{color:#b91c1c}
+.summary{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.sum-box{flex:1;min-width:150px;border-radius:11px;padding:10px 13px}
+.sum-main{background:#dbeafe;border:2px solid #1e40af}
+.sum-ret{background:#fee2e2;border:2px solid #b91c1c}
+.sum-box .t{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.sum-main .t{color:#1e40af}
+.sum-ret .t{color:#b91c1c}
+.sum-box .big{font-size:23px;font-weight:900;line-height:1.1}
+.sum-main .big{color:#1e40af}
+.sum-ret .big{color:#b91c1c}
+.sum-box .eq{font-size:10.5px;font-weight:600;color:#475569;margin-top:2px;line-height:1.4}
+.print-stamp{display:none;font-size:10.5px;color:#64748b;margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:6px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 
 /* SETTINGS */
@@ -145,7 +158,7 @@ nav button.active{color:#1e40af}
 
 /* PRINT */
 @media print{
-  @page{margin:14mm}
+  @page{margin:12mm;size:A4 portrait}
   header,nav,.no-print,#batchModal,#detailModal,.toast{display:none!important}
   body{background:#fff;padding:0}
   main{padding:0;max-width:none}
@@ -153,8 +166,9 @@ nav button.active{color:#1e40af}
   #tab-report{display:block!important}
   #tab-report .card.no-print{display:none!important}
   #reportPreview{box-shadow:none;border:none;padding:0;margin:0;border-radius:0}
-  .rep-table th{background:#1e40af!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .total-row td{background:#dbeafe!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cat-table th,.cat-table tr.counts td,.sum-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cat-table tr,.sum-box{break-inside:avoid}
+  .print-stamp{display:block!important}
 }
 </style>
 </head>
@@ -162,7 +176,7 @@ nav button.active{color:#1e40af}
 
 <header>
   <div class="brand">📦 Order Manager</div>
-  <div class="ver">v8.2</div>
+  <div class="ver">v9.0</div>
 </header>
 
 <main>
@@ -623,42 +637,96 @@ function getFilteredOrders(){
   return arr;
 }
 
-function categoryCounts(arr){
-  var names=categories.map(function(c){return c.name;});
-  arr.forEach(function(o){ if(names.indexOf(o.cat)===-1) names.push(o.cat); });
-  var counts={};
-  names.forEach(function(n){ counts[n]=0; });
-  arr.forEach(function(o){ counts[o.cat]=(counts[o.cat]||0)+1; });
-  return counts;
+/* Return category = jis ke naam me "return" ho — uski tadad main total me nahi jati */
+function isReturnCat(name){ return /return/i.test(String(name||'')); }
+function headerColor(c){ return c.ret?'#b91c1c':safeColor(c.color); }
+
+function groupCols(arr){
+  var map={}, order=[];
+  categories.forEach(function(c){
+    map[c.name]={name:c.name,color:safeColor(c.color),ret:isReturnCat(c.name),orders:[]};
+    order.push(c.name);
+  });
+  arr.forEach(function(o){
+    if(!map[o.cat]){
+      map[o.cat]={name:o.cat,color:'#64748b',ret:isReturnCat(o.cat),orders:[]};
+      order.push(o.cat);
+    }
+    map[o.cat].orders.push(o);
+  });
+  var cols=[];
+  order.forEach(function(n){ if(map[n].orders.length>0) cols.push(map[n]); });
+  var normal=cols.filter(function(c){return !c.ret;});
+  var returns=cols.filter(function(c){return c.ret;});
+  return normal.concat(returns);
+}
+
+function stampText(){
+  var d=new Date();
+  return 'Print kiya: '+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+function buildCatTableHTML(cols){
+  var maxLen=0;
+  cols.forEach(function(c){ if(c.orders.length>maxLen) maxLen=c.orders.length; });
+  var h='<table class="cat-table"><thead><tr>';
+  cols.forEach(function(c){
+    h+='<th style="background:'+headerColor(c)+'">'+esc(c.name.toUpperCase())+'</th>';
+  });
+  h+='</tr></thead><tbody>';
+  for(var r=0;r<maxLen;r++){
+    h+='<tr>';
+    cols.forEach(function(c){
+      var o=c.orders[r];
+      h+='<td class="'+(o?'':'blank')+(c.ret?' retcol':'')+'">'+(o?esc(o.num):'')+'</td>';
+    });
+    h+='</tr>';
+  }
+  h+='<tr class="counts">';
+  cols.forEach(function(c){
+    h+='<td'+(c.ret?' class="retcnt"':'')+'>'+c.orders.length+'</td>';
+  });
+  h+='</tr></tbody></table>';
+  return h;
+}
+
+function buildSummaryHTML(cols){
+  var mainCols=cols.filter(function(c){return !c.ret;});
+  var retCols=cols.filter(function(c){return c.ret;});
+  var mainTotal=mainCols.reduce(function(s,c){return s+c.orders.length;},0);
+  var retTotal=retCols.reduce(function(s,c){return s+c.orders.length;},0);
+  var h='<div class="summary">';
+  h+='<div class="sum-box sum-main"><div class="t">Main Total (bheje gaye)</div>'
+    +'<div class="big">'+mainTotal+' orders</div>'
+    +'<div class="eq">'+(mainCols.length?mainCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + '):'koi nahi')+'</div></div>';
+  if(retCols.length){
+    h+='<div class="sum-box sum-ret"><div class="t">Return Total — alag</div>'
+      +'<div class="big">'+retTotal+' orders</div>'
+      +'<div class="eq">'+retCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + ')+' — main total me nahi</div></div>';
+  }
+  h+='</div>';
+  return h;
 }
 
 function previewReport(){
   var arr=getFilteredOrders();
   var el=document.getElementById('reportPreview');
-  var counts=categoryCounts(arr);
+  var cols=groupCols(arr);
   var from=document.getElementById('repFrom').value||'—';
   var to=document.getElementById('repTo').value||'—';
   var catSel=document.getElementById('repCat').value||'all';
 
   var html='<div class="rep-title">📊 ORDER REPORT</div>'
-    +'<div class="rep-sub">From: <b>'+esc(from)+'</b> &nbsp; To: <b>'+esc(to)+'</b> &nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
+    +'<div class="rep-sub">From: <b>'+esc(from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
 
-  html+='<table class="rep-table"><thead><tr><th>Category</th><th class="r">Tadad</th></tr></thead><tbody>';
-  Object.keys(counts).forEach(function(k){
-    html+='<tr><td><span class="dot" style="background:'+safeColor(catColor(k))+'"></span>'+esc(k)+'</td><td class="r">'+counts[k]+'</td></tr>';
-  });
-  html+='<tr class="total-row"><td>GRAND TOTAL</td><td class="r">'+arr.length+'</td></tr></tbody></table>';
-
-  html+='<div class="rep-title" style="font-size:14px;margin-top:14px">🧾 Order List</div>';
-  if(!arr.length){
+  if(!cols.length){
     html+='<div class="hint">Is date/category me koi order nahi.</div>';
-  }else{
-    html+='<table class="rep-table"><thead><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr></thead><tbody>';
-    arr.forEach(function(o,i){
-      html+='<tr><td>'+(i+1)+'</td><td class="mono">'+esc(o.num)+'</td><td>'+esc(o.cat)+'</td><td>'+fmtDate(o.ts)+'</td><td>'+fmtTime(o.ts)+'</td><td>'+esc(o.remarks||'—')+'</td></tr>';
-    });
-    html+='<tr class="total-row"><td colspan="6">GRAND TOTAL: '+arr.length+' orders</td></tr></tbody></table>';
+    el.innerHTML=html;
+    return;
   }
+  html+=buildCatTableHTML(cols);
+  html+=buildSummaryHTML(cols);
+  html+='<div class="print-stamp">🖨️ <span id="printStampText">'+esc(stampText())+'</span></div>';
   el.innerHTML=html;
 }
 
@@ -673,25 +741,35 @@ function exportCSV(){
   var from=document.getElementById('repFrom').value||'all';
   var to=document.getElementById('repTo').value||'all';
   var catSel=document.getElementById('repCat').value||'all';
-  var counts=categoryCounts(arr);
+  var cols=groupCols(arr);
   function q(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }
 
   var lines=[];
   lines.push(q('ORDER REPORT'));
   lines.push(q('From')+','+q(from)+','+q('To')+','+q(to)+','+q('Category')+','+q(catSel==='all'?'Sab':catSel));
   lines.push('');
-  lines.push(q('CATEGORY BREAKDOWN'));
-  lines.push(q('Category')+','+q('Count'));
-  Object.keys(counts).forEach(function(k){ lines.push(q(k)+','+counts[k]); });
-  lines.push(q('GRAND TOTAL')+','+arr.length);
+  if(cols.length){
+    lines.push(q('CATEGORY COLUMNS'));
+    lines.push(cols.map(function(c){ return q(c.name+(c.ret?' (RETURN)':'')); }).join(','));
+    var maxLen=0;
+    cols.forEach(function(c){ if(c.orders.length>maxLen) maxLen=c.orders.length; });
+    for(var r=0;r<maxLen;r++){
+      lines.push(cols.map(function(c){ var o=c.orders[r]; return q(o?o.num:''); }).join(','));
+    }
+    lines.push(cols.map(function(c){ return c.orders.length; }).join(','));
+    lines.push('');
+    lines.push(q('SUMMARY'));
+    var mainCols=cols.filter(function(c){return !c.ret;});
+    var retCols=cols.filter(function(c){return c.ret;});
+    var mainTotal=mainCols.reduce(function(s,c){return s+c.orders.length;},0);
+    var retTotal=retCols.reduce(function(s,c){return s+c.orders.length;},0);
+    lines.push(q('Main Total (bheje gaye)')+','+mainTotal);
+    if(retCols.length) lines.push(q('Return Total (alag)')+','+retTotal);
+  }else{
+    lines.push(q('Is date/category me koi order nahi mila.'));
+  }
   lines.push('');
-  lines.push(q('ORDER LIST'));
-  lines.push(q('Sr')+','+q('Order No')+','+q('Category')+','+q('Date')+','+q('Time')+','+q('Remarks'));
-  arr.forEach(function(o,i){
-    lines.push([i+1,o.num,o.cat,fmtDate(o.ts),fmtTime(o.ts),o.remarks||''].map(q).join(','));
-  });
-  lines.push('');
-  lines.push(q('GRAND TOTAL ORDERS')+','+arr.length);
+  lines.push(q(stampText()));
 
   var csv='\uFEFF'+lines.join('\r\n');
   downloadFile(csv,'orders_'+from+'_to_'+to+'.csv','text/csv;charset=utf-8');
@@ -703,25 +781,55 @@ function exportWord(){
   var from=document.getElementById('repFrom').value||'all';
   var to=document.getElementById('repTo').value||'all';
   var catSel=document.getElementById('repCat').value||'all';
-  var counts=categoryCounts(arr);
+  var cols=groupCols(arr);
 
-  var h='';
-  h+='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Order Report</title>';
-  h+='<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;color:#0f172a}h1{font-size:18pt;color:#1e40af;margin:0 0 4pt}.sub{color:#475569;font-size:10.5pt;margin-bottom:14pt}h2{font-size:13pt;color:#1e40af;margin:16pt 0 6pt}table{border-collapse:collapse;width:100%}th{background:#1e40af;color:#fff;padding:6pt;border:1pt solid #1e40af;font-size:10.5pt;text-align:left}td{padding:5pt;border:1pt solid #cbd5e1;font-size:10.5pt}.total-row td{font-weight:bold;background:#dbeafe;font-size:11pt}</style></head><body>';
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Order Report</title>';
+  h+='<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#0f172a}h1{font-size:17pt;color:#1e40af;margin:0 0 4pt}.sub{color:#475569;font-size:10pt;margin-bottom:12pt}table{border-collapse:collapse}.cat{width:100%}.cat td{border:1pt solid #cbd5e1;padding:4pt 3pt;text-align:center;font-size:9pt;word-break:break-all}.cat td.hd{color:#fff;font-weight:bold;font-size:9.5pt;border:1pt solid #fff}.cat td.cnt{font-size:13pt;font-weight:bold;background:#f1f5f9;border-top:2pt solid #94a3b8}.stamp{font-size:8.5pt;color:#64748b;margin-top:14pt}</style></head><body>';
   h+='<h1>ORDER REPORT</h1><div class="sub">From: <b>'+esc(from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
-  h+='<h2>Category Breakdown</h2><table><tr><th>Category</th><th>Tadad</th></tr>';
-  Object.keys(counts).forEach(function(k){ h+='<tr><td>'+esc(k)+'</td><td>'+counts[k]+'</td></tr>'; });
-  h+='<tr class="total-row"><td>GRAND TOTAL</td><td>'+arr.length+'</td></tr></table>';
-  h+='<h2>Order List</h2>';
-  if(arr.length){
-    h+='<table><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr>';
-    arr.forEach(function(o,i){
-      h+='<tr><td>'+(i+1)+'</td><td>'+esc(o.num)+'</td><td>'+esc(o.cat)+'</td><td>'+fmtDate(o.ts)+'</td><td>'+fmtTime(o.ts)+'</td><td>'+esc(o.remarks||'—')+'</td></tr>';
+
+  if(cols.length){
+    var maxLen=0;
+    cols.forEach(function(c){ if(c.orders.length>maxLen) maxLen=c.orders.length; });
+    h+='<table class="cat"><tr>';
+    cols.forEach(function(c){
+      h+='<td class="hd" style="background:'+headerColor(c)+'">'+esc(c.name.toUpperCase())+'</td>';
     });
-    h+='<tr class="total-row"><td colspan="6">GRAND TOTAL: '+arr.length+' orders</td></tr></table>';
+    h+='</tr>';
+    for(var r=0;r<maxLen;r++){
+      h+='<tr>';
+      cols.forEach(function(c){
+        var o=c.orders[r];
+        h+='<td'+(c.ret?' style="background:#fef2f2"':'')+'>'+(o?esc(o.num):'&nbsp;')+'</td>';
+      });
+      h+='</tr>';
+    }
+    h+='<tr>';
+    cols.forEach(function(c){
+      h+='<td class="cnt"'+(c.ret?' style="color:#b91c1c"':'')+'>'+c.orders.length+'</td>';
+    });
+    h+='</tr></table>';
+
+    var mainCols=cols.filter(function(c){return !c.ret;});
+    var retCols=cols.filter(function(c){return c.ret;});
+    var mainTotal=mainCols.reduce(function(s,c){return s+c.orders.length;},0);
+    var retTotal=retCols.reduce(function(s,c){return s+c.orders.length;},0);
+    h+='<table style="width:100%;margin-top:12pt"><tr>';
+    h+='<td style="width:50%;vertical-align:top;padding:8pt;background:#dbeafe;border:2pt solid #1e40af">'
+      +'<div style="font-size:9pt;font-weight:bold;color:#1e40af;letter-spacing:1pt">MAIN TOTAL (BHEJE GAYE)</div>'
+      +'<div style="font-size:16pt;font-weight:bold;color:#1e40af">'+mainTotal+' orders</div>'
+      +'<div style="font-size:9pt;color:#475569">'+(mainCols.length?mainCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + '):'koi nahi')+'</div></td>';
+    if(retCols.length){
+      h+='<td style="width:12pt;border:none"></td>'
+        +'<td style="width:50%;vertical-align:top;padding:8pt;background:#fee2e2;border:2pt solid #b91c1c">'
+        +'<div style="font-size:9pt;font-weight:bold;color:#b91c1c;letter-spacing:1pt">RETURN TOTAL — ALAG</div>'
+        +'<div style="font-size:16pt;font-weight:bold;color:#b91c1c">'+retTotal+' orders</div>'
+        +'<div style="font-size:9pt;color:#475569">'+retCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + ')+' — main total me nahi</div></td>';
+    }
+    h+='</tr></table>';
   }else{
-    h+='<p>Koi order nahi mila.</p>';
+    h+='<p>Is date/category me koi order nahi mila.</p>';
   }
+  h+='<div class="stamp">Print kiya: '+esc(stampText().replace('Print kiya: ',''))+'</div>';
   h+='</body></html>';
   downloadFile(h,'orders_'+from+'_to_'+to+'.doc','application/msword');
   toast('📄 Word file save ho gayi');
@@ -729,7 +837,7 @@ function exportWord(){
 
 /* ---------- BACKUP / RESTORE ---------- */
 function backup(){
-  var data={app:'OrderManager',version:'8.2',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
+  var data={app:'OrderManager',version:'9.0',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
   downloadFile(JSON.stringify(data,null,2),'order-backup-'+isoLocal(new Date())+'.json','application/json');
   toast('💾 Backup save ho gaya');
 }
@@ -1034,6 +1142,11 @@ function renderAll(){
   renderCategories();
   previewReport();
 }
+
+window.addEventListener('beforeprint',function(){
+  var e=document.getElementById('printStampText');
+  if(e) e.textContent=stampText();
+});
 
 function init(){
   renderAll();
