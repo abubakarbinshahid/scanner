@@ -16,6 +16,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .btn:active{opacity:.8}.btn:disabled{opacity:.4;cursor:not-allowed}
 .btn-block{display:block;width:100%}
 .btn-secondary{background:#6b7280}.btn-danger{background:#dc2626}.btn-success{background:#16a34a}.btn-warn{background:#f59e0b}
+.btn-word{background:#2b579a}
 .btn-big{padding:20px;font-size:18px;font-weight:700;border-radius:14px}
 input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;font-family:inherit}
 label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#374151}
@@ -32,20 +33,45 @@ label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#3741
 .stat-box{background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .stat-box .num{font-size:26px;font-weight:700;color:#1e40af}
 .stat-box .lbl{font-size:11px;color:#6b7280;margin-top:4px;line-height:1.2}
-.order-item{background:#fff;border-radius:8px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.05);gap:8px}
+.order-item{background:#fff;border-radius:8px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.05);gap:8px;cursor:pointer}
 .order-no{font-weight:600;font-size:15px}
 .order-meta{font-size:11px;color:#6b7280;margin-top:2px}
+.order-date{font-size:12px;color:#1e40af;font-weight:600;margin-top:4px}
 .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:500;color:#fff;margin-top:4px}
 .empty{text-align:center;padding:40px 20px;color:#9ca3af;font-size:14px}
 h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
-.search-bar{padding:10px 14px;border:1px solid #d1d5db;border-radius:24px;margin-bottom:12px}
+h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
+.search-bar{padding:12px 14px;border:1px solid #d1d5db;border-radius:24px;margin-bottom:8px;font-size:15px}
 .actions{display:flex;gap:8px;margin-top:10px}
 .actions .btn{flex:1;padding:10px;font-size:13px}
 .report-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
 .report-table th,.report-table td{padding:6px 4px;border:1px solid #e5e7eb;text-align:left;word-break:break-word}
 .report-table th{background:#f3f4f6;font-weight:600}
+.report-table .num{text-align:right}
+.report-table .total-row{background:#f3f4f6;font-weight:700}
 
-/* ===== BATCH SCANNER ===== */
+/* Home Search */
+.home-search-card{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:0 4px 12px rgba(30,64,175,.3)}
+.home-search-card h2{color:#fff;margin-bottom:10px;font-size:16px}
+.home-search-input{background:#fff!important;font-size:16px!important;padding:14px!important;border:none!important;font-weight:500}
+.home-search-results{margin-top:10px}
+.home-search-empty{background:rgba(255,255,255,.2);padding:12px;border-radius:8px;font-size:13px;text-align:center}
+.home-match-found{background:#fff;border-radius:12px;padding:16px;border:3px solid #22c55e;box-shadow:0 4px 12px rgba(34,197,94,.3)}
+.home-match-item{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-left:4px solid #1e40af;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.home-match-item:active{opacity:.85}
+
+/* Quick dates */
+.quick-dates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+.quick-dates button{padding:10px 4px;font-size:12px;background:#e5e7eb;color:#374151;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit}
+.quick-dates button.active{background:#1e40af;color:#fff}
+.quick-dates button:active{opacity:.8}
+
+/* Detail Modal */
+.detail-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150;align-items:center;justify-content:center;padding:16px}
+.detail-modal.show{display:flex}
+.detail-box{background:#fff;border-radius:16px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto}
+
+/* Batch Scanner */
 .batch-modal{display:none;position:fixed;inset:0;background:#111;z-index:100;flex-direction:column}
 .batch-modal.show{display:flex}
 .batch-header{padding:10px 14px;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
@@ -53,16 +79,20 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
 .batch-cat{padding:10px 14px;background:#1f2937;display:flex;gap:8px;align-items:center}
 .batch-cat label{color:#e5e7eb;font-size:12px;margin:0;white-space:nowrap}
 .batch-cat select{flex:1;padding:8px 10px;font-size:14px}
-.batch-video{flex:0 0 32vh;position:relative;background:#000;overflow:hidden}
+.batch-video{flex:0 0 30vh;position:relative;background:#000;overflow:hidden}
 .batch-video video{width:100%;height:100%;object-fit:cover;display:block}
+.torch-btn{position:absolute;top:12px;right:12px;width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.75);border:2px solid rgba(255,255,255,.95);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.5);transition:all .2s ease;padding:0;font-family:inherit}
+.torch-btn:active{transform:scale(.9)}
+.torch-btn.active{background:#f59e0b;border-color:#fef08a;box-shadow:0 0 20px #f59e0b,0 0 40px rgba(245,158,11,.5);transform:scale(1.08)}
 .scan-overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .scan-box{width:75%;height:55%;border:3px solid #22c55e;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.35);position:relative}
 .scan-box::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#22c55e;animation:scanline 1.4s ease-in-out infinite}
 @keyframes scanline{0%,100%{opacity:.3}50%{opacity:1}}
-.batch-lastscan{padding:12px 14px;text-align:center;font-size:14px;font-weight:600;color:#fff;background:#4b5563;min-height:48px;display:flex;align-items:center;justify-content:center;transition:background .3s}
-.batch-lastscan.success{background:#16a34a}
-.batch-lastscan.warn{background:#f59e0b}
-.batch-lastscan.error{background:#dc2626}
+.batch-lastscan{padding:14px;text-align:center;color:#fff;background:#4b5563;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .3s}
+.batch-lastscan .label{font-size:13px;opacity:.9;margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.batch-lastscan .number{font-size:38px;font-weight:900;letter-spacing:2px;line-height:1.1;word-break:break-all;font-family:'Courier New',Consolas,monospace;text-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff}
+.batch-lastscan .sub{font-size:11px;opacity:.85;margin-top:6px;font-weight:400}
+.batch-lastscan.success{background:#16a34a}.batch-lastscan.warn{background:#f59e0b}.batch-lastscan.error{background:#dc2626}
 .batch-list{flex:1;overflow-y:auto;background:#f3f4f6;padding:10px}
 .batch-list .empty-small{color:#9ca3af;text-align:center;font-size:13px;padding:20px}
 .scanned-row{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-left:3px solid #16a34a;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -77,6 +107,7 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
   .tab-content{display:none!important}
   #tab-report{display:block!important}
   body{padding:0;background:#fff}.card{box-shadow:none;border:none;padding:0;margin:0}.container{padding:0}
+  .report-table{font-size:11px}
 }
 </style>
 </head>
@@ -86,9 +117,18 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
 
 <main class="container">
 
-<!-- HOME -->
+<!-- HOME TAB -->
 <section class="tab-content active" id="tab-home">
+  
+  <!-- ★ ORDER SEARCH (Home par Bara) ★ -->
+  <div class="home-search-card">
+    <h2>🔍 Order Search</h2>
+    <input class="home-search-input" id="homeSearch" placeholder="Order number likhein..." oninput="homeSearchHandler()" autocomplete="off">
+    <div class="home-search-results" id="homeSearchResults"></div>
+  </div>
+  
   <div class="stats-grid" id="statsGrid"></div>
+  
   <div class="card">
     <h2>Kya Karna Hai?</h2>
     <button class="btn btn-block btn-success btn-big" onclick="openBatchScan()" style="margin-bottom:10px">
@@ -97,10 +137,11 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
     </button>
     <button class="btn btn-block btn-warn" onclick="switchTab('add')">➕ Manual Add (Single Order)</button>
     <button class="btn btn-block btn-secondary" style="margin-top:8px" onclick="switchTab('list')">📋 Saare Orders Dekhein</button>
+    <button class="btn btn-block btn-secondary" style="margin-top:8px" onclick="switchTab('report')">📊 Date Wise Report</button>
   </div>
 </section>
 
-<!-- ADD (single) -->
+<!-- MANUAL ADD TAB -->
 <section class="tab-content" id="tab-add">
   <div class="card">
     <h2>Single Order (Manual)</h2>
@@ -121,9 +162,10 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
   </div>
 </section>
 
-<!-- LIST -->
+<!-- ORDER LIST TAB -->
 <section class="tab-content" id="tab-list">
   <input class="search-bar" id="searchInput" placeholder="🔍 Order number search..." oninput="renderList()">
+  <p style="font-size:11px;color:#6b7280;text-align:center;margin:0 0 10px">👆 Kisi bhi order par click karo → **date + time** ki poori detail</p>
   <div style="display:flex;gap:8px;margin-bottom:12px">
     <select id="filterCat" onchange="renderList()" style="flex:1"></select>
     <select id="sortBy" onchange="renderList()" style="flex:1">
@@ -135,10 +177,21 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
   <div id="ordersList"></div>
 </section>
 
-<!-- REPORT -->
+<!-- REPORT TAB -->
 <section class="tab-content" id="tab-report">
   <div class="card no-print">
     <h2>Report Banayein</h2>
+    <label>Quick Select</label>
+    <div class="quick-dates">
+      <button onclick="setQuickDate('today')" data-q="today">📅 Today</button>
+      <button onclick="setQuickDate('yesterday')" data-q="yesterday">⏪ Kal</button>
+      <button onclick="setQuickDate('week')" data-q="week">7 Din</button>
+    </div>
+    <div class="quick-dates" style="margin-bottom:14px">
+      <button onclick="setQuickDate('month')" data-q="month">30 Din</button>
+      <button onclick="setQuickDate('all')" data-q="all">Sab</button>
+      <button onclick="setQuickDate('custom')" data-q="custom">Custom</button>
+    </div>
     <div class="form-group"><label>From Date</label><input type="date" id="fromDate" onchange="previewReport()"></div>
     <div class="form-group"><label>To Date</label><input type="date" id="toDate" onchange="previewReport()"></div>
     <div class="form-group"><label>Category</label><select id="reportCat" onchange="previewReport()"></select></div>
@@ -146,11 +199,14 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
       <button class="btn btn-secondary" onclick="printReport()">🖨️ Print / PDF</button>
       <button class="btn btn-success" onclick="exportCSV()">📊 Excel / CSV</button>
     </div>
+    <div class="actions">
+      <button class="btn btn-word" onclick="exportWord()">📄 Word File (.doc)</button>
+    </div>
   </div>
   <div class="card" id="reportPreview"><div class="empty">Date range select karein</div></div>
 </section>
 
-<!-- SETTINGS -->
+<!-- SETTINGS TAB -->
 <section class="tab-content" id="tab-settings">
   <div class="card">
     <h2>Categories</h2>
@@ -173,7 +229,7 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
     <h2>Danger Zone</h2>
     <button class="btn btn-block btn-danger" onclick="clearAll()">🗑️ Sara Data Delete</button>
   </div>
-  <div class="card"><p style="font-size:11px;color:#6b7280;text-align:center">Order Manager v4.0 · Batch Scanner</p></div>
+  <div class="card"><p style="font-size:11px;color:#6b7280;text-align:center">Order Manager v8.0 · Home Search + Flash + Date</p></div>
 </section>
 
 </main>
@@ -186,7 +242,12 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
   <button class="nav-item" onclick="switchTab('settings')"><span class="icon">⚙️</span>Settings</button>
 </nav>
 
-<!-- ===== BATCH SCANNER MODAL ===== -->
+<!-- ORDER DETAIL MODAL -->
+<div id="detailModal" class="detail-modal" onclick="if(event.target.id==='detailModal')closeDetailModal()">
+  <div class="detail-box" id="detailContent"></div>
+</div>
+
+<!-- BATCH SCANNER -->
 <div id="batchModal" class="batch-modal">
   <div class="batch-header">
     <span>📷 Batch Scanner</span>
@@ -198,11 +259,12 @@ h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
   </div>
   <div class="batch-video">
     <video id="video" playsinline autoplay muted></video>
-    <div class="scan-overlay" id="scanOverlay">
-      <div class="scan-box"></div>
-    </div>
+    <button id="torchBtn" class="torch-btn" onclick="toggleTorch()" title="Flashlight">🔦</button>
+    <div class="scan-overlay"><div class="scan-box"></div></div>
   </div>
-  <div class="batch-lastscan" id="lastScan">Camera khol raha hai...</div>
+  <div class="batch-lastscan" id="lastScan">
+    <div class="label">Camera khol raha hai...</div>
+  </div>
   <div class="batch-list">
     <div id="scannedList"><div class="empty-small">Koi order scan nahi hua</div></div>
   </div>
@@ -227,6 +289,66 @@ function save(){localStorage.setItem('om_orders',JSON.stringify(state.orders));l
 function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function catById(id){return state.categories.find(c=>c.id===id)||{name:'Unknown',color:'#6b7280'}}
+function fmtDate(d){
+  const dt = new Date(d);
+  return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' · '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+/* =================== HOME SEARCH =================== */
+function homeSearchHandler(){
+  const q = document.getElementById('homeSearch').value.trim().toLowerCase();
+  const el = document.getElementById('homeSearchResults');
+  if(!q){ el.innerHTML=''; return; }
+  
+  const matches = state.orders.filter(o => o.orderNo.toLowerCase().includes(q));
+  
+  if(matches.length === 0){
+    el.innerHTML = '<div class="home-search-empty">❌ Koi order nahi mila is number se</div>';
+    return;
+  }
+  
+  // Exact match ya single match → poori detail foran
+  const exact = matches.find(o => o.orderNo.toLowerCase() === q);
+  const single = exact || (matches.length === 1 ? matches[0] : null);
+  
+  if(single){
+    const c = catById(single.category);
+    const dt = new Date(single.createdAt);
+    el.innerHTML = `
+      <div class="home-match-found">
+        <div style="text-align:center;margin-bottom:10px">
+          <div style="display:inline-block;background:#dcfce7;color:#166534;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">✓ Order Mila</div>
+        </div>
+        <div style="text-align:center;font-size:26px;font-weight:900;color:#1e40af;font-family:'Courier New',monospace;word-break:break-all;margin-bottom:12px">${esc(single.orderNo)}</div>
+        <div style="text-align:center;margin-bottom:12px">
+          <span style="background:${c.color};color:#fff;padding:6px 18px;border-radius:20px;font-size:14px;font-weight:700">${esc(c.name)}</span>
+        </div>
+        <div style="background:#dbeafe;border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:11px;color:#1e40af;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:4px">📅 Date & Time</div>
+          <div style="font-size:17px;font-weight:700;color:#1e40af">${dt.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
+          <div style="font-size:14px;color:#1e40af;font-weight:600;margin-top:2px">${dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div>
+        </div>
+        ${single.remarks ? `<div style="background:#fef3c7;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;color:#92400e">📝 ${esc(single.remarks)}</div>` : ''}
+        <button class="btn btn-secondary btn-block" style="margin-top:10px;padding:10px;font-size:13px" onclick="showOrderDetail('${single.id}')">🔍 Bara Detail Popup</button>
+      </div>
+    `;
+    return;
+  }
+  
+  // Multiple matches → chhoti list
+  el.innerHTML = matches.slice(0, 8).map(o => {
+    const c = catById(o.category);
+    const d = new Date(o.createdAt);
+    return `<div class="home-match-item" onclick="showOrderDetail('${o.id}')">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;color:#1e40af;font-size:15px;word-break:break-all">${esc(o.orderNo)}</div>
+        <div style="font-size:11px;color:#6b7280;margin-top:2px">📅 ${d.toLocaleDateString('en-GB')} · ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div>
+        <span style="background:${c.color};color:#fff;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;display:inline-block;margin-top:4px">${esc(c.name)}</span>
+      </div>
+      <div style="color:#9ca3af;font-size:24px">›</div>
+    </div>`;
+  }).join('') + (matches.length > 8 ? `<div style="color:#dbeafe;font-size:12px;text-align:center;margin-top:6px">${matches.length-8} aur matches — zyada type karein</div>` : '');
+}
 
 /* ===== TABS ===== */
 function switchTab(tab){
@@ -245,7 +367,6 @@ function switchTab(tab){
   window.scrollTo(0,0);
 }
 
-/* ===== HOME ===== */
 function renderHome(){
   const today=new Date().toISOString().split('T')[0];
   const todays=state.orders.filter(o=>o.createdAt.startsWith(today));
@@ -254,7 +375,6 @@ function renderHome(){
   document.getElementById('statsGrid').innerHTML=html;
 }
 
-/* ===== CATEGORY SELECTS ===== */
 function renderCatSelects(){
   const opts=state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
   document.getElementById('categorySelect').innerHTML=opts;
@@ -262,7 +382,6 @@ function renderCatSelects(){
   document.getElementById('reportCat').innerHTML='<option value="">All Categories</option>'+opts;
 }
 
-/* ===== SINGLE ADD ===== */
 function addOrder(){
   const orderNo=document.getElementById('orderNo').value.trim();
   const category=document.getElementById('categorySelect').value;
@@ -270,7 +389,7 @@ function addOrder(){
   const msg=document.getElementById('addMsg');
   if(!orderNo){msg.innerHTML='<div class="alert alert-error">Order number khali hai</div>';return}
   const dup=state.orders.find(o=>o.orderNo.toLowerCase()===orderNo.toLowerCase());
-  if(dup&&!confirm(`⚠️ Ye pehle se hai (${catById(dup.category).name}). Add karein?`))return;
+  if(dup&&!confirm(`⚠️ Ye pehle se hai (${catById(dup.category).name} · ${fmtDate(dup.createdAt)}). Add karein?`))return;
   state.orders.push({id:uid(),orderNo,category,remarks,createdAt:new Date().toISOString()});
   save();
   msg.innerHTML='<div class="alert alert-success">✅ Save: '+esc(orderNo)+'</div>';
@@ -279,7 +398,6 @@ function addOrder(){
   setTimeout(()=>msg.innerHTML='',2500);
 }
 
-/* ===== LIST ===== */
 function renderList(){
   const q=document.getElementById('searchInput').value.toLowerCase();
   const fc=document.getElementById('filterCat').value;
@@ -296,23 +414,56 @@ function renderList(){
   if(!filtered.length){el.innerHTML='<div class="empty">Koi order nahi mila</div>';return}
   el.innerHTML=filtered.map((o,i)=>{
     const cat=catById(o.category);
-    return `<div class="order-item"><div style="flex:1;min-width:0">
-      <div class="order-no">#${i+1} · ${esc(o.orderNo)}</div>
-      <div class="order-meta">${new Date(o.createdAt).toLocaleString()}${o.remarks?' · '+esc(o.remarks):''}</div>
-      <span class="badge" style="background:${cat.color}">${esc(cat.name)}</span>
-    </div><button class="btn btn-danger" style="padding:8px 10px;font-size:14px;flex-shrink:0" onclick="delOrder('${o.id}')">🗑️</button></div>`;
+    return `<div class="order-item" onclick="showOrderDetail('${o.id}')">
+      <div style="flex:1;min-width:0">
+        <div class="order-no">#${i+1} · ${esc(o.orderNo)}</div>
+        <div class="order-date">📅 ${fmtDate(o.createdAt)}</div>
+        <span class="badge" style="background:${cat.color}">${esc(cat.name)}</span>
+        ${o.remarks?'<div class="order-meta">📝 '+esc(o.remarks)+'</div>':''}
+      </div>
+      <button class="btn btn-danger" style="padding:8px 10px;font-size:14px;flex-shrink:0" onclick="event.stopPropagation();delOrder('${o.id}')">🗑️</button>
+    </div>`;
   }).join('');
 }
+
 function delOrder(id){
   if(!confirm('Delete?'))return;
   state.orders=state.orders.filter(o=>o.id!==id);
   save();renderList();renderHome();
 }
 
-/* ===== CATEGORIES ===== */
+function showOrderDetail(id){
+  const o=state.orders.find(x=>x.id===id);
+  if(!o)return;
+  const cat=catById(o.category);
+  const dt=new Date(o.createdAt);
+  document.getElementById('detailContent').innerHTML=`
+    <div style="padding:20px;text-align:center">
+      <div style="font-size:12px;color:#6b7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Order Number</div>
+      <div style="font-size:30px;font-weight:900;color:#1e40af;letter-spacing:1px;word-break:break-all;margin-bottom:18px;font-family:'Courier New',monospace">${esc(o.orderNo)}</div>
+      <div style="background:#f3f4f6;border-radius:12px;padding:14px;margin-bottom:10px">
+        <div style="font-size:11px;color:#6b7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Category</div>
+        <div><span style="background:${cat.color};color:#fff;padding:6px 16px;border-radius:20px;font-size:14px;font-weight:600">${esc(cat.name)}</span></div>
+      </div>
+      <div style="background:#dbeafe;border-radius:12px;padding:16px;margin-bottom:10px">
+        <div style="font-size:11px;color:#1e40af;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">📅 Added On</div>
+        <div style="font-size:20px;font-weight:700;color:#1e40af">${dt.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
+        <div style="font-size:16px;color:#1e40af;margin-top:4px;font-weight:600">${dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div>
+      </div>
+      ${o.remarks?`<div style="background:#fef3c7;border-radius:12px;padding:12px;margin-bottom:10px">
+        <div style="font-size:11px;color:#92400e;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">📝 Remarks</div>
+        <div style="font-size:14px;color:#92400e">${esc(o.remarks)}</div>
+      </div>`:''}
+      <button class="btn btn-secondary btn-block" style="margin-top:8px" onclick="closeDetailModal()">✕ Close</button>
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('show');
+}
+function closeDetailModal(){document.getElementById('detailModal').classList.remove('show')}
+
 function renderCategories(){
   document.getElementById('catList').innerHTML=state.categories.map(c=>`
-    <div class="order-item" style="padding:10px">
+    <div class="order-item" style="padding:10px;cursor:default">
       <span class="badge" style="background:${c.color};margin:0;font-size:12px;padding:4px 10px">${esc(c.name)}</span>
       <div style="display:flex;gap:4px">
         <button class="btn btn-secondary" style="padding:6px 10px;font-size:13px" onclick="renameCat('${c.id}')">✏️</button>
@@ -341,7 +492,26 @@ function delCat(id){
   save();renderCategories();renderCatSelects();
 }
 
-/* ===== REPORT ===== */
+function setQuickDate(range){
+  document.querySelectorAll('.quick-dates button').forEach(b=>b.classList.remove('active'));
+  const activeBtn=document.querySelector(`.quick-dates button[data-q="${range}"]`);
+  if(activeBtn)activeBtn.classList.add('active');
+  const today=new Date();
+  let from='', to='';
+  if(range==='today'){from=to=today.toISOString().split('T')[0]}
+  else if(range==='yesterday'){const y=new Date(today);y.setDate(y.getDate()-1);from=to=y.toISOString().split('T')[0]}
+  else if(range==='week'){const w=new Date(today);w.setDate(w.getDate()-7);from=w.toISOString().split('T')[0];to=today.toISOString().split('T')[0]}
+  else if(range==='month'){const m=new Date(today);m.setMonth(m.getMonth()-1);from=m.toISOString().split('T')[0];to=today.toISOString().split('T')[0]}
+  else if(range==='all'){
+    if(state.orders.length){const dates=state.orders.map(o=>o.createdAt.split('T')[0]).sort();from=dates[0];to=dates[dates.length-1]}
+    else{from=to=today.toISOString().split('T')[0]}
+  }
+  else if(range==='custom'){return}
+  document.getElementById('fromDate').value=from;
+  document.getElementById('toDate').value=to;
+  previewReport();
+}
+
 function getReportData(){
   const from=document.getElementById('fromDate').value;
   const to=document.getElementById('toDate').value;
@@ -356,49 +526,103 @@ function getReportData(){
   filtered.sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
   return {orders:filtered,from,to,cat};
 }
+
+function buildCatCounts(orders){
+  const cc={};
+  orders.forEach(o=>{const name=catById(o.category).name;cc[name]=(cc[name]||0)+1});
+  return cc;
+}
+
 function previewReport(){
   const data=getReportData();
   const el=document.getElementById('reportPreview');
   if(!data){el.innerHTML='<div class="empty">Date range select karein</div>';return}
   if(!data.orders.length){el.innerHTML='<div class="empty">Is range mein koi order nahi</div>';return}
+  const catCounts=buildCatCounts(data.orders);
+  const dateLabel=data.from===data.to?data.from:data.from+' se '+data.to;
   let html=`<h2>Order Report</h2>
-    <p style="font-size:12px;color:#6b7280;margin-bottom:8px">${data.from} se ${data.to}${data.cat?' · '+esc(catById(data.cat).name):''} · Total: <b>${data.orders.length}</b></p>
-    <table class="report-table"><thead><tr><th>#</th><th>Order</th><th>Cat</th><th>Date/Time</th><th>Remarks</th></tr></thead><tbody>`;
+    <p style="font-size:12px;color:#6b7280;margin-bottom:8px"><b>📅 ${dateLabel}</b>${data.cat?' · '+esc(catById(data.cat).name):''} · Total: <b>${data.orders.length}</b></p>
+    <h3>📊 Category Breakdown</h3>
+    <table class="report-table"><thead><tr><th>Category</th><th class="num">Total Orders</th></tr></thead><tbody>`;
+  Object.entries(catCounts).forEach(([name,count])=>{html+=`<tr><td>${esc(name)}</td><td class="num"><b>${count}</b></td></tr>`});
+  html+=`<tr class="total-row"><td>GRAND TOTAL</td><td class="num">${data.orders.length}</td></tr></tbody></table>
+    <h3>📋 Order List (Date + Time)</h3>
+    <table class="report-table"><thead><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr></thead><tbody>`;
   data.orders.forEach((o,i)=>{
-    html+=`<tr><td>${i+1}</td><td>${esc(o.orderNo)}</td><td>${esc(catById(o.category).name)}</td>
-      <td>${new Date(o.createdAt).toLocaleString()}</td><td>${esc(o.remarks||'')}</td></tr>`;
+    const dt=new Date(o.createdAt);
+    html+=`<tr><td>${i+1}</td><td><b>${esc(o.orderNo)}</b></td><td>${esc(catById(o.category).name)}</td><td>${dt.toLocaleDateString('en-GB')}</td><td>${dt.toLocaleTimeString('en-GB')}</td><td>${esc(o.remarks||'')}</td></tr>`;
   });
   html+='</tbody></table>';
   el.innerHTML=html;
 }
+
 function printReport(){previewReport();setTimeout(()=>window.print(),200)}
+
 function exportCSV(){
   const data=getReportData();
   if(!data){alert('Dates select karein');return}
   if(!data.orders.length){alert('Koi order nahi');return}
-  const rows=[['Serial','Order No','Category','Date','Time','Remarks']];
-  data.orders.forEach((o,i)=>{
-    const dt=new Date(o.createdAt);
-    rows.push([i+1,o.orderNo,catById(o.category).name,dt.toLocaleDateString(),dt.toLocaleTimeString(),o.remarks||'']);
-  });
-  const csv=rows.map(r=>r.map(c=>{
-    const s=String(c);
-    return (s.includes(',')||s.includes('"')||s.includes('\n'))?'"'+s.replace(/"/g,'""')+'"':s;
-  }).join(',')).join('\n');
+  const dateLabel=data.from===data.to?data.from:data.from+' to '+data.to;
+  const rows=[];
+  rows.push(['ORDER REPORT']);rows.push(['Date Range',dateLabel]);
+  rows.push(['Category',data.cat?catById(data.cat).name:'All Categories']);
+  rows.push(['Total Orders',data.orders.length]);
+  rows.push(['Generated',new Date().toLocaleString()]);rows.push([]);
+  const catCounts=buildCatCounts(data.orders);
+  rows.push(['CATEGORY BREAKDOWN']);rows.push(['Category','Total Orders']);
+  Object.entries(catCounts).forEach(([name,count])=>{rows.push([name,count])});
+  rows.push(['GRAND TOTAL',data.orders.length]);rows.push([]);
+  rows.push(['ORDER LIST']);rows.push(['Serial','Order No','Category','Date','Time','Remarks']);
+  data.orders.forEach((o,i)=>{const dt=new Date(o.createdAt);rows.push([i+1,o.orderNo,catById(o.category).name,dt.toLocaleDateString('en-GB'),dt.toLocaleTimeString('en-GB'),o.remarks||''])});
+  const csv=rows.map(r=>r.map(c=>{const s=String(c==null?'':c);return (s.includes(',')||s.includes('"')||s.includes('\n'))?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\n');
   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`orders_${data.from}_to_${data.to}.csv`;
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
 }
+
+function exportWord(){
+  const data=getReportData();
+  if(!data){alert('Pehle date range select karein');return}
+  if(!data.orders.length){alert('Koi order nahi mila');return}
+  const catCounts=buildCatCounts(data.orders);
+  const dateLabel=data.from===data.to?data.from:data.from+' to '+data.to;
+  const title='Order Report - '+dateLabel+(data.cat?' ('+catById(data.cat).name+')':'');
+  let html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>${esc(title)}</title>
+  <style>@page{margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000}
+  h1{font-size:20pt;color:#1e40af;border-bottom:2px solid #1e40af;padding-bottom:6px;margin-bottom:12px}
+  h2{font-size:14pt;color:#1e40af;margin-top:22px;margin-bottom:8px}
+  p{font-size:10pt;margin:4px 0}.meta{font-size:10pt;margin:3px 0}
+  table{border-collapse:collapse;width:100%;margin-top:8px}
+  th,td{border:1px solid #444;padding:6px 8px;text-align:left;font-size:10pt}
+  th{background:#1e40af;color:#fff;font-weight:bold}
+  .total-row td{background:#f3f4f6;font-weight:bold}.num{text-align:right}</style></head><body>`;
+  html+=`<h1>${esc(title)}</h1>`;
+  html+=`<p class="meta"><b>Date Range:</b> ${esc(dateLabel)}</p>`;
+  html+=`<p class="meta"><b>Category:</b> ${data.cat?esc(catById(data.cat).name):'All Categories'}</p>`;
+  html+=`<p class="meta"><b>Total Orders:</b> ${data.orders.length}</p>`;
+  html+=`<p class="meta"><b>Generated:</b> ${new Date().toLocaleString()}</p>`;
+  html+=`<h2>Category Breakdown</h2><table><tr><th>Category</th><th class="num">Total Orders</th></tr>`;
+  Object.entries(catCounts).forEach(([name,count])=>{html+=`<tr><td>${esc(name)}</td><td class="num">${count}</td></tr>`});
+  html+=`<tr class="total-row"><td>GRAND TOTAL</td><td class="num">${data.orders.length}</td></tr></table>`;
+  html+=`<h2>Order List</h2><table><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr>`;
+  data.orders.forEach((o,i)=>{const dt=new Date(o.createdAt);html+=`<tr><td>${i+1}</td><td>${esc(o.orderNo)}</td><td>${esc(catById(o.category).name)}</td><td>${dt.toLocaleDateString('en-GB')}</td><td>${dt.toLocaleTimeString('en-GB')}</td><td>${esc(o.remarks||'')}</td></tr>`});
+  html+=`</table></body></html>`;
+  const blob=new Blob(['\uFEFF'+html],{type:'application/msword'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`orders_${data.from}_to_${data.to}.doc`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
 function backup(){
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`order-backup-${new Date().toISOString().split('T')[0]}.json`;
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
 }
 function restore(e){
   const file=e.target.files[0];if(!file)return;
@@ -420,13 +644,7 @@ function clearAll(){
 }
 
 /* ===== BATCH SCANNER ===== */
-let stream=null;
-let scanTimer=null;
-let detector=null;
-let lastScanValue='';
-let lastScanTime=0;
-let batchItems=[];
-let audioCtx=null;
+let stream=null,videoTrack=null,scanTimer=null,detector=null,lastScanValue='',lastScanTime=0,batchItems=[],audioCtx=null,isTorchOn=false;
 
 function beep(freq,dur){
   try{
@@ -444,14 +662,13 @@ function openBatchScan(){
   catSel.innerHTML=state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
   const lastCat=localStorage.getItem('om_last_cat');
   if(lastCat&&state.categories.find(c=>c.id===lastCat))catSel.value=lastCat;
-
-  document.getElementById('lastScan').textContent='Camera khol raha hai...';
   document.getElementById('lastScan').className='batch-lastscan';
+  document.getElementById('lastScan').innerHTML='<div class="label">Camera khol raha hai...</div>';
   document.getElementById('scannedList').innerHTML='<div class="empty-small">Koi order scan nahi hua</div>';
   const doneBtn=document.getElementById('doneBtn');
-  doneBtn.disabled=true;
-  doneBtn.textContent='✅ DONE — Save 0 Orders';
-
+  doneBtn.disabled=true;doneBtn.textContent='✅ DONE — Save 0 Orders';
+  isTorchOn=false;
+  document.getElementById('torchBtn').classList.remove('active');
   document.getElementById('batchModal').classList.add('show');
   startBatchCamera();
 }
@@ -460,35 +677,37 @@ async function startBatchCamera(){
   const video=document.getElementById('video');
   const lastEl=document.getElementById('lastScan');
   try{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-      throw new Error('Camera API supported nahi (HTTPS/APK chahiye)');
-    }
-    stream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},
-      audio:false
-    });
-    video.srcObject=stream;
-    await video.play();
-
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera API supported nahi (HTTPS/APK chahiye)');
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    video.srcObject=stream;await video.play();
+    videoTrack=stream.getVideoTracks()[0];
     if(!('BarcodeDetector' in window)){
-      lastEl.textContent='⚠️ Is browser par barcode scan nahi chalta. APK me chalega.';
       lastEl.className='batch-lastscan error';
+      lastEl.innerHTML='<div class="label">⚠️ Barcode scan support nahi</div><div class="sub">APK ya HTTPS link zaroori hai</div>';
       return;
     }
-
-    detector=new BarcodeDetector({
-      formats:['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','qr_code']
-    });
-
-    lastEl.textContent='📷 Barcode camera ke saamne rakhein...';
+    detector=new BarcodeDetector({formats:['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','qr_code']});
     lastEl.className='batch-lastscan';
-    lastScanValue='';
-    lastScanTime=0;
+    lastEl.innerHTML='<div class="label">📷 Barcode camera ke saamne rakhein...</div>';
+    lastScanValue='';lastScanTime=0;
     scanLoop();
   }catch(e){
-    lastEl.innerHTML='❌ Camera nahi khuli<br><span style="font-size:12px;font-weight:400">'+esc(e.message)+'</span>';
     lastEl.className='batch-lastscan error';
+    lastEl.innerHTML='<div class="label">❌ Camera nahi khuli</div><div class="sub">'+esc(e.message)+'</div>';
   }
+}
+
+async function toggleTorch(){
+  const btn=document.getElementById('torchBtn');
+  if(!videoTrack){alert('Camera tayyar nahi');return}
+  const newState=!isTorchOn;
+  let succeeded=false,errMsg='';
+  try{await videoTrack.applyConstraints({advanced:[{torch:newState}]});succeeded=true}
+  catch(e1){errMsg=e1.message||String(e1);
+    try{await videoTrack.applyConstraints({torch:newState});succeeded=true}catch(e2){}
+  }
+  if(succeeded){isTorchOn=newState;if(isTorchOn)btn.classList.add('active');else btn.classList.remove('active');if(navigator.vibrate)navigator.vibrate(50)}
+  else alert('Flashlight is device par kaam nahi kar rahi.\n\nError: '+errMsg);
 }
 
 async function scanLoop(){
@@ -501,9 +720,7 @@ async function scanLoop(){
       const val=(codes[0].rawValue||'').trim();
       const now=Date.now();
       if(val&&!(val===lastScanValue&&now-lastScanTime<1500)){
-        lastScanValue=val;
-        lastScanTime=now;
-        onBatchScan(val);
+        lastScanValue=val;lastScanTime=now;onBatchScan(val);
       }
     }
   }catch(e){}
@@ -512,55 +729,39 @@ async function scanLoop(){
 
 function onBatchScan(value){
   const lastEl=document.getElementById('lastScan');
-
-  // duplicate in current batch
   if(batchItems.find(it=>it.orderNo.toLowerCase()===value.toLowerCase())){
-    lastEl.textContent='⚠️ Pehle se scan hua: '+value;
     lastEl.className='batch-lastscan warn';
-    beep(400,150);
-    return;
+    lastEl.innerHTML=`<div class="label">⚠️ Pehle se scan hua</div><div class="number">${esc(value)}</div><div class="sub">Same number dobara scan</div>`;
+    beep(400,150);return;
   }
-
-  // duplicate in DB
   const existing=state.orders.find(o=>o.orderNo.toLowerCase()===value.toLowerCase());
   const wasDup=!!existing;
-
   batchItems.push({orderNo:value,wasDup});
-
   if(navigator.vibrate)navigator.vibrate(100);
   beep(wasDup?600:880,80);
-
-  lastEl.textContent=(wasDup?'⚠️ ':'✅ ')+'Scan hua: '+value+(wasDup?'  (pehle se data mein hai)':'');
   lastEl.className='batch-lastscan '+(wasDup?'warn':'success');
-
+  lastEl.innerHTML=`<div class="label">${wasDup?'⚠️ Scan hua (duplicate)':'✅ Scan hua'}</div><div class="number">${esc(value)}</div>${wasDup?'<div class="sub">Pehle se: '+fmtDate(existing.createdAt)+'</div>':'<div class="sub">List mein add ho gaya</div>'}`;
   renderBatchList();
 }
 
 function renderBatchList(){
   const el=document.getElementById('scannedList');
   const count=batchItems.length;
-
-  if(count===0){
-    el.innerHTML='<div class="empty-small">Koi order scan nahi hua</div>';
-  }else{
+  if(count===0){el.innerHTML='<div class="empty-small">Koi order scan nahi hua</div>'}
+  else{
     el.innerHTML=batchItems.map((it,i)=>`
       <div class="scanned-row${it.wasDup?' warn':''}">
         <span><span class="num">${i+1}. ${esc(it.orderNo)}</span>${it.wasDup?'<span class="tag">⚠️ duplicate</span>':''}</span>
         <button class="btn btn-danger" style="padding:4px 10px;font-size:12px" onclick="removeBatchItem(${i})">✕</button>
-      </div>
-    `).join('');
+      </div>`).join('');
     el.scrollTop=el.scrollHeight;
   }
-
   const doneBtn=document.getElementById('doneBtn');
   doneBtn.disabled=count===0;
   doneBtn.textContent=`✅ DONE — Save ${count} Order${count!==1?'s':''}`;
 }
 
-function removeBatchItem(i){
-  batchItems.splice(i,1);
-  renderBatchList();
-}
+function removeBatchItem(i){batchItems.splice(i,1);renderBatchList()}
 
 function saveAllScanned(){
   if(batchItems.length===0)return;
@@ -568,19 +769,11 @@ function saveAllScanned(){
   const catName=catById(catId).name;
   const n=batchItems.length;
   if(!confirm(`"${catName}" mein ${n} orders save karein?`))return;
-
   const now=new Date().toISOString();
-  batchItems.forEach(it=>{
-    state.orders.push({
-      id:uid(),orderNo:it.orderNo,category:catId,remarks:'',createdAt:now
-    });
-  });
+  batchItems.forEach(it=>{state.orders.push({id:uid(),orderNo:it.orderNo,category:catId,remarks:'',createdAt:now})});
   save();
   localStorage.setItem('om_last_cat',catId);
-
-  closeBatch(true);
-  switchTab('home');
-
+  closeBatch(true);switchTab('home');
   const msg=document.createElement('div');
   msg.className='alert alert-success';
   msg.style.cssText='position:fixed;top:70px;left:14px;right:14px;z-index:200;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.15)';
@@ -592,18 +785,12 @@ function saveAllScanned(){
 function closeBatch(alreadySaved){
   if(scanTimer){clearTimeout(scanTimer);scanTimer=null}
   detector=null;
+  if(videoTrack&&isTorchOn){try{videoTrack.applyConstraints({advanced:[{torch:false}]})}catch(e){}}
+  isTorchOn=false;videoTrack=null;
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   document.getElementById('batchModal').classList.remove('show');
-  const v=document.getElementById('video');
-  if(v)v.srcObject=null;
-  if(!alreadySaved&&batchItems.length>0){
-    if(!confirm('Scanned orders save nahi hue. Band karein?')){
-      openBatchScan();
-      // restore items
-      setTimeout(()=>{batchItems=batchItems;renderBatchList()},100);
-      return;
-    }
-  }
+  const v=document.getElementById('video');if(v)v.srcObject=null;
+  if(!alreadySaved&&batchItems.length>0){if(!confirm('Scanned orders save nahi hue. Band karein?'))return}
   batchItems=[];
 }
 
@@ -613,6 +800,7 @@ function closeBatch(alreadySaved){
   const today=new Date().toISOString().split('T')[0];
   document.getElementById('fromDate').value=today;
   document.getElementById('toDate').value=today;
+  setQuickDate('today');
 })();
 </script>
 </body>
