@@ -1,807 +1,1027 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1e40af">
 <title>Order Manager</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f3f4f6;color:#111827;padding-bottom:70px}
-.app-header{background:#1e40af;color:#fff;padding:16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 4px rgba(0,0,0,.15)}
-.app-header h1{font-size:17px;font-weight:600}
-.container{padding:14px}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.btn{display:inline-block;padding:12px 16px;background:#1e40af;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;text-align:center;font-family:inherit}
-.btn:active{opacity:.8}.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn-block{display:block;width:100%}
-.btn-secondary{background:#6b7280}.btn-danger{background:#dc2626}.btn-success{background:#16a34a}.btn-warn{background:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:78px;min-height:100vh}
+header{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(30,64,175,.35)}
+header .brand{font-size:17px;font-weight:800}
+header .ver{font-size:10px;background:rgba(255,255,255,.22);padding:3px 9px;border-radius:20px;font-weight:700}
+main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
+.tab{display:none}
+.tab.active{display:block}
+.card{background:#fff;border-radius:14px;padding:13px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,23,42,.07)}
+.card-title{font-size:14px;font-weight:800;margin-bottom:10px;color:#1e293b}
+.lbl{display:block;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 5px}
+.inp,.sel{width:100%;padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;background:#f8fafc;color:#0f172a;outline:none;font-family:inherit;appearance:none}
+.inp:focus,.sel:focus{border-color:#3b82f6;background:#fff}
+.sel:disabled{opacity:.55}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:11px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px;color:#fff}
+.btn-primary{background:linear-gradient(135deg,#1e40af,#3b82f6);box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.btn-scan{background:linear-gradient(135deg,#0f172a,#334155);font-size:17px;padding:16px}
+.btn-soft{background:#e2e8f0;color:#1e293b}
+.btn-danger{background:#ef4444}
+.btn-print{background:#0f172a}
+.btn-excel{background:#16a34a}
 .btn-word{background:#2b579a}
-.btn-big{padding:20px;font-size:18px;font-weight:700;border-radius:14px}
-input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;font-family:inherit}
-label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#374151}
-.form-group{margin-bottom:14px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e5e7eb;z-index:20}
-.nav-item{flex:1;padding:10px 4px;text-align:center;font-size:11px;color:#6b7280;background:none;border:none;cursor:pointer;font-family:inherit}
-.nav-item.active{color:#1e40af;font-weight:600}
-.nav-item .icon{display:block;font-size:22px;margin-bottom:2px}
-.tab-content{display:none}.tab-content.active{display:block}
-.alert{padding:12px;border-radius:8px;margin-bottom:12px;font-size:14px}
-.alert-success{background:#dcfce7;color:#166534}.alert-error{background:#fee2e2;color:#991b1b}
-.alert-warning{background:#fef3c7;color:#92400e}.alert-info{background:#dbeafe;color:#1e40af}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.stat-box{background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.stat-box .num{font-size:26px;font-weight:700;color:#1e40af}
-.stat-box .lbl{font-size:11px;color:#6b7280;margin-top:4px;line-height:1.2}
-.order-item{background:#fff;border-radius:8px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.05);gap:8px;cursor:pointer}
-.order-no{font-weight:600;font-size:15px}
-.order-meta{font-size:11px;color:#6b7280;margin-top:2px}
-.order-date{font-size:12px;color:#1e40af;font-weight:600;margin-top:4px}
-.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:500;color:#fff;margin-top:4px}
-.empty{text-align:center;padding:40px 20px;color:#9ca3af;font-size:14px}
-h2{font-size:15px;margin-bottom:12px;font-weight:600;color:#1f2937}
-h3{font-size:13px;margin:12px 0 6px;color:#1f2937;font-weight:600}
-.search-bar{padding:12px 14px;border:1px solid #d1d5db;border-radius:24px;margin-bottom:8px;font-size:15px}
-.actions{display:flex;gap:8px;margin-top:10px}
-.actions .btn{flex:1;padding:10px;font-size:13px}
-.report-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
-.report-table th,.report-table td{padding:6px 4px;border:1px solid #e5e7eb;text-align:left;word-break:break-word}
-.report-table th{background:#f3f4f6;font-weight:600}
-.report-table .num{text-align:right}
-.report-table .total-row{background:#f3f4f6;font-weight:700}
+.hint{font-size:11.5px;color:#64748b;margin-top:8px;line-height:1.55}
 
-/* Home Search */
-.home-search-card{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:0 4px 12px rgba(30,64,175,.3)}
-.home-search-card h2{color:#fff;margin-bottom:10px;font-size:16px}
-.home-search-input{background:#fff!important;font-size:16px!important;padding:14px!important;border:none!important;font-weight:500}
-.home-search-results{margin-top:10px}
-.home-search-empty{background:rgba(255,255,255,.2);padding:12px;border-radius:8px;font-size:13px;text-align:center}
-.home-match-found{background:#fff;border-radius:12px;padding:16px;border:3px solid #22c55e;box-shadow:0 4px 12px rgba(34,197,94,.3)}
-.home-match-item{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-left:4px solid #1e40af;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.home-match-item:active{opacity:.85}
+/* HOME SEARCH (chota) */
+.home-search-card{background:linear-gradient(135deg,#1e40af,#3b82f6);border-radius:13px;padding:9px 10px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,64,175,.25)}
+.home-search-card input{width:100%;padding:9px 12px;border:none;border-radius:9px;font-size:14px;outline:none;background:#fff;color:#0f172a;appearance:none}
+.home-search-card input::placeholder{color:#94a3b8}
+.home-match-found{background:#fff;border:2px solid #16a34a;border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;box-shadow:0 2px 8px rgba(22,163,74,.15)}
+.home-match-found .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;font-weight:900;word-break:break-all;line-height:1.2}
+.home-match-found .cat{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:20px;color:#fff;font-size:11px;font-weight:800}
+.home-match-found .dt{background:#dbeafe;border-radius:9px;padding:9px 11px;margin-top:9px;font-size:14px;font-weight:800;color:#1e40af;line-height:1.5}
+.home-match-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.home-match-item .hnum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:800;word-break:break-all}
+.home-match-item .hcat{padding:2px 9px;border-radius:20px;color:#fff;font-size:10px;font-weight:800;flex-shrink:0}
+.home-no-match{background:#fff;border:1.5px dashed #cbd5e1;border-radius:11px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#64748b;margin-bottom:10px}
 
-/* Quick dates */
-.quick-dates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
-.quick-dates button{padding:10px 4px;font-size:12px;background:#e5e7eb;color:#374151;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit}
-.quick-dates button.active{background:#1e40af;color:#fff}
-.quick-dates button:active{opacity:.8}
+/* COUNT TILES (chote) */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.stat-tile{background:#fff;border-radius:11px;padding:8px 10px;border-left:4px solid #3b82f6;box-shadow:0 1px 3px rgba(15,23,42,.08);cursor:pointer}
+.stat-tile .cnt{font-size:18px;font-weight:900;line-height:1.15}
+.stat-tile .lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2px;color:#64748b;margin-top:2px;line-height:1.25}
 
-/* Detail Modal */
-.detail-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150;align-items:center;justify-content:center;padding:16px}
-.detail-modal.show{display:flex}
-.detail-box{background:#fff;border-radius:16px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto}
+/* LIST */
+.order-row{background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px;box-shadow:0 1px 3px rgba(15,23,42,.07);cursor:pointer}
+.or-main{flex:1;min-width:0}
+.or-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:800;word-break:break-all}
+.or-meta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.or-date{font-size:11px;color:#64748b;font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;color:#fff;font-size:10.5px;font-weight:800}
+.del-btn{background:none;border:none;font-size:18px;padding:6px;cursor:pointer;flex-shrink:0}
+.list-count{font-size:12px;color:#64748b;font-weight:700;margin-top:8px}
+.empty{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
 
-/* Batch Scanner */
-.batch-modal{display:none;position:fixed;inset:0;background:#111;z-index:100;flex-direction:column}
-.batch-modal.show{display:flex}
-.batch-header{padding:10px 14px;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
-.batch-close{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1;padding:0 6px}
-.batch-cat{padding:10px 14px;background:#1f2937;display:flex;gap:8px;align-items:center}
-.batch-cat label{color:#e5e7eb;font-size:12px;margin:0;white-space:nowrap}
-.batch-cat select{flex:1;padding:8px 10px;font-size:14px}
-.batch-video{flex:0 0 30vh;position:relative;background:#000;overflow:hidden}
-.batch-video video{width:100%;height:100%;object-fit:cover;display:block}
-.torch-btn{position:absolute;top:12px;right:12px;width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.75);border:2px solid rgba(255,255,255,.95);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.5);transition:all .2s ease;padding:0;font-family:inherit}
-.torch-btn:active{transform:scale(.9)}
-.torch-btn.active{background:#f59e0b;border-color:#fef08a;box-shadow:0 0 20px #f59e0b,0 0 40px rgba(245,158,11,.5);transform:scale(1.08)}
-.scan-overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
-.scan-box{width:75%;height:55%;border:3px solid #22c55e;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.35);position:relative}
-.scan-box::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#22c55e;animation:scanline 1.4s ease-in-out infinite}
-@keyframes scanline{0%,100%{opacity:.3}50%{opacity:1}}
-.batch-lastscan{padding:14px;text-align:center;color:#fff;background:#4b5563;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .3s}
-.batch-lastscan .label{font-size:13px;opacity:.9;margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
-.batch-lastscan .number{font-size:38px;font-weight:900;letter-spacing:2px;line-height:1.1;word-break:break-all;font-family:'Courier New',Consolas,monospace;text-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff}
-.batch-lastscan .sub{font-size:11px;opacity:.85;margin-top:6px;font-weight:400}
-.batch-lastscan.success{background:#16a34a}.batch-lastscan.warn{background:#f59e0b}.batch-lastscan.error{background:#dc2626}
-.batch-list{flex:1;overflow-y:auto;background:#f3f4f6;padding:10px}
-.batch-list .empty-small{color:#9ca3af;text-align:center;font-size:13px;padding:20px}
-.scanned-row{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-left:3px solid #16a34a;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.scanned-row.warn{border-left-color:#f59e0b}
-.scanned-row .num{font-weight:600}
-.scanned-row .tag{font-size:10px;color:#f59e0b;margin-left:6px}
-.batch-done{padding:12px;background:#fff;border-top:1px solid #e5e7eb}
-.batch-done .btn{padding:16px;font-size:17px;font-weight:700}
+/* REPORT */
+.quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.qbtn{flex:1 1 auto;padding:8px 10px;border-radius:9px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.qbtn.active{background:#1e40af;color:#fff;border-color:#1e40af}
+.date-row{display:flex;gap:8px}
+.date-row>div{flex:1;min-width:0}
+.export-row{display:flex;gap:8px;margin-top:12px}
+.export-row .btn{margin-top:0;font-size:12.5px;padding:12px 4px}
+.rep-title{font-size:16px;font-weight:900;color:#1e40af;margin-bottom:4px}
+.rep-sub{font-size:11.5px;color:#64748b;margin-bottom:10px;line-height:1.6}
+.rep-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px}
+.rep-table th{background:#1e40af;color:#fff;padding:7px 8px;text-align:left;font-size:11px;font-weight:700}
+.rep-table td{padding:7px 8px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.rep-table .r{text-align:right}
+.rep-table .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.total-row td{background:#dbeafe;font-weight:900;color:#1e40af;border-bottom:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 
+/* SETTINGS */
+.cat-row{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #f1f5f9}
+.cat-name{flex:1;font-size:14px;font-weight:600}
+.cat-count{font-size:12px;font-weight:800;color:#1e40af;background:#dbeafe;padding:2px 9px;border-radius:20px}
+.cat-row .rm{background:none;border:none;font-size:15px;color:#ef4444;cursor:pointer;padding:4px 6px}
+
+/* NAV */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;display:flex;border-top:1px solid #e2e8f0;box-shadow:0 -3px 12px rgba(15,23,42,.08);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:8px 2px 7px;font-family:inherit;font-size:9.5px;font-weight:700;color:#94a3b8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:19px;line-height:1}
+nav button.active{color:#1e40af}
+
+/* MODALS */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.78);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal.center{align-items:center;padding:14px}
+.modal-box{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:96vh;overflow-y:auto;padding:14px;overscroll-behavior:contain}
+.modal.center .modal-box{border-radius:16px;max-width:420px}
+.batch-head{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.batch-head .sel{flex:1;padding:9px 10px;font-size:13px}
+.close-x{background:#f1f5f9;border:none;width:36px;height:36px;border-radius:10px;font-size:15px;font-weight:800;color:#334155;cursor:pointer;flex-shrink:0}
+.cam-wrap{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+#video{width:100%;height:100%;object-fit:cover;display:block}
+.scan-line{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22c55e,transparent);top:20%;box-shadow:0 0 12px #22c55e;animation:scanmove 2s ease-in-out infinite;border-radius:2px;pointer-events:none}
+@keyframes scanmove{0%,100%{top:18%}50%{top:80%}}
+.torch-btn{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;background:rgba(15,23,42,.65);border:2px solid rgba(255,255,255,.85);color:#fff;font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.torch-btn.active{background:#f59e0b;border-color:#fff;box-shadow:0 0 18px rgba(245,158,11,.9)}
+.torch-btn:disabled{opacity:.6}
+.cam-error{display:none;position:absolute;inset:0;background:rgba(2,6,23,.93);color:#fecaca;font-size:12.5px;line-height:1.7;padding:16px;align-items:center;justify-content:center;text-align:center;z-index:2}
+.cam-error.show{display:flex}
+.batch-lastscan{border-radius:12px;padding:12px 14px;margin-top:10px;background:#f1f5f9;border:2px solid #e2e8f0;min-height:100px;display:flex;flex-direction:column;justify-content:center}
+.batch-lastscan.ok{background:#dcfce7;border-color:#16a34a}
+.batch-lastscan.warn{background:#fef3c7;border-color:#f59e0b}
+.batch-lastscan .label{font-size:11px;font-weight:800;letter-spacing:.6px;color:#64748b;text-transform:uppercase}
+.batch-lastscan.ok .label{color:#15803d}
+.batch-lastscan.warn .label{color:#b45309}
+.batch-lastscan .number{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:38px;font-weight:900;line-height:1.15;word-break:break-all;color:#0f172a;margin:2px 0}
+.batch-lastscan .sub{font-size:11.5px;color:#475569;font-weight:600}
+.scanned-head{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;font-size:12px;font-weight:700;color:#475569}
+.scanned-list{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.scanned-row{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 10px}
+.scanned-row .snum{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:800;word-break:break-all}
+.scanned-row .rm{background:none;border:none;color:#ef4444;font-size:14px;font-weight:900;cursor:pointer;padding:2px 4px}
+.btn-done{background:linear-gradient(135deg,#16a34a,#22c55e);font-size:16px;margin-top:12px;box-shadow:0 3px 12px rgba(22,163,74,.35)}
+
+/* DETAIL */
+.d-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:900;word-break:break-all;margin-bottom:8px}
+.d-dt{background:#dbeafe;border-radius:12px;padding:14px;margin:12px 0}
+.d-date{font-size:19px;font-weight:800;color:#1e40af;margin-bottom:6px}
+.d-time{font-size:28px;font-weight:900;color:#0f172a;font-family:ui-monospace,Menlo,Consolas,monospace}
+.d-rem{background:#fef3c7;border-radius:10px;padding:10px 12px;font-size:13px;color:#92400e;font-weight:600;margin-bottom:10px}
+
+/* TOAST */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;background:#0f172a;color:#fff;padding:10px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+
+/* PRINT */
 @media print{
-  .app-header,.nav,.no-print{display:none!important}
-  .tab-content{display:none!important}
+  @page{margin:14mm}
+  header,nav,.no-print,#batchModal,#detailModal,.toast{display:none!important}
+  body{background:#fff;padding:0}
+  main{padding:0;max-width:none}
+  .tab{display:none!important}
   #tab-report{display:block!important}
-  body{padding:0;background:#fff}.card{box-shadow:none;border:none;padding:0;margin:0}.container{padding:0}
-  .report-table{font-size:11px}
+  #tab-report .card.no-print{display:none!important}
+  #reportPreview{box-shadow:none;border:none;padding:0;margin:0;border-radius:0}
+  .rep-table th{background:#1e40af!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .total-row td{background:#dbeafe!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
 
-<header class="app-header"><h1 id="headerTitle">Order Manager</h1></header>
+<header>
+  <div class="brand">📦 Order Manager</div>
+  <div class="ver">v8.1</div>
+</header>
 
-<main class="container">
+<main>
 
-<!-- HOME TAB -->
-<section class="tab-content active" id="tab-home">
-  
-  <!-- ★ ORDER SEARCH (Home par Bara) ★ -->
-  <div class="home-search-card">
-    <h2>🔍 Order Search</h2>
-    <input class="home-search-input" id="homeSearch" placeholder="Order number likhein..." oninput="homeSearchHandler()" autocomplete="off">
-    <div class="home-search-results" id="homeSearchResults"></div>
-  </div>
-  
-  <div class="stats-grid" id="statsGrid"></div>
-  
-  <div class="card">
-    <h2>Kya Karna Hai?</h2>
-    <button class="btn btn-block btn-success btn-big" onclick="openBatchScan()" style="margin-bottom:10px">
-      📷 Scan Orders (Batch)
-      <div style="font-size:12px;font-weight:400;margin-top:4px;opacity:.9">Category chuno, scan karte jao, DONE dabao</div>
-    </button>
-    <button class="btn btn-block btn-warn" onclick="switchTab('add')">➕ Manual Add (Single Order)</button>
-    <button class="btn btn-block btn-secondary" style="margin-top:8px" onclick="switchTab('list')">📋 Saare Orders Dekhein</button>
-    <button class="btn btn-block btn-secondary" style="margin-top:8px" onclick="switchTab('report')">📊 Date Wise Report</button>
-  </div>
-</section>
+  <!-- HOME -->
+  <section class="tab active" id="tab-home">
+    <div class="home-search-card">
+      <input id="homeSearch" type="search" placeholder="🔍 Order number search karein…" autocomplete="off" oninput="homeSearchHandler()">
+    </div>
+    <div id="homeSearchResults"></div>
+    <div class="stats-grid" id="homeStats"></div>
+  </section>
 
-<!-- MANUAL ADD TAB -->
-<section class="tab-content" id="tab-add">
-  <div class="card">
-    <h2>Single Order (Manual)</h2>
-    <div id="addMsg"></div>
-    <div class="form-group">
-      <label>Order Number</label>
-      <input type="text" id="orderNo" placeholder="Order number likhein" autocomplete="off">
+  <!-- ADD -->
+  <section class="tab" id="tab-add">
+    <div class="card">
+      <div class="card-title">➕ Naya Order (Manual)</div>
+      <label class="lbl">Category</label>
+      <select id="addCategory" class="sel"></select>
+      <label class="lbl">Order Number</label>
+      <input id="manualInput" class="inp" placeholder="Order number likhein" autocomplete="off" onkeydown="if(event.key==='Enter')addManual()">
+      <button class="btn btn-primary" onclick="addManual()">➕ Add Order</button>
     </div>
-    <div class="form-group">
-      <label>Category</label>
-      <select id="categorySelect"></select>
+    <div class="card">
+      <div class="card-title">📷 Batch Scan</div>
+      <button class="btn btn-scan" onclick="openBatch()">📷 CAMERA — Scan Karein</button>
+      <div class="hint">Category ek dafa chunein → lagatar scan karein → DONE par sab orders ek sath save.</div>
     </div>
-    <div class="form-group">
-      <label>Remarks (optional)</label>
-      <input type="text" id="remarks" placeholder="Koi note...">
-    </div>
-    <button class="btn btn-block btn-success" onclick="addOrder()">💾 Save Karein</button>
-  </div>
-</section>
+  </section>
 
-<!-- ORDER LIST TAB -->
-<section class="tab-content" id="tab-list">
-  <input class="search-bar" id="searchInput" placeholder="🔍 Order number search..." oninput="renderList()">
-  <p style="font-size:11px;color:#6b7280;text-align:center;margin:0 0 10px">👆 Kisi bhi order par click karo → **date + time** ki poori detail</p>
-  <div style="display:flex;gap:8px;margin-bottom:12px">
-    <select id="filterCat" onchange="renderList()" style="flex:1"></select>
-    <select id="sortBy" onchange="renderList()" style="flex:1">
-      <option value="new">Newest pehle</option>
-      <option value="old">Oldest pehle</option>
-      <option value="az">Order No A-Z</option>
-    </select>
-  </div>
-  <div id="ordersList"></div>
-</section>
+  <!-- LIST -->
+  <section class="tab" id="tab-list">
+    <div class="card">
+      <select id="listFilter" class="sel" onchange="renderList()"></select>
+      <div class="list-count" id="listCount"></div>
+    </div>
+    <div id="orderList"></div>
+  </section>
 
-<!-- REPORT TAB -->
-<section class="tab-content" id="tab-report">
-  <div class="card no-print">
-    <h2>Report Banayein</h2>
-    <label>Quick Select</label>
-    <div class="quick-dates">
-      <button onclick="setQuickDate('today')" data-q="today">📅 Today</button>
-      <button onclick="setQuickDate('yesterday')" data-q="yesterday">⏪ Kal</button>
-      <button onclick="setQuickDate('week')" data-q="week">7 Din</button>
+  <!-- REPORT -->
+  <section class="tab" id="tab-report">
+    <div class="card no-print">
+      <div class="card-title">📅 Date / Filter</div>
+      <div class="quick-row">
+        <button class="qbtn" data-q="today" onclick="setQuickDate('today')">Today</button>
+        <button class="qbtn" data-q="yesterday" onclick="setQuickDate('yesterday')">Kal</button>
+        <button class="qbtn" data-q="week" onclick="setQuickDate('week')">7 Din</button>
+        <button class="qbtn" data-q="month" onclick="setQuickDate('month')">30 Din</button>
+        <button class="qbtn" data-q="all" onclick="setQuickDate('all')">Sab</button>
+        <button class="qbtn" data-q="custom" onclick="setQuickDate('custom')">Custom</button>
+      </div>
+      <div class="date-row">
+        <div><label class="lbl">From</label><input type="date" id="repFrom" class="inp"></div>
+        <div><label class="lbl">To</label><input type="date" id="repTo" class="inp"></div>
+      </div>
+      <label class="lbl">Category</label>
+      <select id="repCat" class="sel" onchange="previewReport()"></select>
+      <div class="export-row">
+        <button class="btn btn-print" onclick="printReport()">🖨️ Print/PDF</button>
+        <button class="btn btn-excel" onclick="exportCSV()">📊 Excel</button>
+        <button class="btn btn-word" onclick="exportWord()">📄 Word</button>
+      </div>
+      <div class="hint">Print me "Save as PDF" se PDF bhi ban jayegi.</div>
     </div>
-    <div class="quick-dates" style="margin-bottom:14px">
-      <button onclick="setQuickDate('month')" data-q="month">30 Din</button>
-      <button onclick="setQuickDate('all')" data-q="all">Sab</button>
-      <button onclick="setQuickDate('custom')" data-q="custom">Custom</button>
-    </div>
-    <div class="form-group"><label>From Date</label><input type="date" id="fromDate" onchange="previewReport()"></div>
-    <div class="form-group"><label>To Date</label><input type="date" id="toDate" onchange="previewReport()"></div>
-    <div class="form-group"><label>Category</label><select id="reportCat" onchange="previewReport()"></select></div>
-    <div class="actions">
-      <button class="btn btn-secondary" onclick="printReport()">🖨️ Print / PDF</button>
-      <button class="btn btn-success" onclick="exportCSV()">📊 Excel / CSV</button>
-    </div>
-    <div class="actions">
-      <button class="btn btn-word" onclick="exportWord()">📄 Word File (.doc)</button>
-    </div>
-  </div>
-  <div class="card" id="reportPreview"><div class="empty">Date range select karein</div></div>
-</section>
+    <div class="card" id="reportPreview"></div>
+  </section>
 
-<!-- SETTINGS TAB -->
-<section class="tab-content" id="tab-settings">
-  <div class="card">
-    <h2>Categories</h2>
-    <div id="catList"></div>
-    <div style="display:flex;gap:6px;margin-top:10px">
-      <input type="text" id="newCat" placeholder="Nayi category" style="flex:1">
-      <button class="btn" onclick="addCategory()">Add</button>
+  <!-- SETTINGS -->
+  <section class="tab" id="tab-settings">
+    <div class="card">
+      <div class="card-title">📁 Categories</div>
+      <div id="catList"></div>
+      <label class="lbl">Nayi Category</label>
+      <input id="newCatName" class="inp" placeholder="Naam likhein" autocomplete="off">
+      <button class="btn btn-primary" onclick="addCategory()">➕ Category Add</button>
     </div>
-  </div>
-  <div class="card">
-    <h2>Backup & Restore</h2>
-    <div class="alert alert-info" style="font-size:12px">Roz backup lein!</div>
-    <button class="btn btn-block btn-secondary" onclick="backup()">⬇️ Backup Download</button>
-    <label style="margin-top:10px;display:block;background:#6b7280;color:#fff;padding:12px 16px;border-radius:8px;text-align:center;font-size:15px;font-weight:500;cursor:pointer">
-      ⬆️ Restore
-      <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restore(event)">
-    </label>
-  </div>
-  <div class="card">
-    <h2>Danger Zone</h2>
-    <button class="btn btn-block btn-danger" onclick="clearAll()">🗑️ Sara Data Delete</button>
-  </div>
-  <div class="card"><p style="font-size:11px;color:#6b7280;text-align:center">Order Manager v8.0 · Home Search + Flash + Date</p></div>
-</section>
+    <div class="card">
+      <div class="card-title">💾 Backup / Restore</div>
+      <button class="btn btn-primary" onclick="backup()">⬇️ Backup File Save</button>
+      <button class="btn btn-soft" onclick="document.getElementById('restoreFile').click()">⬆️ Backup Restore</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restore(event)">
+      <div class="hint">Backup me saare orders + categories hote hain. Naya phone lein to Restore se data wapis aa jayega.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧹 Data</div>
+      <button class="btn btn-danger" onclick="clearAll()">🗑️ Sab Data Delete</button>
+    </div>
+    <div class="card">
+      <div class="card-title">ℹ️ Maloomat</div>
+      <div class="hint" style="font-size:12px">
+        • Ye app <b>100% offline</b> chalti hai.<br>
+        • Data <b>sirf is phone ke browser</b> me save hota hai — GitHub par nahi.<br>
+        • GitHub par sirf app ki file hoti hai. Wahan orders save nahi hote.<br>
+        • Phone badlein / browser data clear ho to orders chale jayenge — <b>Backup zaroor</b> lein.
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<nav class="nav">
-  <button class="nav-item active" onclick="switchTab('home')"><span class="icon">🏠</span>Home</button>
-  <button class="nav-item" onclick="switchTab('add')"><span class="icon">➕</span>Add</button>
-  <button class="nav-item" onclick="switchTab('list')"><span class="icon">📋</span>List</button>
-  <button class="nav-item" onclick="switchTab('report')"><span class="icon">📊</span>Report</button>
-  <button class="nav-item" onclick="switchTab('settings')"><span class="icon">⚙️</span>Settings</button>
+<nav>
+  <button data-tab="home" class="active" onclick="switchTab('home')"><span>🏠</span>Home</button>
+  <button data-tab="add" onclick="switchTab('add')"><span>➕</span>Add</button>
+  <button data-tab="list" onclick="switchTab('list')"><span>📋</span>List</button>
+  <button data-tab="report" onclick="switchTab('report')"><span>📊</span>Report</button>
+  <button data-tab="settings" onclick="switchTab('settings')"><span>⚙️</span>Settings</button>
 </nav>
 
-<!-- ORDER DETAIL MODAL -->
-<div id="detailModal" class="detail-modal" onclick="if(event.target.id==='detailModal')closeDetailModal()">
-  <div class="detail-box" id="detailContent"></div>
+<!-- Batch Scanner -->
+<div class="modal" id="batchModal">
+  <div class="modal-box">
+    <div class="batch-head">
+      <select id="batchCategory" class="sel"></select>
+      <button class="close-x" onclick="closeBatch()">✕</button>
+    </div>
+    <div class="cam-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <button class="torch-btn" id="torchBtn" onclick="toggleTorch()" aria-label="Flashlight">🔦</button>
+      <div class="scan-line"></div>
+      <div class="cam-error" id="camError"></div>
+    </div>
+    <div class="batch-lastscan" id="lastScan">
+      <div class="label">Ready</div>
+      <div class="number">—</div>
+      <div class="sub">Order number camera ke samne rakhein</div>
+    </div>
+    <div class="scanned-head"><span>Scanned: <b id="scanCount">0</b></span></div>
+    <div class="scanned-list" id="scannedList"></div>
+    <button class="btn btn-done" id="doneBtn" onclick="saveBatch()">✅ DONE — Save 0 Orders</button>
+  </div>
 </div>
 
-<!-- BATCH SCANNER -->
-<div id="batchModal" class="batch-modal">
-  <div class="batch-header">
-    <span>📷 Batch Scanner</span>
-    <button class="batch-close" onclick="closeBatch(false)">✕</button>
-  </div>
-  <div class="batch-cat">
-    <label>Category:</label>
-    <select id="batchCategory"></select>
-  </div>
-  <div class="batch-video">
-    <video id="video" playsinline autoplay muted></video>
-    <button id="torchBtn" class="torch-btn" onclick="toggleTorch()" title="Flashlight">🔦</button>
-    <div class="scan-overlay"><div class="scan-box"></div></div>
-  </div>
-  <div class="batch-lastscan" id="lastScan">
-    <div class="label">Camera khol raha hai...</div>
-  </div>
-  <div class="batch-list">
-    <div id="scannedList"><div class="empty-small">Koi order scan nahi hua</div></div>
-  </div>
-  <div class="batch-done">
-    <button class="btn btn-success" id="doneBtn" onclick="saveAllScanned()" disabled>✅ DONE — Save 0 Orders</button>
-  </div>
+<!-- Detail -->
+<div class="modal center" id="detailModal" onclick="if(event.target===this)closeDetail()">
+  <div class="modal-box"><div id="detailBody"></div></div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-/* ===== STATE ===== */
-const DEFAULT_CATS=[
-  {id:'c1',name:'Today',color:'#3b82f6'},
-  {id:'c2',name:'Dispatch Today',color:'#f59e0b'},
-  {id:'c3',name:'Return Today',color:'#ef4444'},
-  {id:'c4',name:'Replacement',color:'#8b5cf6'}
+'use strict';
+
+/* ---------- DATA ---------- */
+var DEFAULT_CATS=[
+  {name:'Today',color:'#3b82f6'},
+  {name:'Dispatch Today',color:'#f59e0b'},
+  {name:'Return Today',color:'#ef4444'},
+  {name:'Replacement',color:'#8b5cf6'}
 ];
-const state={
-  orders:JSON.parse(localStorage.getItem('om_orders')||'[]'),
-  categories:JSON.parse(localStorage.getItem('om_categories')||'null')||JSON.parse(JSON.stringify(DEFAULT_CATS))
-};
-function save(){localStorage.setItem('om_orders',JSON.stringify(state.orders));localStorage.setItem('om_categories',JSON.stringify(state.categories))}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function catById(id){return state.categories.find(c=>c.id===id)||{name:'Unknown',color:'#6b7280'}}
-function fmtDate(d){
-  const dt = new Date(d);
-  return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' · '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+var CAT_PALETTE=['#3b82f6','#f59e0b','#ef4444','#8b5cf6','#16a34a','#ec4899','#0ea5e9','#f97316','#14b8a6','#a855f7'];
+
+function loadJSON(key,fb){
+  try{ var v=JSON.parse(localStorage.getItem(key)); return v==null?fb:v; }catch(e){ return fb; }
+}
+var orders=loadJSON('om_orders',[]);
+if(!Array.isArray(orders)) orders=[];
+var categories=loadJSON('om_categories',null);
+if(!Array.isArray(categories)||!categories.length) categories=DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color};});
+
+function saveOrders(){ localStorage.setItem('om_orders',JSON.stringify(orders)); }
+function saveCats(){ localStorage.setItem('om_categories',JSON.stringify(categories)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+
+/* ---------- HELPERS ---------- */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function safeColor(c){ return /^#[0-9a-fA-F]{3,8}$/.test(c||'')?c:'#64748b'; }
+function catColor(name){ var c=categories.find(function(x){return x.name===name;}); return c?safeColor(c.color):'#64748b'; }
+function fmtDate(ts){ return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
+function fmtTime(ts){ return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
+function fullDate(ts){ return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}); }
+function fullTime(ts){ return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+function isoLocal(d){
+  var y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),da=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+da;
+}
+function startOf(d){ var x=new Date(d); x.setHours(0,0,0,0); return x; }
+function endOf(d){ var x=new Date(d); x.setHours(23,59,59,999); return x; }
+
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
 }
 
-/* =================== HOME SEARCH =================== */
-function homeSearchHandler(){
-  const q = document.getElementById('homeSearch').value.trim().toLowerCase();
-  const el = document.getElementById('homeSearchResults');
-  if(!q){ el.innerHTML=''; return; }
-  
-  const matches = state.orders.filter(o => o.orderNo.toLowerCase().includes(q));
-  
-  if(matches.length === 0){
-    el.innerHTML = '<div class="home-search-empty">❌ Koi order nahi mila is number se</div>';
-    return;
-  }
-  
-  // Exact match ya single match → poori detail foran
-  const exact = matches.find(o => o.orderNo.toLowerCase() === q);
-  const single = exact || (matches.length === 1 ? matches[0] : null);
-  
-  if(single){
-    const c = catById(single.category);
-    const dt = new Date(single.createdAt);
-    el.innerHTML = `
-      <div class="home-match-found">
-        <div style="text-align:center;margin-bottom:10px">
-          <div style="display:inline-block;background:#dcfce7;color:#166534;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">✓ Order Mila</div>
-        </div>
-        <div style="text-align:center;font-size:26px;font-weight:900;color:#1e40af;font-family:'Courier New',monospace;word-break:break-all;margin-bottom:12px">${esc(single.orderNo)}</div>
-        <div style="text-align:center;margin-bottom:12px">
-          <span style="background:${c.color};color:#fff;padding:6px 18px;border-radius:20px;font-size:14px;font-weight:700">${esc(c.name)}</span>
-        </div>
-        <div style="background:#dbeafe;border-radius:10px;padding:12px;text-align:center">
-          <div style="font-size:11px;color:#1e40af;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:4px">📅 Date & Time</div>
-          <div style="font-size:17px;font-weight:700;color:#1e40af">${dt.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
-          <div style="font-size:14px;color:#1e40af;font-weight:600;margin-top:2px">${dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div>
-        </div>
-        ${single.remarks ? `<div style="background:#fef3c7;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;color:#92400e">📝 ${esc(single.remarks)}</div>` : ''}
-        <button class="btn btn-secondary btn-block" style="margin-top:10px;padding:10px;font-size:13px" onclick="showOrderDetail('${single.id}')">🔍 Bara Detail Popup</button>
-      </div>
-    `;
-    return;
-  }
-  
-  // Multiple matches → chhoti list
-  el.innerHTML = matches.slice(0, 8).map(o => {
-    const c = catById(o.category);
-    const d = new Date(o.createdAt);
-    return `<div class="home-match-item" onclick="showOrderDetail('${o.id}')">
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:700;color:#1e40af;font-size:15px;word-break:break-all">${esc(o.orderNo)}</div>
-        <div style="font-size:11px;color:#6b7280;margin-top:2px">📅 ${d.toLocaleDateString('en-GB')} · ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div>
-        <span style="background:${c.color};color:#fff;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;display:inline-block;margin-top:4px">${esc(c.name)}</span>
-      </div>
-      <div style="color:#9ca3af;font-size:24px">›</div>
-    </div>`;
-  }).join('') + (matches.length > 8 ? `<div style="color:#dbeafe;font-size:12px;text-align:center;margin-top:6px">${matches.length-8} aur matches — zyada type karein</div>` : '');
+function downloadFile(content,filename,type){
+  var blob=new Blob([content],{type:type});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); },1500);
 }
 
-/* ===== TABS ===== */
-function switchTab(tab){
-  const map={home:0,add:1,list:2,report:3,settings:4};
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  if(map[tab]!==undefined)document.querySelectorAll('.nav-item')[map[tab]].classList.add('active');
-  const titles={home:'Order Manager',add:'Add Order',list:'Order List',report:'Reports',settings:'Settings'};
-  document.getElementById('headerTitle').textContent=titles[tab]||'Order Manager';
-  if(tab==='home')renderHome();
-  if(tab==='list')renderList();
-  if(tab==='settings')renderCategories();
-  if(tab==='add')renderCatSelects();
-  if(tab==='report'){renderCatSelects();previewReport()}
+/* ---------- TABS ---------- */
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(function(s){ s.classList.remove('active'); });
+  var tab=document.getElementById('tab-'+name);
+  if(tab) tab.classList.add('active');
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.classList.toggle('active',b.dataset.tab===name);
+  });
+  if(name==='report') previewReport();
+  if(name==='home') renderHomeStats();
   window.scrollTo(0,0);
 }
 
-function renderHome(){
-  const today=new Date().toISOString().split('T')[0];
-  const todays=state.orders.filter(o=>o.createdAt.startsWith(today));
-  let html=`<div class="stat-box"><div class="num">${todays.length}</div><div class="lbl">Total Today</div></div>`;
-  html+=state.categories.map(c=>`<div class="stat-box"><div class="num" style="color:${c.color}">${todays.filter(o=>o.category===c.id).length}</div><div class="lbl">${esc(c.name)}</div></div>`).join('');
-  document.getElementById('statsGrid').innerHTML=html;
-}
-
-function renderCatSelects(){
-  const opts=state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  document.getElementById('categorySelect').innerHTML=opts;
-  document.getElementById('filterCat').innerHTML='<option value="">All Categories</option>'+opts;
-  document.getElementById('reportCat').innerHTML='<option value="">All Categories</option>'+opts;
-}
-
-function addOrder(){
-  const orderNo=document.getElementById('orderNo').value.trim();
-  const category=document.getElementById('categorySelect').value;
-  const remarks=document.getElementById('remarks').value.trim();
-  const msg=document.getElementById('addMsg');
-  if(!orderNo){msg.innerHTML='<div class="alert alert-error">Order number khali hai</div>';return}
-  const dup=state.orders.find(o=>o.orderNo.toLowerCase()===orderNo.toLowerCase());
-  if(dup&&!confirm(`⚠️ Ye pehle se hai (${catById(dup.category).name} · ${fmtDate(dup.createdAt)}). Add karein?`))return;
-  state.orders.push({id:uid(),orderNo,category,remarks,createdAt:new Date().toISOString()});
-  save();
-  msg.innerHTML='<div class="alert alert-success">✅ Save: '+esc(orderNo)+'</div>';
-  document.getElementById('orderNo').value='';document.getElementById('remarks').value='';
-  document.getElementById('orderNo').focus();
-  setTimeout(()=>msg.innerHTML='',2500);
-}
-
-function renderList(){
-  const q=document.getElementById('searchInput').value.toLowerCase();
-  const fc=document.getElementById('filterCat').value;
-  const sb=document.getElementById('sortBy').value;
-  let filtered=state.orders.filter(o=>{
-    if(q&&!o.orderNo.toLowerCase().includes(q))return false;
-    if(fc&&o.category!==fc)return false;
-    return true;
+/* ---------- CATEGORY SELECTS ---------- */
+function fillCatSelect(sel,includeAll){
+  if(!sel) return;
+  var prev=sel.value;
+  var html=includeAll?'<option value="all">📁 Sab Categories</option>':'';
+  categories.forEach(function(c){
+    html+='<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>';
   });
-  if(sb==='new')filtered.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
-  if(sb==='old')filtered.sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
-  if(sb==='az')filtered.sort((a,b)=>a.orderNo.localeCompare(b.orderNo));
-  const el=document.getElementById('ordersList');
-  if(!filtered.length){el.innerHTML='<div class="empty">Koi order nahi mila</div>';return}
-  el.innerHTML=filtered.map((o,i)=>{
-    const cat=catById(o.category);
-    return `<div class="order-item" onclick="showOrderDetail('${o.id}')">
-      <div style="flex:1;min-width:0">
-        <div class="order-no">#${i+1} · ${esc(o.orderNo)}</div>
-        <div class="order-date">📅 ${fmtDate(o.createdAt)}</div>
-        <span class="badge" style="background:${cat.color}">${esc(cat.name)}</span>
-        ${o.remarks?'<div class="order-meta">📝 '+esc(o.remarks)+'</div>':''}
-      </div>
-      <button class="btn btn-danger" style="padding:8px 10px;font-size:14px;flex-shrink:0" onclick="event.stopPropagation();delOrder('${o.id}')">🗑️</button>
-    </div>`;
-  }).join('');
-}
-
-function delOrder(id){
-  if(!confirm('Delete?'))return;
-  state.orders=state.orders.filter(o=>o.id!==id);
-  save();renderList();renderHome();
-}
-
-function showOrderDetail(id){
-  const o=state.orders.find(x=>x.id===id);
-  if(!o)return;
-  const cat=catById(o.category);
-  const dt=new Date(o.createdAt);
-  document.getElementById('detailContent').innerHTML=`
-    <div style="padding:20px;text-align:center">
-      <div style="font-size:12px;color:#6b7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Order Number</div>
-      <div style="font-size:30px;font-weight:900;color:#1e40af;letter-spacing:1px;word-break:break-all;margin-bottom:18px;font-family:'Courier New',monospace">${esc(o.orderNo)}</div>
-      <div style="background:#f3f4f6;border-radius:12px;padding:14px;margin-bottom:10px">
-        <div style="font-size:11px;color:#6b7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Category</div>
-        <div><span style="background:${cat.color};color:#fff;padding:6px 16px;border-radius:20px;font-size:14px;font-weight:600">${esc(cat.name)}</span></div>
-      </div>
-      <div style="background:#dbeafe;border-radius:12px;padding:16px;margin-bottom:10px">
-        <div style="font-size:11px;color:#1e40af;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">📅 Added On</div>
-        <div style="font-size:20px;font-weight:700;color:#1e40af">${dt.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
-        <div style="font-size:16px;color:#1e40af;margin-top:4px;font-weight:600">${dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div>
-      </div>
-      ${o.remarks?`<div style="background:#fef3c7;border-radius:12px;padding:12px;margin-bottom:10px">
-        <div style="font-size:11px;color:#92400e;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">📝 Remarks</div>
-        <div style="font-size:14px;color:#92400e">${esc(o.remarks)}</div>
-      </div>`:''}
-      <button class="btn btn-secondary btn-block" style="margin-top:8px" onclick="closeDetailModal()">✕ Close</button>
-    </div>
-  `;
-  document.getElementById('detailModal').classList.add('show');
-}
-function closeDetailModal(){document.getElementById('detailModal').classList.remove('show')}
-
-function renderCategories(){
-  document.getElementById('catList').innerHTML=state.categories.map(c=>`
-    <div class="order-item" style="padding:10px;cursor:default">
-      <span class="badge" style="background:${c.color};margin:0;font-size:12px;padding:4px 10px">${esc(c.name)}</span>
-      <div style="display:flex;gap:4px">
-        <button class="btn btn-secondary" style="padding:6px 10px;font-size:13px" onclick="renameCat('${c.id}')">✏️</button>
-        <button class="btn btn-danger" style="padding:6px 10px;font-size:13px" onclick="delCat('${c.id}')">🗑️</button>
-      </div>
-    </div>`).join('');
-}
-function addCategory(){
-  const name=document.getElementById('newCat').value.trim();
-  if(!name)return;
-  const colors=['#3b82f6','#f59e0b','#ef4444','#8b5cf6','#16a34a','#ec4899','#0ea5e9','#f97316','#14b8a6','#a855f7'];
-  state.categories.push({id:uid(),name,color:colors[state.categories.length%colors.length]});
-  save();document.getElementById('newCat').value='';
-  renderCategories();renderCatSelects();
-}
-function renameCat(id){
-  const cat=state.categories.find(c=>c.id===id);
-  const nn=prompt('Naya naam:',cat.name);
-  if(nn&&nn.trim()){cat.name=nn.trim();save();renderCategories();renderCatSelects()}
-}
-function delCat(id){
-  const used=state.orders.filter(o=>o.category===id).length;
-  if(used>0){alert(`Is category mein ${used} order(s) hain. Pehle unhe delete karein.`);return}
-  if(!confirm('Delete?'))return;
-  state.categories=state.categories.filter(c=>c.id!==id);
-  save();renderCategories();renderCatSelects();
-}
-
-function setQuickDate(range){
-  document.querySelectorAll('.quick-dates button').forEach(b=>b.classList.remove('active'));
-  const activeBtn=document.querySelector(`.quick-dates button[data-q="${range}"]`);
-  if(activeBtn)activeBtn.classList.add('active');
-  const today=new Date();
-  let from='', to='';
-  if(range==='today'){from=to=today.toISOString().split('T')[0]}
-  else if(range==='yesterday'){const y=new Date(today);y.setDate(y.getDate()-1);from=to=y.toISOString().split('T')[0]}
-  else if(range==='week'){const w=new Date(today);w.setDate(w.getDate()-7);from=w.toISOString().split('T')[0];to=today.toISOString().split('T')[0]}
-  else if(range==='month'){const m=new Date(today);m.setMonth(m.getMonth()-1);from=m.toISOString().split('T')[0];to=today.toISOString().split('T')[0]}
-  else if(range==='all'){
-    if(state.orders.length){const dates=state.orders.map(o=>o.createdAt.split('T')[0]).sort();from=dates[0];to=dates[dates.length-1]}
-    else{from=to=today.toISOString().split('T')[0]}
+  sel.innerHTML=html;
+  if(prev){
+    var found=false;
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===prev){ found=true; break; } }
+    if(found) sel.value=prev;
   }
-  else if(range==='custom'){return}
-  document.getElementById('fromDate').value=from;
-  document.getElementById('toDate').value=to;
-  previewReport();
 }
 
-function getReportData(){
-  const from=document.getElementById('fromDate').value;
-  const to=document.getElementById('toDate').value;
-  const cat=document.getElementById('reportCat').value;
-  if(!from||!to)return null;
-  let filtered=state.orders.filter(o=>{
-    const d=o.createdAt.split('T')[0];
-    if(d<from||d>to)return false;
-    if(cat&&o.category!==cat)return false;
-    return true;
+/* ---------- HOME ---------- */
+function renderHomeStats(){
+  var el=document.getElementById('homeStats');
+  if(!el) return;
+  var html='';
+  categories.forEach(function(c,i){
+    var n=orders.filter(function(o){return o.cat===c.name;}).length;
+    html+='<div class="stat-tile" style="border-left-color:'+safeColor(c.color)+'" onclick="openCategoryIdx('+i+')">'
+      +'<div class="cnt" style="color:'+safeColor(c.color)+'">'+n+'</div>'
+      +'<div class="lbl">'+esc(c.name)+'</div></div>';
   });
-  filtered.sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
-  return {orders:filtered,from,to,cat};
-}
-
-function buildCatCounts(orders){
-  const cc={};
-  orders.forEach(o=>{const name=catById(o.category).name;cc[name]=(cc[name]||0)+1});
-  return cc;
-}
-
-function previewReport(){
-  const data=getReportData();
-  const el=document.getElementById('reportPreview');
-  if(!data){el.innerHTML='<div class="empty">Date range select karein</div>';return}
-  if(!data.orders.length){el.innerHTML='<div class="empty">Is range mein koi order nahi</div>';return}
-  const catCounts=buildCatCounts(data.orders);
-  const dateLabel=data.from===data.to?data.from:data.from+' se '+data.to;
-  let html=`<h2>Order Report</h2>
-    <p style="font-size:12px;color:#6b7280;margin-bottom:8px"><b>📅 ${dateLabel}</b>${data.cat?' · '+esc(catById(data.cat).name):''} · Total: <b>${data.orders.length}</b></p>
-    <h3>📊 Category Breakdown</h3>
-    <table class="report-table"><thead><tr><th>Category</th><th class="num">Total Orders</th></tr></thead><tbody>`;
-  Object.entries(catCounts).forEach(([name,count])=>{html+=`<tr><td>${esc(name)}</td><td class="num"><b>${count}</b></td></tr>`});
-  html+=`<tr class="total-row"><td>GRAND TOTAL</td><td class="num">${data.orders.length}</td></tr></tbody></table>
-    <h3>📋 Order List (Date + Time)</h3>
-    <table class="report-table"><thead><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr></thead><tbody>`;
-  data.orders.forEach((o,i)=>{
-    const dt=new Date(o.createdAt);
-    html+=`<tr><td>${i+1}</td><td><b>${esc(o.orderNo)}</b></td><td>${esc(catById(o.category).name)}</td><td>${dt.toLocaleDateString('en-GB')}</td><td>${dt.toLocaleTimeString('en-GB')}</td><td>${esc(o.remarks||'')}</td></tr>`;
-  });
-  html+='</tbody></table>';
+  html+='<div class="stat-tile" style="border-left-color:#0f172a" onclick="openCategoryAll()">'
+    +'<div class="cnt" style="color:#0f172a">'+orders.length+'</div>'
+    +'<div class="lbl">Total Orders</div></div>';
   el.innerHTML=html;
 }
 
-function printReport(){previewReport();setTimeout(()=>window.print(),200)}
+function openCategoryIdx(i){
+  var c=categories[i]; if(!c) return;
+  switchTab('list');
+  document.getElementById('listFilter').value=c.name;
+  renderList();
+}
+function openCategoryAll(){
+  switchTab('list');
+  document.getElementById('listFilter').value='all';
+  renderList();
+}
+
+function homeSearchHandler(){
+  var q=document.getElementById('homeSearch').value.trim();
+  var wrap=document.getElementById('homeSearchResults');
+  var stats=document.getElementById('homeStats');
+  if(!q){ wrap.innerHTML=''; stats.style.display=''; return; }
+  stats.style.display='none';
+  var ql=q.toLowerCase();
+  var exact=orders.filter(function(o){ return o.num.toLowerCase()===ql; });
+  var part=orders.filter(function(o){ return o.num.toLowerCase().indexOf(ql)!==-1; });
+  var matches=exact.length?exact:part;
+  if(!matches.length){
+    wrap.innerHTML='<div class="home-no-match">❌ Koi order nahi mila is number se</div>';
+    return;
+  }
+  if(matches.length===1){
+    var o=matches[0];
+    var c=safeColor(catColor(o.cat));
+    wrap.innerHTML='<div class="home-match-found" onclick="showOrderDetail(\''+o.id+'\')">'
+      +'<div class="num">'+esc(o.num)+'</div>'
+      +'<span class="cat" style="background:'+c+'">'+esc(o.cat)+'</span>'
+      +'<div class="dt">📅 '+fullDate(o.ts)+'<br>🕐 '+fullTime(o.ts)+'</div>'
+      +'</div>';
+    return;
+  }
+  var html=matches.slice(0,8).map(function(o){
+    var c=safeColor(catColor(o.cat));
+    return '<div class="home-match-item" onclick="showOrderDetail(\''+o.id+'\')">'
+      +'<span class="hnum">'+esc(o.num)+'</span>'
+      +'<span class="hcat" style="background:'+c+'">'+esc(o.cat)+'</span></div>';
+  }).join('');
+  if(matches.length>8) html+='<div class="hint">+ '+(matches.length-8)+' aur matches…</div>';
+  wrap.innerHTML=html;
+}
+
+/* ---------- MANUAL ADD ---------- */
+function addManual(){
+  var inp=document.getElementById('manualInput');
+  var num=inp.value.trim();
+  var cat=document.getElementById('addCategory').value;
+  if(!num){ alert('Order number likhein.'); return; }
+  if(!cat){ alert('Category chunein.'); return; }
+  var dup=orders.find(function(o){ return o.num===num; });
+  if(dup && !confirm('Ye number pehle se "'+dup.cat+'" me hai. Phir bhi add karein?')) return;
+  orders.push({id:uid(),num:num,cat:cat,ts:Date.now()});
+  saveOrders();
+  localStorage.setItem('om_last_cat',cat);
+  inp.value='';
+  inp.focus();
+  renderAll();
+  toast('✅ '+num+' add ho gaya — '+cat);
+}
+
+/* ---------- LIST ---------- */
+function renderList(){
+  var sel=document.getElementById('listFilter');
+  var f=sel.value||'all';
+  var valid=(f==='all')||categories.some(function(c){return c.name===f;});
+  if(!valid){ f='all'; sel.value='all'; }
+  var arr=orders.filter(function(o){ return f==='all'||o.cat===f; })
+    .slice().sort(function(a,b){ return b.ts-a.ts; });
+  document.getElementById('listCount').textContent=arr.length+' orders';
+  var el=document.getElementById('orderList');
+  if(!arr.length){ el.innerHTML='<div class="card empty">Koi order nahi hai.</div>'; return; }
+  el.innerHTML=arr.map(function(o){
+    return '<div class="order-row" onclick="showOrderDetail(\''+o.id+'\')">'
+      +'<div class="or-main">'
+      +'<div class="or-num">'+esc(o.num)+'</div>'
+      +'<div class="or-meta"><span class="pill" style="background:'+safeColor(catColor(o.cat))+'">'+esc(o.cat)+'</span>'
+      +'<span class="or-date">📅 '+fmtDate(o.ts)+' · '+fmtTime(o.ts)+'</span></div>'
+      +'</div>'
+      +'<button class="del-btn" onclick="event.stopPropagation();deleteOrder(\''+o.id+'\')">🗑️</button>'
+      +'</div>';
+  }).join('');
+}
+
+function deleteOrder(id){
+  var o=orders.find(function(x){return x.id===id;});
+  if(!o) return;
+  if(!confirm('Order "'+o.num+'" delete karein?')) return;
+  orders=orders.filter(function(x){return x.id!==id;});
+  saveOrders();
+  renderAll();
+  toast('🗑️ Delete ho gaya');
+}
+
+/* ---------- DETAIL ---------- */
+function showOrderDetail(id){
+  var o=orders.find(function(x){return x.id===id;});
+  if(!o) return;
+  document.getElementById('detailBody').innerHTML=
+    '<div class="d-num">'+esc(o.num)+'</div>'
+    +'<span class="pill" style="background:'+safeColor(catColor(o.cat))+'">'+esc(o.cat)+'</span>'
+    +'<div class="d-dt"><div class="d-date">📅 '+fullDate(o.ts)+'</div>'
+    +'<div class="d-time">🕐 '+fullTime(o.ts)+'</div></div>'
+    +(o.remarks?'<div class="d-rem">📝 '+esc(o.remarks)+'</div>':'')
+    +'<button class="btn btn-soft" onclick="closeDetail()">Band Karein</button>';
+  document.getElementById('detailModal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  document.getElementById('detailModal').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+/* ---------- CATEGORIES (SETTINGS) ---------- */
+function renderCategories(){
+  var el=document.getElementById('catList');
+  el.innerHTML=categories.map(function(c,i){
+    var n=orders.filter(function(o){return o.cat===c.name;}).length;
+    return '<div class="cat-row">'
+      +'<span class="dot" style="background:'+safeColor(c.color)+'"></span>'
+      +'<span class="cat-name">'+esc(c.name)+'</span>'
+      +'<span class="cat-count">'+n+'</span>'
+      +'<button class="rm" onclick="deleteCategory('+i+')">✕</button></div>';
+  }).join('')||'<div class="hint">Koi category nahi.</div>';
+}
+
+function addCategory(){
+  var inp=document.getElementById('newCatName');
+  var name=inp.value.trim();
+  if(!name){ alert('Category ka naam likhein.'); return; }
+  if(categories.some(function(c){return c.name.toLowerCase()===name.toLowerCase();})){
+    alert('Ye category pehle se hai.'); return;
+  }
+  var color=CAT_PALETTE[categories.length%CAT_PALETTE.length];
+  categories.push({name:name,color:color});
+  saveCats();
+  inp.value='';
+  renderAll();
+  document.getElementById('addCategory').value=name;
+  toast('✅ Category add: '+name);
+}
+
+function deleteCategory(i){
+  var c=categories[i]; if(!c) return;
+  var n=orders.filter(function(o){return o.cat===c.name;}).length;
+  if(n>0){ alert('"'+c.name+'" me '+n+' orders hain. Pehle unhe delete karein.'); return; }
+  if(!confirm('"'+c.name+'" category delete karein?')) return;
+  categories.splice(i,1);
+  if(!categories.length) categories=[{name:'Today',color:'#3b82f6'}];
+  saveCats();
+  renderAll();
+  toast('🗑️ Category delete');
+}
+
+/* ---------- REPORT ---------- */
+var quickKey='all';
+
+function updateQuickBtns(){
+  document.querySelectorAll('.qbtn').forEach(function(b){
+    b.classList.toggle('active',b.dataset.q===quickKey);
+  });
+}
+
+function setQuickDate(k){
+  quickKey=k;
+  if(k!=='custom'){
+    var now=new Date(), from=null, to=null;
+    if(k==='today'){ from=startOf(now); to=endOf(now); }
+    else if(k==='yesterday'){ var y=new Date(now); y.setDate(y.getDate()-1); from=startOf(y); to=endOf(y); }
+    else if(k==='week'){ var w=new Date(now); w.setDate(w.getDate()-6); from=startOf(w); to=endOf(now); }
+    else if(k==='month'){ var m=new Date(now); m.setDate(m.getDate()-29); from=startOf(m); to=endOf(now); }
+    else if(k==='all'){
+      if(orders.length){
+        var ts=orders.map(function(o){return o.ts;});
+        from=startOf(new Date(Math.min.apply(null,ts)));
+        to=endOf(new Date(Math.max.apply(null,ts)));
+      }
+    }
+    document.getElementById('repFrom').value=from?isoLocal(from):'';
+    document.getElementById('repTo').value=to?isoLocal(to):'';
+  }
+  updateQuickBtns();
+  previewReport();
+}
+
+function customDate(){ quickKey='custom'; updateQuickBtns(); previewReport(); }
+
+function getFilteredOrders(){
+  var f=document.getElementById('repFrom').value;
+  var t=document.getElementById('repTo').value;
+  var cat=document.getElementById('repCat').value||'all';
+  var arr=orders.slice();
+  if(f){ var fd=new Date(f+'T00:00:00'); arr=arr.filter(function(o){return o.ts>=fd.getTime();}); }
+  if(t){ var td=new Date(t+'T23:59:59.999'); arr=arr.filter(function(o){return o.ts<=td.getTime();}); }
+  if(cat!=='all') arr=arr.filter(function(o){return o.cat===cat;});
+  arr.sort(function(a,b){return a.ts-b.ts;});
+  return arr;
+}
+
+function categoryCounts(arr){
+  var names=categories.map(function(c){return c.name;});
+  arr.forEach(function(o){ if(names.indexOf(o.cat)===-1) names.push(o.cat); });
+  var counts={};
+  names.forEach(function(n){ counts[n]=0; });
+  arr.forEach(function(o){ counts[o.cat]=(counts[o.cat]||0)+1; });
+  return counts;
+}
+
+function previewReport(){
+  var arr=getFilteredOrders();
+  var el=document.getElementById('reportPreview');
+  var counts=categoryCounts(arr);
+  var from=document.getElementById('repFrom').value||'—';
+  var to=document.getElementById('repTo').value||'—';
+  var catSel=document.getElementById('repCat').value||'all';
+
+  var html='<div class="rep-title">📊 ORDER REPORT</div>'
+    +'<div class="rep-sub">From: <b>'+esc(from)+'</b> &nbsp; To: <b>'+esc(to)+'</b> &nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
+
+  html+='<table class="rep-table"><thead><tr><th>Category</th><th class="r">Tadad</th></tr></thead><tbody>';
+  Object.keys(counts).forEach(function(k){
+    html+='<tr><td><span class="dot" style="background:'+safeColor(catColor(k))+'"></span>'+esc(k)+'</td><td class="r">'+counts[k]+'</td></tr>';
+  });
+  html+='<tr class="total-row"><td>GRAND TOTAL</td><td class="r">'+arr.length+'</td></tr></tbody></table>';
+
+  html+='<div class="rep-title" style="font-size:14px;margin-top:14px">🧾 Order List</div>';
+  if(!arr.length){
+    html+='<div class="hint">Is date/category me koi order nahi.</div>';
+  }else{
+    html+='<table class="rep-table"><thead><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr></thead><tbody>';
+    arr.forEach(function(o,i){
+      html+='<tr><td>'+(i+1)+'</td><td class="mono">'+esc(o.num)+'</td><td>'+esc(o.cat)+'</td><td>'+fmtDate(o.ts)+'</td><td>'+fmtTime(o.ts)+'</td><td>'+esc(o.remarks||'—')+'</td></tr>';
+    });
+    html+='<tr class="total-row"><td colspan="6">GRAND TOTAL: '+arr.length+' orders</td></tr></tbody></table>';
+  }
+  el.innerHTML=html;
+}
+
+function printReport(){
+  switchTab('report');
+  previewReport();
+  setTimeout(function(){ window.print(); },200);
+}
 
 function exportCSV(){
-  const data=getReportData();
-  if(!data){alert('Dates select karein');return}
-  if(!data.orders.length){alert('Koi order nahi');return}
-  const dateLabel=data.from===data.to?data.from:data.from+' to '+data.to;
-  const rows=[];
-  rows.push(['ORDER REPORT']);rows.push(['Date Range',dateLabel]);
-  rows.push(['Category',data.cat?catById(data.cat).name:'All Categories']);
-  rows.push(['Total Orders',data.orders.length]);
-  rows.push(['Generated',new Date().toLocaleString()]);rows.push([]);
-  const catCounts=buildCatCounts(data.orders);
-  rows.push(['CATEGORY BREAKDOWN']);rows.push(['Category','Total Orders']);
-  Object.entries(catCounts).forEach(([name,count])=>{rows.push([name,count])});
-  rows.push(['GRAND TOTAL',data.orders.length]);rows.push([]);
-  rows.push(['ORDER LIST']);rows.push(['Serial','Order No','Category','Date','Time','Remarks']);
-  data.orders.forEach((o,i)=>{const dt=new Date(o.createdAt);rows.push([i+1,o.orderNo,catById(o.category).name,dt.toLocaleDateString('en-GB'),dt.toLocaleTimeString('en-GB'),o.remarks||''])});
-  const csv=rows.map(r=>r.map(c=>{const s=String(c==null?'':c);return (s.includes(',')||s.includes('"')||s.includes('\n'))?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`orders_${data.from}_to_${data.to}.csv`;
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  var arr=getFilteredOrders();
+  var from=document.getElementById('repFrom').value||'all';
+  var to=document.getElementById('repTo').value||'all';
+  var catSel=document.getElementById('repCat').value||'all';
+  var counts=categoryCounts(arr);
+  function q(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }
+
+  var lines=[];
+  lines.push(q('ORDER REPORT'));
+  lines.push(q('From')+','+q(from)+','+q('To')+','+q(to)+','+q('Category')+','+q(catSel==='all'?'Sab':catSel));
+  lines.push('');
+  lines.push(q('CATEGORY BREAKDOWN'));
+  lines.push(q('Category')+','+q('Count'));
+  Object.keys(counts).forEach(function(k){ lines.push(q(k)+','+counts[k]); });
+  lines.push(q('GRAND TOTAL')+','+arr.length);
+  lines.push('');
+  lines.push(q('ORDER LIST'));
+  lines.push(q('Sr')+','+q('Order No')+','+q('Category')+','+q('Date')+','+q('Time')+','+q('Remarks'));
+  arr.forEach(function(o,i){
+    lines.push([i+1,o.num,o.cat,fmtDate(o.ts),fmtTime(o.ts),o.remarks||''].map(q).join(','));
+  });
+  lines.push('');
+  lines.push(q('GRAND TOTAL ORDERS')+','+arr.length);
+
+  var csv='\uFEFF'+lines.join('\r\n');
+  downloadFile(csv,'orders_'+from+'_to_'+to+'.csv','text/csv;charset=utf-8');
+  toast('📊 Excel file save ho gayi');
 }
 
 function exportWord(){
-  const data=getReportData();
-  if(!data){alert('Pehle date range select karein');return}
-  if(!data.orders.length){alert('Koi order nahi mila');return}
-  const catCounts=buildCatCounts(data.orders);
-  const dateLabel=data.from===data.to?data.from:data.from+' to '+data.to;
-  const title='Order Report - '+dateLabel+(data.cat?' ('+catById(data.cat).name+')':'');
-  let html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-  <head><meta charset="utf-8"><title>${esc(title)}</title>
-  <style>@page{margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000}
-  h1{font-size:20pt;color:#1e40af;border-bottom:2px solid #1e40af;padding-bottom:6px;margin-bottom:12px}
-  h2{font-size:14pt;color:#1e40af;margin-top:22px;margin-bottom:8px}
-  p{font-size:10pt;margin:4px 0}.meta{font-size:10pt;margin:3px 0}
-  table{border-collapse:collapse;width:100%;margin-top:8px}
-  th,td{border:1px solid #444;padding:6px 8px;text-align:left;font-size:10pt}
-  th{background:#1e40af;color:#fff;font-weight:bold}
-  .total-row td{background:#f3f4f6;font-weight:bold}.num{text-align:right}</style></head><body>`;
-  html+=`<h1>${esc(title)}</h1>`;
-  html+=`<p class="meta"><b>Date Range:</b> ${esc(dateLabel)}</p>`;
-  html+=`<p class="meta"><b>Category:</b> ${data.cat?esc(catById(data.cat).name):'All Categories'}</p>`;
-  html+=`<p class="meta"><b>Total Orders:</b> ${data.orders.length}</p>`;
-  html+=`<p class="meta"><b>Generated:</b> ${new Date().toLocaleString()}</p>`;
-  html+=`<h2>Category Breakdown</h2><table><tr><th>Category</th><th class="num">Total Orders</th></tr>`;
-  Object.entries(catCounts).forEach(([name,count])=>{html+=`<tr><td>${esc(name)}</td><td class="num">${count}</td></tr>`});
-  html+=`<tr class="total-row"><td>GRAND TOTAL</td><td class="num">${data.orders.length}</td></tr></table>`;
-  html+=`<h2>Order List</h2><table><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr>`;
-  data.orders.forEach((o,i)=>{const dt=new Date(o.createdAt);html+=`<tr><td>${i+1}</td><td>${esc(o.orderNo)}</td><td>${esc(catById(o.category).name)}</td><td>${dt.toLocaleDateString('en-GB')}</td><td>${dt.toLocaleTimeString('en-GB')}</td><td>${esc(o.remarks||'')}</td></tr>`});
-  html+=`</table></body></html>`;
-  const blob=new Blob(['\uFEFF'+html],{type:'application/msword'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`orders_${data.from}_to_${data.to}.doc`;
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  var arr=getFilteredOrders();
+  var from=document.getElementById('repFrom').value||'all';
+  var to=document.getElementById('repTo').value||'all';
+  var catSel=document.getElementById('repCat').value||'all';
+  var counts=categoryCounts(arr);
+
+  var h='';
+  h+='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Order Report</title>';
+  h+='<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;color:#0f172a}h1{font-size:18pt;color:#1e40af;margin:0 0 4pt}.sub{color:#475569;font-size:10.5pt;margin-bottom:14pt}h2{font-size:13pt;color:#1e40af;margin:16pt 0 6pt}table{border-collapse:collapse;width:100%}th{background:#1e40af;color:#fff;padding:6pt;border:1pt solid #1e40af;font-size:10.5pt;text-align:left}td{padding:5pt;border:1pt solid #cbd5e1;font-size:10.5pt}.total-row td{font-weight:bold;background:#dbeafe;font-size:11pt}</style></head><body>';
+  h+='<h1>ORDER REPORT</h1><div class="sub">From: <b>'+esc(from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
+  h+='<h2>Category Breakdown</h2><table><tr><th>Category</th><th>Tadad</th></tr>';
+  Object.keys(counts).forEach(function(k){ h+='<tr><td>'+esc(k)+'</td><td>'+counts[k]+'</td></tr>'; });
+  h+='<tr class="total-row"><td>GRAND TOTAL</td><td>'+arr.length+'</td></tr></table>';
+  h+='<h2>Order List</h2>';
+  if(arr.length){
+    h+='<table><tr><th>#</th><th>Order No</th><th>Category</th><th>Date</th><th>Time</th><th>Remarks</th></tr>';
+    arr.forEach(function(o,i){
+      h+='<tr><td>'+(i+1)+'</td><td>'+esc(o.num)+'</td><td>'+esc(o.cat)+'</td><td>'+fmtDate(o.ts)+'</td><td>'+fmtTime(o.ts)+'</td><td>'+esc(o.remarks||'—')+'</td></tr>';
+    });
+    h+='<tr class="total-row"><td colspan="6">GRAND TOTAL: '+arr.length+' orders</td></tr></table>';
+  }else{
+    h+='<p>Koi order nahi mila.</p>';
+  }
+  h+='</body></html>';
+  downloadFile(h,'orders_'+from+'_to_'+to+'.doc','application/msword');
+  toast('📄 Word file save ho gayi');
 }
 
+/* ---------- BACKUP / RESTORE ---------- */
 function backup(){
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`order-backup-${new Date().toISOString().split('T')[0]}.json`;
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  var data={app:'OrderManager',version:'8.1',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
+  downloadFile(JSON.stringify(data,null,2),'order-backup-'+isoLocal(new Date())+'.json','application/json');
+  toast('💾 Backup save ho gaya');
 }
-function restore(e){
-  const file=e.target.files[0];if(!file)return;
-  const r=new FileReader();
-  r.onload=ev=>{
+
+function restore(ev){
+  var file=ev.target.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
     try{
-      const data=JSON.parse(ev.target.result);
-      if(!data.orders||!data.categories)throw new Error('File galat hai');
-      if(!confirm('Current data replace karega. OK?'))return;
-      state.orders=data.orders;state.categories=data.categories;save();location.reload();
-    }catch(err){alert('Backup galat: '+err.message)}
+      var data=JSON.parse(reader.result);
+      var o=data.orders, c=data.categories;
+      if(!Array.isArray(o)&&Array.isArray(data)){ o=data; c=null; }
+      if(!Array.isArray(o)) throw new Error('bad file');
+      if(!confirm('Restore: '+o.length+' orders mil rahe hain. Purana data replace ho jayega. Continue?')) return;
+      orders=o;
+      if(Array.isArray(c)&&c.length) categories=c;
+      saveOrders(); saveCats();
+      renderAll(); previewReport();
+      toast('✅ Restore complete');
+    }catch(e){ alert('File sahi nahi hai. Backup JSON file chunein.'); }
   };
-  r.readAsText(file);
+  reader.readAsText(file);
+  ev.target.value='';
 }
+
 function clearAll(){
-  if(!confirm('SARA data delete?'))return;
-  if(!confirm('Bilkul sure?'))return;
-  state.orders=[];save();renderHome();renderList();
+  if(!confirm('Sab orders delete ho jayenge. Pakka?')) return;
+  if(!confirm('Aakhri confirm: Backup le liya hai na? Sab data delete ho jayega.')) return;
+  orders=[];
+  saveOrders();
+  renderAll();
+  toast('🗑️ Sab data delete ho gaya');
 }
 
-/* ===== BATCH SCANNER ===== */
-let stream=null,videoTrack=null,scanTimer=null,detector=null,lastScanValue='',lastScanTime=0,batchItems=[],audioCtx=null,isTorchOn=false;
+/* ---------- BATCH SCAN ---------- */
+var camStream=null, detector=null, scanTimer=null, scanning=false;
+var torchOn=false, lastCode='', lastTime=0, batchScanned=[];
+var FORMATS=['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','qr_code'];
 
+var audioCtx=null;
 function beep(freq,dur){
   try{
-    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-    osc.connect(gain);gain.connect(audioCtx.destination);
-    osc.frequency.value=freq||880;gain.gain.value=0.08;
-    osc.start();osc.stop(audioCtx.currentTime+(dur||80)/1000);
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=freq; o.type='sine';
+    o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.12,audioCtx.currentTime);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur/1000);
+    o.stop(audioCtx.currentTime+dur/1000);
   }catch(e){}
 }
+function vibrate(n){ try{ if(navigator.vibrate) navigator.vibrate(n); }catch(e){} }
 
-function openBatchScan(){
-  batchItems=[];
-  const catSel=document.getElementById('batchCategory');
-  catSel.innerHTML=state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  const lastCat=localStorage.getItem('om_last_cat');
-  if(lastCat&&state.categories.find(c=>c.id===lastCat))catSel.value=lastCat;
-  document.getElementById('lastScan').className='batch-lastscan';
-  document.getElementById('lastScan').innerHTML='<div class="label">Camera khol raha hai...</div>';
-  document.getElementById('scannedList').innerHTML='<div class="empty-small">Koi order scan nahi hua</div>';
-  const doneBtn=document.getElementById('doneBtn');
-  doneBtn.disabled=true;doneBtn.textContent='✅ DONE — Save 0 Orders';
-  isTorchOn=false;
-  document.getElementById('torchBtn').classList.remove('active');
-  document.getElementById('batchModal').classList.add('show');
-  startBatchCamera();
+function resetLastScan(){
+  var p=document.getElementById('lastScan');
+  p.className='batch-lastscan';
+  p.innerHTML='<div class="label">Ready</div><div class="number">—</div><div class="sub">Order number camera ke samne rakhein</div>';
 }
 
-async function startBatchCamera(){
-  const video=document.getElementById('video');
-  const lastEl=document.getElementById('lastScan');
-  try{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera API supported nahi (HTTPS/APK chahiye)');
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-    video.srcObject=stream;await video.play();
-    videoTrack=stream.getVideoTracks()[0];
+function openBatch(){
+  batchScanned=[];
+  lastCode=''; lastTime=0;
+  stopCamera();
+  var sel=document.getElementById('batchCategory');
+  fillCatSelect(sel,false);
+  var last=localStorage.getItem('om_last_cat');
+  if(last && categories.some(function(c){return c.name===last;})) sel.value=last;
+  sel.disabled=false;
+  resetLastScan();
+  renderScanned();
+  document.getElementById('camError').classList.remove('show');
+  document.getElementById('batchModal').classList.add('show');
+  document.body.style.overflow='hidden';
+  startCamera();
+}
+
+function closeBatch(){
+  stopCamera();
+  document.getElementById('batchModal').classList.remove('show');
+  document.body.style.overflow='';
+  batchScanned=[]; lastCode=''; lastTime=0;
+  resetLastScan();
+  renderScanned();
+}
+
+function startCamera(){
+  var errBox=document.getElementById('camError');
+  errBox.classList.remove('show');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    showCamError({name:'NotSupported',message:'mediaDevices missing'});
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    audio:false,
+    video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}
+  }).then(function(stream){
+    camStream=stream;
+    var v=document.getElementById('video');
+    v.srcObject=stream;
+    var p=v.play();
+    if(p&&p.catch) p.catch(function(){});
     if(!('BarcodeDetector' in window)){
-      lastEl.className='batch-lastscan error';
-      lastEl.innerHTML='<div class="label">⚠️ Barcode scan support nahi</div><div class="sub">APK ya HTTPS link zaroori hai</div>';
+      errBox.innerHTML='⚠️ Is browser me barcode scan support nahi hai.<br><br>Latest <b>Google Chrome</b> (Android) use karein.';
+      errBox.classList.add('show');
       return;
     }
-    detector=new BarcodeDetector({formats:['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','qr_code']});
-    lastEl.className='batch-lastscan';
-    lastEl.innerHTML='<div class="label">📷 Barcode camera ke saamne rakhein...</div>';
-    lastScanValue='';lastScanTime=0;
-    scanLoop();
-  }catch(e){
-    lastEl.className='batch-lastscan error';
-    lastEl.innerHTML='<div class="label">❌ Camera nahi khuli</div><div class="sub">'+esc(e.message)+'</div>';
-  }
-}
-
-async function toggleTorch(){
-  const btn=document.getElementById('torchBtn');
-  if(!videoTrack){alert('Camera tayyar nahi');return}
-  const newState=!isTorchOn;
-  let succeeded=false,errMsg='';
-  try{await videoTrack.applyConstraints({advanced:[{torch:newState}]});succeeded=true}
-  catch(e1){errMsg=e1.message||String(e1);
-    try{await videoTrack.applyConstraints({torch:newState});succeeded=true}catch(e2){}
-  }
-  if(succeeded){isTorchOn=newState;if(isTorchOn)btn.classList.add('active');else btn.classList.remove('active');if(navigator.vibrate)navigator.vibrate(50)}
-  else alert('Flashlight is device par kaam nahi kar rahi.\n\nError: '+errMsg);
-}
-
-async function scanLoop(){
-  const video=document.getElementById('video');
-  if(!stream||!detector||!document.getElementById('batchModal').classList.contains('show'))return;
-  if(video.readyState<2){scanTimer=setTimeout(scanLoop,250);return}
-  try{
-    const codes=await detector.detect(video);
-    if(codes.length>0){
-      const val=(codes[0].rawValue||'').trim();
-      const now=Date.now();
-      if(val&&!(val===lastScanValue&&now-lastScanTime<1500)){
-        lastScanValue=val;lastScanTime=now;onBatchScan(val);
-      }
+    try{ detector=new BarcodeDetector({formats:FORMATS}); }
+    catch(e1){ try{ detector=new BarcodeDetector(); }catch(e2){ detector=null; } }
+    if(!detector){
+      errBox.innerHTML='⚠️ Barcode detector start nahi hua. Chrome update karein.';
+      errBox.classList.add('show');
+      return;
     }
-  }catch(e){}
-  scanTimer=setTimeout(scanLoop,250);
+    startScanLoop();
+  }).catch(function(e){
+    showCamError(e);
+  });
 }
 
-function onBatchScan(value){
-  const lastEl=document.getElementById('lastScan');
-  if(batchItems.find(it=>it.orderNo.toLowerCase()===value.toLowerCase())){
-    lastEl.className='batch-lastscan warn';
-    lastEl.innerHTML=`<div class="label">⚠️ Pehle se scan hua</div><div class="number">${esc(value)}</div><div class="sub">Same number dobara scan</div>`;
-    beep(400,150);return;
+function showCamError(e){
+  var box=document.getElementById('camError');
+  var loc=location.protocol;
+  var msg='';
+  var name=e&&e.name?e.name:'';
+  if(name==='NotAllowedError'||name==='SecurityError'||name==='NotSupported'){
+    msg='<div><b>Camera permission band hai</b><br><br>';
+    if(loc==='file:'){
+      msg+='App <b>file://</b> se khuli hai — camera file:// par kabhi nahi chalta.<br>HTTPS link ya APK se kholein.';
+    }else{
+      msg+='• WhatsApp/Facebook ke andar wale browser me na kholein — <b>Chrome</b> me kholein<br>• Settings → Apps → Chrome → Permissions → Camera → <b>Allow</b><br>• Phir app dobara kholein';
+    }
+    msg+='</div>';
+  }else if(name==='NotFoundError'){
+    msg='<div>Is device par camera nahi mila.</div>';
+  }else{
+    if(loc==='file:'){
+      msg='<div>App <b>file://</b> se khuli hai — camera sirf HTTPS ya APK me chalta hai.</div>';
+    }else{
+      msg='<div>Camera start nahi hua.<br>'+(e?esc(name)+': '+esc(e.message||''):'Unknown')+'</div>';
+    }
   }
-  const existing=state.orders.find(o=>o.orderNo.toLowerCase()===value.toLowerCase());
-  const wasDup=!!existing;
-  batchItems.push({orderNo:value,wasDup});
-  if(navigator.vibrate)navigator.vibrate(100);
-  beep(wasDup?600:880,80);
-  lastEl.className='batch-lastscan '+(wasDup?'warn':'success');
-  lastEl.innerHTML=`<div class="label">${wasDup?'⚠️ Scan hua (duplicate)':'✅ Scan hua'}</div><div class="number">${esc(value)}</div>${wasDup?'<div class="sub">Pehle se: '+fmtDate(existing.createdAt)+'</div>':'<div class="sub">List mein add ho gaya</div>'}`;
-  renderBatchList();
+  box.innerHTML=msg;
+  box.classList.add('show');
 }
 
-function renderBatchList(){
-  const el=document.getElementById('scannedList');
-  const count=batchItems.length;
-  if(count===0){el.innerHTML='<div class="empty-small">Koi order scan nahi hua</div>'}
-  else{
-    el.innerHTML=batchItems.map((it,i)=>`
-      <div class="scanned-row${it.wasDup?' warn':''}">
-        <span><span class="num">${i+1}. ${esc(it.orderNo)}</span>${it.wasDup?'<span class="tag">⚠️ duplicate</span>':''}</span>
-        <button class="btn btn-danger" style="padding:4px 10px;font-size:12px" onclick="removeBatchItem(${i})">✕</button>
-      </div>`).join('');
-    el.scrollTop=el.scrollHeight;
+function startScanLoop(){
+  var v=document.getElementById('video');
+  if(scanTimer) clearInterval(scanTimer);
+  scanTimer=setInterval(function(){
+    if(!detector||scanning) return;
+    if(!v||v.readyState<2||v.paused||v.ended) return;
+    scanning=true;
+    detector.detect(v).then(function(codes){
+      if(codes&&codes.length) handleScan(codes[0].rawValue);
+      scanning=false;
+    }).catch(function(){ scanning=false; });
+  },200);
+}
+
+function stopCamera(){
+  if(scanTimer){ clearInterval(scanTimer); scanTimer=null; }
+  if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; }
+  var v=document.getElementById('video');
+  if(v) v.srcObject=null;
+  torchOn=false;
+  var tb=document.getElementById('torchBtn');
+  if(tb) tb.classList.remove('active');
+}
+
+function handleScan(raw){
+  var code=String(raw||'').trim();
+  if(!code) return;
+  var now=Date.now();
+  if(code===lastCode && now-lastTime<1500) return;
+  lastCode=code; lastTime=now;
+
+  var panel=document.getElementById('lastScan');
+
+  if(batchScanned.some(function(b){return b.num===code;})){
+    beep(400,150); vibrate(80);
+    panel.className='batch-lastscan warn';
+    panel.innerHTML='<div class="label">⛔ PEHLE SCAN HO CHUKA</div>'
+      +'<div class="number">'+esc(code)+'</div>'
+      +'<div class="sub">Ye number is batch me pehle se hai — skip</div>';
+    return;
   }
-  const doneBtn=document.getElementById('doneBtn');
-  doneBtn.disabled=count===0;
-  doneBtn.textContent=`✅ DONE — Save ${count} Order${count!==1?'s':''}`;
+
+  var dup=orders.find(function(o){return o.num===code;});
+  var cat=document.getElementById('batchCategory').value;
+  batchScanned.push({num:code,ts:Date.now()});
+  renderScanned();
+
+  if(dup){
+    beep(600,80); vibrate(80);
+    panel.className='batch-lastscan warn';
+    panel.innerHTML='<div class="label">⚠️ PEHLE SE DATABASE MEIN</div>'
+      +'<div class="number">'+esc(code)+'</div>'
+      +'<div class="sub">'+esc(dup.cat)+' me pehle se hai — phir bhi batch me add kiya</div>';
+  }else{
+    beep(880,80); vibrate(100);
+    panel.className='batch-lastscan ok';
+    panel.innerHTML='<div class="label">✅ NAYA ORDER</div>'
+      +'<div class="number">'+esc(code)+'</div>'
+      +'<div class="sub">'+esc(cat)+' · abhi scan hua</div>';
+  }
 }
 
-function removeBatchItem(i){batchItems.splice(i,1);renderBatchList()}
-
-function saveAllScanned(){
-  if(batchItems.length===0)return;
-  const catId=document.getElementById('batchCategory').value;
-  const catName=catById(catId).name;
-  const n=batchItems.length;
-  if(!confirm(`"${catName}" mein ${n} orders save karein?`))return;
-  const now=new Date().toISOString();
-  batchItems.forEach(it=>{state.orders.push({id:uid(),orderNo:it.orderNo,category:catId,remarks:'',createdAt:now})});
-  save();
-  localStorage.setItem('om_last_cat',catId);
-  closeBatch(true);switchTab('home');
-  const msg=document.createElement('div');
-  msg.className='alert alert-success';
-  msg.style.cssText='position:fixed;top:70px;left:14px;right:14px;z-index:200;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.15)';
-  msg.textContent=`✅ ${n} orders "${catName}" mein save ho gaye`;
-  document.body.appendChild(msg);
-  setTimeout(()=>msg.remove(),3000);
+function renderScanned(){
+  var list=document.getElementById('scannedList');
+  document.getElementById('scanCount').textContent=batchScanned.length;
+  document.getElementById('doneBtn').textContent='✅ DONE — Save '+batchScanned.length+' Orders';
+  document.getElementById('batchCategory').disabled=batchScanned.length>0;
+  if(!batchScanned.length){
+    list.innerHTML='<div class="hint" style="padding:4px 2px">Abhi koi order scan nahi hua.</div>';
+    return;
+  }
+  var html='';
+  for(var i=batchScanned.length-1;i>=0;i--){
+    html+='<div class="scanned-row"><span class="snum">'+esc(batchScanned[i].num)+'</span>'
+      +'<button class="rm" onclick="removeScanned('+i+')">✕</button></div>';
+  }
+  list.innerHTML=html;
 }
 
-function closeBatch(alreadySaved){
-  if(scanTimer){clearTimeout(scanTimer);scanTimer=null}
-  detector=null;
-  if(videoTrack&&isTorchOn){try{videoTrack.applyConstraints({advanced:[{torch:false}]})}catch(e){}}
-  isTorchOn=false;videoTrack=null;
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  document.getElementById('batchModal').classList.remove('show');
-  const v=document.getElementById('video');if(v)v.srcObject=null;
-  if(!alreadySaved&&batchItems.length>0){if(!confirm('Scanned orders save nahi hue. Band karein?'))return}
-  batchItems=[];
+function removeScanned(i){
+  batchScanned.splice(i,1);
+  renderScanned();
 }
 
-/* ===== INIT ===== */
-(function init(){
-  renderHome();renderCatSelects();renderCategories();
-  const today=new Date().toISOString().split('T')[0];
-  document.getElementById('fromDate').value=today;
-  document.getElementById('toDate').value=today;
-  setQuickDate('today');
-})();
+function saveBatch(){
+  var n=batchScanned.length;
+  if(!n){ alert('Pehle koi order scan karein.'); return; }
+  var cat=document.getElementById('batchCategory').value;
+  if(!cat){ alert('Category chunein.'); return; }
+  batchScanned.slice().forEach(function(b){
+    orders.push({id:uid(),num:b.num,cat:cat,ts:b.ts});
+  });
+  saveOrders();
+  localStorage.setItem('om_last_cat',cat);
+  closeBatch();
+  renderAll();
+  var sel=document.getElementById('listFilter');
+  for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===cat){ sel.value=cat; break; } }
+  renderList();
+  switchTab('list');
+  toast('✅ '+n+' orders save ho gaye — '+cat);
+}
+
+/* ---------- TORCH (FLASHLIGHT) ---------- */
+function setTorch(on){
+  torchOn=on;
+  var btn=document.getElementById('torchBtn');
+  if(btn) btn.classList.toggle('active',on);
+}
+
+function toggleTorch(){
+  var btn=document.getElementById('torchBtn');
+  if(!camStream||!camStream.getVideoTracks().length){
+    alert('Camera on nahi hai. Pehle scan mode kholein.');
+    return;
+  }
+  var track=camStream.getVideoTracks()[0];
+  var want=!torchOn;
+  btn.disabled=true;
+
+  function ok(){ btn.disabled=false; setTorch(want); }
+  function fail(){
+    btn.disabled=false;
+    var caps={};
+    try{ caps=track.getCapabilities?track.getCapabilities():{}; }catch(e){}
+    alert('Flashlight on nahi ho saki.\n\n'
+      +'Torch support: '+(caps.torch===true?'Haan (browser ne bataya)':'Nahi / pata nahi')+'\n\n'
+      +'Wajah: kuch phones par browser torch control allow nahi karta.\n'
+      +'• APK me chalne ke zyada chances hote hain\n'
+      +'• Front camera par torch nahi hota\n\n'
+      +'Tip: Notification bar se phone ki flashlight on kar lein.');
+  }
+
+  track.applyConstraints({advanced:[{torch:want}]})
+    .then(ok)
+    .catch(function(){
+      return track.applyConstraints({torch:want}).then(ok).catch(function(){
+        try{
+          var ic=new ImageCapture(track);
+          ic.setOptions({fillLightMode: want?'flash':'off'}).then(ok).catch(fail);
+        }catch(e){ fail(); }
+      });
+    });
+}
+
+/* ---------- RENDER ALL / INIT ---------- */
+function renderAll(){
+  fillCatSelect(document.getElementById('addCategory'),false);
+  fillCatSelect(document.getElementById('listFilter'),true);
+  fillCatSelect(document.getElementById('repCat'),true);
+  fillCatSelect(document.getElementById('batchCategory'),false);
+  renderHomeStats();
+  renderList();
+  renderCategories();
+  previewReport();
+}
+
+function init(){
+  renderAll();
+  var last=localStorage.getItem('om_last_cat');
+  if(last && categories.some(function(c){return c.name===last;})){
+    document.getElementById('addCategory').value=last;
+  }
+  setQuickDate('all');
+  document.getElementById('repFrom').addEventListener('change',customDate);
+  document.getElementById('repTo').addEventListener('change',customDate);
+}
+
+init();
 </script>
 </body>
 </html>
