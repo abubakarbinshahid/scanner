@@ -176,7 +176,7 @@ nav button.active{color:#1e40af}
 
 <header>
   <div class="brand">📦 Order Manager</div>
-  <div class="ver">v9.0</div>
+  <div class="ver">v9.1</div>
 </header>
 
 <main>
@@ -209,11 +209,12 @@ nav button.active{color:#1e40af}
       <label class="lbl">Order Number</label>
       <input id="manualInput" class="inp" placeholder="Order number likhein" autocomplete="off" onkeydown="if(event.key==='Enter')addManual()">
       <button class="btn btn-primary" onclick="addManual()">➕ Add Order</button>
+      <div class="hint">Duplicate order number block ho jata hai. Agar number kisi doosri category me hai to move karne ka option milega.</div>
     </div>
     <div class="card">
       <div class="card-title">📷 Batch Scan</div>
       <button class="btn btn-scan" onclick="openBatch()">📷 CAMERA — Scan Karein</button>
-      <div class="hint">Category ek dafa chunein → lagatar scan karein → DONE par sab orders ek sath save.</div>
+      <div class="hint">Category ek dafa chunein → lagatar scan karein → DONE par sab orders ek sath save. Database me maujood order skip ho jayega.</div>
     </div>
   </section>
 
@@ -249,7 +250,7 @@ nav button.active{color:#1e40af}
         <button class="btn btn-excel" onclick="exportCSV()">📊 Excel</button>
         <button class="btn btn-word" onclick="exportWord()">📄 Word</button>
       </div>
-      <div class="hint">Print me "Save as PDF" se PDF bhi ban jayegi.</div>
+      <div class="hint">Print me "Save as PDF" se PDF bhi ban jayegi. TOTAL me Dispatch + Return dono shamil hain.</div>
     </div>
     <div class="card" id="reportPreview"></div>
   </section>
@@ -268,11 +269,13 @@ nav button.active{color:#1e40af}
       <button class="btn btn-primary" onclick="backup()">⬇️ Backup File Save</button>
       <button class="btn btn-soft" onclick="document.getElementById('restoreFile').click()">⬆️ Backup Restore</button>
       <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restore(event)">
-      <div class="hint">Backup me saare orders + categories hote hain. Naya phone lein to Restore se data wapis aa jayega.</div>
+      <div class="hint">Backup me saare orders + categories hote hain. Naya phone lein to Restore se data wapis aa jayega. Restore duplicate order numbers automatically hata deta hai.</div>
     </div>
     <div class="card">
       <div class="card-title">🧹 Data</div>
-      <button class="btn btn-danger" onclick="clearAll()">🗑️ Sab Data Delete</button>
+      <button class="btn btn-soft" onclick="checkDuplicates()">🔍 Duplicate Check</button>
+      <button class="btn btn-danger" onclick="clearAll()">🗑️ Sab Orders Delete</button>
+      <div class="hint">Duplicate Check purane duplicate numbers dhoond kar pehla wala rakhta hai, baqi delete kar deta hai.</div>
     </div>
     <div class="card">
       <div class="card-title">ℹ️ Maloomat</div>
@@ -346,14 +349,35 @@ if(!Array.isArray(orders)) orders=[];
 var categories=loadJSON('om_categories',null);
 if(!Array.isArray(categories)||!categories.length) categories=DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color};});
 
-function saveOrders(){ localStorage.setItem('om_orders',JSON.stringify(orders)); }
-function saveCats(){ localStorage.setItem('om_categories',JSON.stringify(categories)); }
+function saveOrders(){
+  try{ localStorage.setItem('om_orders',JSON.stringify(orders)); return true; }
+  catch(e){
+    alert('⚠️ Data save NAHI hua!\n\nPhone ki storage full hai ya browser ne block kiya.\nAbhi Settings se Backup lein.');
+    return false;
+  }
+}
+function saveCats(){
+  try{ localStorage.setItem('om_categories',JSON.stringify(categories)); return true; }
+  catch(e){
+    alert('⚠️ Category save nahi hui — storage full ya browser block.');
+    return false;
+  }
+}
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 
 /* ---------- HELPERS ---------- */
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function safeColor(c){ return /^#[0-9a-fA-F]{3,8}$/.test(c||'')?c:'#64748b'; }
 function catColor(name){ var c=categories.find(function(x){return x.name===name;}); return c?safeColor(c.color):'#64748b'; }
+
+/* Duplicate detection — case aur space ignore karta hai */
+function normNum(s){ return String(s==null?'':s).trim().replace(/\s+/g,'').toUpperCase(); }
+function findExisting(num){
+  var n=normNum(num);
+  for(var i=0;i<orders.length;i++){ if(normNum(orders[i].num)===n) return orders[i]; }
+  return null;
+}
+
 function fmtDate(ts){ return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
 function fmtTime(ts){ return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
 function fullDate(ts){ return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}); }
@@ -453,9 +477,9 @@ function homeSearchHandler(){
   }
   stats.style.display='none';
   if(actions) actions.style.display='none';
-  var ql=q.toLowerCase();
-  var exact=orders.filter(function(o){ return o.num.toLowerCase()===ql; });
-  var part=orders.filter(function(o){ return o.num.toLowerCase().indexOf(ql)!==-1; });
+  var ql=normNum(q);
+  var exact=orders.filter(function(o){ return normNum(o.num)===ql; });
+  var part=orders.filter(function(o){ return normNum(o.num).indexOf(ql)!==-1; });
   var matches=exact.length?exact:part;
   if(!matches.length){
     wrap.innerHTML='<div class="home-no-match">❌ Koi order nahi mila is number se</div>';
@@ -481,15 +505,35 @@ function homeSearchHandler(){
   wrap.innerHTML=html;
 }
 
-/* ---------- MANUAL ADD ---------- */
+/* ---------- MANUAL ADD (duplicate block) ---------- */
 function addManual(){
   var inp=document.getElementById('manualInput');
   var num=inp.value.trim();
   var cat=document.getElementById('addCategory').value;
   if(!num){ alert('Order number likhein.'); return; }
   if(!cat){ alert('Category chunein.'); return; }
-  var dup=orders.find(function(o){ return o.num===num; });
-  if(dup && !confirm('Ye number pehle se "'+dup.cat+'" me hai. Phir bhi add karein?')) return;
+
+  var dup=findExisting(num);
+
+  if(dup){
+    if(dup.cat===cat){
+      alert('⛔ Ye order pehle se "'+dup.cat+'" me hai.\nDate: '+fullDate(dup.ts)+' '+fmtTime(dup.ts));
+      inp.select();
+      return;
+    }
+    if(confirm('⚠️ Ye order pehle se hai — "'+dup.cat+'" me.\n\n'
+      +'OK = category badal kar "'+cat+'" kar dein\n'
+      +'Cancel = kuch na karein')){
+      dup.cat=cat;
+      saveOrders();
+      renderAll();
+      inp.value='';
+      inp.focus();
+      toast('🔁 '+dup.num+' → '+cat);
+    }
+    return;
+  }
+
   orders.push({id:uid(),num:num,cat:cat,ts:Date.now()});
   saveOrders();
   localStorage.setItem('om_last_cat',cat);
@@ -592,6 +636,29 @@ function deleteCategory(i){
   toast('🗑️ Category delete');
 }
 
+/* ---------- DUPLICATE CHECK (purana data saaf karne ke liye) ---------- */
+function checkDuplicates(){
+  var seen={}, dups=[];
+  orders.forEach(function(o){
+    var k=normNum(o.num);
+    if(seen[k]) dups.push(o); else seen[k]=1;
+  });
+  if(!dups.length){ alert('✅ Koi duplicate nahi mila.'); return; }
+  var list=dups.slice(0,15).map(function(o){ return '• '+o.num+'  ['+o.cat+']'; }).join('\n');
+  if(!confirm('Duplicate mile: '+dups.length+'\n\n'+list+(dups.length>15?'\n...':'')
+    +'\n\nPehla wala rakh kar baqi delete karein?')) return;
+  var keep={}, out=[];
+  orders.forEach(function(o){
+    var k=normNum(o.num);
+    if(keep[k]) return;
+    keep[k]=1; out.push(o);
+  });
+  orders=out;
+  saveOrders();
+  renderAll();
+  toast('🧹 '+dups.length+' duplicate delete');
+}
+
 /* ---------- REPORT ---------- */
 var quickKey='all';
 
@@ -609,13 +676,7 @@ function setQuickDate(k){
     else if(k==='yesterday'){ var y=new Date(now); y.setDate(y.getDate()-1); from=startOf(y); to=endOf(y); }
     else if(k==='week'){ var w=new Date(now); w.setDate(w.getDate()-6); from=startOf(w); to=endOf(now); }
     else if(k==='month'){ var m=new Date(now); m.setDate(m.getDate()-29); from=startOf(m); to=endOf(now); }
-    else if(k==='all'){
-      if(orders.length){
-        var ts=orders.map(function(o){return o.ts;});
-        from=startOf(new Date(Math.min.apply(null,ts)));
-        to=endOf(new Date(Math.max.apply(null,ts)));
-      }
-    }
+    else if(k==='all'){ from=null; to=null; }   /* koi date filter nahi */
     document.getElementById('repFrom').value=from?isoLocal(from):'';
     document.getElementById('repTo').value=to?isoLocal(to):'';
   }
@@ -626,18 +687,21 @@ function setQuickDate(k){
 function customDate(){ quickKey='custom'; updateQuickBtns(); previewReport(); }
 
 function getFilteredOrders(){
-  var f=document.getElementById('repFrom').value;
-  var t=document.getElementById('repTo').value;
   var cat=document.getElementById('repCat').value||'all';
   var arr=orders.slice();
-  if(f){ var fd=new Date(f+'T00:00:00'); arr=arr.filter(function(o){return o.ts>=fd.getTime();}); }
-  if(t){ var td=new Date(t+'T23:59:59.999'); arr=arr.filter(function(o){return o.ts<=td.getTime();}); }
+  if(quickKey!=='all'){
+    var f=document.getElementById('repFrom').value;
+    var t=document.getElementById('repTo').value;
+    if(f){ var fd=new Date(f+'T00:00:00'); arr=arr.filter(function(o){return o.ts>=fd.getTime();}); }
+    if(t){ var td=new Date(t+'T23:59:59.999'); arr=arr.filter(function(o){return o.ts<=td.getTime();}); }
+  }
   if(cat!=='all') arr=arr.filter(function(o){return o.cat===cat;});
   arr.sort(function(a,b){return a.ts-b.ts;});
   return arr;
 }
 
-/* Return category = jis ke naam me "return" ho — uski tadad main total me nahi jati */
+/* Return category = jis ke naam me "return" ho — sirf column ka rang laal karne ke liye.
+   TOTAL me Dispatch aur Return DONO shamil hain. */
 function isReturnCat(name){ return /return/i.test(String(name||'')); }
 function headerColor(c){ return c.ret?'#b91c1c':safeColor(c.color); }
 
@@ -666,6 +730,22 @@ function stampText(){
   return 'Print kiya: '+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 }
 
+function rangeText(){
+  var catSel=document.getElementById('repCat').value||'all';
+  if(quickKey==='all'){
+    if(!orders.length) return {from:'—',to:'—',file:'all',cat:catSel};
+    var mn=null,mx=null;
+    orders.forEach(function(o){
+      if(mn===null||o.ts<mn) mn=o.ts;
+      if(mx===null||o.ts>mx) mx=o.ts;
+    });
+    return {from:fmtDate(mn)+' (Sab)',to:fmtDate(mx)+' (Sab)',file:'all',cat:catSel};
+  }
+  var f=document.getElementById('repFrom').value||'—';
+  var t=document.getElementById('repTo').value||'—';
+  return {from:f,to:t,file:f+'_to_'+t,cat:catSel};
+}
+
 function buildCatTableHTML(cols){
   var maxLen=0;
   cols.forEach(function(c){ if(c.orders.length>maxLen) maxLen=c.orders.length; });
@@ -690,20 +770,14 @@ function buildCatTableHTML(cols){
   return h;
 }
 
+/* TOTAL — Dispatch + Return sab mila kar EK hi total */
 function buildSummaryHTML(cols){
-  var mainCols=cols.filter(function(c){return !c.ret;});
-  var retCols=cols.filter(function(c){return c.ret;});
-  var mainTotal=mainCols.reduce(function(s,c){return s+c.orders.length;},0);
-  var retTotal=retCols.reduce(function(s,c){return s+c.orders.length;},0);
+  var total=cols.reduce(function(s,c){return s+c.orders.length;},0);
   var h='<div class="summary">';
-  h+='<div class="sum-box sum-main"><div class="t">Main Total (bheje gaye)</div>'
-    +'<div class="big">'+mainTotal+' orders</div>'
-    +'<div class="eq">'+(mainCols.length?mainCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + '):'koi nahi')+'</div></div>';
-  if(retCols.length){
-    h+='<div class="sum-box sum-ret"><div class="t">Return Total — alag</div>'
-      +'<div class="big">'+retTotal+' orders</div>'
-      +'<div class="eq">'+retCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + ')+' — main total me nahi</div></div>';
-  }
+  h+='<div class="sum-box sum-main" style="flex:1 1 100%">'
+    +'<div class="t">TOTAL — Dispatch + Return (sab mila kar)</div>'
+    +'<div class="big">'+total+' orders</div>'
+    +'<div class="eq">'+cols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + ')+'</div></div>';
   h+='</div>';
   return h;
 }
@@ -712,12 +786,10 @@ function previewReport(){
   var arr=getFilteredOrders();
   var el=document.getElementById('reportPreview');
   var cols=groupCols(arr);
-  var from=document.getElementById('repFrom').value||'—';
-  var to=document.getElementById('repTo').value||'—';
-  var catSel=document.getElementById('repCat').value||'all';
+  var R=rangeText();
 
   var html='<div class="rep-title">📊 ORDER REPORT</div>'
-    +'<div class="rep-sub">From: <b>'+esc(from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
+    +'<div class="rep-sub">From: <b>'+esc(R.from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(R.to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(R.cat==='all'?'Sab':R.cat)+'</b></div>';
 
   if(!cols.length){
     html+='<div class="hint">Is date/category me koi order nahi.</div>';
@@ -738,15 +810,13 @@ function printReport(){
 
 function exportCSV(){
   var arr=getFilteredOrders();
-  var from=document.getElementById('repFrom').value||'all';
-  var to=document.getElementById('repTo').value||'all';
-  var catSel=document.getElementById('repCat').value||'all';
+  var R=rangeText();
   var cols=groupCols(arr);
   function q(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }
 
   var lines=[];
   lines.push(q('ORDER REPORT'));
-  lines.push(q('From')+','+q(from)+','+q('To')+','+q(to)+','+q('Category')+','+q(catSel==='all'?'Sab':catSel));
+  lines.push(q('From')+','+q(R.from)+','+q('To')+','+q(R.to)+','+q('Category')+','+q(R.cat==='all'?'Sab':R.cat));
   lines.push('');
   if(cols.length){
     lines.push(q('CATEGORY COLUMNS'));
@@ -759,12 +829,8 @@ function exportCSV(){
     lines.push(cols.map(function(c){ return c.orders.length; }).join(','));
     lines.push('');
     lines.push(q('SUMMARY'));
-    var mainCols=cols.filter(function(c){return !c.ret;});
-    var retCols=cols.filter(function(c){return c.ret;});
-    var mainTotal=mainCols.reduce(function(s,c){return s+c.orders.length;},0);
-    var retTotal=retCols.reduce(function(s,c){return s+c.orders.length;},0);
-    lines.push(q('Main Total (bheje gaye)')+','+mainTotal);
-    if(retCols.length) lines.push(q('Return Total (alag)')+','+retTotal);
+    lines.push(q('TOTAL (Dispatch + Return)')+','+cols.reduce(function(s,c){return s+c.orders.length;},0));
+    cols.forEach(function(c){ lines.push(q('  '+c.name)+','+c.orders.length); });
   }else{
     lines.push(q('Is date/category me koi order nahi mila.'));
   }
@@ -772,20 +838,18 @@ function exportCSV(){
   lines.push(q(stampText()));
 
   var csv='\uFEFF'+lines.join('\r\n');
-  downloadFile(csv,'orders_'+from+'_to_'+to+'.csv','text/csv;charset=utf-8');
+  downloadFile(csv,'orders_'+R.file+'.csv','text/csv;charset=utf-8');
   toast('📊 Excel file save ho gayi');
 }
 
 function exportWord(){
   var arr=getFilteredOrders();
-  var from=document.getElementById('repFrom').value||'all';
-  var to=document.getElementById('repTo').value||'all';
-  var catSel=document.getElementById('repCat').value||'all';
+  var R=rangeText();
   var cols=groupCols(arr);
 
   var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Order Report</title>';
   h+='<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#0f172a}h1{font-size:17pt;color:#1e40af;margin:0 0 4pt}.sub{color:#475569;font-size:10pt;margin-bottom:12pt}table{border-collapse:collapse}.cat{width:100%}.cat td{border:1pt solid #cbd5e1;padding:4pt 3pt;text-align:center;font-size:9pt;word-break:break-all}.cat td.hd{color:#fff;font-weight:bold;font-size:9.5pt;border:1pt solid #fff}.cat td.cnt{font-size:13pt;font-weight:bold;background:#f1f5f9;border-top:2pt solid #94a3b8}.stamp{font-size:8.5pt;color:#64748b;margin-top:14pt}</style></head><body>';
-  h+='<h1>ORDER REPORT</h1><div class="sub">From: <b>'+esc(from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(catSel==='all'?'Sab':catSel)+'</b></div>';
+  h+='<h1>ORDER REPORT</h1><div class="sub">From: <b>'+esc(R.from)+'</b> &nbsp;|&nbsp; To: <b>'+esc(R.to)+'</b> &nbsp;|&nbsp; Category: <b>'+esc(R.cat==='all'?'Sab':R.cat)+'</b></div>';
 
   if(cols.length){
     var maxLen=0;
@@ -809,35 +873,25 @@ function exportWord(){
     });
     h+='</tr></table>';
 
-    var mainCols=cols.filter(function(c){return !c.ret;});
-    var retCols=cols.filter(function(c){return c.ret;});
-    var mainTotal=mainCols.reduce(function(s,c){return s+c.orders.length;},0);
-    var retTotal=retCols.reduce(function(s,c){return s+c.orders.length;},0);
+    var total=cols.reduce(function(s,c){return s+c.orders.length;},0);
     h+='<table style="width:100%;margin-top:12pt"><tr>';
-    h+='<td style="width:50%;vertical-align:top;padding:8pt;background:#dbeafe;border:2pt solid #1e40af">'
-      +'<div style="font-size:9pt;font-weight:bold;color:#1e40af;letter-spacing:1pt">MAIN TOTAL (BHEJE GAYE)</div>'
-      +'<div style="font-size:16pt;font-weight:bold;color:#1e40af">'+mainTotal+' orders</div>'
-      +'<div style="font-size:9pt;color:#475569">'+(mainCols.length?mainCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + '):'koi nahi')+'</div></td>';
-    if(retCols.length){
-      h+='<td style="width:12pt;border:none"></td>'
-        +'<td style="width:50%;vertical-align:top;padding:8pt;background:#fee2e2;border:2pt solid #b91c1c">'
-        +'<div style="font-size:9pt;font-weight:bold;color:#b91c1c;letter-spacing:1pt">RETURN TOTAL — ALAG</div>'
-        +'<div style="font-size:16pt;font-weight:bold;color:#b91c1c">'+retTotal+' orders</div>'
-        +'<div style="font-size:9pt;color:#475569">'+retCols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + ')+' — main total me nahi</div></td>';
-    }
+    h+='<td style="width:100%;vertical-align:top;padding:8pt;background:#dbeafe;border:2pt solid #1e40af">'
+      +'<div style="font-size:9pt;font-weight:bold;color:#1e40af;letter-spacing:1pt">TOTAL — DISPATCH + RETURN (SAB MILA KAR)</div>'
+      +'<div style="font-size:16pt;font-weight:bold;color:#1e40af">'+total+' orders</div>'
+      +'<div style="font-size:9pt;color:#475569">'+cols.map(function(c){return esc(c.name)+' '+c.orders.length;}).join(' + ')+'</div></td>';
     h+='</tr></table>';
   }else{
     h+='<p>Is date/category me koi order nahi mila.</p>';
   }
   h+='<div class="stamp">Print kiya: '+esc(stampText().replace('Print kiya: ',''))+'</div>';
   h+='</body></html>';
-  downloadFile(h,'orders_'+from+'_to_'+to+'.doc','application/msword');
+  downloadFile(h,'orders_'+R.file+'.doc','application/msword');
   toast('📄 Word file save ho gayi');
 }
 
 /* ---------- BACKUP / RESTORE ---------- */
 function backup(){
-  var data={app:'OrderManager',version:'9.0',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
+  var data={app:'OrderManager',version:'9.1',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
   downloadFile(JSON.stringify(data,null,2),'order-backup-'+isoLocal(new Date())+'.json','application/json');
   toast('💾 Backup save ho gaya');
 }
@@ -852,11 +906,47 @@ function restore(ev){
       var o=data.orders, c=data.categories;
       if(!Array.isArray(o)&&Array.isArray(data)){ o=data; c=null; }
       if(!Array.isArray(o)) throw new Error('bad file');
-      if(!confirm('Restore: '+o.length+' orders mil rahe hain. Purana data replace ho jayega. Continue?')) return;
-      orders=o;
-      if(Array.isArray(c)&&c.length) categories=c;
+
+      /* halki safai: invalid records hatao, duplicate number hatao */
+      var clean=[], seen={};
+      o.forEach(function(x){
+        if(!x||typeof x.num!=='string'||!x.num.trim()||typeof x.cat!=='string') return;
+        var k=normNum(x.num);
+        if(seen[k]) return;
+        seen[k]=1;
+        clean.push({
+          id:(typeof x.id==='string'&&x.id)?x.id:uid(),
+          num:x.num.trim(),
+          cat:x.cat,
+          ts:(typeof x.ts==='number'&&isFinite(x.ts))?x.ts:Date.now(),
+          remarks:x.remarks
+        });
+      });
+      if(!clean.length && o.length) throw new Error('bad records');
+
+      var removed=o.length-clean.length;
+
+      if(!confirm('Restore: '+clean.length+' orders mil rahe hain.'
+        +(removed>0?'\n('+removed+' duplicate/invalid record hata diye gaye)':'')
+        +'\n\nPurana data replace ho jayega. Continue?')) return;
+
+      orders=clean;
+
+      if(Array.isArray(c)&&c.length){
+        var catSeen={}, cc=[];
+        c.forEach(function(x){
+          if(!x||typeof x.name!=='string'||!x.name.trim()) return;
+          var k=x.name.toLowerCase();
+          if(catSeen[k]) return;
+          catSeen[k]=1;
+          cc.push({name:x.name.trim(),color:safeColor(x.color)});
+        });
+        if(cc.length) categories=cc;
+      }
+
       saveOrders(); saveCats();
-      renderAll(); previewReport();
+      renderAll();
+      setQuickDate(quickKey==='custom'?quickKey:'all');
       toast('✅ Restore complete');
     }catch(e){ alert('File sahi nahi hai. Backup JSON file chunein.'); }
   };
@@ -865,17 +955,19 @@ function restore(ev){
 }
 
 function clearAll(){
-  if(!confirm('Sab orders delete ho jayenge. Pakka?')) return;
-  if(!confirm('Aakhri confirm: Backup le liya hai na? Sab data delete ho jayega.')) return;
+  if(!confirm('Saare ORDERS delete ho jayenge (categories rahengi). Pakka?')) return;
+  if(!confirm('Aakhri confirm: Backup le liya hai na? Saare orders delete ho jayenge.')) return;
   orders=[];
   saveOrders();
   renderAll();
-  toast('🗑️ Sab data delete ho gaya');
+  toast('🗑️ Saare orders delete ho gaye');
 }
 
 /* ---------- BATCH SCAN ---------- */
 var camStream=null, detector=null, scanTimer=null, scanning=false;
 var torchOn=false, lastCode='', lastTime=0, batchScanned=[];
+var pendingDup=null;
+var camToken=0;
 var FORMATS=['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','qr_code'];
 
 var audioCtx=null;
@@ -902,49 +994,69 @@ function resetLastScan(){
 
 function openBatch(){
   batchScanned=[];
+  pendingDup=null;
   lastCode=''; lastTime=0;
+  camToken++;
   stopCamera();
+
   var sel=document.getElementById('batchCategory');
   fillCatSelect(sel,false);
   var last=localStorage.getItem('om_last_cat');
   if(last && categories.some(function(c){return c.name===last;})) sel.value=last;
   sel.disabled=false;
+
   resetLastScan();
   renderScanned();
   document.getElementById('camError').classList.remove('show');
   document.getElementById('batchModal').classList.add('show');
   document.body.style.overflow='hidden';
-  startCamera();
+
+  startCamera(camToken);
 }
 
 function closeBatch(){
+  if(batchScanned.length && !confirm('⚠️ '+batchScanned.length+' scanned orders save nahi huye.\n\nBand kar dein? (Cancel = wapis scan par)')){
+    return;
+  }
+  camToken++;
   stopCamera();
   document.getElementById('batchModal').classList.remove('show');
   document.body.style.overflow='';
-  batchScanned=[]; lastCode=''; lastTime=0;
+  batchScanned=[];
+  pendingDup=null;
+  lastCode=''; lastTime=0;
   resetLastScan();
   renderScanned();
 }
 
-function startCamera(){
+function startCamera(token){
   var errBox=document.getElementById('camError');
   errBox.classList.remove('show');
+
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
     showCamError({name:'NotSupported',message:'mediaDevices missing'});
     return;
   }
+
   navigator.mediaDevices.getUserMedia({
     audio:false,
     video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}
   }).then(function(stream){
+    /* modal band ho chuka / dobara khula — is stream ko phenk dein */
+    if(token!==camToken){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      return;
+    }
     camStream=stream;
     var v=document.getElementById('video');
     v.srcObject=stream;
     var p=v.play();
     if(p&&p.catch) p.catch(function(){});
+
     if(!('BarcodeDetector' in window)){
       errBox.innerHTML='⚠️ Is browser me barcode scan support nahi hai.<br><br>Latest <b>Google Chrome</b> (Android) use karein.';
       errBox.classList.add('show');
+      stopCamera();
       return;
     }
     try{ detector=new BarcodeDetector({formats:FORMATS}); }
@@ -952,10 +1064,12 @@ function startCamera(){
     if(!detector){
       errBox.innerHTML='⚠️ Barcode detector start nahi hua. Chrome update karein.';
       errBox.classList.add('show');
+      stopCamera();
       return;
     }
     startScanLoop();
   }).catch(function(e){
+    if(token!==camToken) return;
     showCamError(e);
   });
 }
@@ -1005,9 +1119,11 @@ function stopCamera(){
   if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; }
   var v=document.getElementById('video');
   if(v) v.srcObject=null;
+  scanning=false;
+  detector=null;
   torchOn=false;
   var tb=document.getElementById('torchBtn');
-  if(tb) tb.classList.remove('active');
+  if(tb){ tb.classList.remove('active'); tb.disabled=false; }
 }
 
 function handleScan(raw){
@@ -1018,34 +1134,56 @@ function handleScan(raw){
   lastCode=code; lastTime=now;
 
   var panel=document.getElementById('lastScan');
+  var cat=document.getElementById('batchCategory').value;
 
-  if(batchScanned.some(function(b){return b.num===code;})){
+  /* 1) is batch me pehle se */
+  if(batchScanned.some(function(b){ return normNum(b.num)===normNum(code); })){
     beep(400,150); vibrate(80);
     panel.className='batch-lastscan warn';
-    panel.innerHTML='<div class="label">⛔ PEHLE SCAN HO CHUKA</div>'
+    panel.innerHTML='<div class="label">⛔ IS BATCH ME PEHLE SE</div>'
       +'<div class="number">'+esc(code)+'</div>'
-      +'<div class="sub">Ye number is batch me pehle se hai — skip</div>';
+      +'<div class="sub">Dubara scan hua — skip kiya</div>';
     return;
   }
 
-  var dup=orders.find(function(o){return o.num===code;});
-  var cat=document.getElementById('batchCategory').value;
+  /* 2) database me pehle se — SAVE NAHI hoga */
+  var dup=findExisting(code);
+  if(dup){
+    if(pendingDup && normNum(pendingDup.num)===normNum(code)) return; /* dobara beep na kare */
+    pendingDup=dup;
+    beep(600,120); vibrate([80,60,80]);
+    panel.className='batch-lastscan warn';
+    panel.innerHTML='<div class="label">⚠️ DATABASE ME PEHLE SE</div>'
+      +'<div class="number">'+esc(code)+'</div>'
+      +'<div class="sub">Abhi: <b>'+esc(dup.cat)+'</b> · '+fmtDate(dup.ts)+' — save NAHI hua</div>'
+      +(dup.cat!==cat
+        ? '<button class="btn btn-soft" style="margin-top:8px;padding:9px" onclick="movePendingToBatchCat()">🔁 Isay "'+esc(cat)+'" me move karein</button>'
+        : '<div class="sub" style="margin-top:4px">Isi category me hai — kuch karne ki zarurat nahi</div>');
+    return;
+  }
+
+  /* 3) naya order */
+  pendingDup=null;
   batchScanned.push({num:code,ts:Date.now()});
   renderScanned();
+  beep(880,80); vibrate(100);
+  panel.className='batch-lastscan ok';
+  panel.innerHTML='<div class="label">✅ NAYA ORDER</div>'
+    +'<div class="number">'+esc(code)+'</div>'
+    +'<div class="sub">'+esc(cat)+' · abhi scan hua</div>';
+}
 
-  if(dup){
-    beep(600,80); vibrate(80);
-    panel.className='batch-lastscan warn';
-    panel.innerHTML='<div class="label">⚠️ PEHLE SE DATABASE MEIN</div>'
-      +'<div class="number">'+esc(code)+'</div>'
-      +'<div class="sub">'+esc(dup.cat)+' me pehle se hai — phir bhi batch me add kiya</div>';
-  }else{
-    beep(880,80); vibrate(100);
-    panel.className='batch-lastscan ok';
-    panel.innerHTML='<div class="label">✅ NAYA ORDER</div>'
-      +'<div class="number">'+esc(code)+'</div>'
-      +'<div class="sub">'+esc(cat)+' · abhi scan hua</div>';
-  }
+function movePendingToBatchCat(){
+  if(!pendingDup) return;
+  var cat=document.getElementById('batchCategory').value;
+  if(!cat) return;
+  pendingDup.cat=cat;
+  saveOrders();
+  pendingDup=null;
+  lastCode=''; lastTime=0;
+  resetLastScan();
+  renderAll();
+  toast('🔁 Move ho gaya — '+cat);
 }
 
 function renderScanned(){
@@ -1071,16 +1209,37 @@ function removeScanned(i){
 }
 
 function saveBatch(){
-  var n=batchScanned.length;
-  if(!n){ alert('Pehle koi order scan karein.'); return; }
   var cat=document.getElementById('batchCategory').value;
   if(!cat){ alert('Category chunein.'); return; }
-  batchScanned.slice().forEach(function(b){
+  if(!batchScanned.length){ alert('Pehle koi order scan karein.'); return; }
+
+  /* FINAL GUARD — jo database me pehle se hai wo skip */
+  var blocked=[];
+  var list=batchScanned.filter(function(b){
+    if(findExisting(b.num)){ blocked.push(b.num); return false; }
+    return true;
+  });
+  if(blocked.length){
+    alert('⚠️ '+blocked.length+' order database me pehle se the — skip kiye:\n'+blocked.slice(0,10).join(', '));
+  }
+  if(!list.length){
+    batchScanned=[]; pendingDup=null;
+    renderScanned();
+    resetLastScan();
+    return;
+  }
+
+  var n=list.length;
+  list.forEach(function(b){
     orders.push({id:uid(),num:b.num,cat:cat,ts:b.ts});
   });
   saveOrders();
   localStorage.setItem('om_last_cat',cat);
+
+  batchScanned=[];      /* pehle clear — taake closeBatch confirm na pooche */
+  pendingDup=null;
   closeBatch();
+
   renderAll();
   var sel=document.getElementById('listFilter');
   for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===cat){ sel.value=cat; break; } }
@@ -1098,6 +1257,7 @@ function setTorch(on){
 
 function toggleTorch(){
   var btn=document.getElementById('torchBtn');
+  if(!btn) return;
   if(!camStream||!camStream.getVideoTracks().length){
     alert('Camera on nahi hai. Pehle scan mode kholein.');
     return;
@@ -1141,6 +1301,10 @@ function renderAll(){
   renderList();
   renderCategories();
   previewReport();
+
+  /* search chal rahi ho to results refresh karo (purane results na rahen) */
+  var hs=document.getElementById('homeSearch');
+  if(hs && hs.value.trim()) homeSearchHandler();
 }
 
 window.addEventListener('beforeprint',function(){
