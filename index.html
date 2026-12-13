@@ -44,6 +44,14 @@ main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
 .home-match-item .hcat{padding:2px 9px;border-radius:20px;color:#fff;font-size:10px;font-weight:800;flex-shrink:0}
 .home-no-match{background:#fff;border:1.5px dashed #cbd5e1;border-radius:11px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#64748b;margin-bottom:10px}
 
+/* HOME QUICK ACTIONS */
+.qa-wrap{margin-bottom:12px}
+.qa-scan{width:100%;background:linear-gradient(135deg,#0f172a,#334155);color:#fff;border:none;border-radius:13px;padding:14px;font-size:16px;font-weight:800;font-family:inherit;box-shadow:0 4px 14px rgba(15,23,42,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.qa-scan:active{transform:scale(.985)}
+.qa-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.qa-btn{background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:10px 4px;font-family:inherit;font-size:11px;font-weight:800;color:#334155;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.qa-btn span{font-size:18px;line-height:1}
+
 /* COUNT TILES (chote) */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 .stat-tile{background:#fff;border-radius:11px;padding:8px 10px;border-left:4px solid #3b82f6;box-shadow:0 1px 3px rgba(15,23,42,.08);cursor:pointer}
@@ -154,7 +162,7 @@ nav button.active{color:#1e40af}
 
 <header>
   <div class="brand">📦 Order Manager</div>
-  <div class="ver">v8.1</div>
+  <div class="ver">v8.2</div>
 </header>
 
 <main>
@@ -165,6 +173,16 @@ nav button.active{color:#1e40af}
       <input id="homeSearch" type="search" placeholder="🔍 Order number search karein…" autocomplete="off" oninput="homeSearchHandler()">
     </div>
     <div id="homeSearchResults"></div>
+
+    <div id="homeActions" class="qa-wrap">
+      <button class="qa-scan" onclick="openBatch()"><span>📷</span> CAMERA — Scan Karein</button>
+      <div class="qa-row">
+        <button class="qa-btn" onclick="switchTab('add')"><span>➕</span>Manual Add</button>
+        <button class="qa-btn" onclick="openCategoryAll()"><span>📋</span>List</button>
+        <button class="qa-btn" onclick="switchTab('report')"><span>📊</span>Report</button>
+      </div>
+    </div>
+
     <div class="stats-grid" id="homeStats"></div>
   </section>
 
@@ -412,8 +430,15 @@ function homeSearchHandler(){
   var q=document.getElementById('homeSearch').value.trim();
   var wrap=document.getElementById('homeSearchResults');
   var stats=document.getElementById('homeStats');
-  if(!q){ wrap.innerHTML=''; stats.style.display=''; return; }
+  var actions=document.getElementById('homeActions');
+  if(!q){
+    wrap.innerHTML='';
+    stats.style.display='';
+    if(actions) actions.style.display='';
+    return;
+  }
   stats.style.display='none';
+  if(actions) actions.style.display='none';
   var ql=q.toLowerCase();
   var exact=orders.filter(function(o){ return o.num.toLowerCase()===ql; });
   var part=orders.filter(function(o){ return o.num.toLowerCase().indexOf(ql)!==-1; });
@@ -704,7 +729,7 @@ function exportWord(){
 
 /* ---------- BACKUP / RESTORE ---------- */
 function backup(){
-  var data={app:'OrderManager',version:'8.1',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
+  var data={app:'OrderManager',version:'8.2',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
   downloadFile(JSON.stringify(data,null,2),'order-backup-'+isoLocal(new Date())+'.json','application/json');
   toast('💾 Backup save ho gaya');
 }
