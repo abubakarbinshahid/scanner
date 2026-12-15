@@ -175,7 +175,7 @@ nav button.active{color:#1e40af}
 
 <header>
   <div class="brand">📦 Order Manager</div>
-  <div class="ver">v9.2</div>
+  <div class="ver">v9.3</div>
 </header>
 
 <main>
@@ -187,12 +187,30 @@ nav button.active{color:#1e40af}
     </div>
     <div id="homeSearchResults"></div>
 
-    <div id="homeActions" class="qa-wrap">
-      <button class="qa-scan" onclick="openBatch()"><span>📷</span> CAMERA — Scan Karein</button>
-      <div class="qa-row">
-        <button class="qa-btn" onclick="switchTab('add')"><span>➕</span>Manual Add</button>
-        <button class="qa-btn" onclick="openCategoryAll()"><span>📋</span>List</button>
-        <button class="qa-btn" onclick="switchTab('report')"><span>📊</span>Report</button>
+    <div id="homeActions">
+      <div class="qa-wrap">
+        <button class="qa-scan" onclick="openBatch()"><span>📷</span> CAMERA — Scan Karein</button>
+        <div class="qa-row">
+          <button class="qa-btn" onclick="switchTab('add')"><span>➕</span>Manual Add</button>
+          <button class="qa-btn" onclick="openCategoryAll()"><span>📋</span>List</button>
+          <button class="qa-btn" onclick="switchTab('report')"><span>📊</span>Report</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:11px 12px">
+        <div class="card-title" style="margin-bottom:8px">📅 Period (Default: Today)</div>
+        <div class="quick-row">
+          <button class="qbtn hqbtn" data-q="today" onclick="setHomeDate('today')">Today</button>
+          <button class="qbtn hqbtn" data-q="yesterday" onclick="setHomeDate('yesterday')">Kal</button>
+          <button class="qbtn hqbtn" data-q="week" onclick="setHomeDate('week')">7 Din</button>
+          <button class="qbtn hqbtn" data-q="month" onclick="setHomeDate('month')">30 Din</button>
+          <button class="qbtn hqbtn" data-q="all" onclick="setHomeDate('all')">Sab</button>
+          <button class="qbtn hqbtn" data-q="custom" onclick="setHomeDate('custom')">Custom</button>
+        </div>
+        <div class="date-row" id="homeDateRow" style="display:none;margin-top:8px">
+          <div><label class="lbl">From</label><input type="date" id="homeFrom" class="inp"></div>
+          <div><label class="lbl">To</label><input type="date" id="homeTo" class="inp"></div>
+        </div>
       </div>
     </div>
 
@@ -278,10 +296,11 @@ nav button.active{color:#1e40af}
     </div>
     <div class="card">
       <div class="card-title">💾 Backup / Restore</div>
-      <button class="btn btn-primary" onclick="backup()">⬇️ Backup File Save</button>
+      <button class="btn btn-primary" onclick="shareBackup()">📤 Share Backup (WhatsApp / Drive / Gmail…)</button>
+      <button class="btn btn-soft" onclick="downloadBackup()">⬇️ Download Backup (file)</button>
       <button class="btn btn-soft" onclick="document.getElementById('restoreFile').click()">⬆️ Backup Restore</button>
       <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restore(event)">
-      <div class="hint">Backup me saare orders + categories hote hain. Restore duplicate order numbers automatically hata deta hai.</div>
+      <div class="hint">Share button se WhatsApp, Drive, Gmail — jis pe bhi bhejna ho bhej dein. Download button file phone me save karta hai. Restore duplicate automatically hata deta hai.</div>
     </div>
     <div class="card">
       <div class="card-title">🧹 Data</div>
@@ -294,7 +313,7 @@ nav button.active{color:#1e40af}
         • Ye app <b>100% offline</b> chalti hai.<br>
         • Data <b>sirf is phone ke browser</b> me save hota hai — GitHub par nahi.<br>
         • Phone badlein / browser data clear ho to orders chale jayenge — <b>Backup zaroor</b> lein.<br>
-        • <b>Packed</b> naam wali category ke orders har din report me repeat hote hain jab tak unhe Dispatch me transfer na kiya jaye.
+        • <b>Packed</b> category ke orders har din report me repeat hote hain jab tak dispatch na hon.
       </div>
     </div>
   </section>
@@ -382,7 +401,6 @@ function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,
 function safeColor(c){ return /^#[0-9a-fA-F]{3,8}$/.test(c||'')?c:'#64748b'; }
 function catColor(name){ var c=categories.find(function(x){return x.name===name;}); return c?safeColor(c.color):'#64748b'; }
 
-/* Duplicate detection — case aur space ignore */
 function normNum(s){ return String(s==null?'':s).trim().replace(/\s+/g,'').toUpperCase(); }
 function findExisting(num){
   var n=normNum(num);
@@ -431,7 +449,7 @@ function switchTab(name){
   window.scrollTo(0,0);
 }
 
-/* ---------- CATEGORY CHIPS (dropdowns ki jagah buttons) ---------- */
+/* ---------- CATEGORY CHIPS ---------- */
 var addCatSel=null, batchCatSel=null, listCatSel='all', repCatSel='all';
 
 function ensureCatSel(){
@@ -489,19 +507,86 @@ function pickCat(which, idx){
   }
 }
 
+/* ---------- HOME DATE FILTER (default Today) ---------- */
+var homeQuickKey='today';
+
+function updateHomeBtns(){
+  document.querySelectorAll('.hqbtn').forEach(function(b){
+    b.classList.toggle('active',b.dataset.q===homeQuickKey);
+  });
+}
+
+function setHomeDate(k){
+  homeQuickKey=k;
+  var row=document.getElementById('homeDateRow');
+  var from=null, to=null, now=new Date();
+  if(k==='today'){ from=startOf(now); to=endOf(now); }
+  else if(k==='yesterday'){ var y=new Date(now); y.setDate(y.getDate()-1); from=startOf(y); to=endOf(y); }
+  else if(k==='week'){ var w=new Date(now); w.setDate(w.getDate()-6); from=startOf(w); to=endOf(now); }
+  else if(k==='month'){ var m=new Date(now); m.setDate(m.getDate()-29); from=startOf(m); to=endOf(now); }
+  else if(k==='all'){ from=null; to=null; }
+  else if(k==='custom'){
+    if(row) row.style.display='flex';
+    var hf=document.getElementById('homeFrom');
+    var ht=document.getElementById('homeTo');
+    if(hf && !hf.value) hf.value=isoLocal(now);
+    if(ht && !ht.value) ht.value=isoLocal(now);
+    updateHomeBtns();
+    renderHomeStats();
+    return;
+  }
+  if(row) row.style.display='none';
+  document.getElementById('homeFrom').value=from?isoLocal(from):'';
+  document.getElementById('homeTo').value=to?isoLocal(to):'';
+  updateHomeBtns();
+  renderHomeStats();
+}
+
+function homeCustomDate(){
+  homeQuickKey='custom';
+  updateHomeBtns();
+  renderHomeStats();
+}
+
+function homeRange(){
+  if(homeQuickKey==='all') return null;
+  if(homeQuickKey==='custom'){
+    var fv=document.getElementById('homeFrom').value;
+    var tv=document.getElementById('homeTo').value;
+    if(!fv && !tv) return null;
+    return {
+      from: fv ? new Date(fv+'T00:00:00').getTime() : null,
+      to: tv ? new Date(tv+'T23:59:59.999').getTime() : null
+    };
+  }
+  var now=new Date(), from=null, to=null;
+  if(homeQuickKey==='today'){ from=startOf(now).getTime(); to=endOf(now).getTime(); }
+  else if(homeQuickKey==='yesterday'){ var y=new Date(now); y.setDate(y.getDate()-1); from=startOf(y).getTime(); to=endOf(y).getTime(); }
+  else if(homeQuickKey==='week'){ var w=new Date(now); w.setDate(w.getDate()-6); from=startOf(w).getTime(); to=endOf(now).getTime(); }
+  else if(homeQuickKey==='month'){ var m=new Date(now); m.setDate(m.getDate()-29); from=startOf(m).getTime(); to=endOf(now).getTime(); }
+  return {from:from, to:to};
+}
+
 /* ---------- HOME ---------- */
 function renderHomeStats(){
   var el=document.getElementById('homeStats');
   if(!el) return;
+  var range=homeRange();
+  var list=orders.filter(function(o){
+    if(!range) return true;
+    if(range.from!==null && o.ts<range.from) return false;
+    if(range.to!==null && o.ts>range.to) return false;
+    return true;
+  });
   var html='';
   categories.forEach(function(c,i){
-    var n=orders.filter(function(o){return o.cat===c.name;}).length;
+    var n=list.filter(function(o){return o.cat===c.name;}).length;
     html+='<div class="stat-tile" style="border-left-color:'+safeColor(c.color)+'" onclick="openCategoryIdx('+i+')">'
       +'<div class="cnt" style="color:'+safeColor(c.color)+'">'+n+'</div>'
       +'<div class="lbl">'+esc(c.name)+'</div></div>';
   });
   html+='<div class="stat-tile" style="border-left-color:#0f172a" onclick="openCategoryAll()">'
-    +'<div class="cnt" style="color:#0f172a">'+orders.length+'</div>'
+    +'<div class="cnt" style="color:#0f172a">'+list.length+'</div>'
     +'<div class="lbl">Total Orders</div></div>';
   el.innerHTML=html;
 }
@@ -520,7 +605,7 @@ function openCategoryAll(){
   renderList();
 }
 
-/* Transfer chips — kisi bhi order ko category badalne ke liye */
+/* Transfer chips */
 function transferChipsHTML(orderId){
   var o=orders.find(function(x){return x.id===orderId;});
   if(!o) return '';
@@ -754,11 +839,13 @@ function checkDuplicates(){
   toast('🧹 '+dups.length+' duplicate delete');
 }
 
-/* ---------- REPORT (har din alag + Packed carry) ---------- */
+/* ---------- REPORT ---------- */
 var quickKey='all';
 
 function updateQuickBtns(){
   document.querySelectorAll('.qbtn').forEach(function(b){
+    if(b.dataset.q===undefined) return;
+    if(b.classList.contains('hqbtn')) return;
     b.classList.toggle('active',b.dataset.q===quickKey);
   });
 }
@@ -808,7 +895,6 @@ function getBounds(){
   return {from:from, to:to};
 }
 
-/* Ek din ke orders: us din bane + Packed carry (pehle din ke packed, ab tak dispatch nahi) */
 function ordersForDay(dayStart, dayEnd, catFilter){
   var list=[], seen={};
   orders.forEach(function(o){
@@ -1034,11 +1120,46 @@ function exportWord(){
   toast('📄 Word file save ho gayi');
 }
 
-/* ---------- BACKUP / RESTORE ---------- */
-function backup(){
-  var data={app:'OrderManager',version:'9.2',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
-  downloadFile(JSON.stringify(data,null,2),'order-backup-'+isoLocal(new Date())+'.json','application/json');
-  toast('💾 Backup save ho gaya');
+/* ---------- BACKUP / SHARE / RESTORE ---------- */
+function buildBackup(){
+  var data={app:'OrderManager',version:'9.3',exportedAt:new Date().toISOString(),orders:orders,categories:categories};
+  var json=JSON.stringify(data,null,2);
+  var filename='order-backup-'+isoLocal(new Date())+'.json';
+  return {json:json, filename:filename};
+}
+
+function shareBackup(){
+  var b=buildBackup();
+  var blob=new Blob([b.json],{type:'application/json'});
+  var file;
+  try{ file=new File([blob],b.filename,{type:'application/json'}); }
+  catch(e){
+    downloadFile(b.json,b.filename,'application/json');
+    toast('💾 Backup file save ho gayi');
+    return;
+  }
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({
+      files:[file],
+      title:'Order Manager Backup',
+      text:'Order Manager backup — '+orders.length+' orders'
+    }).then(function(){
+      toast('📤 Backup share ho gaya');
+    }).catch(function(err){
+      if(err && err.name==='AbortError') return;
+      downloadFile(b.json,b.filename,'application/json');
+      toast('💾 Share nahi hua — file save kar di');
+    });
+  }else{
+    downloadFile(b.json,b.filename,'application/json');
+    toast('📥 Share support nahi — file save kar di');
+  }
+}
+
+function downloadBackup(){
+  var b=buildBackup();
+  downloadFile(b.json,b.filename,'application/json');
+  toast('💾 Backup file save ho gayi');
 }
 
 function restore(ev){
@@ -1105,12 +1226,13 @@ function clearAll(){
   toast('🗑️ Saare orders delete ho gaye');
 }
 
-/* ---------- SCANNER (AUTO SAVE) ---------- */
+/* ---------- SCANNER (auto save) ---------- */
 var camStream=null, detector=null, scanTimer=null, scanning=false;
 var torchOn=false, lastCode='', lastTime=0;
 var pendingDup=null, batchSavedCount=0, camToken=0;
 var FORMATS=['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','qr_code'];
 
+/* BEEP — Success: B (double 2200Hz), Error: E4 (morse 3-pulse 450Hz) */
 var audioCtx=null;
 function ensureAudio(){
   try{
@@ -1118,24 +1240,32 @@ function ensureAudio(){
     if(audioCtx.state==='suspended') audioCtx.resume();
   }catch(e){}
 }
-/* Tez, saaf scanner beep — loud */
-function beep(freq,dur,type,gain){
+function tone(freq,durMs,type,gain,delayMs){
   try{
     ensureAudio();
     if(!audioCtx) return;
+    var t0=audioCtx.currentTime+(delayMs||0)/1000;
     var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.frequency.value=freq; o.type=type||'square';
+    o.frequency.setValueAtTime(freq,t0);
+    o.type=type||'sine';
     o.connect(g); g.connect(audioCtx.destination);
-    var vol=gain||0.35;
-    g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(vol,audioCtx.currentTime+0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur/1000);
-    o.start();
-    o.stop(audioCtx.currentTime+dur/1000);
+    var vol=(typeof gain==='number')?gain:0.35;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+durMs/1000);
+    o.start(t0);
+    o.stop(t0+durMs/1000+0.03);
   }catch(e){}
 }
-function beepOk(){ beep(2750,95,'square',0.35); }
-function beepErr(){ beep(320,240,'sawtooth',0.28); }
+function beepOk(){
+  tone(2200,150,'sine',0.85,0);
+  tone(2200,150,'sine',0.85,220);
+}
+function beepErr(){
+  tone(450,80,'sine',0.75,0);
+  tone(450,80,'sine',0.75,140);
+  tone(450,80,'sine',0.75,280);
+}
 function vibrate(n){ try{ if(navigator.vibrate) navigator.vibrate(n); }catch(e){} }
 
 function resetLastScan(){
@@ -1295,7 +1425,6 @@ function handleScan(raw){
     return;
   }
 
-  /* NAYA — AUTO SAVE */
   pendingDup=null;
   if(!cat){ beepErr(); panel.className='batch-lastscan warn';
     panel.innerHTML='<div class="label">⚠️ CATEGORY NAHI</div><div class="number">'+esc(code)+'</div><div class="sub">Pehle category chunein</div>';
@@ -1400,7 +1529,10 @@ window.addEventListener('beforeprint',function(){
 function init(){
   ensureCatSel();
   renderAll();
+  setHomeDate('today');
   setQuickDate('all');
+  document.getElementById('homeFrom').addEventListener('change',homeCustomDate);
+  document.getElementById('homeTo').addEventListener('change',homeCustomDate);
   document.getElementById('repFrom').addEventListener('change',customDate);
   document.getElementById('repTo').addEventListener('change',customDate);
 }
