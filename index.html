@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <meta name="theme-color" content="#4f46e5">
-<title>Order Manager v9.5</title>
+<title>Order Manager v9.6</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -92,6 +92,25 @@
   .carry-tag{font-size:10px;color:#0891b2;font-weight:700;margin-left:4px}
   .cat-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;flex:none}
 
+  /* Report layout variants */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 8px}
+  .rep-grid.rc2{grid-template-columns:repeat(2,1fr)}
+  .rep-grid.rc3{grid-template-columns:repeat(3,1fr)}
+  .rep-grid.rc4{grid-template-columns:repeat(4,1fr)}
+  .rep-gi{line-height:1.35;min-width:0}
+  .rep-gi .tbl-num{word-break:break-all}
+  .rep-gi .tbl-rem{display:block;margin-left:0;font-size:10.5px}
+  .rep-table3 th.rep-thc{text-align:center;white-space:nowrap}
+  .rep-table3 td.rep-cell{word-break:break-word}
+  .rep-cell .tbl-rem{display:block;margin-left:0;font-size:10.5px}
+  .rep-empt{color:#cbd5e1}
+  .rep-catgrid{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+  .rep-catgrid th{background:#f1f5f9;text-align:left;padding:6px;border:1px solid #e2e8f0;font-size:11.5px;color:#475569;word-break:break-word}
+  .rep-catgrid td{padding:5px 6px;border:1px solid #e2e8f0;vertical-align:top;word-break:break-word}
+  .rep-catgrid .th-cnt{font-weight:normal;color:#64748b}
+  .rep-catgrid .tbl-rem{display:block;margin-left:0;font-size:10.5px}
+
   .cat-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9}
   .cat-name{flex:1;font-weight:700;font-size:14px}
   .cat-count{font-size:12px;color:#64748b}
@@ -105,9 +124,20 @@
   .modal-head{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15.5px;margin-bottom:8px}
   .x{border:none;background:#f1f5f9;color:#475569;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;font-weight:800}
 
+  /* ===== Scanner shared ===== */
   .cam-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height:170px;background:#000;border-radius:12px;overflow:hidden}
   .cam-wrap video{width:100%;height:100%;object-fit:cover;display:block}
-  .cam-err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(127,29,29,.92);color:#fff;font-size:13px;font-weight:700;padding:12px;white-space:pre-line}
+  .cam-err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(127,29,29,.92);color:#fff;font-size:13px;font-weight:700;padding:12px;white-space:pre-line;z-index:8}
+  .ok-flash{position:absolute;inset:0;background:rgba(16,185,129,.38);opacity:0;transition:opacity .22s;pointer-events:none;z-index:5}
+  .cam-wrap.flash-ok .ok-flash{opacity:1}
+  .cam-guide{position:absolute;left:16%;right:16%;top:22%;bottom:22%;pointer-events:none;z-index:3}
+  .cam-guide span{position:absolute;width:18px;height:18px;border:2.5px solid #22c55e}
+  .cam-guide span:nth-child(1){left:0;top:0;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+  .cam-guide span:nth-child(2){right:0;top:0;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
+  .cam-guide span:nth-child(3){left:0;bottom:0;border-right:none;border-top:none;border-radius:0 0 0 6px}
+  .cam-guide span:nth-child(4){right:0;bottom:0;border-left:none;border-top:none;border-radius:0 0 6px 0}
+  .cam-guide .laser{display:block;position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#22c55e,transparent);box-shadow:0 0 10px #22c55e;animation:guidesl 2.2s ease-in-out infinite}
+  @keyframes guidesl{0%{top:15%}50%{top:85%}100%{top:15%}}
   .cam-ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
   #torchBtn{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:#334155;cursor:pointer}
   #torchBtn:disabled{opacity:.45}
@@ -120,7 +150,14 @@
   .pd-btn{border:none;background:#f59e0b;color:#fff;font-weight:800;font-size:12px;padding:7px 11px;border-radius:8px;cursor:pointer;margin-right:6px;margin-top:2px}
   .pd-btn.gray{background:#94a3b8}
 
-  /* Scanner Variant 3 — Big Result + Recent */
+  /* Variant 1 — Compact */
+  .last-scan{margin-top:8px;min-height:86px;border-radius:12px;background:#f8fafc;border:1.5px dashed #cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+  .last-scan.ok{background:#ecfdf5;border:1.5px solid #34d399}
+  .ls-ok{font-size:13px;font-weight:800;color:#047857}
+  .ls-num{font-size:30px;font-weight:800;color:#0f172a;line-height:1.15;word-break:break-all}
+  .ls-time{font-size:11px;color:#64748b;font-family:ui-monospace,Consolas,monospace}
+
+  /* Variant 3 — Big Result + Recent */
   .v3-result{margin-top:8px;min-height:100px;border-radius:14px;border:2px dashed #cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;overflow:hidden}
   .v3-result.ok{background:#ecfdf5;border:2px solid #34d399}
   .ls-ready{font-size:12.5px;color:#64748b;line-height:1.5}
@@ -133,6 +170,35 @@
   .rec-num{font-family:ui-monospace,Consolas,monospace;font-weight:700}
   .rec-time{color:#64748b;font-size:11px}
   .rec-empty{font-size:12px;color:#94a3b8}
+
+  /* Variants 2 & 4 — Full screen */
+  #batchModal.full{padding:0;align-items:stretch;background:#000}
+  #batchModal.full .modal{max-width:none;width:100%;height:100%;border-radius:0;padding:0;margin:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:none;background:#000}
+  .cam-full{position:relative;flex:1;min-height:0;width:100%}
+  .cam-wrap.cam-fullwrap{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
+  .cam-wrap.cam-fullwrap .cam-guide{left:10%;right:10%;top:26%;bottom:30%}
+  .v-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px;z-index:10;background:linear-gradient(180deg,rgba(2,6,23,.78),transparent)}
+  .rbtn{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,42,.5);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .v-chips{display:flex;gap:5px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px 0}
+  .v-chips::-webkit-scrollbar{display:none}
+  .v-chips .chip{flex:none;border:1px solid rgba(255,255,255,.55);background:rgba(15,23,42,.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer}
+  .v-chips .chip.on{background:var(--cc,#4f46e5);border-color:var(--cc,#4f46e5);color:#fff}
+  .v2-flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(16,185,129,.45);opacity:0;pointer-events:none;transition:opacity .22s;z-index:20}
+  .v2-flash.show{opacity:1}
+  .v2-flash .chk{font-size:56px;color:#fff;font-weight:900;line-height:1}
+  .v2-flash .fnum{color:#fff;font-size:22px;font-weight:800;margin-top:4px;word-break:break-all;padding:0 12px;text-align:center}
+  .v2-bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 12px 14px;background:linear-gradient(0deg,rgba(2,6,23,.88),rgba(2,6,23,.25),transparent);z-index:10}
+  .v2-last{color:#fff;font-size:13px;font-weight:700;font-family:ui-monospace,Consolas,monospace;text-align:center;min-height:20px;word-break:break-all}
+  .v2-cnt{color:#cbd5e1;font-size:11.5px;text-align:center;margin-top:3px}
+  .pending-dup.v2-dup{position:absolute;left:8px;right:8px;bottom:80px;margin-top:0;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .v4-cat{border:none;background:rgba(59,130,246,.92);color:#fff;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .v4-picker{position:absolute;left:8px;right:8px;top:58px;background:#fff;border-radius:12px;padding:8px;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.45);max-height:50%;overflow-y:auto}
+  .v4-picker .chips{margin:0}
+  .pending-dup.v4-dup{position:absolute;left:8px;right:8px;bottom:140px;margin-top:0;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .v4-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:14px 14px 18px;z-index:10;text-align:center;box-shadow:0 -6px 22px rgba(0,0,0,.4)}
+  .v4-num{font-size:30px;font-weight:800;color:#0f172a;word-break:break-all;letter-spacing:.5px}
+  .v4-meta{font-size:12px;color:#64748b;margin-top:2px}
+  .v4-cnt{font-size:11.5px;color:#94a3b8;margin-top:6px}
 
   .d-num{font-size:23px;font-weight:800;word-break:break-all}
   .d-cat{margin:6px 0}
@@ -158,7 +224,7 @@
 
 <header class="topbar">
   <div class="brand">📦 Order Manager</div>
-  <div class="ver" id="verBadge">v9.5</div>
+  <div class="ver" id="verBadge">v9.6</div>
 </header>
 
 <main>
@@ -271,6 +337,19 @@
     </div>
 
     <div class="card">
+      <div class="card-title">🖨️ Print / Report Layout</div>
+      <div class="chips" id="printLayoutChips"></div>
+      <div class="chips" id="printColsChips" style="display:none"></div>
+      <div class="muted" id="printLayoutDesc" style="margin-top:2px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📷 Scanner Layout</div>
+      <div class="chips" id="scanLayoutChips"></div>
+      <div class="muted" id="scanLayoutDesc" style="margin-top:2px"></div>
+    </div>
+
+    <div class="card">
       <div class="card-title">🏷️ Categories</div>
       <div id="catList"></div>
       <label>Nayi Category</label>
@@ -294,29 +373,9 @@
   <button class="tab" data-tab="settings"><span class="ic">⚙️</span>Setting</button>
 </nav>
 
-<!-- Scanner modal — Layout 3 (Big Result + Recent) -->
+<!-- Scanner modal — content variant ke hisab se JS se banta hai -->
 <div class="modal-bg" id="batchModal">
-  <div class="modal">
-    <div class="modal-head">
-      <span>📷 Scan — Auto Save</span>
-      <button class="x" onclick="closeBatch()">✕</button>
-    </div>
-    <div class="chips" id="batchCatChips"></div>
-    <div class="cam-wrap">
-      <video id="cam" playsinline muted autoplay></video>
-      <div class="cam-err" id="camErr"></div>
-    </div>
-    <div class="cam-ctrl">
-      <div class="scan-count">Is session me save: <b id="scanCount">0</b><span id="camRes" class="cam-res"></span></div>
-      <button id="torchBtn" onclick="toggleTorch()" disabled>🔦 Torch</button>
-    </div>
-    <div class="pending-dup" id="pendingDup"></div>
-    <div class="v3-result" id="lastScan">
-      <div class="ls-ready">Scan hone ka intezar…<br>Barcode camera ke samne rakhein</div>
-    </div>
-    <div class="rec-title">RECENT SCANS</div>
-    <div class="rec-list" id="recentScans"><div class="rec-empty">Abhi koi nahi</div></div>
-  </div>
+  <div class="modal" id="batchModalBox"></div>
 </div>
 
 <!-- Detail modal -->
@@ -348,7 +407,7 @@
 'use strict';
 
 /* ============ Constants & State ============ */
-const VERSION = 'v9.5';
+const VERSION = 'v9.6';
 const LS_ORDERS = 'om_orders';
 const LS_CATS = 'om_categories';
 const LS_LASTCAT = 'om_last_cat';
@@ -373,6 +432,11 @@ let repCatSel = 'all';
 
 let homeQuickKey = 'today';
 let repQuickKey = 'all';
+
+/* Layout selections */
+let printLayout = 1;          // 1 List | 2 Grid | 3 Columns | 4 Cat Top
+let printCols = 'auto';       // auto | 2 | 3 | 4  (layout 2 ke liye)
+let scanLayout = 3;           // 1 Compact | 2 Full Screen | 3 Big Result | 4 Minimal
 
 let paletteSel = 0;
 let detailOrderId = null;
@@ -458,6 +522,20 @@ function load(){
       : DEFAULT_CATS.map(c => ({ ...c }));
   } catch(e){ categories = DEFAULT_CATS.map(c => ({ ...c })); }
   if(!categories.length) categories = DEFAULT_CATS.map(c => ({ ...c }));
+
+  /* Layout settings */
+  try {
+    const pl = parseInt(localStorage.getItem('om_print_layout') || '1', 10);
+    printLayout = (pl >= 1 && pl <= 4) ? pl : 1;
+  } catch(e){ printLayout = 1; }
+  try {
+    const pc = localStorage.getItem('om_print_cols') || 'auto';
+    printCols = ['auto','2','3','4'].indexOf(pc) !== -1 ? pc : 'auto';
+  } catch(e){ printCols = 'auto'; }
+  try {
+    const sl = parseInt(localStorage.getItem('om_scan_layout') || '3', 10);
+    scanLayout = (sl >= 1 && sl <= 4) ? sl : 3;
+  } catch(e){ scanLayout = 3; }
 }
 
 /* ============ Beep ============ */
@@ -497,6 +575,67 @@ function tone(freq, durMs, type, gain, delayMs){
 function vibrate(p){ try { if(navigator.vibrate) navigator.vibrate(p); } catch(e){} }
 function beepOk(){ tone(2200, 150, 'sine', 0.85, 0); tone(2200, 150, 'sine', 0.85, 220); vibrate([40,30,60]); }
 function beepErr(){ tone(450, 80, 'sine', 0.75, 0); tone(450, 80, 'sine', 0.75, 140); tone(450, 80, 'sine', 0.75, 280); vibrate([80,60,80]); }
+
+/* ============ Layout Settings UI ============ */
+const PRINT_LAYOUT_NAMES = {1:'1 — List', 2:'2 — Grid', 3:'3 — Columns', 4:'4 — Cat Top'};
+const PRINT_LAYOUT_DESCS = {
+  1: 'List — har order alag line par (default).',
+  2: 'Grid — orders cell ke andar 2/3/4 columns. Upar se columns chunein.',
+  3: 'Columns — har order apne column me (#1 #2 #3...).',
+  4: 'Cat Top — categories upar columns me (naam + count), orders neeche.'
+};
+const SCAN_LAYOUT_NAMES = {1:'1 — Compact', 2:'2 — Full Screen', 3:'3 — Big Result', 4:'4 — Minimal'};
+const SCAN_LAYOUT_DESCS = {
+  1: 'Compact — chips upar, chhota camera, last scan panel neeche.',
+  2: 'Full Screen — camera poori screen par, chips upar scroll me, green ✓ flash.',
+  3: 'Big Result — bara result card (32px) + recent scans list (default).',
+  4: 'Minimal — poori screen camera, neeche white sheet me number + time. Category pill dabakar badlein.'
+};
+
+function renderPrintLayoutUI(){
+  const box = document.getElementById('printLayoutChips');
+  if(!box) return;
+  box.innerHTML = [1,2,3,4].map(n =>
+    `<button class="chip${printLayout === n ? ' on' : ''}" style="--cc:#4f46e5" onclick="setPrintLayout(${n})">${PRINT_LAYOUT_NAMES[n]}</button>`
+  ).join('');
+  const cols = document.getElementById('printColsChips');
+  if(cols){
+    cols.style.display = (printLayout === 2) ? 'flex' : 'none';
+    cols.innerHTML = ['auto','2','3','4'].map(c =>
+      `<button class="chip sm${printCols === c ? ' on' : ''}" style="--cc:#0891b2" onclick="setPrintCols('${c}')">${c === 'auto' ? 'Auto' : c + ' col'}</button>`
+    ).join('');
+  }
+  const desc = document.getElementById('printLayoutDesc');
+  if(desc) desc.textContent = PRINT_LAYOUT_DESCS[printLayout] || '';
+}
+function setPrintLayout(n){
+  printLayout = n;
+  try { localStorage.setItem('om_print_layout', String(n)); } catch(e){}
+  renderPrintLayoutUI();
+  renderReport();
+  toast('🖨️ Print layout: ' + PRINT_LAYOUT_NAMES[n]);
+}
+function setPrintCols(c){
+  printCols = c;
+  try { localStorage.setItem('om_print_cols', c); } catch(e){}
+  renderPrintLayoutUI();
+  renderReport();
+}
+function renderScanLayoutUI(){
+  const box = document.getElementById('scanLayoutChips');
+  if(!box) return;
+  box.innerHTML = [1,2,3,4].map(n =>
+    `<button class="chip${scanLayout === n ? ' on' : ''}" style="--cc:#4f46e5" onclick="setScanLayout(${n})">${SCAN_LAYOUT_NAMES[n]}</button>`
+  ).join('');
+  const desc = document.getElementById('scanLayoutDesc');
+  if(desc) desc.textContent = SCAN_LAYOUT_DESCS[scanLayout] || '';
+}
+function setScanLayout(n){
+  scanLayout = n;
+  try { localStorage.setItem('om_scan_layout', String(n)); } catch(e){}
+  renderScanLayoutUI();
+  toast('📷 Scanner layout: ' + SCAN_LAYOUT_NAMES[n]);
+}
 
 /* ============ Category Chips ============ */
 function getSel(which){
@@ -552,13 +691,17 @@ function pickCat(which, val){
     addCatSel = name; batchCatSel = name;
     saveLastCat(name);
     renderChips('add'); renderChips('batch');
-  } else {
+    syncScanLabels();
+  } else { // batch
     batchCatSel = name; addCatSel = name;
     saveLastCat(name);
     pendingDup = null; renderPendingDup();
     lastCode = ''; lastCodeTime = 0;
-    resetScanPanel();
     renderChips('batch'); renderChips('add');
+    syncScanLabels();
+    const pk = document.getElementById('v4Picker');
+    if(pk) pk.style.display = 'none';
+    resetScanPanel();
   }
 }
 function transferChipsHTML(orderId){
@@ -857,6 +1000,93 @@ function buildReportModel(){
   }
   return model;
 }
+
+/* --- Screen report tables (4 layouts) --- */
+function repCarry(o, ds){
+  return o.ts < ds ? `<span class="carry-tag">📦 carry</span>` : '';
+}
+function repRem(o){
+  return o.remarks ? `<span class="tbl-rem">📝 ${esc(o.remarks)}</span>` : '';
+}
+function repTable1(list, catNames, counts, ds){
+  let rows = '';
+  catNames.forEach(cn => {
+    const items = list.filter(o => o.cat === cn);
+    const nums = items.map(o => `<span class="tbl-ord"><span class="tbl-num">${esc(o.num)}</span>${repCarry(o, ds)}${repRem(o)}</span>`).join('');
+    rows += `<tr>
+      <td class="td-cat"><span class="cat-dot" style="background:${catColor(cn)}"></span>${esc(cn)}</td>
+      <td class="td-count">${counts[cn]}</td>
+      <td>${nums}</td>
+    </tr>`;
+  });
+  return `<div class="table-scroll"><table class="rep-table">
+    <thead><tr><th>Category</th><th>Count</th><th>Orders / Details</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+function repTable2(list, catNames, counts, ds){
+  const colCls = (printCols === 'auto') ? '' : (' rc' + printCols);
+  let rows = '';
+  catNames.forEach(cn => {
+    const items = list.filter(o => o.cat === cn);
+    const cells = items.map(o => `<div class="rep-gi"><span class="tbl-num">${esc(o.num)}</span>${repCarry(o, ds)}${repRem(o)}</div>`).join('');
+    rows += `<tr>
+      <td class="td-cat"><span class="cat-dot" style="background:${catColor(cn)}"></span>${esc(cn)}</td>
+      <td class="td-count">${counts[cn]}</td>
+      <td><div class="rep-grid${colCls}">${cells}</div></td>
+    </tr>`;
+  });
+  return `<div class="table-scroll"><table class="rep-table">
+    <thead><tr><th>Category</th><th>Count</th><th>Orders</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+function repTable3(list, catNames, counts, ds){
+  let maxN = 0;
+  catNames.forEach(cn => { const n = list.filter(o => o.cat === cn).length; if(n > maxN) maxN = n; });
+  let head = `<tr><th>Category</th><th>Count</th>`;
+  for(let i = 0; i < maxN; i++) head += `<th class="rep-thc">#${i + 1}</th>`;
+  head += `</tr>`;
+  let rows = '';
+  catNames.forEach(cn => {
+    const items = list.filter(o => o.cat === cn);
+    rows += `<tr><td class="td-cat"><span class="cat-dot" style="background:${catColor(cn)}"></span>${esc(cn)}</td><td class="td-count">${counts[cn]}</td>`;
+    for(let i = 0; i < maxN; i++){
+      const o = items[i];
+      if(o) rows += `<td class="rep-cell"><span class="tbl-num">${esc(o.num)}</span>${repCarry(o, ds)}${repRem(o)}</td>`;
+      else rows += `<td class="rep-cell rep-empt">—</td>`;
+    }
+    rows += `</tr>`;
+  });
+  const minW = (2 + maxN) * 92;
+  return `<div class="table-scroll"><table class="rep-table rep-table3" style="min-width:${minW}px">
+    <thead>${head}</thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+function repTable4(list, catNames, counts, ds){
+  let maxN = 0;
+  catNames.forEach(cn => { const n = list.filter(o => o.cat === cn).length; if(n > maxN) maxN = n; });
+  let head = '<tr>' + catNames.map(cn =>
+    `<th><span class="cat-dot" style="background:${catColor(cn)}"></span>${esc(cn)} <span class="th-cnt">(${counts[cn]})</span></th>`
+  ).join('') + '</tr>';
+  let body = '';
+  for(let r = 0; r < maxN; r++){
+    body += '<tr>';
+    catNames.forEach(cn => {
+      const items = list.filter(o => o.cat === cn);
+      const o = items[r];
+      if(o) body += `<td class="rep-cell"><span class="tbl-num">${esc(o.num)}</span>${repCarry(o, ds)}${repRem(o)}</td>`;
+      else body += `<td class="rep-cell"></td>`;
+    });
+    body += '</tr>';
+  }
+  const minW = Math.max(100, catNames.length * 105);
+  return `<div class="table-scroll"><table class="rep-catgrid" style="min-width:${minW}px">
+    <thead>${head}</thead>
+    <tbody>${body}</tbody>
+  </table></div>`;
+}
 function buildDaySection(day){
   const list = day.orders;
   const ds = day.dayStart;
@@ -869,24 +1099,10 @@ function buildDaySection(day){
   const dateLabel = fmtDateLong(ds) + (ds === todayStart ? ' (Aaj)' : '');
   let table = '';
   if(list.length){
-    let rows = '';
-    catNames.forEach(cn => {
-      const items = list.filter(o => o.cat === cn);
-      const nums = items.map(o => {
-        const carry = o.ts < ds ? `<span class="carry-tag">📦 carry</span>` : '';
-        const rem = o.remarks ? `<span class="tbl-rem">📝 ${esc(o.remarks)}</span>` : '';
-        return `<span class="tbl-ord"><span class="tbl-num">${esc(o.num)}</span>${carry}${rem}</span>`;
-      }).join('');
-      rows += `<tr>
-        <td class="td-cat"><span class="cat-dot" style="background:${catColor(cn)}"></span>${esc(cn)}</td>
-        <td class="td-count">${counts[cn]}</td>
-        <td>${nums}</td>
-      </tr>`;
-    });
-    table = `<table class="rep-table">
-      <thead><tr><th>Category</th><th>Count</th><th>Orders / Details</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>`;
+    if(printLayout === 2) table = repTable2(list, catNames, counts, ds);
+    else if(printLayout === 3) table = repTable3(list, catNames, counts, ds);
+    else if(printLayout === 4) table = repTable4(list, catNames, counts, ds);
+    else table = repTable1(list, catNames, counts, ds);
   }
   return `<div class="day-block">
     <div class="day-head">
@@ -916,6 +1132,68 @@ function renderReport(){
   }
 }
 
+/* ============ Print / Word layout (4 layouts) ============ */
+function prItem(o, d){
+  const carry = o.ts < d.dayStart ? ' <span class="pr-carry">(carry)</span>' : '';
+  const rem = o.remarks ? ` <span class="pr-rem">📝 ${esc(o.remarks)}</span>` : '';
+  return `<span class="pr-num">${esc(o.num)}</span>${carry}${rem}`;
+}
+function prTable1(d, catNames, counts){
+  let rows = '';
+  catNames.forEach(cn => {
+    const items = d.orders.filter(o => o.cat === cn);
+    const nums = items.map(o => prItem(o, d)).join('<br>');
+    rows += `<tr><td><b>${esc(cn)}</b></td><td class="pr-c">${counts[cn]}</td><td>${nums}</td></tr>`;
+  });
+  return `<table class="pr-table"><thead><tr><th>Category</th><th>Count</th><th>Orders / Details</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function prTable2(d, catNames, counts){
+  const colCls = (printCols === 'auto') ? '' : (' pcols' + printCols);
+  let rows = '';
+  catNames.forEach(cn => {
+    const items = d.orders.filter(o => o.cat === cn);
+    const cells = items.map(o => `<div class="pr-gi">${prItem(o, d)}</div>`).join('');
+    rows += `<tr><td><b>${esc(cn)}</b></td><td class="pr-c">${counts[cn]}</td><td><div class="pr-grid${colCls}">${cells}</div></td></tr>`;
+  });
+  return `<table class="pr-table"><thead><tr><th>Category</th><th>Count</th><th>Orders</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function prTable3(d, catNames, counts){
+  let maxN = 0;
+  catNames.forEach(cn => { const n = d.orders.filter(o => o.cat === cn).length; if(n > maxN) maxN = n; });
+  let head = `<tr><th>Category</th><th>Count</th>`;
+  for(let i = 0; i < maxN; i++) head += `<th class="pr-thc">#${i + 1}</th>`;
+  head += `</tr>`;
+  let rows = '';
+  catNames.forEach(cn => {
+    const items = d.orders.filter(o => o.cat === cn);
+    rows += `<tr><td><b>${esc(cn)}</b></td><td class="pr-c">${counts[cn]}</td>`;
+    for(let i = 0; i < maxN; i++){
+      const o = items[i];
+      if(o) rows += `<td class="pr-tdcell">${prItem(o, d)}</td>`;
+      else rows += `<td class="pr-tdcell"><span class="pr-empt">—</span></td>`;
+    }
+    rows += `</tr>`;
+  });
+  return `<table class="pr-table pr-table3"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+}
+function prTable4(d, catNames, counts){
+  let maxN = 0;
+  catNames.forEach(cn => { const n = d.orders.filter(o => o.cat === cn).length; if(n > maxN) maxN = n; });
+  let head = '<tr>' + catNames.map(cn => `<th>${esc(cn)} <span class="pr-cnt">(${counts[cn]})</span></th>`).join('') + '</tr>';
+  let body = '';
+  for(let r = 0; r < maxN; r++){
+    body += '<tr>';
+    catNames.forEach(cn => {
+      const items = d.orders.filter(o => o.cat === cn);
+      const o = items[r];
+      if(o) body += `<td>${prItem(o, d)}</td>`;
+      else body += `<td></td>`;
+    });
+    body += '</tr>';
+  }
+  return `<table class="pr-catgrid"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
+
 /* ============ Exports ============ */
 function reportRangeText(){
   let txt = QUICK_NAMES[repQuickKey] || repQuickKey;
@@ -938,26 +1216,18 @@ function buildReportBodyHTML(){
     const catNames = Object.keys(counts).sort((a,b) => catOrderIdx(a) - catOrderIdx(b));
     const eq = catNames.map(cn => `<span class="pr-eqcat">${esc(cn)}: ${counts[cn]}</span>`).join(' + ');
     const eqLine = eq ? `<div class="pr-eq">${eq} = <b>${d.total}</b></div>` : '';
-    let rows = '';
-    catNames.forEach(cn => {
-      const items = d.orders.filter(o => o.cat === cn);
-      const nums = items.map(o => {
-        const carry = o.ts < d.dayStart ? ' <span class="pr-carry">(carry)</span>' : '';
-        const rem = o.remarks ? ` — <span class="pr-rem">📝 ${esc(o.remarks)}</span>` : '';
-        return `<span class="pr-num">${esc(o.num)}</span>${carry}${rem}`;
-      }).join('<br>');
-      rows += `<tr><td><b>${esc(cn)}</b></td><td class="pr-c">${counts[cn]}</td><td>${nums}</td></tr>`;
-    });
+    let table = '';
+    if(printLayout === 2) table = prTable2(d, catNames, counts);
+    else if(printLayout === 3) table = prTable3(d, catNames, counts);
+    else if(printLayout === 4) table = prTable4(d, catNames, counts);
+    else table = prTable1(d, catNames, counts);
     html += `<div class="pr-day">
       <div class="pr-dayhead">
         <span class="pr-date">${fmtDateLong(d.dayStart)}</span>
         <span class="pr-total">TOTAL: ${d.total}</span>
       </div>
       ${eqLine}
-      <table class="pr-table">
-        <thead><tr><th>Category</th><th>Count</th><th>Orders / Details</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
+      ${table}
     </div>`;
   });
   return html;
@@ -981,6 +1251,21 @@ const PRINT_CSS = `<style id="prStyle">
   .pr-rem{color:#b45309;}
   .pr-carry{color:#0891b2;font-size:10px;}
   .pr-empty{font-size:13px;color:#64748b;}
+  .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:2px 8px;}
+  .pr-grid.pcols2{grid-template-columns:repeat(2,1fr);}
+  .pr-grid.pcols3{grid-template-columns:repeat(3,1fr);}
+  .pr-grid.pcols4{grid-template-columns:repeat(4,1fr);}
+  .pr-gi{line-height:1.35;}
+  .pr-gi .pr-rem{display:block;font-size:10px;}
+  .pr-table3 th.pr-thc{text-align:center;}
+  .pr-table3 td.pr-tdcell{word-break:break-word;}
+  .pr-tdcell .pr-rem{display:block;font-size:10px;}
+  .pr-empt{color:#cbd5e1;}
+  .pr-catgrid{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed;}
+  .pr-catgrid th{background:#f1f5f9;text-align:left;padding:4px 5px;border:1px solid #cbd5e1;font-size:11px;}
+  .pr-catgrid td{padding:3px 5px;border:1px solid #cbd5e1;vertical-align:top;word-break:break-word;}
+  .pr-catgrid .pr-cnt{font-weight:normal;color:#475569;}
+  .pr-catgrid .pr-rem{display:block;font-size:10px;}
 </style>`;
 function printReport(){
   const area = document.getElementById('printArea');
@@ -1279,6 +1564,8 @@ function renderAll(){
   renderReport();
   renderCats();
   renderPalette();
+  renderPrintLayoutUI();
+  renderScanLayoutUI();
   renderBackupInfo();
   renderInfoBox();
   homeSearchHandler();
@@ -1307,10 +1594,102 @@ function refreshAfterChange(){
   if(detailOrderId && document.getElementById('detailModal').classList.contains('open')) renderDetail();
 }
 
-/* ============ Scanner (v9.5 — High-Res + Variant 3 Layout) ============ */
+/* ============ Scanner (4 variants + high-res camera) ============ */
 function setCamRes(t){
   const el = document.getElementById('camRes');
   if(el) el.textContent = t ? ' • Cam ' + t : '';
+}
+function syncScanLabels(){
+  const pill = document.getElementById('v4CatPill');
+  if(pill) pill.textContent = (batchCatSel || '—') + ' ▾';
+  const mc = document.getElementById('v4MetaCat');
+  if(mc) mc.textContent = 'Category: ' + (batchCatSel || '—');
+}
+function toggleCatPicker(){
+  const pk = document.getElementById('v4Picker');
+  if(!pk) return;
+  const show = (pk.style.display === 'none' || !pk.style.display);
+  pk.style.display = show ? 'block' : 'none';
+  if(show) renderChips('batch');
+}
+function renderScannerUI(){
+  const box = document.getElementById('batchModalBox');
+  const bg = document.getElementById('batchModal');
+  if(!box) return;
+  const L = scanLayout;
+  const isFull = (L === 2 || L === 4);
+  bg.classList.toggle('full', isFull);
+
+  const videoHTML = `<video id="cam" playsinline muted autoplay></video><div class="cam-err" id="camErr"></div><div class="ok-flash" id="okFlash"></div>`;
+  const guideHTML = `<div class="cam-guide"><span></span><span></span><span></span><span></span><i class="laser"></i></div>`;
+
+  let html = '';
+  if(L === 1){
+    html = `
+      <div class="modal-head"><span>📷 Scan — Auto Save</span><button class="x" onclick="closeBatch()">✕</button></div>
+      <div class="chips" id="batchCatChips"></div>
+      <div class="cam-wrap">${videoHTML}${guideHTML}</div>
+      <div class="cam-ctrl">
+        <button id="torchBtn" onclick="toggleTorch()" disabled>🔦 Torch</button>
+        <div class="scan-count">Is session me save: <b id="scanCount">0</b><span id="camRes" class="cam-res"></span></div>
+      </div>
+      <div class="pending-dup" id="pendingDup"></div>
+      <div class="last-scan" id="lastScan"><div class="ls-ready">📷 Barcode camera ke samne rakhein…<br>Scan hote hi order auto-save hoga</div></div>
+    `;
+  } else if(L === 2){
+    html = `
+      <div class="cam-full">
+        <div class="cam-wrap cam-fullwrap">${videoHTML}${guideHTML}</div>
+        <div class="v-top">
+          <button class="rbtn" onclick="closeBatch()">←</button>
+          <div class="v-chips" id="batchCatChips"></div>
+          <button class="rbtn" id="torchBtn" onclick="toggleTorch()" disabled>🔦</button>
+        </div>
+        <div class="v2-flash" id="v2Flash"></div>
+        <div class="pending-dup v2-dup" id="pendingDup"></div>
+        <div class="v2-bottom">
+          <div class="v2-last" id="v2Last">Abhi koi scan nahi</div>
+          <div class="v2-cnt">Is session me save: <b id="scanCount">0</b><span id="camRes" class="cam-res"></span></div>
+        </div>
+      </div>
+    `;
+  } else if(L === 3){
+    html = `
+      <div class="modal-head"><span>📷 Scan — Auto Save</span><button class="x" onclick="closeBatch()">✕</button></div>
+      <div class="chips" id="batchCatChips"></div>
+      <div class="cam-wrap">${videoHTML}${guideHTML}</div>
+      <div class="cam-ctrl">
+        <div class="scan-count">Is session me save: <b id="scanCount">0</b><span id="camRes" class="cam-res"></span></div>
+        <button id="torchBtn" onclick="toggleTorch()" disabled>🔦 Torch</button>
+      </div>
+      <div class="pending-dup" id="pendingDup"></div>
+      <div class="v3-result" id="lastScan"><div class="ls-ready">Scan hone ka intezar…<br>Barcode camera ke samne rakhein</div></div>
+      <div class="rec-title">RECENT SCANS</div>
+      <div class="rec-list" id="recentScans"><div class="rec-empty">Abhi koi nahi</div></div>
+    `;
+  } else {
+    html = `
+      <div class="cam-full">
+        <div class="cam-wrap cam-fullwrap">${videoHTML}${guideHTML}</div>
+        <div class="v-top">
+          <button class="rbtn" onclick="closeBatch()">←</button>
+          <button class="v4-cat" id="v4CatPill" onclick="toggleCatPicker()">—</button>
+          <button class="rbtn" id="torchBtn" onclick="toggleTorch()" disabled>🔦</button>
+        </div>
+        <div class="v4-picker" id="v4Picker" style="display:none"><div class="chips" id="batchCatChips"></div></div>
+        <div class="pending-dup v4-dup" id="pendingDup"></div>
+        <div class="v4-sheet">
+          <div class="v4-num" id="v4Num">— — — — —</div>
+          <div class="v4-meta"><span id="v4MetaCat">Category</span> &nbsp;•&nbsp; <span id="v4MetaTime">--:--</span></div>
+          <div class="v4-cnt">Is session me save: <b id="scanCount">0</b><span id="camRes" class="cam-res"></span></div>
+        </div>
+      </div>
+    `;
+  }
+  box.innerHTML = html;
+  const sc = document.getElementById('scanCount');
+  if(sc) sc.textContent = String(batchSavedCount);
+  syncScanLabels();
 }
 function openBatch(){
   if(!categories.length){ alert('Pehle category add karein'); return; }
@@ -1318,13 +1697,13 @@ function openBatch(){
   ensureCatSel();
   batchSavedCount = 0;
   recentScans = [];
-  const sc = document.getElementById('scanCount');
-  if(sc) sc.textContent = '0';
   pendingDup = null;
-  renderPendingDup();
   lastCode = ''; lastCodeTime = 0;
-  resetScanPanel();
+  renderScannerUI();
   renderChips('batch');
+  syncScanLabels();
+  renderPendingDup();
+  resetScanPanel();
   document.getElementById('batchModal').classList.add('open');
   const token = ++camToken;
   startCamera(token);
@@ -1336,6 +1715,7 @@ function closeBatch(){
   camToken++;
   stopCamera();
   document.getElementById('batchModal').classList.remove('open');
+  document.getElementById('batchModal').classList.remove('full');
   pendingDup = null;
   renderPendingDup();
   refreshAfterChange();
@@ -1371,7 +1751,6 @@ async function startCamera(token){
   }
   if(token !== camToken) return;
 
-  /* --- High-resolution camera attempts (door se scan ke liye zaroori) --- */
   const attempts = [
     { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, aspectRatio: { ideal: 16/9 } }, audio: false },
     { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
@@ -1393,7 +1772,6 @@ async function startCamera(token){
   camStream = stream;
   const track = stream.getVideoTracks()[0] || null;
 
-  /* --- Agar browser ne phir bhi low-res di to force high-res --- */
   if(track){
     try {
       const st = track.getSettings ? track.getSettings() : {};
@@ -1401,14 +1779,12 @@ async function startCamera(token){
         try { await track.applyConstraints({ width: { ideal: 1920 }, height: { ideal: 1080 } }); } catch(e){}
       }
     } catch(e){}
-    /* --- Continuous autofocus (door/nazdeek dono clear) --- */
     try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch(e){}
   }
 
   video.srcObject = stream;
   try { await video.play(); } catch(e){}
 
-  /* --- Actual resolution dikhayein (debug ke liye) --- */
   try {
     const st = track && track.getSettings ? track.getSettings() : {};
     if(st.width && st.height) setCamRes(st.width + '×' + st.height);
@@ -1433,14 +1809,23 @@ function stopCamera(){
   torchOn = false;
   setCamRes('');
   const tb = document.getElementById('torchBtn');
-  if(tb){ tb.disabled = true; tb.textContent = '🔦 Torch'; }
+  if(tb) tb.disabled = true;
+  setTorchBtnState();
+}
+function setTorchBtnState(){
+  const tb = document.getElementById('torchBtn');
+  if(!tb) return;
+  if(tb.classList.contains('rbtn')){
+    tb.style.background = torchOn ? '#f59e0b' : 'rgba(15,23,42,.5)';
+  } else {
+    tb.textContent = torchOn ? '🔦 Torch ON' : '🔦 Torch';
+  }
 }
 function setupTorch(track){
   const tb = document.getElementById('torchBtn');
-  if(!tb) return;
   torchOn = false;
-  tb.textContent = '🔦 Torch';
-  tb.disabled = !track;
+  if(tb) tb.disabled = !track;
+  setTorchBtnState();
 }
 async function toggleTorch(){
   if(!camStream || !camStream.getVideoTracks().length) return;
@@ -1470,8 +1855,7 @@ async function toggleTorch(){
   }
   if(ok){
     torchOn = want;
-    const tb = document.getElementById('torchBtn');
-    if(tb) tb.textContent = torchOn ? '🔦 Torch ON' : '🔦 Torch';
+    setTorchBtnState();
   }
 }
 async function scanTick(){
@@ -1487,6 +1871,12 @@ async function scanTick(){
     }
   } catch(e){ /* frame error — ignore */ }
   detectBusy = false;
+}
+function flashOk(){
+  const el = document.querySelector('#batchModalBox .cam-wrap');
+  if(!el) return;
+  el.classList.add('flash-ok');
+  setTimeout(() => el.classList.remove('flash-ok'), 260);
 }
 function handleScan(code){
   const now = Date.now();
@@ -1517,14 +1907,41 @@ function handleScan(code){
   refreshAfterChange();
 }
 function showScanOk(o){
-  const el = document.getElementById('lastScan');
-  if(el){
-    el.className = 'v3-result ok';
-    el.innerHTML = `<div class="br-ok">✅ SAVED — ${esc(o.cat)}</div><div class="br-num">${esc(o.num)}</div><div class="br-time">${fmtTime(o.ts)}</div>`;
+  const L = scanLayout;
+  if(L === 1){
+    const el = document.getElementById('lastScan');
+    if(el){
+      el.className = 'last-scan ok';
+      el.innerHTML = `<div class="ls-ok">✅ SAVED — ${esc(o.cat)}</div><div class="ls-num">${esc(o.num)}</div><div class="ls-time">${fmtTime(o.ts)}</div>`;
+    }
+  } else if(L === 2){
+    const f = document.getElementById('v2Flash');
+    if(f){
+      f.innerHTML = `<div class="chk">✓</div><div class="fnum">${esc(o.num)}</div>`;
+      f.classList.add('show');
+      clearTimeout(window._v2t);
+      window._v2t = setTimeout(() => f.classList.remove('show'), 1000);
+    }
+    const last = document.getElementById('v2Last');
+    if(last) last.textContent = '✅ ' + o.num + ' • ' + o.cat + ' • ' + fmtTime(o.ts);
+  } else if(L === 3){
+    const el = document.getElementById('lastScan');
+    if(el){
+      el.className = 'v3-result ok';
+      el.innerHTML = `<div class="br-ok">✅ SAVED — ${esc(o.cat)}</div><div class="br-num">${esc(o.num)}</div><div class="br-time">${fmtTime(o.ts)}</div>`;
+    }
+    recentScans.unshift({ num: o.num, t: fmtTime(o.ts) });
+    if(recentScans.length > 6) recentScans.pop();
+    renderRecentScans();
+  } else {
+    const n = document.getElementById('v4Num');
+    if(n) n.textContent = o.num;
+    const t = document.getElementById('v4MetaTime');
+    if(t) t.textContent = fmtTime(o.ts);
+    const mc = document.getElementById('v4MetaCat');
+    if(mc) mc.textContent = 'Category: ' + o.cat;
   }
-  recentScans.unshift({ num: o.num, t: fmtTime(o.ts) });
-  if(recentScans.length > 6) recentScans.pop();
-  renderRecentScans();
+  flashOk();
 }
 function renderRecentScans(){
   const box = document.getElementById('recentScans');
@@ -1535,12 +1952,31 @@ function renderRecentScans(){
   ).join('');
 }
 function resetScanPanel(){
-  const el = document.getElementById('lastScan');
-  if(el){
-    el.className = 'v3-result';
-    el.innerHTML = `<div class="ls-ready">Scan hone ka intezar…<br>Barcode camera ke samne rakhein</div>`;
+  const L = scanLayout;
+  if(L === 1){
+    const el = document.getElementById('lastScan');
+    if(el){
+      el.className = 'last-scan';
+      el.innerHTML = `<div class="ls-ready">📷 Barcode camera ke samne rakhein…<br>Scan hote hi order auto-save hoga</div>`;
+    }
+  } else if(L === 2){
+    const last = document.getElementById('v2Last');
+    if(last) last.textContent = 'Abhi koi scan nahi';
+  } else if(L === 3){
+    const el = document.getElementById('lastScan');
+    if(el){
+      el.className = 'v3-result';
+      el.innerHTML = `<div class="ls-ready">Scan hone ka intezar…<br>Barcode camera ke samne rakhein</div>`;
+    }
+    renderRecentScans();
+  } else {
+    const n = document.getElementById('v4Num');
+    if(n) n.textContent = '— — — — —';
+    const t = document.getElementById('v4MetaTime');
+    if(t) t.textContent = '--:--';
+    const mc = document.getElementById('v4MetaCat');
+    if(mc) mc.textContent = 'Category: ' + (batchCatSel || '—');
   }
-  renderRecentScans();
 }
 function renderPendingDup(){
   const box = document.getElementById('pendingDup');
@@ -1579,7 +2015,7 @@ function switchTab(name){
   if(name === 'home'){ renderHomeStats(); homeSearchHandler(); }
   if(name === 'list') renderList();
   if(name === 'report') renderReport();
-  if(name === 'settings'){ renderCats(); renderBackupInfo(); renderInfoBox(); }
+  if(name === 'settings'){ renderCats(); renderPrintLayoutUI(); renderScanLayoutUI(); renderBackupInfo(); renderInfoBox(); }
 }
 function init(){
   load();
