@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1d4ed8">
-<title>Order Manager v9.9</title>
+<title>Order Manager v9.10</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -171,14 +171,32 @@ table.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-to
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #printArea{display:none}
 @media print{
-  @page{size:A4 landscape;margin:10mm}
-  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  @page{size:A4 landscape;margin:8mm}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;height:auto!important}
   body > *:not(#printArea){display:none!important}
-  #printArea{display:block!important}
-  #printArea .rep-top{border:1px solid #94a3b8;background:#fff;border-radius:0}
-  #printArea .day-block{box-shadow:none;border:1px solid #64748b;border-radius:0;padding:8px 10px;page-break-inside:avoid;margin-bottom:8px}
-  #printArea .cat-table th{background:#f1f5f9}
-  #printArea .carry-line{background:#fff;border:1px dashed #b45309;border-radius:4px}
+  #printArea{display:block!important;margin:0!important;padding:0!important}
+  #printArea .rep-top{border:1px solid #94a3b8;background:#fff;border-radius:0;margin-bottom:8px;page-break-inside:avoid;break-inside:avoid}
+  #printArea .rep-top td{padding:6px 8px}
+  #printArea .rt-title{font-size:18px}
+  #printArea .rt-sub{font-size:11px}
+  #printArea .rt-r{font-size:9.5px}
+  #printArea .day-block{box-shadow:none;border:1px solid #64748b;border-radius:0;padding:6px 8px;margin-bottom:6px;page-break-inside:auto;break-inside:auto}
+  #printArea .day-block:last-child{margin-bottom:0}
+  #printArea .day-head-tbl{margin-bottom:4px;page-break-inside:avoid;break-inside:avoid;page-break-after:avoid;break-after:avoid}
+  #printArea .dh-left{font-size:13px}
+  #printArea .dh-left .wk{font-size:10.5px}
+  #printArea .dh-right{font-size:10px}
+  #printArea table.cat-table{margin-top:4px;page-break-inside:auto;break-inside:auto}
+  #printArea .cat-table thead{display:table-header-group}
+  #printArea .cat-table th{padding:4px 5px;font-size:10.5px;background:#f1f5f9}
+  #printArea .cat-table td{padding:5px}
+  #printArea .cc-count{font-size:9px}
+  #printArea .cp-dot{width:7px;height:7px}
+  #printArea .ord-item{margin-bottom:3px;page-break-inside:avoid;break-inside:avoid}
+  #printArea .ord-no{font-size:12px;line-height:1.3}
+  #printArea .ord-note{font-size:9px}
+  #printArea .day-empty{font-size:11px;padding:4px 2px}
+  #printArea .carry-line{margin-top:5px;padding:4px 6px;font-size:10px;background:#fff;border:1px dashed #b45309;border-radius:4px;page-break-inside:avoid;break-inside:avoid}
 }
 </style>
 </head>
@@ -187,7 +205,7 @@ table.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-to
 <div id="app">
   <header class="app-head">
     <div class="app-title">📦 Order Manager</div>
-    <div class="ver-badge" id="verBadge">v9.9</div>
+    <div class="ver-badge" id="verBadge">v9.10</div>
   </header>
 
   <main>
@@ -418,7 +436,7 @@ table.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-to
 </div>
 
 <script>
-const VERSION = 'v9.9';
+const VERSION = 'v9.10';
 const LS = {
   orders:'om_orders', categories:'om_categories', lastCat:'om_last_cat', seq:'om_seq',
   trash:'om_trash', reminders:'om_reminders', printCols:'om_print_cols',
@@ -1152,7 +1170,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:12px;margin:
 .rt-title{font-size:20px;font-weight:800;letter-spacing:1px;color:#1e3a8a}
 .rt-sub{font-size:12px;font-weight:800;color:#475569;margin-top:2px}
 .rt-r{text-align:right;font-size:10.5px;color:#64748b;font-weight:800}
-.day-block{border:1px solid #94a3b8;padding:8px 10px;margin-bottom:10px;page-break-inside:avoid;border-radius:4px}
+.day-block{border:1px solid #94a3b8;padding:8px 10px;margin-bottom:10px;page-break-inside:auto;border-radius:4px}
 .day-head-tbl{width:100%;border-collapse:collapse;margin-bottom:6px}
 .dh-left{font-size:14px;font-weight:800;color:#0f172a}
 .dh-left .wk{font-weight:700;color:#475569;font-size:11px}
