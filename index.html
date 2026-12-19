@@ -270,7 +270,7 @@ input[type=file]{display:none}
           <input type="date" id="listTo" onchange="renderList()" style="margin-top:6px">
         </div>
         <div class="chips" id="listCatChips" style="margin-top:8px"></div>
-        <input id="listSearch" class="search-input" placeholder="Order no / remarks / reason..." oninput="renderList()" autocomplete="off">
+        <input id="listSearch" class="search-input" placeholder="Order no / remarks / reason..." oninput="onListSearchInput()" autocomplete="off">
       </div>
       <div class="card" style="padding:4px 6px">
         <table class="tbl">
@@ -299,7 +299,7 @@ input[type=file]{display:none}
 
     <section class="tab" id="tab-search">
       <div class="card">
-        <input id="searchInput" class="search-input" placeholder="Order no / remarks / reason..." oninput="renderSearch()" autocomplete="off">
+        <input id="searchInput" class="search-input" placeholder="Order no / remarks / reason..." oninput="onSearchInput()" autocomplete="off">
       </div>
       <div id="searchResults"></div>
     </section>
@@ -527,11 +527,23 @@ function rangeFor(key, fromYMD, toYMD){
 function inRange(ts, r){ if(!r) return true; return ts >= r.from && ts < addDaysTs(r.to,1); }
 
 /* ================= STORAGE ================= */
-function saveOrders(){ try{ localStorage.setItem(LS.orders, JSON.stringify(ORDERS)); }catch(e){} }
-function saveCats(){ try{ localStorage.setItem(LS.categories, JSON.stringify(CATS)); }catch(e){} }
-function saveTrash(){ try{ localStorage.setItem(LS.trash, JSON.stringify(TRASH)); }catch(e){} }
-function saveReminders(){ try{ localStorage.setItem(LS.reminders, JSON.stringify(REMINDERS)); }catch(e){} }
-function nextSeq(){ seqCounter++; try{ localStorage.setItem(LS.seq, String(seqCounter)); }catch(e){} return seqCounter; }
+let _storageWarned = false;
+function safeSet(key, val){
+  try{ localStorage.setItem(key, val); return true; }
+  catch(e){
+    if(!_storageWarned){
+      _storageWarned = true;
+      toast('⚠ Storage full — Settings se backup lein!');
+      setTimeout(function(){ _storageWarned = false; }, 3000);
+    }
+    return false;
+  }
+}
+function saveOrders(){ safeSet(LS.orders, JSON.stringify(ORDERS)); }
+function saveCats(){ safeSet(LS.categories, JSON.stringify(CATS)); }
+function saveTrash(){ safeSet(LS.trash, JSON.stringify(TRASH)); }
+function saveReminders(){ safeSet(LS.reminders, JSON.stringify(REMINDERS)); }
+function nextSeq(){ seqCounter++; safeSet(LS.seq, String(seqCounter)); return seqCounter; }
 
 function loadState(){
   try{ ORDERS = JSON.parse(localStorage.getItem(LS.orders)||'[]')||[]; }catch(e){ ORDERS=[]; }
@@ -556,7 +568,7 @@ function loadState(){
   if(ORDERS.some(function(o){ return !o.seq; }) || maxSeq>seqCounter){
     const sorted = ORDERS.map(function(o,i){ return {o:o,i:i}; }).sort(function(a,b){ return (a.o.ts-b.o.ts)||(a.i-b.i); });
     let s=0; sorted.forEach(function(x){ s++; x.o.seq=s; });
-    seqCounter=s; saveOrders(); try{ localStorage.setItem(LS.seq,String(seqCounter)); }catch(e){}
+    seqCounter=s; saveOrders(); safeSet(LS.seq, String(seqCounter));
   }
   REMINDERS = REMINDERS.filter(function(r){ return r && r.num; }).map(function(r){
     return { id:r.id||uid(), num:normNum(r.num), note:r.note||'', ts:Number(r.ts)||Date.now(), snoozeUntil: r.snoozeUntil ? Number(r.snoozeUntil) : undefined };
@@ -706,22 +718,26 @@ function reminderHitHTML(r){
     '<button class="rm-ok" onclick="reminderHitOK()">OK</button>'+
   '</div>';
 }
+// FIX #5: clear ALL matching reminders (order added = reminder served),
+// but only show hit overlay for reminders that were actually DUE (respect snooze).
 function checkRemindersHit(num){
   const n = normNum(num);
-  const hits = REMINDERS.filter(function(r){ return normNum(r.num)===n; });
-  if(!hits.length) return false;
+  const allHits = REMINDERS.filter(function(r){ return normNum(r.num)===n; });
+  if(!allHits.length) return false;
+  const ids = allHits.map(function(h){ return h.id; });
+  REMINDERS = REMINDERS.filter(function(r){ return ids.indexOf(r.id)<0; });
+  saveReminders();
+  renderRemindersUI();
+  const dueHits = allHits.filter(reminderDue);
+  if(!dueHits.length) return false;
   const el = document.getElementById('reminderModal');
-  remOverlayMode = 'hit'; remOverlayHits = hits;
-  el.innerHTML = reminderHitHTML(hits[0]);
+  remOverlayMode = 'hit'; remOverlayHits = dueHits;
+  el.innerHTML = reminderHitHTML(dueHits[0]);
   el.classList.add('show');
   scanPaused = true;
   return true;
 }
 function reminderHitOK(){
-  const ids = remOverlayHits.map(function(h){ return h.id; });
-  REMINDERS = REMINDERS.filter(function(r){ return ids.indexOf(r.id)<0; });
-  saveReminders();
-  renderRemindersUI();
   closeRemindersOverlay();
   toast('✔ Reminder done');
 }
@@ -766,7 +782,13 @@ function renderHomeReminders(){
   if(!card || !box) return;
   if(!REMINDERS.length){ card.style.display='none'; return; }
   card.style.display='block';
-  if(cnt) cnt.textContent = '('+REMINDERS.length+')';
+  // FIX #10: show total + snoozed count so badge (due) vs card (total) mismatch is clear
+  if(cnt){
+    const dueCount = dueReminders().length;
+    let txt = '('+REMINDERS.length+')';
+    if(dueCount < REMINDERS.length) txt += ' · '+(REMINDERS.length-dueCount)+' snoozed';
+    cnt.textContent = txt;
+  }
   let h='';
   REMINDERS.forEach(function(r){
     const snz = r.snoozeUntil && r.snoozeUntil > Date.now();
@@ -824,7 +846,8 @@ function renderHome(){
   const r = rangeFor(homeRange,'','');
   const arr = ORDERS.filter(function(o){ return inRange(o.ts, r); });
   const st = document.getElementById('statTotal'); if(st) st.textContent = arr.length;
-  const sp = document.getElementById('statPacked'); if(sp) sp.textContent = ORDERS.filter(function(o){ return /pack/i.test(o.cat); }).length;
+  // FIX #1: use `arr` (period-filtered) not `ORDERS` (all-time)
+  const sp = document.getElementById('statPacked'); if(sp) sp.textContent = arr.filter(function(o){ return /pack/i.test(o.cat); }).length;
   const sd = document.getElementById('statDispatch'); if(sd) sd.textContent = arr.filter(function(o){ return /dispatch/i.test(o.cat); }).length;
   const sr = document.getElementById('statReturn'); if(sr) sr.textContent = arr.filter(function(o){ return /return/i.test(o.cat); }).length;
 
@@ -851,11 +874,21 @@ function renderHome(){
 }
 
 /* ================= LIST ================= */
-function setListSort(v){ LIST_SORT = (v==='tarteeb') ? 'tarteeb' : 'new'; try{ localStorage.setItem(LS.listSort, LIST_SORT); }catch(e){} renderList(); }
+function setListSort(v){ LIST_SORT = (v==='tarteeb') ? 'tarteeb' : 'new'; safeSet(LS.listSort, LIST_SORT); renderList(); }
 function setListRange(k){ listRange = k; renderList(); }
 function setListCat(c){ listCat = c; renderList(); }
 
+// FIX #8: debounce for search input
+let _listSearchDebounce = null;
+function onListSearchInput(){
+  clearTimeout(_listSearchDebounce);
+  _listSearchDebounce = setTimeout(renderList, 150);
+}
+
 function renderList(){
+  // FIX #2: guard — reset stale listCat if its category was renamed/deleted
+  if(listCat && !CATS.some(function(c){ return c.name===listCat; })) listCat = '';
+
   const fromEl = document.getElementById('listFrom');
   const toEl = document.getElementById('listTo');
   if(fromEl && !fromEl.value) fromEl.value = todayYMD();
@@ -924,6 +957,13 @@ function renderList(){
 }
 
 /* ================= SEARCH ================= */
+// FIX #8: debounce for search input
+let _searchDebounce = null;
+function onSearchInput(){
+  clearTimeout(_searchDebounce);
+  _searchDebounce = setTimeout(renderSearch, 150);
+}
+
 function renderSearch(){
   const inp = document.getElementById('searchInput');
   const box = document.getElementById('searchResults');
@@ -974,7 +1014,13 @@ function openDetail(id){
   const box = document.getElementById('detailBox');
   if(!box) return;
   const o = ORDERS.find(function(x){ return x.id===id; });
-  if(!o){ box.innerHTML = '<div class="hint" style="padding:20px">Order nahi mila.</div>'; document.getElementById('detailModal').classList.add('show'); return; }
+  // FIX #3: error path now includes a close button
+  if(!o){
+    box.innerHTML = '<div class="mhead"><div class="mtitle">Order Detail</div><button class="xbtn" onclick="closeDetail()">✕</button></div>'+
+      '<div class="hint" style="padding:20px">Order nahi mila.</div>';
+    document.getElementById('detailModal').classList.add('show');
+    return;
+  }
   const rem = reminderForNum(o.num);
   let h = '<div class="mhead"><div class="mtitle">Order Detail</div><button class="xbtn" onclick="closeDetail()">✕</button></div>';
   h += '<div class="d-num">'+esc(o.num)+'</div>';
@@ -1029,7 +1075,7 @@ function reportCols(print){
 }
 function setPrintCols(v){
   PRINT_COLS = (v==='2'||v==='3'||v==='4') ? v : 'auto';
-  try{ localStorage.setItem(LS.printCols, PRINT_COLS); }catch(e){}
+  safeSet(LS.printCols, PRINT_COLS);
   renderSettingsDynamic();
   if(currentTab==='report') renderReportTab();
 }
@@ -1157,12 +1203,16 @@ function renderReportTab(){
   const rw = document.getElementById('reportWrap');
   if(rw) rw.innerHTML = repHTML(false);
 }
+// FIX #7 + #8: sync window.print() (preserves user gesture) + fallback cleanup timer
 function printReport(){
   const pa = document.getElementById('printArea');
   if(!pa) return;
   pa.innerHTML = repHTML(true);
   document.body.classList.add('printing');
-  setTimeout(function(){ window.print(); }, 60);
+  void pa.offsetHeight;
+  try{ window.print(); }catch(e){}
+  clearTimeout(window._printCleanupT);
+  window._printCleanupT = setTimeout(cleanupPrint, 60000);
 }
 function cleanupPrint(){
   document.body.classList.remove('printing');
@@ -1228,7 +1278,7 @@ function applyScanLayout(){
 }
 function setScanLayout(n){
   SCAN_LAYOUT = clampInt(n, 1, 4);
-  try{ localStorage.setItem(LS.scanLayout, String(SCAN_LAYOUT)); }catch(e){}
+  safeSet(LS.scanLayout, String(SCAN_LAYOUT));
   renderSettingsDynamic();
   applyScanLayout();
 }
@@ -1272,7 +1322,7 @@ function closeBatchModal(){
 function chooseScanCat(name){
   if(!CATS.some(function(c){ return c.name===name; })) return;
   batchCat = name;
-  try{ localStorage.setItem(LS.lastCat, name); }catch(e){}
+  safeSet(LS.lastCat, name);
   renderScannerUI();
   setScanResult('', '', 'Category: '+name+' — ab scan karein');
   startCamera();
@@ -1401,7 +1451,8 @@ function handleScan(code, manual){
   const n = normNum(code);
   if(!n) return;
   const now = Date.now();
-  if(!manual && n===lastScanCode && now-lastScanTs < 2000) return;
+  // FIX #6: cooldown reduced 2000ms → 800ms (fast intentional rescan possible)
+  if(!manual && n===lastScanCode && now-lastScanTs < 800) return;
   lastScanCode = n; lastScanTs = now;
   if(!batchCat){ beepErr(); setScanResult(n, 'err', 'Pehle category chunein'); return; }
   const ex = ORDERS.find(function(o){ return normNum(o.num)===n; });
@@ -1549,6 +1600,9 @@ function renameCategory(old){
   if(CATS.some(function(c){ return c.name.toLowerCase()===name.toLowerCase(); })){ toast('Naam pehle se hai'); return; }
   CATS.forEach(function(c){ if(c.name===old) c.name=name; });
   ORDERS.forEach(function(o){ if(o.cat===old) o.cat=name; });
+  // FIX #2: keep listCat in sync with rename
+  if(listCat === old) listCat = name;
+  if(manCat === old) manCat = name;
   saveCats(); saveOrders();
   refreshAfterChange();
   renderSettingsDynamic();
@@ -1559,6 +1613,9 @@ function deleteCategory(name){
   if(ORDERS.some(function(o){ return o.cat===name; })){ toast('Is category me orders hain — pehle transfer karein'); return; }
   if(!confirm('Category "'+name+'" delete?')) return;
   CATS = CATS.filter(function(c){ return c.name!==name; });
+  // FIX #2: reset listCat if it pointed to deleted category
+  if(listCat === name) listCat = '';
+  if(manCat === name) manCat = CATS[0] ? CATS[0].name : '';
   saveCats();
   refreshAfterChange();
   renderSettingsDynamic();
@@ -1700,12 +1757,10 @@ function restoreBackup(data){
   ORDERS.forEach(function(o){ if(!o.seq) o.seq = ++seqCounter; });
 
   saveOrders(); saveCats(); saveReminders(); saveTrash();
-  try{
-    localStorage.setItem(LS.printCols, PRINT_COLS);
-    localStorage.setItem(LS.scanLayout, String(SCAN_LAYOUT));
-    localStorage.setItem(LS.listSort, LIST_SORT);
-    localStorage.setItem(LS.seq, String(seqCounter));
-  }catch(e){}
+  safeSet(LS.printCols, PRINT_COLS);
+  safeSet(LS.scanLayout, String(SCAN_LAYOUT));
+  safeSet(LS.listSort, LIST_SORT);
+  safeSet(LS.seq, String(seqCounter));
   closeShareModal();
   refreshAfterChange();
   renderSettingsDynamic();
