@@ -113,7 +113,7 @@ button{font-family:inherit;cursor:pointer}
 .s-btn{background:#1e293b;border:none;color:#fff;border-radius:10px;width:38px;height:38px;font-size:16px}
 .scan-stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
 #scanVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scan-frame{position:absolute;left:8%;right:8%;top:32%;height:36%;border:2px solid rgba(255,255,255,.75);border-radius:14px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.scan-frame{position:absolute;left:8%;right:8%;top:32%;height:36%;border:2px solid rgba(255,255,255,.75);border-radius:14px;pointer-events:box-shadow;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
 .scan-result{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(15,23,42,.88);border-radius:14px;padding:10px 12px;text-align:center}
 .sr-big{font-size:22px;font-weight:800;letter-spacing:.5px}
 .sr-sub{font-size:11px;color:#cbd5e1;margin-top:2px}
@@ -196,9 +196,9 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   .cat-table td:last-child{border-right:none}
   .cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
   .cc-count{font-size:9px;color:#64748b;font-weight:700;margin-left:3px}
-  .ord-item{display:block;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .ord-no{font-size:12px;font-weight:700;color:#0f172a}
-  .ord-note{display:inline;font-size:9px;color:#475569;line-height:1.25;margin-left:4px}
+  .ord-item{display:block;padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ord-no{font-size:12px;font-weight:700;color:#0f172a;white-space:nowrap}
+  .ord-note{display:inline-block;vertical-align:top;font-size:9px;color:#475569;line-height:1.3;margin-left:4px;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rep-empty{font-size:12px;color:#64748b;padding:8px 2px}
 }
 
@@ -281,7 +281,7 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
       <button class="btn pri" onclick="printReport()">🖨 Print</button>
     </div>
     <div id="reportArea" style="margin-top:10px"></div>
-    <div class="hint" style="margin-top:8px">Print tip: App ke 🖨 Print button se karein — naye tab me khulega, wahan se Print / Save as PDF. Orders ek line me aayenge.</div>
+    <div class="hint" style="margin-top:8px">Print naye tab me khulega — wahan se Print / Save as PDF karo. Scale 100% rakho.</div>
   </div>
 </section>
 
@@ -452,32 +452,30 @@ let pendingDup=null;
 let mmCat='',mmDupId=null,newCatColor=CAT_PALETTE[0];
 let detailId=null;
 let remOverlayMode=null,remHitId=null;
-let detectedFmts='';
 
-/* PRINT DOC CSS (standalone print / word) */
+/* PRINT + WORD CSS — order ek hi line me */
 const PRINT_DOC_CSS=`
-@page{margin:6mm}
-html,body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:auto;margin:8mm}
+html,body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 *{box-sizing:border-box}
-.rep-wrap{width:100%}
-.rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:1.4pt solid #0f172a;padding-bottom:1.5mm;margin-bottom:2.5mm;flex-wrap:wrap}
-.rep-title{font-size:15pt;font-weight:800;letter-spacing:.5px}
+.rep-wrap{width:100%;padding:0;border:none;background:transparent}
+.rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:1.6pt solid #0f172a;padding-bottom:1.6mm;margin-bottom:3mm;flex-wrap:wrap}
+.rep-title{font-size:16pt;font-weight:800;letter-spacing:.5px}
 .rep-sub{font-size:8pt;color:#475569}
-.day-block{margin:0 0 4mm;page-break-inside:auto;break-inside:auto}
-.p-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.1pt solid #0f172a;padding-bottom:1mm;margin-bottom:1mm;page-break-after:avoid;break-after:avoid}
-.dh-date{font-size:11pt;font-weight:800}
+.day-block{margin:0 0 5mm;break-inside:auto}
+.p-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.2pt solid #0f172a;padding-bottom:1mm;margin-bottom:1.2mm;break-inside:avoid;break-after:avoid}
+.dh-date{font-size:10.5pt;font-weight:800}
 .dh-meta{font-size:8pt;color:#475569;font-weight:700}
-.carry-line{font-size:7.5pt;font-weight:800;color:#0e7490;margin:0 0 1mm;page-break-after:avoid;break-after:avoid}
-.rep-empty{font-size:9pt;color:#64748b;padding:2mm 0}
-.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;page-break-inside:auto;break-inside:auto;margin:0 0 2mm}
-.cat-table thead{display:table-header-group}
-.cat-table th{text-align:left;font-size:8pt;font-weight:800;color:#0f172a;border-top:2.2pt solid #64748b;border-bottom:.8pt solid #cbd5e1;padding:1mm 1mm 1mm 1.5mm;page-break-after:avoid;break-after:avoid}
-.cat-table td{vertical-align:top;padding:.8mm 1mm;page-break-inside:auto;break-inside:auto}
+.carry-line{font-size:7.5pt;font-weight:800;color:#0e7490;margin:0 0 1.2mm;break-after:avoid}
+.rep-empty{font-size:10pt;color:#64748b;padding:2mm 0}
+.p-cols{column-gap:5mm;column-fill:balance}
+.p-cat{break-inside:avoid;margin:0 0 2.5mm}
+.p-cat-h{font-size:8pt;font-weight:800;border-left:2.2pt solid #64748b;border-bottom:.8pt solid #cbd5e1;padding:0 0 .8mm 1.4mm;margin-bottom:1mm;break-after:avoid;break-inside:avoid}
 .cp-dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-right:1.2mm;vertical-align:middle}
 .cc-count{font-size:6.5pt;color:#475569;font-weight:700;margin-left:.8mm}
-.ord-item{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:8pt;padding:.35mm 0}
-.ord-no{font-weight:700;color:#0f172a}
-.ord-note{font-size:6.5pt;color:#475569;line-height:1.2;margin-left:.8mm}
+.ord-item{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.3mm 0;line-height:1.4}
+.ord-no{font-size:8.5pt;font-weight:700;white-space:nowrap}
+.ord-note{font-size:6.5pt;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:top;max-width:60%;margin-left:1mm}
 `;
 
 function readJson(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
@@ -489,9 +487,9 @@ function attrJs(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/
 function normNum(s){return String(s==null?'':s).replace(/\s+/g,'').toUpperCase()}
 function numCmp(a,b){return String(a||'').localeCompare(String(b||''),undefined,{numeric:true,sensitivity:'base'})}
 function byTimeSeq(a,b){return (a.ts-b.ts)||((a.seq||0)-(b.seq||0))}
-function catColor(name){const c=CATS.find(c=>c.name===name);return c?c.color:'#64748b'}
+function catColor(name){const c=CATS.find(function(c){return c.name===name});return c?c.color:'#64748b'}
 function isPacked(name){return /pack/i.test(name||'')}
-function lumOf(hex){let c=String(hex||'#64748b').replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');if(c.length!==6)return 0;const r=parseInt(c.substr(0,2),16)/255,g=parseInt(c.substr(2,2),16)/255,b=parseInt(c.substr(4,2),16)/255;return 0.2126*r+0.7152*g+0.0722*b}
+function lumOf(hex){let c=String(hex||'#64748b').replace('#','');if(c.length===3)c=c.split('').map(function(x){return x+x}).join('');if(c.length!==6)return 0;const r=parseInt(c.substr(0,2),16)/255,g=parseInt(c.substr(2,2),16)/255,b=parseInt(c.substr(4,2),16)/255;return 0.2126*r+0.7152*g+0.0722*b}
 function pillStyle(name){const c=catColor(name);return 'background:'+c+';color:'+(lumOf(c)>0.62?'#111827':'#ffffff')}
 function catPillHTML(name){return '<span class="cat-pill" style="'+pillStyle(name)+'">'+esc(name)+'</span>'}
 
@@ -511,12 +509,35 @@ function ymdStamp(){const d=new Date();return ''+d.getFullYear()+pad2(d.getMonth
 
 let toastT=null;
 function toast(msg,type){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.className='toast show'+(type==='err'?' err':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className='toast'+(type==='err'?' err':'')},2300)}
+
+/* AUDIO — beep wapas, zor ki awaz */
 let AC=null;
-function getAC(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended'){try{AC.resume()}catch(_){}}return AC}catch(e){return null}}
-function tone(ac,f,dur,at,gain){try{const o=ac.createOscillator();const g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.value=gain;o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+dur+0.02)}catch(e){}}
+function getAC(){
+  try{
+    if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}
+    if(AC.state==='suspended'){try{AC.resume()}catch(e){}}
+    return AC;
+  }catch(e){return null}
+}
+function tone(ac,f,dur,at,gain,type){
+  try{
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=f;g.gain.value=gain;
+    o.connect(g);g.connect(ac.destination);
+    o.start(at);o.stop(at+dur+0.03);
+  }catch(e){}
+}
 function vibrate(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
-function beepOk(){const ac=getAC();if(ac){try{if(ac.resume)ac.resume()}catch(e){}const t=ac.currentTime;tone(ac,2200,0.15,t,0.85);tone(ac,2200,0.15,t+0.22,0.85)}vibrate([40,30,60])}
-function beepErr(){const ac=getAC();if(ac){try{if(ac.resume)ac.resume()}catch(e){}const t=ac.currentTime;tone(ac,450,0.08,t,0.75);tone(ac,450,0.08,t+0.14,0.75);tone(ac,450,0.08,t+0.28,0.75)}vibrate([80,60,80])}
+function beepOk(){
+  const ac=getAC();
+  if(ac){const t=ac.currentTime;tone(ac,2200,0.11,t,0.85,'square');tone(ac,1650,0.06,t+0.11,0.4,'sine');tone(ac,2200,0.11,t+0.22,0.85,'square')}
+  vibrate([40,30,60]);
+}
+function beepErr(){
+  const ac=getAC();
+  if(ac){const t=ac.currentTime;tone(ac,450,0.09,t,0.8,'square');tone(ac,450,0.09,t+0.15,0.8,'square');tone(ac,450,0.09,t+0.30,0.8,'square')}
+  vibrate([80,60,80]);
+}
 
 function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(u)}catch(e){}a.remove()},1500)}
 function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
@@ -680,21 +701,16 @@ function dayBlockScreen(b,perRow){
 }
 function dayBlockPrint(b,perRow){
   const d=fmtDateFull(b.dayStart)+' · '+weekdayName(b.dayStart);
-  let h='<section class="day-block">';
-  h+='<div class="p-head"><span class="dh-date">'+esc(d)+'</span><span class="dh-meta">Total: '+b.total+' · Packed Pending: '+b.packedPending+'</span></div>';
+  let h='<section class="day-block"><div class="p-head"><span class="dh-date">'+esc(d)+'</span><span class="dh-meta">Total: '+b.total+' · Packed Pending: '+b.packedPending+'</span></div>';
   if(b.packedPending>0)h+='<div class="carry-line">PACKED PENDING → '+b.packedPending+'</div>';
   if(!b.cols.length)h+='<div class="rep-empty">Is din koi order nahi.</div>';
-  else chunkCols(b.cols,perRow).forEach(function(ch){
-    h+='<table class="cat-table"><thead><tr>';
-    ch.forEach(function(c){
-      h+='<th style="border-top:2.2pt solid '+c.color+'"><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">'+c.items.length+'</span></th>';
+  else{
+    h+='<div class="p-cols" style="column-count:'+perRow+'">';
+    b.cols.forEach(function(c){
+      h+='<div class="p-cat"><div class="p-cat-h" style="border-left-color:'+c.color+'"><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">'+c.items.length+'</span></div><div class="p-items">'+c.items.map(ordItemHTML).join('')+'</div></div>';
     });
-    h+='</tr></thead><tbody><tr>';
-    ch.forEach(function(c){
-      h+='<td>'+c.items.map(ordItemHTML).join('')+'</td>';
-    });
-    h+='</tr></tbody></table>';
-  });
+    h+='</div>';
+  }
   return h+'</section>';
 }
 function repHTML(print){
@@ -708,7 +724,7 @@ function ensurePrintStyle(){
   if(document.getElementById('printDocStyle'))return;
   const st=document.createElement('style');st.id='printDocStyle';st.setAttribute('media','print');st.textContent=PRINT_DOC_CSS;document.head.appendChild(st);
 }
-function wordCSS(){return PRINT_DOC_CSS+'\n@page{size:A4 landscape;mso-page-orientation:landscape;margin:8mm}'}
+function wordCSS(){return PRINT_DOC_CSS+'\n@page{size:A4 landscape;mso-page-orientation:landscape;margin:8mm}\nbody{font-size:10px}'}
 function printReport(){
   const inner=repHTML(true);
   const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Order Report</title><style>'+PRINT_DOC_CSS+'</style></head><body>'+inner+'</body></html>';
@@ -745,42 +761,69 @@ function exportCSV(){
   toast('CSV export ho gaya ✓');
 }
 
+/* ============ SCANNER — 3 pass detection (barcode + QR) ============ */
 let camStream=null,videoEl=null,scanCanvas=null,scanCtx=null,detector=null,scanRunning=false,scanTickTimer=null,detectBusy=false,torchOn=false,lastScanCode='',lastScanTs=0,scanPaused=false;
 
 async function ensureDetector(){
   if(detector)return detector;
   try{
-    const fmts=['qr_code','code_128','code_39','code_93','codabar','ean_13','ean_8','itf','upc_a','upc_e','pdf417','data_matrix','aztec'];
-    let use=fmts;
-    if(window.BarcodeDetector&&typeof BarcodeDetector.getSupportedFormats==='function'){
-      try{const sup=await BarcodeDetector.getSupportedFormats();if(sup&&sup.length)use=fmts.filter(function(f){return sup.indexOf(f)>=0})}catch(_){}
+    if(!window.BarcodeDetector)return null;
+    try{detector=new window.BarcodeDetector()}
+    catch(e){
+      let fmts=['qr_code','code_128','code_39','code_93','codabar','ean_13','ean_8','itf','upc_a','upc_e','pdf417','data_matrix','aztec'];
+      try{
+        const sup=await BarcodeDetector.getSupportedFormats();
+        if(sup&&sup.length)fmts=fmts.filter(function(f){return sup.indexOf(f)>=0});
+      }catch(_){}
+      try{detector=fmts.length?new window.BarcodeDetector({formats:fmts}):new window.BarcodeDetector()}catch(_e){detector=null}
     }
-    try{detector=use.length?new window.BarcodeDetector({formats:use}):new window.BarcodeDetector()}
-    catch(e){detector=new window.BarcodeDetector()}
   }catch(e){detector=null}
   return detector;
 }
-async function diagnoseFormats(){
+async function detectRegion(sx,sy,sw,sh,targetW){
+  const d=detector;
+  if(!d||!videoEl||videoEl.readyState<2||!scanCtx)return null;
+  if(sw<2||sh<2)return null;
+  const scale=Math.min(1,(targetW||sw)/sw);
+  const W=Math.max(2,Math.round(sw*scale)),H=Math.max(2,Math.round(sh*scale));
   try{
-    if(!window.BarcodeDetector){detectedFmts='BarcodeDetector nahi hai is browser me';return}
-    if(typeof BarcodeDetector.getSupportedFormats!=='function'){detectedFmts='check support nahi (shayad sirf QR)';return}
-    const sup=await BarcodeDetector.getSupportedFormats();
-    detectedFmts=(sup&&sup.length)?sup.join(', '):'(khaali — sirf QR)';
-  }catch(e){detectedFmts='check fail'}
-  if(activeTab==='settings')renderSettings();
+    if(scanCanvas.width!==W||scanCanvas.height!==H){scanCanvas.width=W;scanCanvas.height=H}
+    scanCtx.drawImage(videoEl,sx,sy,sw,sh,0,0,W,H);
+    const codes=await d.detect(scanCanvas);
+    if(codes&&codes.length){const c=codes[0];return c.rawValue||c.displayValue||''}
+  }catch(e){}
+  return null;
+}
+async function detectFromVideo(){
+  if(!videoEl||videoEl.videoWidth<2)return null;
+  const vw=videoEl.videoWidth,vh=videoEl.videoHeight;
+  let code=await detectRegion(0,0,vw,vh,Math.min(1280,vw));   // puri frame native — 1D barcode
+  if(code)return code;
+  const cw=Math.round(vw*0.80),ch=Math.round(vh*0.60);         // beech ka zoom — bareek bars
+  code=await detectRegion(Math.round((vw-cw)/2),Math.round((vh-ch)/2),cw,ch,cw);
+  if(code)return code;
+  return await detectRegion(0,0,vw,vh,720);                    // chhoti frame — QR
 }
 async function startCamera(){
   if(scanRunning)return;
-  getAC();
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Camera support nahi hai','err');return}
+    getAC();
     camStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
     videoEl=document.getElementById('scanVideo');
     videoEl.srcObject=camStream;
     try{await videoEl.play()}catch(e){}
+    try{
+      const tr=camStream.getVideoTracks()[0];
+      if(tr&&tr.applyConstraints&&tr.getCapabilities){
+        const caps=tr.getCapabilities();
+        if(caps&&caps.focusMode&&caps.focusMode.indexOf('continuous')>=0)tr.applyConstraints({advanced:[{focusMode:'continuous'}]});
+      }
+    }catch(e){}
     scanCanvas=document.getElementById('scanCanvas');
     scanCtx=scanCanvas.getContext('2d',{willReadFrequently:true});
     await ensureDetector();
+    if(!detector)toast('Is browser me barcode engine nahi — Chrome use karo','err');
     scanRunning=true;scanPaused=false;detectBusy=false;torchOn=false;
     const tb=document.getElementById('torchBtn');if(tb)tb.style.opacity='0.6';
     loop();
@@ -793,20 +836,6 @@ function stopCamera(){
   camStream=null;torchOn=false;
   try{if(videoEl)videoEl.srcObject=null}catch(e){}
 }
-async function detectFromVideo(){
-  const d=detector;
-  if(!d||!videoEl||videoEl.readyState<2||!scanCtx)return null;
-  const vw=videoEl.videoWidth,vh=videoEl.videoHeight;
-  if(!vw||!vh)return null;
-  const W=Math.min(800,vw),H=Math.round(vh*W/vw);
-  if(scanCanvas.width!==W||scanCanvas.height!==H){scanCanvas.width=W;scanCanvas.height=H}
-  scanCtx.drawImage(videoEl,0,0,W,H);
-  try{
-    const codes=await d.detect(scanCanvas);
-    if(codes&&codes.length){const c=codes[0];return c.rawValue||c.displayValue||''}
-  }catch(e){}
-  return null;
-}
 async function loop(){
   if(!scanRunning)return;
   if(!scanPaused&&!detectBusy){
@@ -816,14 +845,14 @@ async function loop(){
     detectBusy=false;
     if(code&&scanRunning&&!scanPaused)handleScan(code,false);
   }
-  if(scanRunning)scanTickTimer=setTimeout(loop,120);
+  if(scanRunning)scanTickTimer=setTimeout(loop,180);
 }
 async function toggleTorch(){
   try{
     if(!camStream)return;
     const tr=camStream.getVideoTracks()[0];if(!tr)return;
     const caps=tr.getCapabilities?tr.getCapabilities():{};
-    if(!caps.torch){toast('Is device me torch API nahi — Huawei me notification bar se torch on karo','err');return}
+    if(!caps.torch){toast('Is device me torch API nahi — notification bar se torch on karo','err');return}
     torchOn=!torchOn;
     await tr.applyConstraints({advanced:[{torch:torchOn}]});
     const tb=document.getElementById('torchBtn');if(tb)tb.style.opacity=torchOn?'1':'0.6';
@@ -905,6 +934,7 @@ function handleScan(raw,manual){
   checkRemindersHit(num);
 }
 
+/* ============ MANUAL ADD ============ */
 function renderManualCats(){
   const box=document.getElementById('mmCatChips');if(!box)return;
   box.innerHTML=CATS.map(function(c){
@@ -914,6 +944,7 @@ function renderManualCats(){
 }
 function setMmCat(name){mmCat=name;renderManualCats()}
 function goManualAdd(){
+  getAC();
   mmCat=CATS.some(function(c){return c.name===batchCat})?batchCat:CATS[0].name;
   mmDupId=null;
   document.getElementById('mmNum').value='';
@@ -972,6 +1003,7 @@ function mmDupChangeCat(){
 }
 function mmCancelDup(){mmDupId=null;document.getElementById('mmWarn').style.display='none'}
 
+/* ============ DETAIL ============ */
 function openDetail(id){
   detailId=id;
   renderDetail();
@@ -1014,6 +1046,7 @@ function fallbackCopy(text,done){
   }catch(e){toast('Copy nahi hua','err')}
 }
 
+/* ============ LIST / SEARCH ============ */
 function setListRange(k){
   listRange=k;
   if(k==='custom'){
@@ -1112,6 +1145,7 @@ function renderList(){
   }).join('');
 }
 
+/* ============ DASHBOARD ============ */
 function setDashPeriod(k){dashPeriod=k;renderDashboard()}
 function renderDashboard(){
   const defs=[['today','Today'],['yesterday','Yesterday'],['week','7 Days'],['month','30 Days']];
@@ -1131,6 +1165,7 @@ function renderDashboard(){
   }
 }
 
+/* ============ REPORT UI ============ */
 function setRepRange(k){
   repRange=k;
   if(k==='custom'){
@@ -1152,6 +1187,7 @@ function renderReport(){
   document.getElementById('reportArea').innerHTML=repHTML(false);
 }
 
+/* ============ REMINDERS ============ */
 function updateBellBadge(){
   const n=dueReminders().length;
   const bb=document.getElementById('bellBadge');
@@ -1293,6 +1329,7 @@ function saveQuickReminder(){
   toast('Reminder set ✓');
 }
 
+/* ============ SETTINGS ============ */
 function setPrintCols(v){printCols=v;try{localStorage.setItem(LS.COLS,v)}catch(e){}renderSettings();if(activeTab==='report')renderReport();toast('Report columns: '+v)}
 function setScanLayout(n){scanLayout=n;try{localStorage.setItem(LS.SCANL,String(n))}catch(e){}applyScanLayout();renderSettings();toast('Scanner layout: '+SCAN_LAYOUT_NAMES[n])}
 function pickNewCatColor(c){newCatColor=c;renderCatSettings()}
@@ -1360,7 +1397,7 @@ function renderSettings(){
   document.getElementById('printColsChips').innerHTML=[['auto','Auto'],['2','2'],['3','3'],['4','4']].map(function(d){
     return '<button class="chip '+(pc===d[0]?'on':'')+'" onclick="setPrintCols(\''+d[0]+'\')">'+d[1]+'</button>';
   }).join('');
-  document.getElementById('printColsDesc').textContent=pc==='auto'?'Auto: Screen par 2 columns, Print par 3 columns.':'Screen aur Print dono par '+pc+' columns.';
+  document.getElementById('printColsDesc').textContent=pc==='auto'?'Auto: Screen par 2 columns, Print par 3 columns. Har order ek line me.':'Screen aur Print dono par '+pc+' columns.';
   document.getElementById('scanLayoutChips').innerHTML=[1,2,3,4].map(function(n){
     return '<button class="chip '+(scanLayout===n?'on':'')+'" onclick="setScanLayout('+n+')">'+esc(SCAN_LAYOUT_NAMES[n])+'</button>';
   }).join('');
@@ -1372,10 +1409,10 @@ function renderSettings(){
     +'<div>Categories: '+CATS.length+'</div>'
     +'<div>Reminders: '+REMINDERS.length+'</div>'
     +'<div>Trash: '+TRASH.length+' (24 ghante me auto-delete)</div>'
-    +'<div style="margin-top:6px">Formats: <b>'+esc(detectedFmts||'check ho raha hai…')+'</b></div>'
     +'<div style="margin-top:6px;color:#64748b">Data sirf is device me (offline) save hota hai.</div>';
 }
 
+/* ============ BACKUP ============ */
 function buildBackup(){
   return {app:'OrderManager',version:APP_VER,exportedAt:new Date().toISOString(),categories:CATS,orders:ORDERS,reminders:REMINDERS,trash:TRASH,settings:{printCols:printCols,scanLayout:scanLayout,listSort:listSort}};
 }
@@ -1435,6 +1472,7 @@ function onRestoreFile(ev){
   rd.readAsText(file);
 }
 
+/* ============ TABS ============ */
 function switchTab(name){
   activeTab=name;
   document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id==='tab-'+name)});
@@ -1454,18 +1492,18 @@ function renderAll(){
 }
 function refreshAfterChange(){renderAll()}
 
+/* ============ INIT ============ */
 function init(){
   loadState();
   const vb=document.getElementById('verBadge');if(vb)vb.textContent=APP_VER;
   ensurePrintStyle();
   applyScanLayout();
   window.addEventListener('afterprint',cleanupPrint);
-  const unlockAudio=function(){getAC();try{document.removeEventListener('pointerdown',unlockAudio,true);document.removeEventListener('touchstart',unlockAudio,true)}catch(e){}};
-  document.addEventListener('pointerdown',unlockAudio,true);
-  document.addEventListener('touchstart',unlockAudio,true);
+  ['pointerdown','touchstart','click'].forEach(function(ev){
+    document.addEventListener(ev,function(){getAC()},{once:true,passive:true});
+  });
   switchTab('home');
   renderAll();
-  diagnoseFormats();
   setInterval(function(){
     purgeTrash();
     updateBellBadge();
