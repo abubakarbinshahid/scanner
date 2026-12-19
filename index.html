@@ -2,1515 +2,2021 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0f172a">
-<title>Order Manager v9.14</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1d4ed8">
+<title>Order Manager v9.10</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;font-size:14px;padding-bottom:72px}
-button{font-family:inherit;cursor:pointer}
-.inp{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:14px;background:#fff;color:#0f172a;outline:none}
-.inp:focus{border-color:#2563eb}
-.lbl{font-size:11px;font-weight:700;color:#475569;margin:8px 0 4px;display:block}
-.btn{border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px}
-.btn.pri{background:#2563eb;color:#fff}
-.btn.ok{background:#059669;color:#fff}
-.btn.dan{background:#dc2626;color:#fff}
-.btn.gho{background:#e2e8f0;color:#0f172a}
-.row{display:flex;gap:8px}
-.row>*{flex:1}
-.hint{font-size:11px;color:#64748b;line-height:1.5}
-.icon-btn{border:none;background:#f1f5f9;border-radius:8px;width:28px;height:28px;font-size:13px}
-
-.app-head{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;border-radius:10px;background:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:18px}
-.app-name{font-weight:800;font-size:15px}
-.app-sub{font-size:10px;color:#94a3b8}
-.bell-btn{position:relative;background:#1e293b;border:none;color:#fff;font-size:18px;width:40px;height:40px;border-radius:12px}
-.bell-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
-.bell-badge.show{display:flex}
-
-.tab{display:none;padding:10px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.45;padding-bottom:80px}
+button{font-family:inherit}
+.hidden{display:none!important}
+.app-head{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(15,23,42,.18)}
+.app-title{font-weight:800;font-size:17px;letter-spacing:.2px}
+.ver-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800}
+.tab{display:none;padding:12px;max-width:1000px;margin:0 auto}
 .tab.active{display:block}
-.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
-.card-title{font-weight:800;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.cnt{background:#e2e8f0;color:#334155;border-radius:8px;padding:1px 6px;font-size:11px;font-weight:700}
-
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600}
-.chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
-
-.dash-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.dash-title{font-weight:800;font-size:13px}
-.dash-stats{display:flex;gap:8px;margin-bottom:10px}
-.dstat{flex:1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center}
-.dnum{font-size:20px;font-weight:800;color:#0f172a}
-.dlab{font-size:10px;color:#64748b;font-weight:600}
-
-.quick-actions{display:flex;gap:8px;margin-bottom:10px}
-.qa{flex:1;border:none;border-radius:14px;color:#fff;padding:12px 6px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
-.qa.scan{background:#2563eb}
-.qa.add{background:#059669}
-.qa.rem{background:#d97706}
-.qa-ico{font-size:20px}
-.qa-badge{position:absolute;top:6px;right:10px;background:#fff;color:#b45309;border-radius:9px;font-size:10px;font-weight:800;padding:1px 6px;display:none}
-.qa-badge.show{display:block}
-
-.hrem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #fde68a;background:#fffbeb;border-radius:10px;padding:8px;margin-bottom:6px}
-.hrem-main{min-width:0}
-.hrem-num{font-weight:800;font-size:13px}
-.hrem-age{font-size:10px;font-weight:700;color:#92400e;margin-left:5px}
-.hrem-note{font-size:11px;color:#475569}
-.hrem-acts{display:flex;gap:4px;flex:0 0 auto}
-.hrem-snz{border:1px solid #fcd34d;background:#fff;border-radius:8px;font-size:11px;font-weight:700;padding:5px 7px;color:#92400e}
-.hrem-done{border:none;background:#059669;color:#fff;border-radius:8px;font-size:12px;font-weight:800;padding:5px 8px}
-
-.ord-table{width:100%;border-collapse:collapse;font-size:12px}
-.ord-table th{font-size:10px;color:#64748b;text-align:left;padding:6px 4px;border-bottom:1px solid #e2e8f0}
-.ord-table td{padding:7px 4px;border-bottom:1px solid #f1f5f9;vertical-align:top}
-.c-idx{color:#94a3b8;font-size:10px;padding-top:9px !important}
-.o-num{font-weight:800;cursor:pointer}
-.ordRem{font-size:9px;color:#92400e;margin-top:2px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ordNote{font-size:9px;color:#64748b;margin-top:2px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.c-date{font-size:11px;font-weight:700}
-.c-time{font-size:9px;color:#64748b}
-.cat-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;white-space:nowrap}
-
-.sr-card{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
-.sr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sr-num{font-weight:800;font-size:15px}
-.sr-date{font-size:16px;font-weight:800;color:#0f172a;margin-top:6px}
-.sr-time{font-size:11px;font-weight:600;color:#64748b;margin-left:6px}
-.sr-note{font-size:12px;color:#475569;margin-top:4px}
-.sr-rem{font-size:12px;color:#92400e;background:#fffbeb;border-radius:8px;padding:4px 6px;margin-top:5px}
-.sr-rem-age{font-size:10px;font-weight:800;color:#b45309;margin-left:4px}
-.sr-sub2{font-size:12px;color:#64748b;margin-top:4px}
-.sr-acts{display:flex;gap:6px;margin-top:8px}
-.sr-chips{margin-top:8px}
-
-.d-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.d-num{font-size:24px;font-weight:900}
-.d-date{font-size:20px;font-weight:800;margin-top:8px}
-.d-time{font-size:12px;color:#64748b;font-weight:600}
-.d-row{font-size:13px;margin-top:6px;color:#334155}
-.d-rem{margin-top:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px;font-size:12px;color:#92400e;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.d-lbl{font-size:11px;font-weight:700;color:#64748b;margin:10px 0 5px}
-
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center;z-index:110}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-bottom:12px}
+.card-t{font-weight:800;font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;z-index:60;box-shadow:0 -2px 10px rgba(15,23,42,.06)}
+.nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font-size:10.5px;font-weight:800;color:#64748b;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav button .ico{font-size:19px;line-height:1}
+.nav button.on{color:#1d4ed8}
+.btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:9px 12px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.btn.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn.warn{background:#f59e0b;border-color:#f59e0b;color:#111}
+.btn.danger{background:#ef4444;border-color:#ef4444;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid #cbd5e1;background:#fff;color:#334155;padding:7px 11px;border-radius:99px;font-size:12.5px;font-weight:800;cursor:pointer}
+.chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.chip.big{padding:12px 14px;font-size:14px;border-radius:12px}
+.hint{font-size:12px;color:#64748b;margin-top:8px;line-height:1.5}
+input[type=text],input[type=number],input[type=date],input[type=search]{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;color:#0f172a;outline:none}
+input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+label.lbl{display:block;font-size:12px;font-weight:800;color:#475569;margin:11px 0 5px}
+.custom-range{display:flex;gap:7px;align-items:center;margin-top:9px}
+.custom-range input{flex:1;min-width:0}
+.custom-range span{color:#94a3b8;font-weight:800}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qa{display:flex;flex-direction:column;align-items:center;gap:4px;padding:13px 6px;border-radius:14px;border:1px solid #e2e8f0;background:#fff;font-weight:800;font-size:12.5px;color:#0f172a;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.qa:active{transform:scale(.98)}
+.qa .qa-ico{font-size:22px}
+.qa.scan{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.qa.add{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.qa.rem{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:11px 6px;text-align:center}
+.stat .n{font-size:21px;font-weight:800;color:#1d4ed8;line-height:1.2}
+.stat .l{font-size:11px;color:#64748b;font-weight:800}
+.cat-counts{display:flex;flex-direction:column;gap:6px}
+.cc-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.cc-row .n{margin-left:auto;font-weight:800;color:#1d4ed8}
+.found-card{border:1.5px solid #bfdbfe;border-radius:14px;padding:12px;background:#f8fbff}
+.fdate{font-size:16px;font-weight:800;color:#1d4ed8}
+.ftime{font-size:12px;color:#64748b;font-weight:700}
+.fc-num{font-size:23px;font-weight:800;margin:6px 0 2px;letter-spacing:.5px;word-break:break-all}
+.fc-note{font-size:12.5px;color:#334155;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;padding:6px 8px;margin:6px 0}
+.fc-transfer{margin-top:8px}
+.fc-transfer .lbl{font-size:11px;color:#64748b;font-weight:800;display:block;margin-bottom:4px;letter-spacing:.3px}
+.cat-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.cat-pill.p{background:none!important;color:#0f172a!important;padding:0 2px;font-weight:800}
+.cp-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.tbl-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+table.listTbl{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;min-width:560px}
+.listTbl th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:9px 8px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.listTbl td{padding:9px 8px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.listTbl tr:last-child td{border-bottom:0}
+.idx{color:#94a3b8;font-size:12px;font-weight:800;width:28px}
+.ordNum{font-weight:800;font-size:14.5px;word-break:break-all}
+.ordRem{font-size:11.5px;color:#64748b;margin-top:1px;line-height:1.35}
+.dateCell{white-space:nowrap}
+.dateCell .t{font-size:11.5px;color:#64748b}
+.actCell{white-space:nowrap;text-align:right}
+.ibtn{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:5px 7px;cursor:pointer;font-size:14px;margin-left:3px}
+.rep-top{width:100%;border-collapse:collapse;margin-bottom:10px;background:#fff;border:1px solid #e2e8f0}
+.rep-top td{padding:10px 12px;vertical-align:bottom}
+.rt-title{font-size:20px;font-weight:800;letter-spacing:.8px;color:#1e3a8a}
+.rt-sub{font-size:12.5px;color:#475569;font-weight:800;margin-top:2px}
+.rt-r{text-align:right;font-size:10.5px;color:#64748b;font-weight:800;white-space:nowrap}
+.day-block{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.day-head-tbl{width:100%;border-collapse:collapse;margin-bottom:8px}
+.day-head-tbl td{padding:0;vertical-align:bottom}
+.dh-left{font-size:15.5px;font-weight:800}
+.dh-left .wk{font-weight:700;color:#64748b;font-size:12.5px}
+.dh-right{text-align:right;font-size:11.5px;font-weight:800;color:#475569;white-space:nowrap}
+.dm-total{color:#1d4ed8}
+.dm-pend{color:#b45309}
+table.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px}
+.cat-table th{border:1px solid #e2e8f0;border-top:3px solid #94a3b8;background:#f8fafc;padding:7px 8px;text-align:left;font-size:12.5px;font-weight:800;vertical-align:middle}
+.cat-table td{border:1px solid #e2e8f0;padding:8px;vertical-align:top;background:#fff}
+.cc-count{color:#64748b;font-weight:800;font-size:11px;margin-left:3px}
+.ord-item{margin-bottom:6px}
+.ord-item:last-child{margin-bottom:0}
+.ord-no{font-weight:800;font-size:14.5px;letter-spacing:.2px;line-height:1.35;word-break:break-all}
+.ord-note{font-size:11px;color:#64748b;line-height:1.3;margin-top:1px;word-break:break-word}
+.day-empty{color:#94a3b8;font-size:13px;padding:8px 2px;font-weight:700}
+.carry-line{margin-top:10px;padding:8px 10px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;font-size:12.5px;color:#78350f}
+.carry-lbl{font-weight:800;letter-spacing:.4px}
+.carry-arrow{font-weight:800;margin:0 4px}
+.carry-nums{font-weight:800;word-break:break-word}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;z-index:110;align-items:center;justify-content:center;padding:10px}
 .modal.show{display:flex}
-.m-box{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:14px;max-height:92vh;overflow:auto}
-.m-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:10px}
-.m-x{border:none;background:#f1f5f9;border-radius:8px;width:30px;height:30px;font-size:15px}
-.mm-warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px;font-size:12px;margin-top:10px}
-
-.scan-modal{align-items:stretch;background:#000}
-.scan-box{width:100%;max-width:640px;margin:0 auto;background:#0b1220;color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
-.scan-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0f172a}
-.scan-title{font-weight:800;font-size:14px}
-.scan-top-acts{display:flex;gap:8px}
-.s-btn{background:#1e293b;border:none;color:#fff;border-radius:10px;width:38px;height:38px;font-size:16px}
-.scan-stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
-#scanVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scan-frame{position:absolute;left:8%;right:8%;top:32%;height:36%;border:2px solid rgba(255,255,255,.75);border-radius:14px;pointer-events:box-shadow;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
-.scan-result{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(15,23,42,.88);border-radius:14px;padding:10px 12px;text-align:center}
-.sr-big{font-size:22px;font-weight:800;letter-spacing:.5px}
-.sr-sub{font-size:11px;color:#cbd5e1;margin-top:2px}
-.scan-dup{position:absolute;left:10px;right:10px;top:10px;background:#7f1d1d;border-radius:14px;padding:10px;display:none;z-index:5}
-.sd-txt{font-size:12px;margin-bottom:8px}
-.scan-cats{padding:8px 12px;background:#0f172a}
-.scan-cats-title{font-size:10px;color:#94a3b8;font-weight:700;margin-bottom:4px}
-.scan-manual{display:flex;gap:8px;padding:8px 12px;background:#0f172a}
-.scan-recent{padding:6px 12px 10px;background:#0f172a;display:flex;gap:6px;flex-wrap:wrap}
-.rc-chip{background:#1e293b;border-radius:999px;padding:4px 8px;font-size:11px;color:#e2e8f0}
-#batchModal[data-layout="1"] .scan-stage{flex:0 0 38vh}
-#batchModal[data-layout="1"] .sr-big{font-size:18px}
-#batchModal[data-layout="2"] .scan-stage{flex:1}
-#batchModal[data-layout="2"] .scan-result{top:50%;bottom:auto;left:6%;right:6%;transform:translateY(-50%);background:rgba(15,23,42,.78)}
-#batchModal[data-layout="2"] .sr-big{font-size:30px}
-#batchModal[data-layout="3"] .scan-stage{flex:0 0 46vh}
-#batchModal[data-layout="3"] .scan-result{left:14px;right:14px;bottom:14px;padding:16px 12px;background:#0f172a;border:1px solid #334155}
-#batchModal[data-layout="3"] .sr-big{font-size:30px}
-#batchModal[data-layout="4"] .scan-stage{flex:0 0 26vh}
-#batchModal[data-layout="4"] .scan-result{padding:4px 8px;left:6px;right:6px;bottom:6px}
-#batchModal[data-layout="4"] .sr-big{font-size:18px}
-#batchModal[data-layout="4"] .scan-recent{display:none}
-
-#reminderModal{align-items:stretch;background:rgba(15,23,42,.85)}
-.rm-box{width:100%;max-width:560px;margin:0 auto;background:#fff;height:100vh;height:100dvh;overflow:auto;padding:16px;display:flex;flex-direction:column}
-.rm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.rm-title{font-weight:800;font-size:16px}
-.rm-count{background:#fee2e2;color:#b91c1c;border-radius:8px;padding:1px 6px;font-size:11px;font-weight:800}
-.rm-list{display:flex;flex-direction:column;gap:8px}
-.rm-item{border:1px solid #e2e8f0;border-radius:12px;padding:10px}
-.rm-item-main{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.rm-item-num{font-weight:800;font-size:15px}
-.rm-item-age{font-size:10px;font-weight:700;background:#fef3c7;color:#92400e;border-radius:8px;padding:1px 6px}
-.rm-item-note{width:100%;font-size:12px;color:#475569;margin-top:3px}
-.rm-item-snz{width:100%;font-size:11px;color:#1d4ed8;margin-top:3px}
-.rm-item-acts{display:flex;gap:6px;margin-top:8px}
-.rm-btn{flex:1;border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:7px;font-size:12px;font-weight:700;color:#334155}
-.rm-btn.done{background:#059669;border-color:#059669;color:#fff}
-.rm-empty{color:#64748b;font-size:13px;text-align:center;padding:20px}
-.rm-hit{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;gap:6px}
-.rm-bell{font-size:52px}
-.rm-kicker{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#b45309;background:#fef3c7;border-radius:999px;padding:3px 10px}
-.rm-bignum{font-size:40px;font-weight:900;letter-spacing:1px}
-.rm-note{font-size:14px;color:#334155}
-.rm-sub{font-size:12px;color:#64748b;max-width:340px}
-.rm-ok{margin-top:10px;border:none;background:#059669;color:#fff;border-radius:12px;padding:12px 18px;font-weight:800;font-size:14px;width:100%;max-width:340px}
-.rm-hit-acts{width:100%;max-width:340px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
-.rm-hit-acts .row{gap:6px}
-
-.cat-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f5f9}
-.cat-name{flex:1;font-weight:700;font-size:13px}
-input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
-.pal-dot{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
-.pal-dot.on{box-shadow:0 0 0 2px #0f172a}
-.info-box{font-size:12px;color:#334155;line-height:1.7}
-.tr-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
-
-.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;z-index:60;padding:4px 4px 6px}
-.tb{flex:1;border:none;background:none;font-size:10px;font-weight:700;color:#64748b;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0}
-.tb span{font-size:18px}
-.tb.on{color:#2563eb}
-
-.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,10px);background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:500;max-width:90%;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast.err{background:#b91c1c}
-
-@media screen{
-  .rep-wrap{background:#fff;border-radius:14px;padding:10px}
-  .rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap}
-  .rep-title{font-size:16px;font-weight:900;letter-spacing:.5px}
-  .rep-sub{font-size:10px;color:#64748b}
-  .day-block{margin-bottom:14px;border:1px solid #e2e8f0;border-radius:12px;padding:8px;background:#fff}
-  .day-head-tbl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
-  .dh-date{font-size:15px;font-weight:800}
-  .dh-meta{font-size:10px;color:#64748b;font-weight:600}
-  .carry-line{font-size:10px;font-weight:800;color:#0e7490;margin:4px 0}
-  .cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px}
-  .cat-table th{text-align:left;font-size:11px;font-weight:800;padding:4px 5px 6px;border-bottom:1px solid #e2e8f0;vertical-align:top}
-  .cat-table td{vertical-align:top;padding:5px;border-right:1px dashed #eef2f7}
-  .cat-table td:last-child{border-right:none}
-  .cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-  .cc-count{font-size:9px;color:#64748b;font-weight:700;margin-left:3px}
-  .ord-item{display:block;padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ord-no{font-size:12px;font-weight:700;color:#0f172a;white-space:nowrap}
-  .ord-note{display:inline-block;vertical-align:top;font-size:9px;color:#475569;line-height:1.3;margin-left:4px;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rep-empty{font-size:12px;color:#64748b;padding:8px 2px}
-}
-
+#detailModal{z-index:115}
+#shareModal{z-index:120}
+#addRemModal{z-index:125}
+#reminderModal{z-index:130}
+.modal-box{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:14px;position:relative;box-shadow:0 12px 40px rgba(15,23,42,.3)}
+.modal.full{padding:0;align-items:stretch}
+.modal-box.full{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;overflow:auto}
+.scan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.scan-title{font-weight:800;font-size:15px}
+.xbtn{border:0;background:#f1f5f9;width:32px;height:32px;border-radius:50%;font-size:14px;font-weight:800;cursor:pointer;color:#334155;flex:none}
+.pick-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+.pick-cats .chip.big{width:100%}
+.cam-wrap{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.cam-wrap.full{flex:1 1 auto;aspect-ratio:auto;border-radius:0;min-height:160px}
+.cam-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.cam-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.scan-frame{width:78%;height:42%;border:2.5px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.16)}
+.cam-bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.cam-bar > *{pointer-events:auto}
+.cam-res{font-size:10.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.48);padding:2px 7px;border-radius:99px}
+.cam-btn{border:0;background:rgba(0,0,0,.55);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
+.cam-btn.on{background:#f59e0b;color:#111}
+.scan-msg{font-size:12.5px;font-weight:800;color:#334155;background:#f1f5f9;border-radius:8px;padding:7px 9px;margin-top:8px}
+.scan-msg:empty{display:none}
+.scan-manual{display:flex;gap:7px;margin-top:8px}
+.scan-manual input{flex:1;min-width:0}
+.scan-manual .btn{flex:none}
+.dup-card{border:1.5px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;color:#78350f;font-weight:600}
+.dup-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.lastScan{margin-top:8px;font-size:13px;font-weight:800;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;color:#334155;min-height:38px}
+.v2-flash{position:absolute;inset:0;background:rgba(22,163,74,.94);display:none;align-items:center;justify-content:center;z-index:5}
+.v2-flash.show{display:flex}
+.v2-flash.err{background:rgba(220,38,38,.94)}
+.v2-num{color:#fff;font-size:32px;font-weight:800;text-align:center;padding:0 14px;word-break:break-all}
+.v3-result{margin-top:8px;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center;background:#f8fafc}
+.v3-ok{font-size:22px;line-height:1.2}
+.v3-num{font-size:26px;font-weight:800;letter-spacing:.5px;line-height:1.2;word-break:break-all}
+.v3-time{font-size:12px;color:#64748b;font-weight:800;margin-top:2px}
+.recent{margin-top:6px;font-size:12px;color:#475569}
+.recent .r-row{display:flex;gap:6px;justify-content:space-between;padding:4px 2px;border-bottom:1px dashed #e2e8f0}
+.v4-sheet{background:#0f172a;color:#fff;border-radius:14px;padding:12px;margin-top:8px}
+.v4-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v4-num{font-size:26px;font-weight:800;letter-spacing:.5px;word-break:break-all}
+.v4-meta{font-size:12px;color:#94a3b8;margin-top:3px;font-weight:800}
+.v4-picker{margin-top:9px}
+.v4-picker .chip{background:#1e293b;border-color:#334155;color:#cbd5e1}
+.v4-picker .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.det-num{font-size:26px;font-weight:800;text-align:center;margin:4px 0;word-break:break-all}
+.det-rows{display:flex;flex-direction:column;gap:6px;background:#f8fafc;border-radius:12px;padding:10px;font-size:13.5px}
+.det-row b{color:#475569;font-size:11.5px;display:block;letter-spacing:.3px;text-transform:uppercase}
+.det-note{white-space:pre-wrap;word-break:break-word}
+.rem-ico{font-size:36px;line-height:1.2}
+.rem-title{font-size:18px;font-weight:800;color:#b45309;letter-spacing:.6px}
+.rem-num{font-size:26px;font-weight:800;margin:4px 0;word-break:break-all}
+.rem-note{font-size:13.5px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;padding:7px 9px;margin:6px 0;color:#78350f}
+.rem-sub{font-size:12px;color:#64748b;margin-bottom:10px}
+.rem-btns{display:flex;flex-direction:column;gap:7px}
+.cat-row,.trash-row,.rem-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.cat-row .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.trash-row,.rem-row{justify-content:space-between}
+.trash-row > div,.rem-row > div{min-width:0}
+.del{margin-left:auto;border:0;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:4px 8px;font-weight:800;cursor:pointer;font-size:11.5px;flex:none}
+.pal{width:27px;height:27px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;flex:none}
+.pal.on{border-color:#0f172a;box-shadow:0 0 0 2px #fff inset}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:200;opacity:0;pointer-events:none;transition:all .2s;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #printArea{display:none}
 @media print{
-  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  @page{size:A4 landscape;margin:8mm}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;height:auto!important}
   body > *:not(#printArea){display:none!important}
-  body > #printArea{display:block!important;width:100%!important}
+  #printArea{display:block!important;margin:0!important;padding:0!important}
+  #printArea .rep-top{border:1px solid #94a3b8;background:#fff;border-radius:0;margin-bottom:8px;page-break-inside:avoid;break-inside:avoid}
+  #printArea .rep-top td{padding:6px 8px}
+  #printArea .rt-title{font-size:18px}
+  #printArea .rt-sub{font-size:11px}
+  #printArea .rt-r{font-size:9.5px}
+  #printArea .day-block{box-shadow:none;border:1px solid #64748b;border-radius:0;padding:6px 8px;margin-bottom:6px;page-break-inside:auto;break-inside:auto}
+  #printArea .day-block:last-child{margin-bottom:0}
+  #printArea .day-head-tbl{margin-bottom:4px;page-break-inside:avoid;break-inside:avoid;page-break-after:avoid;break-after:avoid}
+  #printArea .dh-left{font-size:13px}
+  #printArea .dh-left .wk{font-size:10.5px}
+  #printArea .dh-right{font-size:10px}
+  #printArea table.cat-table{margin-top:4px;page-break-inside:auto;break-inside:auto}
+  #printArea .cat-table thead{display:table-header-group}
+  #printArea .cat-table th{padding:4px 5px;font-size:10.5px;background:#f1f5f9}
+  #printArea .cat-table td{padding:5px}
+  #printArea .cc-count{font-size:9px}
+  #printArea .cp-dot{width:7px;height:7px}
+  #printArea .ord-item{margin-bottom:3px;page-break-inside:avoid;break-inside:avoid}
+  #printArea .ord-no{font-size:12px;line-height:1.3}
+  #printArea .ord-note{font-size:9px}
+  #printArea .day-empty{font-size:11px;padding:4px 2px}
+  #printArea .carry-line{margin-top:5px;padding:4px 6px;font-size:10px;background:#fff;border:1px dashed #b45309;border-radius:4px;page-break-inside:avoid;break-inside:avoid}
 }
 </style>
 </head>
 <body>
 
-<header class="app-head">
-  <div class="brand">
-    <div class="logo">📦</div>
-    <div>
-      <div class="app-name">Order Manager</div>
-      <div class="app-sub">Offline · <span id="verBadge">v9.14</span></div>
-    </div>
-  </div>
-  <button class="bell-btn" onclick="openRemindersOverlay()">🔔<span class="bell-badge" id="bellBadge">0</span></button>
-</header>
+<div id="app">
+  <header class="app-head">
+    <div class="app-title">📦 Order Manager</div>
+    <div class="ver-badge" id="verBadge">v9.10</div>
+  </header>
 
-<main>
-<section id="tab-home" class="tab active">
-  <div class="card">
-    <div class="dash-top">
-      <div class="dash-title">Dashboard</div>
-      <div class="chips" id="dashPeriodChips"></div>
-    </div>
-    <div class="dash-stats">
-      <div class="dstat"><div class="dnum" id="statTotal">0</div><div class="dlab">Total</div></div>
-      <div class="dstat"><div class="dnum" id="statPacked">0</div><div class="dlab">Packed Pending</div></div>
-      <div class="dstat"><div class="dnum" id="statRem">0</div><div class="dlab">Reminders</div></div>
-    </div>
-    <div class="chips" id="dashCatChips"></div>
-  </div>
-  <div class="quick-actions">
-    <button class="qa scan" onclick="openBatchModal()"><span class="qa-ico">📷</span><span>Scan</span></button>
-    <button class="qa add" onclick="goManualAdd()"><span class="qa-ico">➕</span><span>Add</span></button>
-    <button class="qa rem" onclick="openQuickReminder('')"><span class="qa-ico">🔔</span><span>Reminder</span><span class="qa-badge" id="qaRemBadge">0</span></button>
-  </div>
-  <div class="card" id="homeRemCard" style="display:none">
-    <div class="card-title">🔔 Reminders <span class="cnt" id="homeRemCount">0</span></div>
-    <div id="homeReminders"></div>
-  </div>
-</section>
-
-<section id="tab-list" class="tab">
-  <div class="card">
-    <input id="listSearch" class="inp" placeholder="Search order no / remarks / reason..." oninput="renderList()">
-    <div class="chips" id="listRangeChips" style="margin-top:8px"></div>
-    <div id="listCustom" class="row" style="display:none;margin-top:6px">
-      <div><label class="lbl">From</label><input type="date" id="listFrom" class="inp" onchange="setListFrom(this.value)"></div>
-      <div><label class="lbl">To</label><input type="date" id="listTo" class="inp" onchange="setListTo(this.value)"></div>
-    </div>
-    <div class="chips" id="listCatChips" style="margin-top:8px"></div>
-    <div class="chips" id="listSortChips" style="margin-top:6px"></div>
-    <div id="listTableWrap" style="margin-top:8px">
-      <table class="ord-table">
-        <thead><tr><th>#</th><th>Order</th><th>Category</th><th>Date</th><th></th></tr></thead>
-        <tbody id="listBody"></tbody>
-      </table>
-    </div>
-    <div id="listSearchWrap" style="margin-top:8px;display:none"></div>
-  </div>
-</section>
-
-<section id="tab-report" class="tab">
-  <div class="card">
-    <div class="chips" id="repRangeChips"></div>
-    <div id="repCustom" class="row" style="display:none;margin-top:6px">
-      <div><label class="lbl">From</label><input type="date" id="repFrom" class="inp" onchange="setRepFrom(this.value)"></div>
-      <div><label class="lbl">To</label><input type="date" id="repTo" class="inp" onchange="setRepTo(this.value)"></div>
-    </div>
-    <div class="row" style="margin-top:8px">
-      <button class="btn gho" onclick="exportCSV()">📄 CSV</button>
-      <button class="btn gho" onclick="exportWord()">📝 Word</button>
-      <button class="btn pri" onclick="printReport()">🖨 Print</button>
-    </div>
-    <div id="reportArea" style="margin-top:10px"></div>
-    <div class="hint" style="margin-top:8px">Print naye tab me khulega — wahan se Print / Save as PDF karo. Scale 100% rakho.</div>
-  </div>
-</section>
-
-<section id="tab-settings" class="tab">
-  <div class="card">
-    <div class="card-title">📊 Report Columns</div>
-    <div class="chips" id="printColsChips"></div>
-    <div class="hint" id="printColsDesc" style="margin-top:6px"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">📷 Scanner Layout</div>
-    <div class="chips" id="scanLayoutChips"></div>
-    <div class="hint" id="scanLayoutDesc" style="margin-top:6px">Scanner modal ka layout.</div>
-  </div>
-  <div class="card">
-    <div class="card-title">🏷 Categories</div>
-    <div id="catSettingsList"></div>
-    <div class="row" style="margin-top:8px">
-      <input id="newCatName" class="inp" placeholder="Nayi category ka naam" onkeydown="if(event.key==='Enter')addCategory()">
-      <button class="btn pri" style="flex:0 0 auto" onclick="addCategory()">Add</button>
-    </div>
-    <div class="chips" id="catPalette" style="margin-top:8px"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">🔁 Duplicate Check</div>
-    <div class="hint">Har order number globally check hota hai (spaces/case ignore). Duplicate mile to add block hota hai — category change/transfer ka option milta hai.</div>
-  </div>
-  <div class="card">
-    <div class="card-title">🔔 Reminders</div>
-    <div id="reminderList"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">🗑 Trash <span class="hint">(24 ghante)</span></div>
-    <div id="trashList"></div>
-    <button class="btn gho" style="margin-top:8px" onclick="emptyTrash()">Trash khaali karo</button>
-  </div>
-  <div class="card">
-    <div class="card-title">💾 Backup / Restore</div>
-    <div class="row">
-      <button class="btn pri" onclick="shareBackup()">📤 Backup Share</button>
-      <button class="btn gho" onclick="restoreBackup()">📥 Restore</button>
-    </div>
-    <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="onRestoreFile(event)">
-  </div>
-  <div class="card">
-    <div class="card-title">ℹ️ App Info</div>
-    <div id="infoBox" class="info-box"></div>
-  </div>
-</section>
-</main>
-
-<div id="batchModal" class="modal scan-modal" data-layout="3" style="z-index:110">
-  <div class="scan-box">
-    <div class="scan-top">
-      <div class="scan-title">📷 Scan Order</div>
-      <div class="scan-top-acts">
-        <button id="torchBtn" class="s-btn" onclick="toggleTorch()">🔦</button>
-        <button class="s-btn" onclick="closeBatchModal()">✕</button>
+  <main>
+    <!-- HOME -->
+    <section class="tab active" id="tab-home">
+      <div class="quick-actions">
+        <button class="qa scan" onclick="openBatchModal()"><span class="qa-ico">📷</span>Scan</button>
+        <button class="qa add" onclick="goManualAdd()"><span class="qa-ico">➕</span>Manual Add</button>
+        <button class="qa rem" onclick="openQuickReminder('')"><span class="qa-ico">🔔</span>Reminder</button>
       </div>
-    </div>
-    <div class="scan-stage">
-      <video id="scanVideo" playsinline muted autoplay></video>
-      <canvas id="scanCanvas" style="display:none"></canvas>
-      <div class="scan-frame"></div>
-      <div class="scan-dup" id="scanDup"></div>
-      <div class="scan-result" id="scanResult"></div>
-    </div>
-    <div class="scan-cats">
-      <div class="scan-cats-title">CATEGORY</div>
-      <div class="chips" id="scanCatChips"></div>
-    </div>
-    <div class="scan-manual">
-      <input id="scanManualInput" class="inp" placeholder="Order number likh ke add karo" onkeydown="if(event.key==='Enter')scanManualAdd()">
-      <button class="btn ok" onclick="scanManualAdd()">➕ Add</button>
-    </div>
-    <div class="scan-recent" id="scanRecent"></div>
-  </div>
-</div>
 
-<div id="manualModal" class="modal" style="z-index:112">
-  <div class="m-box">
-    <div class="m-head"><span>➕ Manual Add</span><button class="m-x" onclick="closeManual()">✕</button></div>
-    <label class="lbl">Order Number</label>
-    <input id="mmNum" class="inp" placeholder="e.g. P0101">
-    <label class="lbl">Category</label>
-    <div class="chips" id="mmCatChips"></div>
-    <label class="lbl">Remarks (optional)</label>
-    <input id="mmRemarks" class="inp" placeholder="Remarks">
-    <label class="lbl">Reason (optional — kyu add kiya)</label>
-    <input id="mmReason" class="inp" placeholder="Reason">
-    <div class="row" style="margin-top:8px">
-      <div><label class="lbl">Date</label><input id="mmDate" class="inp" type="date"></div>
-      <div><label class="lbl">Time</label><input id="mmTime" class="inp" type="time"></div>
-    </div>
-    <div id="mmWarn" class="mm-warn" style="display:none">
-      <div id="mmWarnTxt"></div>
-      <div class="row" style="margin-top:6px">
-        <button class="btn ok" onclick="mmDupChangeCat()">Category change karo</button>
-        <button class="btn gho" onclick="mmCancelDup()">Cancel</button>
+      <div class="card" style="margin-top:12px">
+        <div class="card-t">🔍 Order Search</div>
+        <input type="search" id="homeSearch" placeholder="Order number likho..." autocomplete="off" oninput="renderHomeSearch()">
+        <div id="homeSearchRes"></div>
       </div>
-    </div>
-    <button class="btn ok" style="width:100%;margin-top:12px" onclick="saveManualOrder()">✓ Save Order</button>
-  </div>
+
+      <div class="card">
+        <div class="card-t">📅 Dashboard</div>
+        <div class="chips" id="homeRangeChips">
+          <button class="chip on" data-key="today" onclick="setHomeRange(this.dataset.key)">Aaj</button>
+          <button class="chip" data-key="yesterday" onclick="setHomeRange(this.dataset.key)">Kal</button>
+          <button class="chip" data-key="week" onclick="setHomeRange(this.dataset.key)">7 din</button>
+          <button class="chip" data-key="month" onclick="setHomeRange(this.dataset.key)">Mahina</button>
+          <button class="chip" data-key="all" onclick="setHomeRange(this.dataset.key)">Sab</button>
+          <button class="chip" data-key="custom" onclick="setHomeRange(this.dataset.key)">Custom</button>
+        </div>
+        <div id="homeCustom" class="custom-range hidden">
+          <input type="date" id="homeFrom" onchange="setHomeFrom(this.value)">
+          <span>—</span>
+          <input type="date" id="homeTo" onchange="setHomeTo(this.value)">
+        </div>
+        <div class="stats" style="margin-top:10px">
+          <div class="stat"><div class="n" id="homeTotal">0</div><div class="l" id="homeTotalLbl">Aaj total</div></div>
+          <div class="stat"><div class="n" id="homeToday">0</div><div class="l">Aaj</div></div>
+          <div class="stat"><div class="n" id="homePacked">0</div><div class="l">Packed Pending</div></div>
+        </div>
+        <div class="card-t" style="margin:12px 0 8px">Category wise</div>
+        <div class="cat-counts" id="homeCatCounts"></div>
+      </div>
+    </section>
+
+    <!-- ADD -->
+    <section class="tab" id="tab-add">
+      <div class="card">
+        <div class="card-t">➕ Manual Add</div>
+        <label class="lbl">Order Number</label>
+        <input type="text" id="mNum" placeholder="e.g. 12345" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addManual();}">
+        <label class="lbl">Category</label>
+        <div class="chips" id="mCatChips"></div>
+        <label class="lbl">Date (purani date bhi ho sakti hai)</label>
+        <input type="date" id="mDate" max="">
+        <label class="lbl">Remarks (optional)</label>
+        <input type="text" id="mRemarks" placeholder="Koi baat likhni ho...">
+        <label class="lbl">Reason (manual add kyun?)</label>
+        <input type="text" id="mReason" placeholder="e.g. barcode kharab tha">
+        <button class="btn primary" style="width:100%;margin-top:12px;padding:12px" onclick="addManual()">✅ Save Order</button>
+      </div>
+    </section>
+
+    <!-- LIST -->
+    <section class="tab" id="tab-list">
+      <div class="card">
+        <div class="card-t">📋 Orders List</div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+          <button class="chip" id="sortNewBtn" onclick="setListSort('new')">🆕 New First</button>
+          <button class="chip" id="sortTartBtn" onclick="setListSort('tarteeb')">🔢 Tarteeb</button>
+        </div>
+        <div id="listCount" class="hint" style="margin:0 0 8px"></div>
+        <div class="chips" id="listQuickChips">
+          <button class="chip on" data-key="all" onclick="setListQuick(this.dataset.key)">Sab</button>
+          <button class="chip" data-key="today" onclick="setListQuick(this.dataset.key)">Aaj</button>
+          <button class="chip" data-key="yesterday" onclick="setListQuick(this.dataset.key)">Kal</button>
+          <button class="chip" data-key="week" onclick="setListQuick(this.dataset.key)">7 din</button>
+          <button class="chip" data-key="month" onclick="setListQuick(this.dataset.key)">Mahina</button>
+          <button class="chip" data-key="custom" onclick="setListQuick(this.dataset.key)">Custom</button>
+        </div>
+        <div id="listCustomRange" class="custom-range hidden">
+          <input type="date" id="listFrom" onchange="setListFrom(this.value)">
+          <span>—</span>
+          <input type="date" id="listTo" onchange="setListTo(this.value)">
+        </div>
+        <div class="chips" id="listCatChips" style="margin-top:9px"></div>
+        <input type="search" id="listSearch" placeholder="🔍 Number ya remarks..." autocomplete="off" oninput="renderList()" style="margin-top:9px">
+        <div id="listTableWrap" class="tbl-wrap" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="tab" id="tab-report">
+      <div class="card">
+        <div class="card-t">📊 Report — Category Columns</div>
+        <div class="chips" id="repQuickChips">
+          <button class="chip on" data-key="all" onclick="setRepQuick(this.dataset.key)">Sab</button>
+          <button class="chip" data-key="today" onclick="setRepQuick(this.dataset.key)">Aaj</button>
+          <button class="chip" data-key="yesterday" onclick="setRepQuick(this.dataset.key)">Kal</button>
+          <button class="chip" data-key="week" onclick="setRepQuick(this.dataset.key)">7 din</button>
+          <button class="chip" data-key="month" onclick="setRepQuick(this.dataset.key)">Mahina</button>
+          <button class="chip" data-key="custom" onclick="setRepQuick(this.dataset.key)">Custom</button>
+        </div>
+        <div id="repCustom" class="custom-range hidden">
+          <input type="date" id="repFrom" onchange="setRepFrom(this.value)">
+          <span>—</span>
+          <input type="date" id="repTo" onchange="setRepTo(this.value)">
+        </div>
+        <div class="chips" id="repCatChips" style="margin-top:9px"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" onclick="exportCSV()">⬇️ CSV</button>
+          <button class="btn" onclick="exportWord()">📄 Word</button>
+          <button class="btn primary" onclick="printReport()">🖨 Print</button>
+        </div>
+        <div class="hint">Category naam upar column me, orders neeche tarteeb se. Order ke sath na time, na date.</div>
+      </div>
+      <div id="reportContent"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab" id="tab-settings">
+      <div class="card">
+        <div class="card-t">🎨 Report Columns</div>
+        <div class="chips" id="printColsChips"></div>
+        <div class="hint" id="printColsDesc"></div>
+      </div>
+      <div class="card">
+        <div class="card-t">📷 Scanner Layout</div>
+        <div class="chips" id="scanLayoutChips"></div>
+        <div class="hint" id="scanLayoutDesc"></div>
+      </div>
+      <div class="card">
+        <div class="card-t">📂 Categories</div>
+        <div id="catManageList"></div>
+        <label class="lbl">Nayi category ka naam</label>
+        <input type="text" id="newCatName" placeholder="Category name" autocomplete="off">
+        <label class="lbl">Color</label>
+        <div class="chips" id="catPalette"></div>
+        <button class="btn primary" style="margin-top:10px" onclick="addCategory()">➕ Category add karo</button>
+      </div>
+      <div class="card">
+        <div class="card-t">🔁 Duplicate Check</div>
+        <div style="display:flex;gap:7px">
+          <input type="text" id="dupCheckNum" placeholder="Order number" autocomplete="off" onkeydown="if(event.key==='Enter')duplicateCheck()">
+          <button class="btn" onclick="duplicateCheck()">Check</button>
+        </div>
+        <div class="hint" id="dupCheckRes"></div>
+      </div>
+      <div class="card">
+        <div class="card-t">🔔 Reminders</div>
+        <label class="lbl">Order number</label>
+        <input type="text" id="remNum" placeholder="e.g. 12345" autocomplete="off">
+        <label class="lbl">Note (optional)</label>
+        <input type="text" id="remNote" placeholder="e.g. customer ka order">
+        <button class="btn primary" style="margin-top:10px" onclick="addReminderUI()">🔔 Reminder add karo</button>
+        <div id="remList" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="card-t">🗑 Trash (1 din)</div>
+        <div id="trashList"></div>
+        <button class="btn danger" style="margin-top:10px" onclick="emptyTrash()">Trash khali karo</button>
+      </div>
+      <div class="card">
+        <div class="card-t">💾 Backup / Restore</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn primary" onclick="shareBackup()">📤 Backup Share</button>
+          <button class="btn" onclick="document.getElementById('restoreFile').click()">📥 Restore</button>
+          <input type="file" id="restoreFile" accept=".json,application/json,.txt" style="display:none" onchange="restoreBackup(event)">
+        </div>
+        <div class="hint">Backup me orders, categories, reminders, trash aur settings sab aate hain.</div>
+      </div>
+      <div class="card">
+        <div class="card-t">ℹ️ App Info</div>
+        <div class="hint" id="infoBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button data-tab="home" class="on" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
+    <button data-tab="add" onclick="switchTab('add')"><span class="ico">➕</span>Add</button>
+    <button data-tab="list" onclick="switchTab('list')"><span class="ico">📋</span>List</button>
+    <button data-tab="report" onclick="switchTab('report')"><span class="ico">📊</span>Report</button>
+    <button data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span>Settings</button>
+  </nav>
 </div>
 
-<div id="detailModal" class="modal" style="z-index:115">
-  <div class="m-box">
-    <div class="m-head"><span>Order Detail</span><button class="m-x" onclick="closeDetail()">✕</button></div>
-    <div id="detailBody"></div>
-  </div>
-</div>
-
-<div id="shareModal" class="modal" style="z-index:120">
-  <div class="m-box">
-    <div class="m-head"><span>Backup share karo</span><button class="m-x" onclick="closeShareModal()">✕</button></div>
-    <div class="hint">Share sheet available nahi hua. Neeche se option choose karo:</div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn pri" onclick="downloadBackup()">⬇️ Download JSON</button>
-      <button class="btn gho" onclick="copyBackup()">📋 Copy JSON</button>
-    </div>
-    <textarea id="shareText" class="inp" style="margin-top:8px;height:120px;font-size:11px" readonly></textarea>
-  </div>
-</div>
-
-<div id="addRemModal" class="modal" style="z-index:125">
-  <div class="m-box">
-    <div class="m-head"><span>🔔 Reminder</span><button class="m-x" onclick="closeAddRemModal()">✕</button></div>
-    <label class="lbl">Order Number</label>
-    <input id="addRemNum" class="inp" placeholder="e.g. P0101">
-    <label class="lbl">Note (optional)</label>
-    <input id="addRemNote" class="inp" placeholder="Kyu yaad dilana hai?">
-    <button class="btn pri" style="width:100%;margin-top:12px" onclick="saveQuickReminder()">✓ Reminder Set</button>
-  </div>
-</div>
-
-<div id="reminderModal" class="modal" style="z-index:300"><div class="rm-box" id="remBox"></div></div>
-
-<div id="toast" class="toast"></div>
 <div id="printArea"></div>
+<div id="toast"></div>
 
-<nav class="tabbar">
-  <button class="tb on" data-tab="home" onclick="switchTab('home')"><span>🏠</span>Home</button>
-  <button class="tb" data-tab="list" onclick="switchTab('list')"><span>📋</span>List</button>
-  <button class="tb" data-tab="report" onclick="switchTab('report')"><span>📊</span>Report</button>
-  <button class="tb" data-tab="settings" onclick="switchTab('settings')"><span>⚙️</span>Settings</button>
-</nav>
+<!-- Scanner modal -->
+<div class="modal" id="batchModal">
+  <div class="modal-box scan-modal" id="batchBox"></div>
+</div>
+
+<!-- Detail modal -->
+<div class="modal" id="detailModal">
+  <div class="modal-box" id="detailBox"></div>
+</div>
+
+<!-- Share help modal -->
+<div class="modal" id="shareModal">
+  <div class="modal-box" id="shareBox" style="max-width:420px">
+    <div class="scan-head"><div class="scan-title">📤 Backup</div><button class="xbtn" onclick="closeShareHelp()">✕</button></div>
+    <div class="hint" style="margin-top:0">Is browser me direct share sheet nahi chal rahi. Ye options try karo:</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      <button class="btn primary" onclick="helpDownloadBackup()">⬇️ Backup file download karo</button>
+      <button class="btn" onclick="helpTextShare()">📋 Backup text share karo</button>
+      <button class="btn" onclick="helpCopyBackup()">📄 Backup copy karo</button>
+    </div>
+    <div class="hint" id="shareHelpMsg"></div>
+  </div>
+</div>
+
+<!-- Quick reminder modal -->
+<div class="modal" id="addRemModal">
+  <div class="modal-box" style="max-width:420px">
+    <div class="scan-head"><div class="scan-title">🔔 Reminder</div><button class="xbtn" onclick="closeAddRemModal()">✕</button></div>
+    <div class="hint" style="margin-top:0">Jo order abhi nahi mila — jab scan ya add hoga tab yaad dilayenge.</div>
+    <label class="lbl">Order number</label>
+    <input type="text" id="addRemNum" placeholder="e.g. 12345" autocomplete="off">
+    <label class="lbl">Note (optional)</label>
+    <input type="text" id="addRemNote" placeholder="e.g. customer ka order" onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickReminder();}">
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="saveQuickReminder()">🔔 Save Reminder</button>
+  </div>
+</div>
+
+<!-- Reminder hit modal -->
+<div class="modal" id="reminderModal">
+  <div class="modal-box" id="reminderBox" style="max-width:360px;text-align:center"></div>
+</div>
 
 <script>
-const APP_VER='v9.14';
-const LS={ORD:'om_orders',CAT:'om_categories',LAST:'om_last_cat',SEQ:'om_seq',TRASH:'om_trash',REM:'om_reminders',COLS:'om_print_cols',SCANL:'om_scan_layout',SORT:'om_list_sort'};
-const DEFAULT_CATS=[{name:'Today',color:'#3b82f6'},{name:'Packed',color:'#0891b2'},{name:'Dispatch Today',color:'#f59e0b'},{name:'Return Today',color:'#ef4444'},{name:'Replacement',color:'#8b5cf6'}];
-const CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#10b981','#f97316','#ec4899','#6366f1','#14b8a6','#eab308','#84cc16','#06b6d4','#a855f7','#e11d48','#64748b'];
-const SCAN_LAYOUT_NAMES={1:'1 · Compact',2:'2 · Full Screen',3:'3 · Big Result',4:'4 · Minimal'};
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const VERSION = 'v9.10';
+const LS = {
+  orders:'om_orders', categories:'om_categories', lastCat:'om_last_cat', seq:'om_seq',
+  trash:'om_trash', reminders:'om_reminders', printCols:'om_print_cols',
+  scanLayout:'om_scan_layout', listSort:'om_list_sort'
+};
+const DEFAULT_CATS = [
+  {name:'Today', color:'#3b82f6'},
+  {name:'Packed', color:'#0891b2'},
+  {name:'Dispatch Today', color:'#f59e0b'},
+  {name:'Return Today', color:'#ef4444'},
+  {name:'Replacement', color:'#8b5cf6'}
+];
+const CAT_PALETTE = ['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#10b981','#ec4899','#6366f1','#14b8a6','#f97316','#84cc16','#eab308','#06b6d4','#a855f7','#e11d48','#64748b'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SCAN_LAYOUT_NAMES = {1:'1 · Compact', 2:'2 · Full Screen', 3:'3 · Big Result', 4:'4 · Minimal'};
+const SCAN_LAYOUT_DESCS = {
+  1:'Camera chhota + neeche last scan ki line.',
+  2:'Camera poori screen + bada flash result.',
+  3:'Camera + bada result card + recent scans (default).',
+  4:'Camera + neeche dark sheet me result aur category picker.'
+};
 
-let CATS=[],ORDERS=[],TRASH=[],REMINDERS=[];
-let seqCounter=0;
-let batchCat='Today';
-let printCols='auto';
-let scanLayout=3;
-let listSort='new';
-let listRange='all',listFrom='',listTo='',listCat='all';
-let repRange='all',repFrom='',repTo='';
-let dashPeriod='today';
-let activeTab='home';
-let recentScans=[];
-let pendingDup=null;
-let mmCat='',mmDupId=null,newCatColor=CAT_PALETTE[0];
-let detailId=null;
-let remOverlayMode=null,remHitId=null;
+let CATS = [], ORDERS = [], TRASH = [], REMINDERS = [], SEQ = 0;
+let PRINT_COLS = 'auto', SCAN_LAYOUT = 3, LIST_SORT = 'new';
+let mCat = '', batchCat = '', pendingDup = null, recentScans = [];
+let listQuick = 'all', listCat = 'all', listFrom = '', listTo = '';
+let homeQuick = 'today', homeFrom = '', homeTo = '';
+let repQuick = 'all', repCat = 'all', repFrom = '', repTo = '';
+let newCatColor = CAT_PALETTE[0];
+let currentReminderId = null, toastTimer = null, flashTimer = null;
+let camStream = null, camToken = 0, scanTimer = null, detector = null, detectBusy = false, torchOn = false, scanCanvas = null, scanCtx = null;
+let lastDetect = {code:'', t:0};
+let currentTab = 'home';
 
-/* PRINT + WORD CSS — order ek hi line me */
-const PRINT_DOC_CSS=`
-@page{size:auto;margin:8mm}
-html,body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-*{box-sizing:border-box}
-.rep-wrap{width:100%;padding:0;border:none;background:transparent}
-.rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:1.6pt solid #0f172a;padding-bottom:1.6mm;margin-bottom:3mm;flex-wrap:wrap}
-.rep-title{font-size:16pt;font-weight:800;letter-spacing:.5px}
-.rep-sub{font-size:8pt;color:#475569}
-.day-block{margin:0 0 5mm;break-inside:auto}
-.p-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.2pt solid #0f172a;padding-bottom:1mm;margin-bottom:1.2mm;break-inside:avoid;break-after:avoid}
-.dh-date{font-size:10.5pt;font-weight:800}
-.dh-meta{font-size:8pt;color:#475569;font-weight:700}
-.carry-line{font-size:7.5pt;font-weight:800;color:#0e7490;margin:0 0 1.2mm;break-after:avoid}
-.rep-empty{font-size:10pt;color:#64748b;padding:2mm 0}
-.p-cols{column-gap:5mm;column-fill:balance}
-.p-cat{break-inside:avoid;margin:0 0 2.5mm}
-.p-cat-h{font-size:8pt;font-weight:800;border-left:2.2pt solid #64748b;border-bottom:.8pt solid #cbd5e1;padding:0 0 .8mm 1.4mm;margin-bottom:1mm;break-after:avoid;break-inside:avoid}
-.cp-dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-right:1.2mm;vertical-align:middle}
-.cc-count{font-size:6.5pt;color:#475569;font-weight:700;margin-left:.8mm}
-.ord-item{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.3mm 0;line-height:1.4}
-.ord-no{font-size:8.5pt;font-weight:700;white-space:nowrap}
-.ord-note{font-size:6.5pt;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:top;max-width:60%;margin-left:1mm}
-`;
-
-function readJson(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
-function writeJson(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function pad2(n){return String(n).padStart(2,'0')}
-function uid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function attrJs(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,' ')}
-function normNum(s){return String(s==null?'':s).replace(/\s+/g,'').toUpperCase()}
-function numCmp(a,b){return String(a||'').localeCompare(String(b||''),undefined,{numeric:true,sensitivity:'base'})}
-function byTimeSeq(a,b){return (a.ts-b.ts)||((a.seq||0)-(b.seq||0))}
-function catColor(name){const c=CATS.find(function(c){return c.name===name});return c?c.color:'#64748b'}
-function isPacked(name){return /pack/i.test(name||'')}
-function lumOf(hex){let c=String(hex||'#64748b').replace('#','');if(c.length===3)c=c.split('').map(function(x){return x+x}).join('');if(c.length!==6)return 0;const r=parseInt(c.substr(0,2),16)/255,g=parseInt(c.substr(2,2),16)/255,b=parseInt(c.substr(4,2),16)/255;return 0.2126*r+0.7152*g+0.0722*b}
-function pillStyle(name){const c=catColor(name);return 'background:'+c+';color:'+(lumOf(c)>0.62?'#111827':'#ffffff')}
-function catPillHTML(name){return '<span class="cat-pill" style="'+pillStyle(name)+'">'+esc(name)+'</span>'}
-
-function ymdOf(ts){const d=new Date(ts);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
-function ymdStart(ymd){const p=ymd.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],0,0,0,0).getTime()}
-function ymdEnd(ymd){const p=ymd.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]+1,0,0,0,0).getTime()}
-function tsFromYMD(ymd,h){const p=ymd.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],h||0,0,0,0).getTime()}
-function startOfDayTs(ts){const d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
-function addDaysTs(ts,n){const d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n).getTime()}
-function todayYMD(){return ymdOf(Date.now())}
-function fmtDateFull(ts){const d=new Date(ts);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
-function fmtDateShort(ts){const d=new Date(ts);return d.getDate()+' '+MON[d.getMonth()]}
-function fmtTime(ts){const d=new Date(ts);let h=d.getHours();const m=pad2(d.getMinutes());const ap=h>=12?'PM':'AM';h=h%12;if(!h)h=12;return h+':'+m+' '+ap}
-function fmtDateTimeShort(ts){return fmtDateFull(ts)+' '+fmtTime(ts)}
-function weekdayName(ts){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(ts).getDay()]}
-function ymdStamp(){const d=new Date();return ''+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())}
-
-let toastT=null;
-function toast(msg,type){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.className='toast show'+(type==='err'?' err':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className='toast'+(type==='err'?' err':'')},2300)}
-
-/* AUDIO — beep wapas, zor ki awaz */
-let AC=null;
-function getAC(){
-  try{
-    if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}
-    if(AC.state==='suspended'){try{AC.resume()}catch(e){}}
-    return AC;
-  }catch(e){return null}
+/* ---------- helpers ---------- */
+function uid(){ return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function normNum(s){ return String(s==null?'':s).replace(/\s+/g,'').trim().toUpperCase(); }
+function validHex(c){ return typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c); }
+function validId(s){ return typeof s === 'string' && /^[A-Za-z0-9_-]{3,40}$/.test(s); }
+function clampInt(v, min, max){ v = parseInt(v,10); if(!isFinite(v)) return min; return Math.max(min, Math.min(max, v)); }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
-function tone(ac,f,dur,at,gain,type){
-  try{
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type=type||'sine';o.frequency.value=f;g.gain.value=gain;
-    o.connect(g);g.connect(ac.destination);
-    o.start(at);o.stop(at+dur+0.03);
-  }catch(e){}
+function loadJSON(key, fb){ try{ const v = JSON.parse(localStorage.getItem(key)); return v==null ? fb : v; }catch(e){ return fb; } }
+function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){ toast('⚠️ Storage full? Save nahi hua'); } }
+function lumOf(hex){
+  const c = String(hex||'#64748b').replace('#','');
+  if(c.length !== 6) return 0.5;
+  const r = parseInt(c.substr(0,2),16)/255, g = parseInt(c.substr(2,2),16)/255, b = parseInt(c.substr(4,2),16)/255;
+  return 0.2126*r + 0.7152*g + 0.0722*b;
 }
-function vibrate(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
-function beepOk(){
-  const ac=getAC();
-  if(ac){const t=ac.currentTime;tone(ac,2200,0.11,t,0.85,'square');tone(ac,1650,0.06,t+0.11,0.4,'sine');tone(ac,2200,0.11,t+0.22,0.85,'square')}
-  vibrate([40,30,60]);
+function pillStyle(col){ return 'background:' + col + ';color:' + (lumOf(col) > 0.62 ? '#111827' : '#ffffff'); }
+function catColor(name){ const c = CATS.find(x=>x.name===name); return c ? c.color : '#64748b'; }
+function catPillHTML(name, print){
+  const col = catColor(name);
+  if(print) return `<span class="cat-pill p"><span class="cp-dot" style="background:${col}"></span>${esc(name)}</span>`;
+  return `<span class="cat-pill" style="${pillStyle(col)}">${esc(name)}</span>`;
 }
-function beepErr(){
-  const ac=getAC();
-  if(ac){const t=ac.currentTime;tone(ac,450,0.09,t,0.8,'square');tone(ac,450,0.09,t+0.15,0.8,'square');tone(ac,450,0.09,t+0.30,0.8,'square')}
-  vibrate([80,60,80]);
-}
-
-function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(u)}catch(e){}a.remove()},1500)}
-function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
-
-function saveOrders(){writeJson(LS.ORD,ORDERS)}
-function saveCats(){writeJson(LS.CAT,CATS)}
-function saveReminders(){writeJson(LS.REM,REMINDERS)}
-function loadState(){
-  CATS=readJson(LS.CAT,null);
-  if(!Array.isArray(CATS)||!CATS.length)CATS=DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color}});
-  ORDERS=readJson(LS.ORD,[]);
-  TRASH=readJson(LS.TRASH,[]);
-  REMINDERS=readJson(LS.REM,[]);
-  seqCounter=Number(localStorage.getItem(LS.SEQ)||0);
-  printCols=localStorage.getItem(LS.COLS)||'auto';
-  if(['auto','2','3','4'].indexOf(printCols)<0)printCols='auto';
-  scanLayout=Number(localStorage.getItem(LS.SCANL)||3);
-  if([1,2,3,4].indexOf(scanLayout)<0)scanLayout=3;
-  listSort=localStorage.getItem(LS.SORT)||'new';
-  if(listSort!=='tarteeb')listSort='new';
-  batchCat=localStorage.getItem(LS.LAST)||CATS[0].name;
-  if(!CATS.some(function(c){return c.name===batchCat}))batchCat=CATS[0].name;
-  fixSeq();
-}
-function fixSeq(){
-  let mx=seqCounter;
-  ORDERS.forEach(function(o){if((o.seq||0)>mx)mx=o.seq});
-  let changed=false;
-  ORDERS.filter(function(o){return !o.seq}).sort(function(a,b){return (a.ts||0)-(b.ts||0)}).forEach(function(o){o.seq=++mx;changed=true});
-  seqCounter=mx;
-  try{localStorage.setItem(LS.SEQ,String(seqCounter))}catch(e){}
-  if(changed)saveOrders();
-}
-function nextSeq(){seqCounter++;try{localStorage.setItem(LS.SEQ,String(seqCounter))}catch(e){}return seqCounter}
-
-function addOrder(num,cat,ts,remarks,reason){
-  const o={id:uid(),num:num,cat:cat,ts:ts,remarks:remarks||'',reason:reason||'',seq:nextSeq()};
-  ORDERS.push(o);saveOrders();return o;
-}
-function findDup(num,exceptId){
-  const n=normNum(num);
-  return ORDERS.find(function(o){return normNum(o.num)===n && o.id!==exceptId})||null;
-}
+function isPacked(cat){ return /pack/i.test(cat || ''); }
 function orderNote(o){
-  let s=(o.remarks||'').trim();
-  if(o.reason&&o.reason.trim()){s=s?(s+' · Reason: '+o.reason.trim()):('Reason: '+o.reason.trim())}
-  return s;
+  const parts = [];
+  if(o && o.remarks) parts.push(String(o.remarks));
+  if(o && o.reason) parts.push('Reason: ' + String(o.reason));
+  return parts.join(' · ');
 }
-function transferOrder(id,newCat){
-  const o=ORDERS.find(function(x){return x.id===id});if(!o)return;
-  if(o.cat===newCat){toast('Pehle se isi category me hai');return}
-  o.cat=newCat;saveOrders();refreshAfterChange();toast('Transfer ho gaya ✓');
+function numCmp(a, b){ return String(a||'').localeCompare(String(b||''), undefined, {numeric:true, sensitivity:'base'}); }
+function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function todayYMD(){ return ymd(new Date()); }
+function startOfDayTs(ts){ const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
+function addDaysTs(ts, days){ const d = new Date(ts); d.setDate(d.getDate() + days); return d.getTime(); }
+function tsFromYMD(str){
+  const p = String(str||'').split('-').map(Number);
+  if(p.length < 3 || p.some(x=>!isFinite(x))) return NaN;
+  return new Date(p[0], p[1]-1, p[2]).getTime();
 }
-function deleteOrder(id){
-  const i=ORDERS.findIndex(function(o){return o.id===id});if(i<0)return;
-  const o=ORDERS.splice(i,1)[0];o.delAt=Date.now();TRASH.push(o);
-  saveOrders();writeJson(LS.TRASH,TRASH);refreshAfterChange();toast('Trash me chala gaya (24h)');
-}
-function restoreFromTrash(id){
-  const i=TRASH.findIndex(function(t){return t.id===id});if(i<0)return;
-  const t=TRASH[i];
-  if(findDup(t.num)){toast('Ye number pehle se orders me hai','err');return}
-  TRASH.splice(i,1);delete t.delAt;ORDERS.push(t);
-  saveOrders();writeJson(LS.TRASH,TRASH);refreshAfterChange();toast('Wapas aa gaya ✓');
-}
-function purgeOne(id){TRASH=TRASH.filter(function(t){return t.id!==id});writeJson(LS.TRASH,TRASH);renderTrash()}
-function emptyTrash(){if(!TRASH.length)return;if(!confirm('Trash khaali karein?'))return;TRASH=[];writeJson(LS.TRASH,TRASH);renderTrash();toast('Trash khaali')}
-function purgeTrash(){
-  const now=Date.now(),before=TRASH.length;
-  TRASH=TRASH.filter(function(t){return now-(t.delAt||0)<86400000});
-  if(TRASH.length!==before){writeJson(LS.TRASH,TRASH);if(activeTab==='settings')renderTrash()}
-}
-function fmtLeft(delAt){
-  const left=(delAt||0)+86400000-Date.now();
-  if(left<=0)return 'expire';
-  const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000);
-  return h+'h '+m+'m left';
-}
-
-function reminderForNum(num){const n=normNum(num);return REMINDERS.find(function(r){return normNum(r.num)===n})||null}
-function dueReminders(){const now=Date.now();return REMINDERS.filter(function(r){return !r.snoozeUntil||r.snoozeUntil<=now}).sort(function(a,b){return a.ts-b.ts})}
-function tomorrow9(){const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d.getTime()}
-function reminderAge(r){const days=Math.max(0,Math.floor((startOfDayTs(Date.now())-startOfDayTs(r.ts))/86400000));return days===0?'aaj':(days===1?'kal':days+' din')}
-
-function rangeFor(key,from,to){
-  const now=Date.now(),t0=startOfDayTs(now);
-  if(key==='today')return {start:t0,end:now,label:'Today · '+fmtDateFull(now)};
-  if(key==='yesterday'){const s=addDaysTs(t0,-1);return {start:s,end:t0-1,label:'Yesterday · '+fmtDateFull(s)}}
-  if(key==='week'){return {start:addDaysTs(t0,-6),end:now,label:'Last 7 days'}}
-  if(key==='month'){return {start:addDaysTs(t0,-29),end:now,label:'Last 30 days'}}
+function rangeFor(key, from, to){
+  const now = Date.now();
+  const t0 = startOfDayTs(now);
+  const t1 = addDaysTs(t0, 1);
+  if(key==='today') return {start:t0, end:t1, label:'Aaj'};
+  if(key==='yesterday') return {start:addDaysTs(t0,-1), end:t0, label:'Kal'};
+  if(key==='week') return {start:addDaysTs(t0,-6), end:t1, label:'7 din'};
+  if(key==='month'){ const d = new Date(); const m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime(); return {start:m0, end:t1, label:'Mahina'}; }
+  if(key==='all') return {start:0, end:Infinity, label:'Sab'};
   if(key==='custom'){
-    const okF=/^\d{4}-\d{2}-\d{2}$/.test(from||''),okT=/^\d{4}-\d{2}-\d{2}$/.test(to||'');
-    if(okF&&okT){const s=tsFromYMD(from,0),e=ymdEnd(to)-1;return {start:s,end:e,label:fmtDateFull(s)+' – '+fmtDateFull(e)}}
-    if(okF){const s=tsFromYMD(from,0);return {start:s,end:now,label:'From '+fmtDateFull(s)}}
-    if(okT){const e=ymdEnd(to)-1;return {start:0,end:e,label:'Till '+fmtDateFull(e)}}
-    return {start:0,end:now,label:'All days'};
-  }
-  return {start:0,end:now,label:'All days'};
-}
-function currentRepRange(){return rangeFor(repRange,repFrom,repTo)}
-
-function reportCols(print){
-  const v=String(printCols||'auto');
-  if(v==='2'||v==='3'||v==='4')return Number(v);
-  return print?3:2;
-}
-function buildReportModel(start,end){
-  const now=Date.now(),todayKey=ymdOf(now);
-  const cutoff=addDaysTs(startOfDayTs(now),-1999);
-  const lo=Math.max(start,cutoff);
-  const inRange=ORDERS.filter(function(o){return o.ts>=start&&o.ts<=end});
-  const keys={};
-  inRange.forEach(function(o){if(o.ts>=lo)keys[ymdOf(o.ts)]=1});
-  if(now>=start&&now<=end)keys[todayKey]=1;
-  const dayKeys=Object.keys(keys).sort().reverse();
-  return dayKeys.map(function(k){
-    const ds=ymdStart(k),de=ymdEnd(k);
-    const dayOrders=inRange.filter(function(o){return o.ts>=ds&&o.ts<de});
-    const packedAll=ORDERS.filter(function(o){return isPacked(o.cat)&&o.ts<de});
-    const carry=packedAll.filter(function(o){return o.ts<ds});
-    const cols=[];
-    const known={};
-    CATS.forEach(function(c){
-      known[c.name]=1;
-      let items;
-      if(isPacked(c.name))items=packedAll.filter(function(o){return o.cat===c.name});
-      else items=dayOrders.filter(function(o){return o.cat===c.name});
-      if(items.length)cols.push({name:c.name,color:c.color,items:items.slice().sort(function(a,b){return numCmp(a.num,b.num)})});
-    });
-    const unk=[];
-    dayOrders.forEach(function(o){if(!known[o.cat]&&unk.indexOf(o.cat)<0)unk.push(o.cat)});
-    unk.forEach(function(n){
-      cols.push({name:n,color:catColor(n),items:dayOrders.filter(function(o){return o.cat===n}).sort(function(a,b){return numCmp(a.num,b.num)})});
-    });
-    return {key:k,dayStart:ds,dayEnd:de,dayOrders:dayOrders,total:dayOrders.length,packedPending:packedAll.length,carryCount:carry.length,cols:cols};
-  });
-}
-function ordItemHTML(o){
-  const note=orderNote(o);
-  return '<span class="ord-item"><span class="ord-no">'+esc(o.num)+'</span>'+(note?'<span class="ord-note">📝 '+esc(note)+'</span>':'')+'</span>';
-}
-function chunkCols(cols,perRow){const out=[];for(let i=0;i<cols.length;i+=perRow)out.push(cols.slice(i,i+perRow));return out}
-
-function dayBlockScreen(b,perRow){
-  const d=fmtDateFull(b.dayStart)+' · '+weekdayName(b.dayStart);
-  let h='<div class="day-block"><div class="day-head-tbl"><div class="dh-date">'+esc(d)+'</div><div class="dh-meta">Total: '+b.total+' · Packed Pending: '+b.packedPending+'</div></div>';
-  if(b.packedPending>0)h+='<div class="carry-line">PACKED PENDING → '+b.packedPending+'</div>';
-  if(!b.cols.length)h+='<div class="rep-empty">Is din koi order nahi.</div>';
-  else chunkCols(b.cols,perRow).forEach(function(ch){
-    h+='<table class="cat-table"><thead><tr>';
-    ch.forEach(function(c){
-      h+='<th style="border-top:3px solid '+c.color+'"><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">'+c.items.length+'</span></th>';
-    });
-    h+='</tr></thead><tbody><tr>';
-    ch.forEach(function(c){
-      h+='<td>'+(c.items.map(ordItemHTML).join('')||'<span class="hint">—</span>')+'</td>';
-    });
-    h+='</tr></tbody></table>';
-  });
-  return h+'</div>';
-}
-function dayBlockPrint(b,perRow){
-  const d=fmtDateFull(b.dayStart)+' · '+weekdayName(b.dayStart);
-  let h='<section class="day-block"><div class="p-head"><span class="dh-date">'+esc(d)+'</span><span class="dh-meta">Total: '+b.total+' · Packed Pending: '+b.packedPending+'</span></div>';
-  if(b.packedPending>0)h+='<div class="carry-line">PACKED PENDING → '+b.packedPending+'</div>';
-  if(!b.cols.length)h+='<div class="rep-empty">Is din koi order nahi.</div>';
-  else{
-    h+='<div class="p-cols" style="column-count:'+perRow+'">';
-    b.cols.forEach(function(c){
-      h+='<div class="p-cat"><div class="p-cat-h" style="border-left-color:'+c.color+'"><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">'+c.items.length+'</span></div><div class="p-items">'+c.items.map(ordItemHTML).join('')+'</div></div>';
-    });
-    h+='</div>';
-  }
-  return h+'</section>';
-}
-function repHTML(print){
-  const r=currentRepRange(),perRow=reportCols(print),blocks=buildReportModel(r.start,r.end);
-  const head='<div class="rep-top"><div><div class="rep-title">ORDER REPORT</div><div class="rep-sub">'+esc(r.label)+'</div></div><div class="rep-sub">Generated: '+esc(fmtDateTimeShort(Date.now()))+'</div></div>';
-  const body=blocks.map(function(b){return print?dayBlockPrint(b,perRow):dayBlockScreen(b,perRow)}).join('');
-  return '<div class="rep-wrap">'+head+(body||'<div class="rep-empty">Is range me koi order nahi.</div>')+'</div>';
-}
-
-function ensurePrintStyle(){
-  if(document.getElementById('printDocStyle'))return;
-  const st=document.createElement('style');st.id='printDocStyle';st.setAttribute('media','print');st.textContent=PRINT_DOC_CSS;document.head.appendChild(st);
-}
-function wordCSS(){return PRINT_DOC_CSS+'\n@page{size:A4 landscape;mso-page-orientation:landscape;margin:8mm}\nbody{font-size:10px}'}
-function printReport(){
-  const inner=repHTML(true);
-  const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Order Report</title><style>'+PRINT_DOC_CSS+'</style></head><body>'+inner+'</body></html>';
-  let w=null;try{w=window.open('','_blank')}catch(e){w=null}
-  if(w&&w.document){
-    try{
-      w.document.open();w.document.write(doc);w.document.close();
-      w.addEventListener('afterprint',function(){setTimeout(function(){try{w.close()}catch(e){}},800)});
-      setTimeout(function(){try{w.focus();w.print()}catch(e){}},450);
-      return;
-    }catch(e){}
-  }
-  ensurePrintStyle();
-  const pa=document.getElementById('printArea');
-  pa.innerHTML=inner;
-  document.body.classList.add('printing');
-  setTimeout(function(){try{window.print()}catch(e){}},120);
-  toast('Print dialog khul raha hai…');
-}
-function cleanupPrint(){document.body.classList.remove('printing');const pa=document.getElementById('printArea');if(pa)pa.innerHTML=''}
-function exportWord(){
-  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Order Report</title><style>'+wordCSS()+'</style></head><body>'+repHTML(true)+'</body></html>';
-  downloadBlob(new Blob(['\ufeff'+html],{type:'application/msword'}),'order-report-'+ymdStamp()+'.doc');
-  toast('Word file download ho gayi ✓');
-}
-function exportCSV(){
-  const r=currentRepRange();
-  const rows=[['Date','Order No','Category','Remarks']];
-  ORDERS.filter(function(o){return o.ts>=r.start&&o.ts<=r.end}).sort(function(a,b){return (a.ts-b.ts)||numCmp(a.num,b.num)}).forEach(function(o){
-    rows.push([ymdOf(o.ts),o.num,o.cat,orderNote(o)]);
-  });
-  const csv=rows.map(function(row){return row.map(csvCell).join(',')}).join('\r\n');
-  downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'order-report-'+ymdStamp()+'.csv');
-  toast('CSV export ho gaya ✓');
-}
-
-/* ============ SCANNER — 3 pass detection (barcode + QR) ============ */
-let camStream=null,videoEl=null,scanCanvas=null,scanCtx=null,detector=null,scanRunning=false,scanTickTimer=null,detectBusy=false,torchOn=false,lastScanCode='',lastScanTs=0,scanPaused=false;
-
-async function ensureDetector(){
-  if(detector)return detector;
-  try{
-    if(!window.BarcodeDetector)return null;
-    try{detector=new window.BarcodeDetector()}
-    catch(e){
-      let fmts=['qr_code','code_128','code_39','code_93','codabar','ean_13','ean_8','itf','upc_a','upc_e','pdf417','data_matrix','aztec'];
-      try{
-        const sup=await BarcodeDetector.getSupportedFormats();
-        if(sup&&sup.length)fmts=fmts.filter(function(f){return sup.indexOf(f)>=0});
-      }catch(_){}
-      try{detector=fmts.length?new window.BarcodeDetector({formats:fmts}):new window.BarcodeDetector()}catch(_e){detector=null}
+    let s = from ? tsFromYMD(from) : 0;
+    let e = to ? addDaysTs(tsFromYMD(to), 1) : Infinity;
+    if(isFinite(s) && isFinite(e) && e <= s){
+      const ns = tsFromYMD(to);
+      const ne = addDaysTs(tsFromYMD(from), 1);
+      s = ns; e = ne;
     }
-  }catch(e){detector=null}
-  return detector;
+    return {start:s, end:e, label:'Custom'};
+  }
+  return {start:0, end:Infinity, label:'Sab'};
 }
-async function detectRegion(sx,sy,sw,sh,targetW){
-  const d=detector;
-  if(!d||!videoEl||videoEl.readyState<2||!scanCtx)return null;
-  if(sw<2||sh<2)return null;
-  const scale=Math.min(1,(targetW||sw)/sw);
-  const W=Math.max(2,Math.round(sw*scale)),H=Math.max(2,Math.round(sh*scale));
+function fmtDateFull(ts){ const d = new Date(ts); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+function fmtDateShort(ts){
+  const d = new Date(ts);
+  const y = d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : '';
+  return d.getDate() + ' ' + MONTHS[d.getMonth()] + y;
+}
+function fmtTime(ts){
+  const d = new Date(ts);
+  let h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if(h === 0) h = 12;
+  return h + ':' + m + ' ' + ap;
+}
+function fmtDateTimeShort(ts){ return fmtDateShort(ts) + ', ' + fmtTime(ts); }
+function weekday(ts){ return DAYS[new Date(ts).getDay()]; }
+function fmtLeft(ts){
+  const ms = ts - Date.now();
+  if(ms <= 0) return 'purana';
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  return h > 0 ? (h + 'g ' + m + 'm baqi') : (m + 'm baqi');
+}
+function setInputIfDiff(id, val){
+  const el = document.getElementById(id);
+  if(el && el.value !== val) el.value = val;
+}
+
+/* ---------- state load / save ---------- */
+function loadState(){
+  const storedCats = loadJSON(LS.categories, null);
+  if(Array.isArray(storedCats) && storedCats.length){
+    CATS = [];
+    storedCats.forEach((c,i)=>{
+      if(!c || !c.name) return;
+      const name = String(c.name).trim();
+      if(!name) return;
+      if(CATS.some(x=>x.name===name)) return;
+      CATS.push({name, color: validHex(c.color) ? c.color : CAT_PALETTE[i % CAT_PALETTE.length]});
+    });
+  }
+  if(!CATS.length) CATS = DEFAULT_CATS.map(c=>({...c}));
+
+  const storedOrders = loadJSON(LS.orders, []);
+  ORDERS = [];
+  if(Array.isArray(storedOrders)){
+    storedOrders.forEach(o=>{
+      if(!o || o.num==null || !o.cat || o.ts==null) return;
+      ORDERS.push({
+        id: validId(o.id) ? o.id : uid(),
+        num: String(o.num).trim(),
+        cat: String(o.cat),
+        ts: Number(o.ts) || Date.now(),
+        remarks: String(o.remarks || ''),
+        reason: String(o.reason || ''),
+        seq: (typeof o.seq === 'number' && isFinite(o.seq) && o.seq > 0) ? o.seq : null
+      });
+    });
+  }
+
+  const storedTrash = loadJSON(LS.trash, []);
+  TRASH = Array.isArray(storedTrash) ? storedTrash.filter(t=>t && t.num!=null && t.cat && t.ts!=null).map(t=>({
+    id: validId(t.id) ? t.id : uid(),
+    num: String(t.num).trim(),
+    cat: String(t.cat),
+    ts: Number(t.ts) || Date.now(),
+    remarks: String(t.remarks || ''),
+    reason: String(t.reason || ''),
+    seq: (typeof t.seq === 'number' && isFinite(t.seq)) ? t.seq : 0,
+    deletedAt: Number(t.deletedAt) || Date.now()
+  })) : [];
+
+  const storedRem = loadJSON(LS.reminders, []);
+  REMINDERS = Array.isArray(storedRem) ? storedRem.filter(r=>r && r.num!=null).map(r=>({
+    id: validId(r.id) ? r.id : uid(),
+    num: String(r.num).trim(),
+    note: String(r.note || ''),
+    ts: Number(r.ts) || Date.now()
+  })) : [];
+
+  SEQ = parseInt(localStorage.getItem(LS.seq) || '0', 10) || 0;
+  if(ORDERS.some(o=>o.seq == null)){
+    const idx = ORDERS.map((o,i)=>({o,i})).sort((a,b)=> (a.o.ts - b.o.ts) || (a.i - b.i));
+    idx.forEach((x,i)=>{ x.o.seq = i + 1; });
+    SEQ = Math.max(SEQ, idx.length);
+  }
+  ORDERS.forEach(o=>{ if(o.seq > SEQ) SEQ = o.seq; });
+  try{ localStorage.setItem(LS.seq, String(SEQ)); }catch(e){}
+
+  PRINT_COLS = localStorage.getItem(LS.printCols) || 'auto';
+  if(!['auto','2','3','4'].includes(PRINT_COLS)) PRINT_COLS = 'auto';
+  SCAN_LAYOUT = clampInt(localStorage.getItem(LS.scanLayout) || 3, 1, 4);
+  LIST_SORT = localStorage.getItem(LS.listSort) || 'new';
+  if(!['new','tarteeb'].includes(LIST_SORT)) LIST_SORT = 'new';
+
+  mCat = localStorage.getItem(LS.lastCat) || '';
+  if(!CATS.some(c=>c.name===mCat)) mCat = CATS[0].name;
+  newCatColor = CAT_PALETTE[CATS.length % CAT_PALETTE.length];
+
+  let catAdded = false;
+  ORDERS.forEach(o=>{
+    if(!CATS.some(c=>c.name===o.cat)){
+      CATS.push({name:o.cat, color: CAT_PALETTE[CATS.length % CAT_PALETTE.length]});
+      catAdded = true;
+    }
+  });
+  if(catAdded) saveCats();
+}
+function saveOrders(){ saveJSON(LS.orders, ORDERS); }
+function saveCats(){ saveJSON(LS.categories, CATS); }
+function saveTrash(){ saveJSON(LS.trash, TRASH); }
+function saveReminders(){ saveJSON(LS.reminders, REMINDERS); }
+function nextSeq(){ SEQ++; try{ localStorage.setItem(LS.seq, String(SEQ)); }catch(e){} return SEQ; }
+function purgeTrash(){
+  const cutoff = Date.now() - 86400000;
+  const before = TRASH.length;
+  TRASH = TRASH.filter(t => (t.deletedAt || 0) >= cutoff);
+  if(TRASH.length !== before){ saveTrash(); return true; }
+  return false;
+}
+
+/* ---------- audio ---------- */
+let actx = null;
+function ensureAudio(){
   try{
-    if(scanCanvas.width!==W||scanCanvas.height!==H){scanCanvas.width=W;scanCanvas.height=H}
-    scanCtx.drawImage(videoEl,sx,sy,sw,sh,0,0,W,H);
-    const codes=await d.detect(scanCanvas);
-    if(codes&&codes.length){const c=codes[0];return c.rawValue||c.displayValue||''}
+    if(!actx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) actx = new AC();
+    }
+    if(actx && actx.state === 'suspended'){ actx.resume().catch(()=>{}); }
   }catch(e){}
-  return null;
+  return actx;
 }
-async function detectFromVideo(){
-  if(!videoEl||videoEl.videoWidth<2)return null;
-  const vw=videoEl.videoWidth,vh=videoEl.videoHeight;
-  let code=await detectRegion(0,0,vw,vh,Math.min(1280,vw));   // puri frame native — 1D barcode
-  if(code)return code;
-  const cw=Math.round(vw*0.80),ch=Math.round(vh*0.60);         // beech ka zoom — bareek bars
-  code=await detectRegion(Math.round((vw-cw)/2),Math.round((vh-ch)/2),cw,ch,cw);
-  if(code)return code;
-  return await detectRegion(0,0,vw,vh,720);                    // chhoti frame — QR
-}
-async function startCamera(){
-  if(scanRunning)return;
+function tone(freq, ms, type, gain, delayMs){
+  const ctx = ensureAudio();
+  if(!ctx) return;
   try{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Camera support nahi hai','err');return}
-    getAC();
-    camStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
-    videoEl=document.getElementById('scanVideo');
-    videoEl.srcObject=camStream;
-    try{await videoEl.play()}catch(e){}
-    try{
-      const tr=camStream.getVideoTracks()[0];
-      if(tr&&tr.applyConstraints&&tr.getCapabilities){
-        const caps=tr.getCapabilities();
-        if(caps&&caps.focusMode&&caps.focusMode.indexOf('continuous')>=0)tr.applyConstraints({advanced:[{focusMode:'continuous'}]});
-      }
-    }catch(e){}
-    scanCanvas=document.getElementById('scanCanvas');
-    scanCtx=scanCanvas.getContext('2d',{willReadFrequently:true});
-    await ensureDetector();
-    if(!detector)toast('Is browser me barcode engine nahi — Chrome use karo','err');
-    scanRunning=true;scanPaused=false;detectBusy=false;torchOn=false;
-    const tb=document.getElementById('torchBtn');if(tb)tb.style.opacity='0.6';
-    loop();
-  }catch(e){toast('Camera nahi khul saka: '+((e&&e.message)||'error'),'err')}
+    const t0 = ctx.currentTime + (delayMs || 0) / 1000;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + 0.012);
+    g.gain.setValueAtTime(gain, t0 + Math.max(0.02, ms/1000 - 0.02));
+    g.gain.linearRampToValueAtTime(0.0001, t0 + ms/1000);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + ms/1000 + 0.03);
+  }catch(e){}
 }
-function stopCamera(){
-  scanRunning=false;scanPaused=false;detectBusy=false;
-  if(scanTickTimer){clearTimeout(scanTickTimer);scanTickTimer=null}
-  try{if(camStream)camStream.getTracks().forEach(function(t){t.stop()})}catch(e){}
-  camStream=null;torchOn=false;
-  try{if(videoEl)videoEl.srcObject=null}catch(e){}
-}
-async function loop(){
-  if(!scanRunning)return;
-  if(!scanPaused&&!detectBusy){
-    detectBusy=true;
-    let code=null;
-    try{code=await detectFromVideo()}catch(e){}
-    detectBusy=false;
-    if(code&&scanRunning&&!scanPaused)handleScan(code,false);
-  }
-  if(scanRunning)scanTickTimer=setTimeout(loop,180);
-}
-async function toggleTorch(){
-  try{
-    if(!camStream)return;
-    const tr=camStream.getVideoTracks()[0];if(!tr)return;
-    const caps=tr.getCapabilities?tr.getCapabilities():{};
-    if(!caps.torch){toast('Is device me torch API nahi — notification bar se torch on karo','err');return}
-    torchOn=!torchOn;
-    await tr.applyConstraints({advanced:[{torch:torchOn}]});
-    const tb=document.getElementById('torchBtn');if(tb)tb.style.opacity=torchOn?'1':'0.6';
-  }catch(e){toast('Torch on nahi ho saka','err')}
-}
-function applyScanLayout(){const m=document.getElementById('batchModal');if(m)m.dataset.layout=String(scanLayout)}
-function setScanResult(big,sub,catName){
-  const box=document.getElementById('scanResult');if(!box)return;
-  box.innerHTML='<div class="sr-big">'+esc(big)+'</div>'+(catName?'<div style="margin-top:4px">'+catPillHTML(catName)+'</div>':'')+(sub?'<div class="sr-sub">'+esc(sub)+'</div>':'');
-}
-function hideScanDup(){pendingDup=null;const el=document.getElementById('scanDup');if(el){el.style.display='none';el.innerHTML=''}}
-function renderScanCats(){
-  const box=document.getElementById('scanCatChips');if(!box)return;
-  box.innerHTML=CATS.map(function(c){
-    const on=batchCat===c.name;
-    return '<button class="chip '+(on?'on':'')+'" style="'+(on?pillStyle(c.name):'')+'" onclick="setBatchCat(\''+attrJs(c.name)+'\')">'+esc(c.name)+'</button>';
-  }).join('');
-}
-function setBatchCat(name){batchCat=name;try{localStorage.setItem(LS.LAST,name)}catch(e){}renderScanCats()}
-function addRecent(num){recentScans=recentScans.filter(function(x){return x!==num});recentScans.unshift(num);recentScans=recentScans.slice(0,6)}
-function renderScanRecent(){
-  const box=document.getElementById('scanRecent');if(!box)return;
-  box.innerHTML=recentScans.length?recentScans.map(function(n){return '<span class="rc-chip">'+esc(n)+'</span>'}).join(''):'<span class="rc-chip" style="opacity:.6">Recent scans yahan aayenge</span>';
-}
-function openBatchModal(){
-  getAC();
-  applyScanLayout();
-  document.getElementById('batchModal').classList.add('show');
-  renderScanCats();renderScanRecent();hideScanDup();
-  setScanResult('Ready…','Barcode camera ke samne rakho');
-  startCamera();
-}
-function closeBatchModal(){
-  stopCamera();hideScanDup();
-  document.getElementById('batchModal').classList.remove('show');
-}
-function showPendingDup(dup){
-  pendingDup=dup;scanPaused=true;
-  const el=document.getElementById('scanDup');
-  el.innerHTML='<div class="sd-txt">⚠️ <b>'+esc(dup.num)+'</b> pehle se mojood hai — '+esc(dup.cat)+'</div><div class="row"><button class="btn ok" onclick="dupChangeCat()">"'+esc(batchCat)+'" me transfer karo</button><button class="btn gho" onclick="closePendingDup()">Cancel</button></div>';
-  el.style.display='block';
-}
-function closePendingDup(){hideScanDup();scanPaused=false}
-function dupChangeCat(){
-  if(!pendingDup)return;
-  const o=pendingDup;hideScanDup();scanPaused=false;
-  transferOrder(o.id,batchCat);
-  beepOk();addRecent(o.num);renderScanRecent();
-  setScanResult(o.num,'Transfer ho gaya ✓',batchCat);
-  checkRemindersHit(o.num);
-}
-function scanManualAdd(){
-  const inp=document.getElementById('scanManualInput');
-  const v=normNum(inp.value);
-  if(!v){toast('Order number likho','err');return}
-  inp.value='';
-  handleScan(v,true);
-}
-function handleScan(raw,manual){
-  const num=normNum(raw);if(!num)return;
-  const now=Date.now();
-  if(!manual){
-    if(num===lastScanCode&&now-lastScanTs<2000)return;
-    lastScanCode=num;lastScanTs=now;
-  }
-  const dup=findDup(num);
-  if(dup){
-    beepErr();
-    setScanResult(num,'Pehle se mojood hai',dup.cat);
-    showPendingDup(dup);
-    return;
-  }
-  addOrder(num,batchCat,now,'','');
-  beepOk();
-  addRecent(num);renderScanRecent();
-  setScanResult(num,'Add ho gaya ✓',batchCat);
-  toast('Add: '+num);
-  refreshAfterChange();
-  checkRemindersHit(num);
+function vibrate(pat){ try{ if(navigator.vibrate) navigator.vibrate(pat); }catch(e){} }
+function beepOk(){ tone(2200,150,'sine',0.85,0); tone(2200,150,'sine',0.85,220); vibrate([40,30,60]); }
+function beepErr(){ tone(450,80,'sine',0.75,0); tone(450,80,'sine',0.75,140); tone(450,80,'sine',0.75,280); vibrate([80,60,80]); }
+
+/* ---------- toast ---------- */
+function toast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2300);
 }
 
-/* ============ MANUAL ADD ============ */
-function renderManualCats(){
-  const box=document.getElementById('mmCatChips');if(!box)return;
-  box.innerHTML=CATS.map(function(c){
-    const on=mmCat===c.name;
-    return '<button class="chip '+(on?'on':'')+'" style="'+(on?pillStyle(c.name):'')+'" onclick="setMmCat(\''+attrJs(c.name)+'\')">'+esc(c.name)+'</button>';
-  }).join('');
+/* ---------- tabs ---------- */
+function switchTab(name){
+  currentTab = name;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.id === 'tab-' + name));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab === name));
+  if(name === 'home') renderHome();
+  if(name === 'add'){ renderAddChips(); const md = document.getElementById('mDate'); if(md) md.max = todayYMD(); }
+  if(name === 'list') renderList();
+  if(name === 'report') renderReport();
+  if(name === 'settings') renderSettingsDynamic();
+  try{ window.scrollTo(0,0); }catch(e){}
 }
-function setMmCat(name){mmCat=name;renderManualCats()}
 function goManualAdd(){
-  getAC();
-  mmCat=CATS.some(function(c){return c.name===batchCat})?batchCat:CATS[0].name;
-  mmDupId=null;
-  document.getElementById('mmNum').value='';
-  document.getElementById('mmRemarks').value='';
-  document.getElementById('mmReason').value='';
-  document.getElementById('mmDate').value=todayYMD();
-  const d=new Date();
-  document.getElementById('mmTime').value=pad2(d.getHours())+':'+pad2(d.getMinutes());
-  document.getElementById('mmWarn').style.display='none';
-  renderManualCats();
-  document.getElementById('manualModal').classList.add('show');
+  switchTab('add');
+  setTimeout(()=>{ const el = document.getElementById('mNum'); if(el) el.focus(); }, 80);
 }
-function closeManual(){
-  mmDupId=null;
-  document.getElementById('mmWarn').style.display='none';
-  document.getElementById('manualModal').classList.remove('show');
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  document.querySelectorAll('#homeRangeChips .chip').forEach(b=>b.classList.toggle('on', b.dataset.key === homeQuick));
+  const hc = document.getElementById('homeCustom');
+  if(hc) hc.classList.toggle('hidden', homeQuick !== 'custom');
+  setInputIfDiff('homeFrom', homeFrom);
+  setInputIfDiff('homeTo', homeTo);
+
+  const r = rangeFor(homeQuick, homeFrom, homeTo);
+  const inRange = ORDERS.filter(o => o.ts >= r.start && o.ts < r.end);
+  const t0 = startOfDayTs(Date.now());
+  const t1 = addDaysTs(t0, 1);
+  const todayCount = ORDERS.filter(o => o.ts >= t0 && o.ts < t1).length;
+  const packed = ORDERS.filter(o => isPacked(o.cat)).length;
+
+  document.getElementById('homeTotal').textContent = inRange.length;
+  document.getElementById('homeTotalLbl').textContent = r.label + ' total';
+  document.getElementById('homeToday').textContent = todayCount;
+  document.getElementById('homePacked').textContent = packed;
+
+  document.getElementById('homeCatCounts').innerHTML = CATS.map(c=>{
+    const n = inRange.filter(o=>o.cat === c.name).length;
+    return `<div class="cc-row">${catPillHTML(c.name)}<span class="n">${n}</span></div>`;
+  }).join('') || `<div class="hint">Koi category nahi</div>`;
+
+  renderHomeSearch();
 }
-function computeManualTs(dateStr,timeStr){
-  if(!dateStr||!/^\d{4}-\d{2}-\d{2}$/.test(dateStr))return Date.now();
-  const p=dateStr.split('-').map(Number);
-  let h=12,m=0;
-  if(timeStr&&/^\d{2}:\d{2}$/.test(timeStr)){const q=timeStr.split(':').map(Number);h=q[0];m=q[1]}
-  let ts=new Date(p[0],p[1]-1,p[2],h,m,0,0).getTime();
-  if(ts>Date.now())ts=Date.now();
-  return ts;
+function setHomeRange(key){ homeQuick = key; renderHome(); }
+function setHomeFrom(v){ homeFrom = v; renderHome(); }
+function setHomeTo(v){ homeTo = v; renderHome(); }
+
+function homeFoundCard(o){
+  const note = orderNote(o);
+  return `<div class="found-card" style="margin-top:10px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+      <div>
+        <div class="fdate">${esc(fmtDateFull(o.ts))}</div>
+        <div class="ftime">${esc(fmtTime(o.ts))} · ${esc(weekday(o.ts))}</div>
+      </div>
+      ${catPillHTML(o.cat)}
+    </div>
+    <div class="fc-num">${esc(o.num)}</div>
+    ${note ? `<div class="fc-note">📝 ${esc(note)}</div>` : ''}
+    <div class="fc-transfer">
+      <span class="lbl">TRANSFER (date wahi rahegi)</span>
+      <div class="chips">
+        ${CATS.map(c=>`<button class="chip ${c.name===o.cat?'on':''}" data-cat="${esc(c.name)}" onclick="transferOrder('${o.id}', this.dataset.cat)">${esc(c.name)}</button>`).join('')}
+      </div>
+    </div>
+    <div style="margin-top:9px"><button class="btn" onclick="openDetail('${o.id}')">👁 Detail</button></div>
+  </div>`;
 }
-function saveManualOrder(){
-  const num=normNum(document.getElementById('mmNum').value);
-  if(!num){toast('Order number likho','err');return}
-  const dup=findDup(num);
-  if(dup){
-    mmDupId=dup.id;
-    document.getElementById('mmWarnTxt').innerHTML='⚠️ <b>'+esc(num)+'</b> pehle se mojood hai — '+esc(dup.cat)+'. Category change kar sakte ho.';
-    document.getElementById('mmWarn').style.display='block';
-    beepErr();
+function renderHomeSearch(){
+  const input = document.getElementById('homeSearch');
+  const wrap = document.getElementById('homeSearchRes');
+  if(!input || !wrap) return;
+  const raw = input.value.trim();
+  const n = normNum(raw);
+  if(!n){ wrap.innerHTML = ''; return; }
+  const o = ORDERS.find(x => normNum(x.num) === n);
+  if(o){ wrap.innerHTML = homeFoundCard(o); return; }
+  const t = TRASH.find(x => normNum(x.num) === n);
+  if(t){
+    wrap.innerHTML = `<div class="found-card" style="margin-top:10px;border-color:#fde68a;background:#fffbeb">
+      <div style="font-weight:800">🗑 <b>${esc(t.num)}</b> Trash me hai — ${esc(t.cat)}</div>
+      <div class="hint">Delete hua: ${esc(fmtDateTimeShort(t.deletedAt))} · baqi ${esc(fmtLeft((t.deletedAt||0) + 86400000))}</div>
+      <div style="margin-top:8px"><button class="btn" onclick="restoreFromTrash('${t.id}')">♻️ Restore karo</button></div>
+    </div>`;
     return;
   }
-  const remarks=document.getElementById('mmRemarks').value.trim();
-  const reason=document.getElementById('mmReason').value.trim();
-  const ts=computeManualTs(document.getElementById('mmDate').value,document.getElementById('mmTime').value);
-  addOrder(num,mmCat||batchCat,ts,remarks,reason);
-  beepOk();
-  closeManual();
-  refreshAfterChange();
-  toast('Order add ho gaya ✓');
-  checkRemindersHit(num);
+  wrap.innerHTML = `<div class="found-card" style="margin-top:10px;border-color:#fecaca;background:#fff7f7">
+    <div style="font-weight:800;color:#b91c1c">❌ ${esc(raw)} kahin nahi mila</div>
+    <div class="hint">List me nahi hai. Reminder laga do ya manually add karo.</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px">
+      <button class="btn" onclick="addReminderFromSearch()">🔔 Reminder</button>
+      <button class="btn primary" onclick="manualFromSearch()">➕ Manually add</button>
+    </div>
+  </div>`;
 }
-function mmDupChangeCat(){
-  if(!mmDupId)return;
-  const o=ORDERS.find(function(x){return x.id===mmDupId});
-  if(!o){closeManual();return}
-  const num=o.num;
-  transferOrder(o.id,mmCat||batchCat);
-  closeManual();
-  checkRemindersHit(num);
+function manualFromSearch(){
+  const v = (document.getElementById('homeSearch').value || '').trim();
+  switchTab('add');
+  const el = document.getElementById('mNum');
+  if(el){ el.value = v; setTimeout(()=>el.focus(), 60); }
 }
-function mmCancelDup(){mmDupId=null;document.getElementById('mmWarn').style.display='none'}
+function addReminderFromSearch(){
+  const v = (document.getElementById('homeSearch').value || '').trim();
+  openQuickReminder(v);
+}
 
-/* ============ DETAIL ============ */
+/* ---------- ADD ---------- */
+function renderAddChips(){
+  if(!mCat || !CATS.some(c=>c.name===mCat)){
+    const last = localStorage.getItem(LS.lastCat) || '';
+    mCat = CATS.some(c=>c.name===last) ? last : (CATS[0] ? CATS[0].name : '');
+  }
+  const el = document.getElementById('mCatChips');
+  if(el){
+    el.innerHTML = CATS.map(c=>`<button class="chip ${c.name===mCat?'on':''}" data-cat="${esc(c.name)}" onclick="setAddCat(this.dataset.cat)">${esc(c.name)}</button>`).join('');
+  }
+  const md = document.getElementById('mDate');
+  if(md) md.max = todayYMD();
+}
+function setAddCat(name){
+  if(!CATS.some(c=>c.name===name)) return;
+  mCat = name;
+  try{ localStorage.setItem(LS.lastCat, name); }catch(e){}
+  renderAddChips();
+}
+function computeManualTs(dstr){
+  if(!dstr) return Date.now();
+  if(dstr === todayYMD()) return Date.now();
+  const p = String(dstr).split('-').map(Number);
+  if(p.length < 3 || p.some(x=>!isFinite(x))) return Date.now();
+  const now = new Date();
+  return new Date(p[0], p[1]-1, p[2], now.getHours(), now.getMinutes(), now.getSeconds(), now.getMilliseconds()).getTime();
+}
+function addManual(){
+  const numEl = document.getElementById('mNum');
+  const remEl = document.getElementById('mRemarks');
+  const reasonEl = document.getElementById('mReason');
+  const raw = (numEl.value || '').trim();
+  const n = normNum(raw);
+  if(!n){ toast('Order number likho'); beepErr(); numEl.focus(); return; }
+  if(!mCat || !CATS.some(c=>c.name===mCat)){ toast('Category chuno'); beepErr(); return; }
+  const rem = (remEl.value || '').trim();
+  const reason = (reasonEl.value || '').trim();
+
+  const ex = ORDERS.find(o => normNum(o.num) === n);
+  if(ex){
+    if(ex.cat === mCat){
+      beepErr();
+      toast(`⚠️ Order ${ex.num} pehle se ${ex.cat} me hai`);
+      return;
+    }
+    if(!confirm(`Order ${ex.num} pehle se "${ex.cat}" me hai.\n"${mCat}" me transfer karna hai? (date wahi rahegi)`)) return;
+    ex.cat = mCat;
+    saveOrders();
+    beepOk();
+    toast(`➡️ ${ex.num} ab ${mCat} me — date wahi rahi`);
+    numEl.value = ''; remEl.value = ''; reasonEl.value = '';
+    refreshAfterChange();
+    checkRemindersHit(n, 'manual');
+    return;
+  }
+
+  let ts = computeManualTs(document.getElementById('mDate').value);
+  if(ts > Date.now()) ts = Date.now();
+  const o = {id:uid(), num:raw, cat:mCat, ts, remarks:rem, reason, seq:nextSeq()};
+  ORDERS.push(o);
+  saveOrders();
+  beepOk();
+  toast(`✅ ${o.num} save ho gaya — ${o.cat}`);
+  numEl.value = ''; remEl.value = ''; reasonEl.value = '';
+  refreshAfterChange();
+  checkRemindersHit(n, 'manual');
+}
+
+/* ---------- transfer / detail / delete ---------- */
+function transferOrder(id, newCat){
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  if(!CATS.some(c=>c.name===newCat)) return;
+  if(o.cat === newCat) return;
+  const old = o.cat;
+  o.cat = newCat;
+  saveOrders();
+  beepOk();
+  toast(`➡️ ${o.num}: ${old} → ${newCat} (date wahi rahi)`);
+  refreshAfterChange();
+  const box = document.getElementById('detailBox');
+  if(box && box.dataset.openId === id) fillDetail(o);
+}
 function openDetail(id){
-  detailId=id;
-  renderDetail();
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o){ toast('Order mila nahi'); return; }
+  fillDetail(o);
   document.getElementById('detailModal').classList.add('show');
 }
-function closeDetail(){detailId=null;document.getElementById('detailModal').classList.remove('show')}
-function renderDetail(){
-  const o=ORDERS.find(function(x){return x.id===detailId});
-  const body=document.getElementById('detailBody');
-  if(!o){closeDetail();return}
-  const rem=reminderForNum(o.num);
-  let h='<div class="d-top"><div class="d-num">'+esc(o.num)+'</div>'+catPillHTML(o.cat)+'</div>';
-  h+='<div class="d-date">'+esc(fmtDateFull(o.ts))+'</div><div class="d-time">'+esc(fmtTime(o.ts))+'</div>';
-  if(o.remarks)h+='<div class="d-row"><b>📝 Remarks:</b> '+esc(o.remarks)+'</div>';
-  if(o.reason)h+='<div class="d-row"><b>Reason:</b> '+esc(o.reason)+'</div>';
-  if(rem)h+='<div class="d-rem">🔔 '+esc(rem.note||'Reminder')+' · '+esc(reminderAge(rem))+' <button class="rm-btn done" style="flex:0 0 auto;padding:5px 10px" onclick="reminderDoneItem(\''+rem.id+'\');renderDetail()">✓ Done</button></div>';
-  h+='<div class="d-lbl">Category change (transfer):</div><div class="chips">';
-  CATS.filter(function(c){return c.name!==o.cat}).forEach(function(c){
-    h+='<button class="chip" onclick="detailTransfer(\''+attrJs(c.name)+'\')">'+esc(c.name)+'</button>';
-  });
-  h+='</div>';
-  h+='<div class="row" style="margin-top:10px"><button class="btn gho" onclick="copyNum(\''+attrJs(o.num)+'\')">📋 Copy</button><button class="btn dan" onclick="deleteOrder(\''+o.id+'\');closeDetail()">🗑 Delete</button></div>';
-  body.innerHTML=h;
+function fillDetail(o){
+  const box = document.getElementById('detailBox');
+  box.dataset.openId = o.id;
+  box.innerHTML = `<div class="scan-head"><div class="scan-title">Order Detail</div><button class="xbtn" onclick="closeDetail()">✕</button></div>
+    <div class="det-num">${esc(o.num)}</div>
+    <div style="text-align:center;margin-bottom:8px">${catPillHTML(o.cat)}</div>
+    <div class="det-rows">
+      <div class="det-row"><b>Date</b>${esc(fmtDateFull(o.ts))} · ${esc(weekday(o.ts))}</div>
+      <div class="det-row"><b>Time</b>${esc(fmtTime(o.ts))}</div>
+      ${o.remarks ? `<div class="det-row"><b>Remarks</b><span class="det-note">${esc(o.remarks)}</span></div>` : ''}
+      ${o.reason ? `<div class="det-row"><b>Reason</b><span class="det-note">${esc(o.reason)}</span></div>` : ''}
+    </div>
+    <label class="lbl">Transfer (date wahi rahegi)</label>
+    <div class="chips">
+      ${CATS.map(c=>`<button class="chip ${c.name===o.cat?'on':''}" data-cat="${esc(c.name)}" onclick="transferOrder('${o.id}', this.dataset.cat)">${esc(c.name)}</button>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn danger" onclick="deleteOrder('${o.id}')">🗑 Delete</button>
+      <button class="btn" style="margin-left:auto" onclick="closeDetail()">Band karo</button>
+    </div>`;
 }
-function detailTransfer(cat){
-  const o=ORDERS.find(function(x){return x.id===detailId});if(!o)return;
-  transferOrder(o.id,cat);
-  renderDetail();
-}
-function copyNum(num){
-  const done=function(){toast('Copy ho gaya ✓')};
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done,function(){fallbackCopy(num,done)});return}
-  }catch(e){}
-  fallbackCopy(num,done);
-}
-function fallbackCopy(text,done){
-  try{
-    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(done)done();
-  }catch(e){toast('Copy nahi hua','err')}
+function closeDetail(){ document.getElementById('detailModal').classList.remove('show'); }
+function deleteOrder(id){
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  if(!confirm(`Order ${o.num} delete karein?\n1 din tak Settings → Trash se wapas aa sakta hai.`)) return;
+  ORDERS = ORDERS.filter(x=>x.id!==id);
+  TRASH.push({...o, deletedAt:Date.now()});
+  saveOrders(); saveTrash();
+  closeDetail();
+  refreshAfterChange();
+  toast(`🗑 ${o.num} Trash me — 1 din tak restore ho sakta hai`);
 }
 
-/* ============ LIST / SEARCH ============ */
-function setListRange(k){
-  listRange=k;
-  if(k==='custom'){
-    if(!listFrom)listFrom=ymdOf(addDaysTs(Date.now(),-6));
-    if(!listTo)listTo=todayYMD();
+/* ---------- LIST ---------- */
+function sortListOrders(arr){
+  if(LIST_SORT === 'tarteeb'){
+    arr.sort((x,y)=> numCmp(x.num, y.num) || (x.ts - y.ts) || ((x.seq||0) - (y.seq||0)));
+  } else {
+    arr.sort((x,y)=> (y.ts - x.ts) || ((y.seq||0) - (x.seq||0)));
   }
-  renderList();
-}
-function setListFrom(v){listFrom=v;renderList()}
-function setListTo(v){listTo=v;renderList()}
-function setListCat(n){listCat=n;renderList()}
-function setListSort(k){listSort=k;try{localStorage.setItem(LS.SORT,k)}catch(e){}renderList()}
-
-function searchCardHTML(o){
-  const rem=reminderForNum(o.num);
-  const note=orderNote(o);
-  let h='<div class="sr-card">';
-  h+='<div class="sr-top"><span class="sr-num">'+esc(o.num)+'</span>'+catPillHTML(o.cat)+'</div>';
-  h+='<div class="sr-date">'+esc(fmtDateFull(o.ts))+'<span class="sr-time">'+esc(fmtTime(o.ts))+'</span></div>';
-  if(note)h+='<div class="sr-note">📝 '+esc(note)+'</div>';
-  if(rem)h+='<div class="sr-rem">🔔 '+esc(rem.note||'Reminder')+' <span class="sr-rem-age">'+esc(reminderAge(rem))+'</span></div>';
-  h+='<div class="chips sr-chips">';
-  CATS.filter(function(c){return c.name!==o.cat}).forEach(function(c){
-    h+='<button class="chip" onclick="transferOrder(\''+o.id+'\',\''+attrJs(c.name)+'\')">'+esc(c.name)+'</button>';
-  });
-  h+='</div>';
-  h+='<div class="sr-acts"><button class="btn gho" onclick="openDetail(\''+o.id+'\')">👁 Detail</button><button class="btn dan" onclick="deleteOrder(\''+o.id+'\')">🗑 Delete</button></div></div>';
-  return h;
-}
-function reminderCardHTML(r){
-  let h='<div class="sr-card sr-remcard">';
-  h+='<div class="sr-top"><span class="sr-num">'+esc(r.num)+'</span><span class="sr-rem-age">'+esc(reminderAge(r))+'</span></div>';
-  if(r.note)h+='<div class="sr-note">🔔 '+esc(r.note)+'</div>';
-  h+='<div class="sr-sub2">Order abhi tak add nahi hua.</div>';
-  h+='<div class="sr-acts"><button class="btn ok" onclick="reminderDoneItem(\''+r.id+'\');renderList()">✓ Done</button></div></div>';
-  return h;
-}
-function renderSearchResults(q){
-  const qn=normNum(q),ql=q.toLowerCase();
-  const arr=ORDERS.filter(function(o){
-    return normNum(o.num).indexOf(qn)>=0||(orderNote(o)||'').toLowerCase().indexOf(ql)>=0;
-  }).sort(function(a,b){return byTimeSeq(b,a)});
-  let html=arr.map(searchCardHTML).join('');
-  REMINDERS.filter(function(r){return normNum(r.num).indexOf(qn)>=0&&!findDup(r.num)}).forEach(function(r){html+=reminderCardHTML(r)});
-  document.getElementById('listSearchWrap').innerHTML=html||'<div class="hint" style="text-align:center;padding:16px">Kuch nahi mila.</div>';
+  return arr;
 }
 function renderList(){
-  const qEl=document.getElementById('listSearch');
-  const q=qEl?qEl.value.trim():'';
-  const tableWrap=document.getElementById('listTableWrap'),searchWrap=document.getElementById('listSearchWrap');
-  if(q){tableWrap.style.display='none';searchWrap.style.display='block';renderSearchResults(q);return}
-  searchWrap.style.display='none';searchWrap.innerHTML='';tableWrap.style.display='block';
+  document.querySelectorAll('#listQuickChips .chip').forEach(b=>b.classList.toggle('on', b.dataset.key === listQuick));
+  const lc = document.getElementById('listCustomRange');
+  if(lc) lc.classList.toggle('hidden', listQuick !== 'custom');
+  setInputIfDiff('listFrom', listFrom);
+  setInputIfDiff('listTo', listTo);
+  const sn = document.getElementById('sortNewBtn'), st = document.getElementById('sortTartBtn');
+  if(sn) sn.classList.toggle('on', LIST_SORT === 'new');
+  if(st) st.classList.toggle('on', LIST_SORT === 'tarteeb');
+  if(listCat !== 'all' && !CATS.some(c=>c.name===listCat)) listCat = 'all';
 
-  const r=rangeFor(listRange,listFrom,listTo);
-  const defs=[['all','All'],['today','Today'],['yesterday','Yesterday'],['week','7d'],['month','30d'],['custom','Custom']];
-  document.getElementById('listRangeChips').innerHTML=defs.map(function(d){
-    return '<button class="chip '+(listRange===d[0]?'on':'')+'" onclick="setListRange(\''+d[0]+'\')">'+d[1]+'</button>';
-  }).join('');
-  document.getElementById('listCustom').style.display=listRange==='custom'?'flex':'none';
-  document.getElementById('listFrom').value=listFrom||'';
-  document.getElementById('listTo').value=listTo||'';
-
-  const base=ORDERS.filter(function(o){return o.ts>=r.start&&o.ts<=r.end});
-  const counts={};base.forEach(function(o){counts[o.cat]=(counts[o.cat]||0)+1});
-  let ch='<button class="chip '+(listCat==='all'?'on':'')+'" onclick="setListCat(\'all\')">All ('+base.length+')</button>';
-  CATS.forEach(function(c){
-    const n=counts[c.name]||0;const on=listCat===c.name;
-    ch+='<button class="chip '+(on?'on':'')+'" style="'+(on?pillStyle(c.name):'')+'" onclick="setListCat(\''+attrJs(c.name)+'\')">'+esc(c.name)+' ('+n+')</button>';
+  const r = rangeFor(listQuick, listFrom, listTo);
+  const qraw = ((document.getElementById('listSearch').value) || '').trim().toLowerCase();
+  const qn = normNum(qraw);
+  const base = ORDERS.filter(o=>{
+    if(!(o.ts >= r.start && o.ts < r.end)) return false;
+    if(!qraw) return true;
+    return normNum(o.num).includes(qn) || (o.remarks||'').toLowerCase().includes(qraw) || (o.reason||'').toLowerCase().includes(qraw);
   });
-  Object.keys(counts).filter(function(n){return !CATS.some(function(c){return c.name===n})}).forEach(function(n){
-    const on=listCat===n;
-    ch+='<button class="chip '+(on?'on':'')+'" onclick="setListCat(\''+attrJs(n)+'\')">'+esc(n)+' ('+counts[n]+')</button>';
-  });
-  document.getElementById('listCatChips').innerHTML=ch;
-  document.getElementById('listSortChips').innerHTML=[['new','Naye pehle'],['tarteeb','Tarteeb (number)']].map(function(d){
-    return '<button class="chip '+(listSort===d[0]?'on':'')+'" onclick="setListSort(\''+d[0]+'\')">'+d[1]+'</button>';
-  }).join('');
 
-  let arr=base;
-  if(listCat!=='all')arr=arr.filter(function(o){return o.cat===listCat});
-  arr.sort(listSort==='tarteeb'?function(a,b){return numCmp(a.num,b.num)}:function(a,b){return byTimeSeq(b,a)});
-  const body=document.getElementById('listBody');
-  if(!arr.length){body.innerHTML='<tr><td colspan="5" class="hint" style="padding:14px;text-align:center">Koi order nahi mila.</td></tr>';return}
-  body.innerHTML=arr.map(function(o,i){
-    const rem=reminderForNum(o.num);
-    const note=orderNote(o);
-    return '<tr>'
-      +'<td class="c-idx">'+(i+1)+'</td>'
-      +'<td><div class="o-num" onclick="openDetail(\''+o.id+'\')">'+esc(o.num)+'</div>'
-      +(note?'<div class="ordNote">'+esc(note)+'</div>':'')
-      +(rem?'<div class="ordRem">🔔 '+esc(rem.note||'Reminder')+'</div>':'')+'</td>'
-      +'<td>'+catPillHTML(o.cat)+'</td>'
-      +'<td><div class="c-date">'+esc(fmtDateShort(o.ts))+'</div><div class="c-time">'+esc(fmtTime(o.ts))+'</div></td>'
-      +'<td><button class="icon-btn" onclick="copyNum(\''+attrJs(o.num)+'\')">📋</button> <button class="icon-btn" onclick="deleteOrder(\''+o.id+'\')">🗑</button></td>'
-      +'</tr>';
-  }).join('');
-}
-
-/* ============ DASHBOARD ============ */
-function setDashPeriod(k){dashPeriod=k;renderDashboard()}
-function renderDashboard(){
-  const defs=[['today','Today'],['yesterday','Yesterday'],['week','7 Days'],['month','30 Days']];
-  const box=document.getElementById('dashPeriodChips');
-  if(box)box.innerHTML=defs.map(function(d){return '<button class="chip '+(dashPeriod===d[0]?'on':'')+'" onclick="setDashPeriod(\''+d[0]+'\')">'+d[1]+'</button>'}).join('');
-  const r=rangeFor(dashPeriod,'','');
-  const arr=ORDERS.filter(function(o){return o.ts>=r.start&&o.ts<=r.end});
-  const st=document.getElementById('statTotal');if(st)st.textContent=arr.length;
-  const sp=document.getElementById('statPacked');if(sp)sp.textContent=ORDERS.filter(function(o){return isPacked(o.cat)}).length;
-  const sr=document.getElementById('statRem');if(sr)sr.textContent=dueReminders().length;
-  const counts={};arr.forEach(function(o){counts[o.cat]=(counts[o.cat]||0)+1});
-  const names=CATS.map(function(c){return c.name}).concat(Object.keys(counts).filter(function(n){return !CATS.some(function(c){return c.name===n})}));
-  const cc=document.getElementById('dashCatChips');
-  if(cc){
-    const html=names.filter(function(n){return counts[n]}).map(function(n){return '<span class="cat-pill" style="'+pillStyle(n)+'">'+esc(n)+' '+counts[n]+'</span>'}).join('');
-    cc.innerHTML=html||'<span class="hint">Is period me koi order nahi.</span>';
+  const catWrap = document.getElementById('listCatChips');
+  if(catWrap){
+    catWrap.innerHTML = `<button class="chip ${listCat==='all'?'on':''}" data-cat="all" onclick="setListCat(this.dataset.cat)">Sab (${base.length})</button>` +
+      CATS.map(c=>{
+        const n = base.filter(o=>o.cat === c.name).length;
+        return `<button class="chip ${listCat===c.name?'on':''}" data-cat="${esc(c.name)}" onclick="setListCat(this.dataset.cat)">${esc(c.name)} (${n})</button>`;
+      }).join('');
   }
-}
 
-/* ============ REPORT UI ============ */
-function setRepRange(k){
-  repRange=k;
-  if(k==='custom'){
-    if(!repFrom)repFrom=ymdOf(addDaysTs(Date.now(),-6));
-    if(!repTo)repTo=todayYMD();
+  const arr = base.filter(o => listCat === 'all' || o.cat === listCat);
+  sortListOrders(arr);
+  document.getElementById('listCount').textContent = `${arr.length} order — ${LIST_SORT === 'tarteeb' ? 'Tarteeb (order number se)' : 'New First (naya pehle)'}`;
+
+  const wrap = document.getElementById('listTableWrap');
+  if(!arr.length){
+    wrap.innerHTML = `<div class="day-empty" style="padding:18px;text-align:center">Koi order nahi mila</div>`;
+    return;
   }
-  renderReport();
+  wrap.innerHTML = `<table class="listTbl"><thead><tr><th>#</th><th>Order</th><th>Category</th><th>Date</th><th></th></tr></thead><tbody>` +
+    arr.map((o,i)=>{
+      const note = orderNote(o);
+      return `<tr>
+        <td class="idx">${i+1}</td>
+        <td><div class="ordNum">${esc(o.num)}</div>${note ? `<div class="ordRem">📝 ${esc(note)}</div>` : ''}</td>
+        <td>${catPillHTML(o.cat)}</td>
+        <td class="dateCell"><div>${esc(fmtDateShort(o.ts))}</div><div class="t">${esc(fmtTime(o.ts))}</div></td>
+        <td class="actCell">
+          <button class="ibtn" onclick="openDetail('${o.id}')" title="Detail">📋</button>
+          <button class="ibtn" onclick="deleteOrder('${o.id}')" title="Delete">🗑</button>
+        </td>
+      </tr>`;
+    }).join('') + `</tbody></table>`;
 }
-function setRepFrom(v){repFrom=v;renderReport()}
-function setRepTo(v){repTo=v;renderReport()}
+function setListSort(s){
+  LIST_SORT = (s === 'tarteeb') ? 'tarteeb' : 'new';
+  try{ localStorage.setItem(LS.listSort, LIST_SORT); }catch(e){}
+  renderList();
+}
+function setListQuick(k){ listQuick = k; renderList(); }
+function setListCat(c){ listCat = c; renderList(); }
+function setListFrom(v){ listFrom = v; renderList(); }
+function setListTo(v){ listTo = v; renderList(); }
+
+/* ---------- REPORT ---------- */
+function reportCols(print){
+  if(PRINT_COLS === '2' || PRINT_COLS === '3' || PRINT_COLS === '4') return Number(PRINT_COLS);
+  return print ? 3 : 2;
+}
+function repRangeLabel(){
+  const r = rangeFor(repQuick, repFrom, repTo);
+  let lbl = r.label;
+  if(repQuick === 'custom'){
+    const a = repFrom ? fmtDateFull(tsFromYMD(repFrom)) : 'shuru';
+    const b = repTo ? fmtDateFull(tsFromYMD(repTo)) : 'aaj';
+    lbl = a + ' — ' + b;
+  }
+  if(repCat !== 'all') lbl += ' · ' + repCat;
+  return lbl;
+}
+function repTopHTML(){
+  return `<table class="rep-top"><tr>
+    <td class="rt-l"><div class="rt-title">ORDER REPORT</div><div class="rt-sub">${esc(repRangeLabel())}</div></td>
+    <td class="rt-r">Generated: ${esc(fmtDateTimeShort(Date.now()))}</td>
+  </tr></table>`;
+}
+function buildReportModel(){
+  const r = rangeFor(repQuick, repFrom, repTo);
+  const todayStart = startOfDayTs(Date.now());
+
+  let lastDay;
+  if(!isFinite(r.end) || r.end > Date.now()) lastDay = todayStart;
+  else lastDay = startOfDayTs(r.end - 1);
+
+  let firstDay;
+  if(r.start <= 0){
+    if(ORDERS.length){
+      let minTs = ORDERS[0].ts;
+      for(const o of ORDERS){ if(o.ts < minTs) minTs = o.ts; }
+      firstDay = startOfDayTs(minTs);
+    } else firstDay = todayStart;
+  } else firstDay = startOfDayTs(r.start);
+  if(firstDay > lastDay) firstDay = lastDay;
+
+  const blocks = [];
+  let d = lastDay;
+  let guard = 0;
+  while(d >= firstDay && guard < 2000){
+    guard++;
+    const dayStart = d;
+    const dayEnd = addDaysTs(dayStart, 1);
+
+    let dayOrders = ORDERS.filter(o => o.ts >= dayStart && o.ts < dayEnd);
+    if(repCat !== 'all') dayOrders = dayOrders.filter(o=>o.cat === repCat);
+
+    const cols = [];
+    CATS.forEach(c=>{
+      if(repCat !== 'all' && c.name !== repCat) return;
+      const arr = dayOrders.filter(o=>o.cat === c.name).sort((a,b)=>numCmp(a.num, b.num));
+      if(arr.length) cols.push({name:c.name, color:c.color, orders:arr});
+    });
+    const known = new Set(CATS.map(c=>c.name));
+    const unk = {};
+    dayOrders.forEach(o=>{ if(!known.has(o.cat)){ (unk[o.cat] = unk[o.cat] || []).push(o); } });
+    Object.keys(unk).sort().forEach(name=>{
+      if(repCat !== 'all' && name !== repCat) return;
+      cols.push({name, color:'#64748b', orders: unk[name].sort((a,b)=>numCmp(a.num, b.num))});
+    });
+
+    let carry = ORDERS.filter(o => isPacked(o.cat) && o.ts < dayStart);
+    if(repCat !== 'all') carry = carry.filter(o=>o.cat === repCat);
+    carry.sort((a,b)=>numCmp(a.num, b.num));
+
+    const total = dayOrders.length;
+    const isToday = dayStart === todayStart;
+    if(total > 0 || isToday){
+      blocks.push({dayStart, total, pending: carry.length, cols, carry});
+    }
+    d = addDaysTs(d, -1);
+  }
+  return {r, blocks};
+}
+function dayBlockHTML(b, print){
+  const perRow = reportCols(print);
+  let grid = '';
+  if(b.cols.length){
+    for(let i=0; i<b.cols.length; i+=perRow){
+      const chunk = b.cols.slice(i, i + perRow);
+      const w = Math.floor(100 / chunk.length);
+      grid += `<table class="cat-table"><thead><tr>` +
+        chunk.map(c=>`<th style="border-top-color:${c.color};width:${w}%"><span class="cp-dot" style="background:${c.color}"></span>${esc(c.name)} <span class="cc-count">(${c.orders.length})</span></th>`).join('') +
+        `</tr></thead><tbody><tr>` +
+        chunk.map(c=>`<td>${c.orders.map(o=>{
+          const note = orderNote(o);
+          return `<div class="ord-item"><div class="ord-no">${esc(o.num)}</div>${note ? `<div class="ord-note">📝 ${esc(note)}</div>` : ''}</div>`;
+        }).join('')}</td>`).join('') +
+        `</tr></tbody></table>`;
+    }
+  }
+  const head = `<table class="day-head-tbl"><tr>
+    <td class="dh-left">${esc(fmtDateFull(b.dayStart))} <span class="wk">· ${esc(weekday(b.dayStart))}</span></td>
+    <td class="dh-right"><span class="dm-total">Total: ${b.total}</span> &nbsp;·&nbsp; <span class="dm-pend">Packed Pending: ${b.pending}</span></td>
+  </tr></table>`;
+  const carry = b.carry.length
+    ? `<div class="carry-line"><span class="carry-lbl">PACKED PENDING</span><span class="carry-arrow">→</span><span class="carry-nums">${b.carry.map(o=>esc(o.num)).join(' · ')}</span></div>`
+    : '';
+  return `<div class="day-block">${head}${grid || `<div class="day-empty">Is din koi order nahi</div>`}${carry}</div>`;
+}
+function repHTML(print){
+  const model = buildReportModel();
+  const body = model.blocks.map(b=>dayBlockHTML(b, print)).join('');
+  return repTopHTML() + (body || `<div class="day-block"><div class="day-empty">Koi order nahi</div></div>`);
+}
 function renderReport(){
-  const defs=[['all','All'],['today','Today'],['yesterday','Yesterday'],['week','7 Days'],['month','30 Days'],['custom','Custom']];
-  document.getElementById('repRangeChips').innerHTML=defs.map(function(d){
-    return '<button class="chip '+(repRange===d[0]?'on':'')+'" onclick="setRepRange(\''+d[0]+'\')">'+d[1]+'</button>';
-  }).join('');
-  document.getElementById('repCustom').style.display=repRange==='custom'?'flex':'none';
-  document.getElementById('repFrom').value=repFrom||'';
-  document.getElementById('repTo').value=repTo||'';
-  document.getElementById('reportArea').innerHTML=repHTML(false);
-}
-
-/* ============ REMINDERS ============ */
-function updateBellBadge(){
-  const n=dueReminders().length;
-  const bb=document.getElementById('bellBadge');
-  if(bb){bb.textContent=n;bb.classList.toggle('show',n>0)}
-  const qb=document.getElementById('qaRemBadge');
-  if(qb){qb.textContent=n;qb.classList.toggle('show',n>0)}
-}
-function renderHomeReminders(){
-  const due=dueReminders();
-  const card=document.getElementById('homeRemCard');
-  if(!card)return;
-  if(!due.length){card.style.display='none';return}
-  card.style.display='block';
-  const hc=document.getElementById('homeRemCount');if(hc)hc.textContent=due.length;
-  document.getElementById('homeReminders').innerHTML=due.map(function(r){
-    return '<div class="hrem"><div class="hrem-main"><span class="hrem-num">'+esc(r.num)+'</span><span class="hrem-age">'+esc(reminderAge(r))+'</span>'
-      +(r.note?'<div class="hrem-note">'+esc(r.note)+'</div>':'')+'</div>'
-      +'<div class="hrem-acts"><button class="hrem-snz" onclick="reminderSnooze(\''+r.id+'\',\'1h\')">1h</button><button class="hrem-snz" onclick="reminderSnooze(\''+r.id+'\',\'tom\')">Kal</button><button class="hrem-done" onclick="reminderDoneItem(\''+r.id+'\')">✓</button></div></div>';
-  }).join('');
-}
-function reminderItemHTML(r){
-  const snz=r.snoozeUntil&&r.snoozeUntil>Date.now();
-  let h='<div class="rm-item"><div class="rm-item-main"><span class="rm-item-num">'+esc(r.num)+'</span><span class="rm-item-age">'+esc(reminderAge(r))+'</span>';
-  if(r.note)h+='<div class="rm-item-note">'+esc(r.note)+'</div>';
-  if(snz)h+='<div class="rm-item-snz">⏰ Snoozed: '+esc(fmtDateTimeShort(r.snoozeUntil))+'</div>';
-  h+='</div><div class="rm-item-acts">';
-  if(snz)h+='<button class="rm-btn" onclick="reminderUnsnooze(\''+r.id+'\')">Unsnooze</button>';
-  else h+='<button class="rm-btn" onclick="reminderSnooze(\''+r.id+'\',\'1h\')">1h</button><button class="rm-btn" onclick="reminderSnooze(\''+r.id+'\',\'tom\')">Kal</button>';
-  h+='<button class="rm-btn done" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button></div></div>';
-  return h;
-}
-function remindersListHTML(){
-  const now=Date.now();
-  const arr=REMINDERS.slice().sort(function(a,b){
-    const ad=(a.snoozeUntil&&a.snoozeUntil>now)?1:0,bd=(b.snoozeUntil&&b.snoozeUntil>now)?1:0;
-    return (ad-bd)||(a.ts-b.ts);
-  });
-  if(!arr.length)return '<div class="rm-empty">Koi reminder nahi hai.</div>';
-  return arr.map(reminderItemHTML).join('');
-}
-function renderSettingsReminders(){
-  const box=document.getElementById('reminderList');if(!box)return;
-  box.innerHTML=REMINDERS.length?'<div class="rm-list">'+remindersListHTML()+'</div>':'<div class="rm-empty">Koi reminder nahi hai.</div>';
-}
-function renderRemindersUI(){updateBellBadge();renderHomeReminders();renderSettingsReminders()}
-function renderRemListBox(){
-  const box=document.getElementById('remBox');
-  box.innerHTML='<div class="rm-head"><div class="rm-title">🔔 Reminders <span class="rm-count">'+REMINDERS.length+'</span></div><button class="m-x" onclick="closeRemindersOverlay()">✕</button></div>'
-    +'<div class="rm-list-wrap"><div class="rm-list">'+remindersListHTML()+'</div></div>';
-}
-function openRemindersOverlay(){
-  remOverlayMode='list';
-  renderRemListBox();
-  document.getElementById('reminderModal').classList.add('show');
-}
-function closeRemindersOverlay(){
-  document.getElementById('reminderModal').classList.remove('show');
-  if(remOverlayMode==='hit')scanPaused=false;
-  remOverlayMode=null;remHitId=null;
-}
-function reminderDoneItem(id){
-  const i=REMINDERS.findIndex(function(r){return r.id===id});if(i<0)return;
-  REMINDERS.splice(i,1);saveReminders();
-  const modalOpen=document.getElementById('reminderModal').classList.contains('show');
-  if(remOverlayMode==='hit'&&remHitId===id){closeRemindersOverlay()}
-  else if(modalOpen&&remOverlayMode==='list'){renderRemListBox()}
-  renderRemindersUI();
-  toast('Reminder done ✓');
-}
-function reminderSnooze(id,mode){
-  const r=REMINDERS.find(function(x){return x.id===id});if(!r)return;
-  r.snoozeUntil=(mode==='tom')?tomorrow9():(Date.now()+3600000);
-  saveReminders();
-  const modalOpen=document.getElementById('reminderModal').classList.contains('show');
-  if(modalOpen){
-    if(remOverlayMode==='list')renderRemListBox();
-    else if(remOverlayMode==='hit')closeRemindersOverlay();
+  document.querySelectorAll('#repQuickChips .chip').forEach(b=>b.classList.toggle('on', b.dataset.key === repQuick));
+  const rc = document.getElementById('repCustom');
+  if(rc) rc.classList.toggle('hidden', repQuick !== 'custom');
+  setInputIfDiff('repFrom', repFrom);
+  setInputIfDiff('repTo', repTo);
+  if(repCat !== 'all' && !CATS.some(c=>c.name===repCat)) repCat = 'all';
+  const cc = document.getElementById('repCatChips');
+  if(cc){
+    cc.innerHTML = `<button class="chip ${repCat==='all'?'on':''}" data-cat="all" onclick="setRepCat(this.dataset.cat)">Sab</button>` +
+      CATS.map(c=>`<button class="chip ${repCat===c.name?'on':''}" data-cat="${esc(c.name)}" onclick="setRepCat(this.dataset.cat)">${esc(c.name)}</button>`).join('');
   }
-  renderRemindersUI();
-  toast(mode==='tom'?'Kal 9 baje yaad dilayenge':'1 ghante me yaad dilayenge');
+  document.getElementById('reportContent').innerHTML = repHTML(false);
 }
-function reminderUnsnooze(id){
-  const r=REMINDERS.find(function(x){return x.id===id});if(!r)return;
-  delete r.snoozeUntil;saveReminders();
-  if(document.getElementById('reminderModal').classList.contains('show')&&remOverlayMode==='list')renderRemListBox();
-  renderRemindersUI();
+function setRepQuick(k){ repQuick = k; renderReport(); }
+function setRepCat(c){ repCat = c; renderReport(); }
+function setRepFrom(v){ repFrom = v; renderReport(); }
+function setRepTo(v){ repTo = v; renderReport(); }
+
+function csvCell(v){
+  v = String(v==null?'':v);
+  if(/[",\n\r]/.test(v)) return '"' + v.replace(/"/g,'""') + '"';
+  return v;
 }
-function reminderHitHTML(r){
-  let h='<div class="rm-hit"><div class="rm-bell">🔔</div><div class="rm-kicker">REMINDER HIT</div>';
-  h+='<div class="rm-bignum">'+esc(r.num)+'</div>';
-  if(r.note)h+='<div class="rm-note">'+esc(r.note)+'</div>';
-  h+='<div class="rm-sub">Ye order pehle reminder me add kiya gaya tha — ab scan/add ho gaya. ('+esc(reminderAge(r))+')</div>';
-  h+='<div class="rm-hit-acts"><button class="rm-ok" onclick="reminderHitOK()">✓ Ho gaya — reminder hatao</button>'
-    +'<div class="row"><button class="rm-btn" onclick="reminderHitSnooze(\'1h\')">⏰ 1 ghanta</button><button class="rm-btn" onclick="reminderHitSnooze(\'tom\')">Kal 9 baje</button></div></div></div>';
-  return h;
+function downloadBlob(name, blob){
+  try{
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ try{ a.remove(); URL.revokeObjectURL(url); }catch(e){} }, 900);
+  }catch(e){ toast('Download nahi hua'); }
 }
-function checkRemindersHit(num){
-  const r=reminderForNum(num);if(!r)return;
-  if(r.snoozeUntil&&r.snoozeUntil>Date.now())return;
-  remOverlayMode='hit';remHitId=r.id;scanPaused=true;
-  document.getElementById('remBox').innerHTML=reminderHitHTML(r);
-  document.getElementById('reminderModal').classList.add('show');
+function exportCSV(){
+  const model = buildReportModel();
+  const lines = [];
+  lines.push(['Date','Order No','Category','Remarks'].map(csvCell).join(','));
+  model.blocks.forEach(b=>{
+    b.cols.forEach(c=>{
+      c.orders.forEach(o=>{
+        lines.push([fmtDateFull(b.dayStart), o.num, o.cat, orderNote(o)].map(csvCell).join(','));
+      });
+    });
+    b.carry.forEach(o=>{
+      lines.push([fmtDateFull(b.dayStart), o.num, 'Packed Pending', orderNote(o)].map(csvCell).join(','));
+    });
+  });
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  downloadBlob('Order-Report-' + todayYMD() + '.csv', blob);
+  toast('⬇️ CSV download ho gaya');
 }
-function reminderHitOK(){
-  const id=remHitId;
-  if(id){const i=REMINDERS.findIndex(function(r){return r.id===id});if(i>=0){REMINDERS.splice(i,1);saveReminders()}}
-  closeRemindersOverlay();
-  renderRemindersUI();
-  toast('Reminder clear ✓');
+const PRINT_CSS = `
+body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:12px;margin:0}
+@page{size:A4 landscape;margin:12mm}
+.rep-top{width:100%;border-collapse:collapse;margin-bottom:10px;border:1px solid #cbd5e1}
+.rep-top td{padding:8px 10px;vertical-align:bottom}
+.rt-title{font-size:20px;font-weight:800;letter-spacing:1px;color:#1e3a8a}
+.rt-sub{font-size:12px;font-weight:800;color:#475569;margin-top:2px}
+.rt-r{text-align:right;font-size:10.5px;color:#64748b;font-weight:800}
+.day-block{border:1px solid #94a3b8;padding:8px 10px;margin-bottom:10px;page-break-inside:auto;border-radius:4px}
+.day-head-tbl{width:100%;border-collapse:collapse;margin-bottom:6px}
+.dh-left{font-size:14px;font-weight:800;color:#0f172a}
+.dh-left .wk{font-weight:700;color:#475569;font-size:11px}
+.dh-right{text-align:right;font-size:11px;font-weight:800;white-space:nowrap}
+.dm-total{color:#1d4ed8}
+.dm-pend{color:#b45309}
+.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px}
+.cat-table th{border:1px solid #94a3b8;border-top:3px solid #64748b;background:#f1f5f9;padding:5px 6px;text-align:left;font-size:11px;font-weight:800;color:#0f172a}
+.cat-table td{border:1px solid #94a3b8;padding:6px;vertical-align:top}
+.cc-count{color:#475569;font-weight:800;font-size:9.5px}
+.cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.ord-item{margin-bottom:5px;page-break-inside:avoid}
+.ord-no{font-weight:800;font-size:13px;line-height:1.3;color:#0f172a}
+.ord-note{font-size:9.5px;color:#475569;line-height:1.25;margin-top:1px}
+.day-empty{color:#64748b;font-size:11px;font-weight:800;padding:6px 2px}
+.carry-line{margin-top:7px;border:1px dashed #b45309;padding:5px 8px;font-size:10.5px;color:#78350f;border-radius:4px}
+.carry-lbl{font-weight:800;letter-spacing:.4px}
+.carry-arrow{font-weight:800;margin:0 4px}
+.carry-nums{font-weight:800}
+`;
+function exportWord(){
+  const body = repHTML(true);
+  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Order Report</title><style>' + PRINT_CSS + '</style></head><body>' + body + '</body></html>';
+  const blob = new Blob(['\ufeff' + html], {type:'application/msword'});
+  downloadBlob('Order-Report-' + todayYMD() + '.doc', blob);
+  toast('📄 Word file download ho gayi');
 }
-function reminderHitSnooze(mode){
-  const r=REMINDERS.find(function(x){return x.id===remHitId});
-  if(r){r.snoozeUntil=(mode==='tom')?tomorrow9():(Date.now()+3600000);saveReminders()}
-  closeRemindersOverlay();
-  renderRemindersUI();
-  toast(mode==='tom'?'Kal 9 baje yaad dilayenge':'1 ghante me yaad dilayenge');
-}
-function maybeShowOpenReminders(){
-  if(document.getElementById('reminderModal').classList.contains('show'))return;
-  if(dueReminders().length>0)openRemindersOverlay();
-}
-function openQuickReminder(prefill){
-  document.getElementById('addRemNum').value=prefill?normNum(prefill):'';
-  document.getElementById('addRemNote').value='';
-  document.getElementById('addRemModal').classList.add('show');
-  setTimeout(function(){try{const i=document.getElementById('addRemNum');if(!i.value)i.focus()}catch(e){}},150);
-}
-function closeAddRemModal(){document.getElementById('addRemModal').classList.remove('show')}
-function saveQuickReminder(){
-  const num=normNum(document.getElementById('addRemNum').value);
-  const note=document.getElementById('addRemNote').value.trim();
-  if(!num){toast('Order number likho','err');return}
-  const ex=reminderForNum(num);
-  if(ex){ex.note=note;if(!ex.ts)ex.ts=Date.now();delete ex.snoozeUntil}
-  else REMINDERS.push({id:uid(),num:num,note:note,ts:Date.now()});
-  saveReminders();
-  closeAddRemModal();
-  renderRemindersUI();
-  toast('Reminder set ✓');
+function printReport(){
+  const area = document.getElementById('printArea');
+  area.innerHTML = repHTML(true);
+  window.print();
 }
 
-/* ============ SETTINGS ============ */
-function setPrintCols(v){printCols=v;try{localStorage.setItem(LS.COLS,v)}catch(e){}renderSettings();if(activeTab==='report')renderReport();toast('Report columns: '+v)}
-function setScanLayout(n){scanLayout=n;try{localStorage.setItem(LS.SCANL,String(n))}catch(e){}applyScanLayout();renderSettings();toast('Scanner layout: '+SCAN_LAYOUT_NAMES[n])}
-function pickNewCatColor(c){newCatColor=c;renderCatSettings()}
-function renderCatSettings(){
-  const box=document.getElementById('catSettingsList');if(!box)return;
-  box.innerHTML=CATS.map(function(c,i){
-    return '<div class="cat-row"><input type="color" value="'+esc(c.color)+'" onchange="changeCatColor('+i+',this.value)"><span class="cat-name">'+esc(c.name)+'</span>'
-      +'<button class="icon-btn" onclick="renameCategory('+i+')">✏️</button><button class="icon-btn" onclick="deleteCategory('+i+')">🗑</button></div>';
-  }).join('');
-  const pal=document.getElementById('catPalette');
-  if(pal)pal.innerHTML=CAT_PALETTE.map(function(col){
-    return '<span class="pal-dot '+(col===newCatColor?'on':'')+'" style="background:'+col+'" onclick="pickNewCatColor(\''+col+'\')"></span>';
-  }).join('');
+/* ---------- SETTINGS ---------- */
+function renderSettingsDynamic(){
+  const pc = document.getElementById('printColsChips');
+  if(pc){
+    pc.innerHTML = [['auto','Auto'],['2','2'],['3','3'],['4','4']].map(([v,l])=>`<button class="chip ${PRINT_COLS===v?'on':''}" data-v="${v}" onclick="setPrintCols(this.dataset.v)">${l}</button>`).join('');
+    const desc = document.getElementById('printColsDesc');
+    if(desc) desc.innerHTML = `Report layout: <b>Category Columns</b> (category naam upar, orders uske column me). ` + (PRINT_COLS === 'auto' ? 'Auto: screen pe 2, print/Word pe 3 columns.' : `Har row me ${PRINT_COLS} category columns (screen/print/Word).`);
+  }
+  const sc = document.getElementById('scanLayoutChips');
+  if(sc){
+    sc.innerHTML = [1,2,3,4].map(n=>`<button class="chip ${SCAN_LAYOUT===n?'on':''}" data-n="${n}" onclick="setScanLayout(this.dataset.n)">${SCAN_LAYOUT_NAMES[n]}</button>`).join('');
+    const sd = document.getElementById('scanLayoutDesc');
+    if(sd) sd.textContent = SCAN_LAYOUT_DESCS[SCAN_LAYOUT] || '';
+  }
+  const cl = document.getElementById('catManageList');
+  if(cl){
+    cl.innerHTML = CATS.map(c=>{
+      const n = ORDERS.filter(o=>o.cat === c.name).length;
+      return `<div class="cat-row"><span class="dot" style="background:${c.color}"></span><span>${esc(c.name)}</span><span class="hint" style="margin:0">${n} order${n===1?'':'s'}</span><button class="del" data-cat="${esc(c.name)}" onclick="deleteCategory(this.dataset.cat)">Hatao</button></div>`;
+    }).join('');
+  }
+  const pal = document.getElementById('catPalette');
+  if(pal){
+    pal.innerHTML = CAT_PALETTE.map(col=>`<button type="button" class="pal ${col===newCatColor?'on':''}" style="background:${col}" data-col="${col}" onclick="setNewCatColor(this.dataset.col)" title="${col}"></button>`).join('');
+  }
+  renderReminderList();
+  renderTrash();
+  const ib = document.getElementById('infoBox');
+  if(ib) ib.innerHTML = `Version <b>${VERSION}</b><br>Orders • Categories • Reminders • Trash<br>Data sirf isi browser me save hota hai (offline). Chrome + camera permission use karo.`;
 }
-function changeCatColor(i,v){
-  if(!CATS[i])return;CATS[i].color=v;saveCats();refreshAfterChange();
+function setPrintCols(v){
+  PRINT_COLS = ['auto','2','3','4'].includes(v) ? v : 'auto';
+  try{ localStorage.setItem(LS.printCols, PRINT_COLS); }catch(e){}
+  renderSettingsDynamic();
+  if(currentTab === 'report') renderReport();
 }
-function renameCategory(i){
-  const c=CATS[i];if(!c)return;
-  const nn=prompt('Naya naam:',c.name);if(nn==null)return;
-  const nm=nn.trim();
-  if(!nm){toast('Naam khaali nahi ho sakta','err');return}
-  if(nm!==c.name&&CATS.some(function(x,j){return j!==i&&x.name===nm})){toast('Ye naam pehle se hai','err');return}
-  const old=c.name;c.name=nm;
-  ORDERS.forEach(function(o){if(o.cat===old)o.cat=nm});
-  TRASH.forEach(function(o){if(o.cat===old)o.cat=nm});
-  if(batchCat===old){batchCat=nm;try{localStorage.setItem(LS.LAST,nm)}catch(e){}}
-  if(listCat===old)listCat=nm;
-  if(mmCat===old)mmCat=nm;
-  saveCats();saveOrders();writeJson(LS.TRASH,TRASH);
-  refreshAfterChange();toast('Rename ho gaya ✓');
+function setScanLayout(n){
+  SCAN_LAYOUT = clampInt(n, 1, 4);
+  try{ localStorage.setItem(LS.scanLayout, String(SCAN_LAYOUT)); }catch(e){}
+  renderSettingsDynamic();
 }
-function deleteCategory(i){
-  const c=CATS[i];if(!c)return;
-  if(CATS.length<=1){toast('Kam se kam ek category zaroori hai','err');return}
-  const fb=CATS[i===0?1:0].name;
-  if(!confirm('Category "'+c.name+'" delete karein? Iske orders "'+fb+'" me chale jayenge.'))return;
-  ORDERS.forEach(function(o){if(o.cat===c.name)o.cat=fb});
-  TRASH.forEach(function(o){if(o.cat===c.name)o.cat=fb});
-  CATS.splice(i,1);
-  if(batchCat===c.name){batchCat=fb;try{localStorage.setItem(LS.LAST,fb)}catch(e){}}
-  if(listCat===c.name)listCat='all';
-  if(mmCat===c.name)mmCat=fb;
-  saveCats();saveOrders();writeJson(LS.TRASH,TRASH);
-  refreshAfterChange();toast('Category delete ho gayi');
+function setNewCatColor(col){
+  if(!validHex(col)) return;
+  newCatColor = col;
+  renderSettingsDynamic();
 }
 function addCategory(){
-  const inp=document.getElementById('newCatName');
-  const nm=(inp.value||'').trim();
-  if(!nm){toast('Category ka naam likho','err');return}
-  if(CATS.some(function(c){return c.name===nm})){toast('Ye category pehle se hai','err');return}
-  CATS.push({name:nm,color:newCatColor});
-  inp.value='';saveCats();refreshAfterChange();toast('Category add ho gayi ✓');
+  const el = document.getElementById('newCatName');
+  const name = (el.value || '').trim();
+  if(!name){ toast('Category ka naam likho'); return; }
+  if(CATS.some(c=>c.name.toLowerCase() === name.toLowerCase())){ toast('Ye category pehle se hai'); return; }
+  const col = validHex(newCatColor) ? newCatColor : CAT_PALETTE[CATS.length % CAT_PALETTE.length];
+  CATS.push({name, color:col});
+  saveCats();
+  el.value = '';
+  newCatColor = CAT_PALETTE[CATS.length % CAT_PALETTE.length];
+  refreshAfterChange();
+  toast(`📂 ${name} add ho gayi`);
+}
+function deleteCategory(name){
+  if(CATS.length <= 1){ toast('Kam se kam ek category rahegi'); return; }
+  if(ORDERS.some(o=>o.cat === name)){ toast('Is category me orders hain — pehle unhe transfer karo'); return; }
+  if(!confirm(`Category "${name}" delete karein?`)) return;
+  CATS = CATS.filter(c=>c.name !== name);
+  if(mCat === name) mCat = CATS[0].name;
+  if(batchCat === name) batchCat = '';
+  saveCats();
+  refreshAfterChange();
+  toast('Category delete ho gayi');
+}
+function duplicateCheck(){
+  const raw = (document.getElementById('dupCheckNum').value || '').trim();
+  const n = normNum(raw);
+  const res = document.getElementById('dupCheckRes');
+  if(!n){ res.innerHTML = `<span style="color:#b91c1c;font-weight:800">Number likho</span>`; return; }
+  const o = ORDERS.find(x=>normNum(x.num) === n);
+  const t = TRASH.find(x=>normNum(x.num) === n);
+  if(o){
+    res.innerHTML = `⚠️ <b>${esc(o.num)}</b> pehle se <b>${esc(o.cat)}</b> me hai — ${esc(fmtDateTimeShort(o.ts))}`;
+    beepErr();
+  } else if(t){
+    res.innerHTML = `🗑 <b>${esc(t.num)}</b> Trash me hai (${esc(t.cat)}) — delete hua ${esc(fmtDateTimeShort(t.deletedAt))}`;
+    beepErr();
+  } else {
+    res.innerHTML = `✅ <b>${esc(raw)}</b> kahin nahi mila — nayi entry hai`;
+    beepOk();
+  }
+}
+
+/* ---------- REMINDERS ---------- */
+function addReminder(num, note){
+  const raw = String(num==null?'':num).trim();
+  const n = normNum(raw);
+  if(!n){ toast('Order number likho'); beepErr(); return false; }
+  if(ORDERS.some(o=>normNum(o.num) === n)){ toast(`Order ${raw} pehle se maujood hai`); beepErr(); return false; }
+  if(REMINDERS.some(r=>normNum(r.num) === n)){ toast('Is number ka reminder pehle se hai'); beepErr(); return false; }
+  REMINDERS.push({id:uid(), num:raw, note:String(note||'').trim(), ts:Date.now()});
+  saveReminders();
+  renderReminderList();
+  return true;
+}
+function addReminderUI(){
+  const numEl = document.getElementById('remNum');
+  const noteEl = document.getElementById('remNote');
+  if(addReminder(numEl.value, noteEl.value)){
+    numEl.value = ''; noteEl.value = '';
+    toast('🔔 Reminder save ho gaya');
+  }
+}
+function renderReminderList(){
+  const el = document.getElementById('remList');
+  if(!el) return;
+  if(!REMINDERS.length){ el.innerHTML = `<div class="hint">Koi reminder nahi</div>`; return; }
+  const arr = REMINDERS.slice().sort((a,b)=>b.ts - a.ts);
+  el.innerHTML = arr.map(r=>`<div class="rem-row"><div><b>${esc(r.num)}</b>${r.note ? `<div class="hint" style="margin:0">${esc(r.note)}</div>` : ''}</div><button class="del" onclick="removeReminder('${r.id}')">Hatao</button></div>`).join('');
+}
+function removeReminder(id){
+  REMINDERS = REMINDERS.filter(r=>r.id !== id);
+  saveReminders();
+  renderReminderList();
+  toast('Reminder hata diya');
+}
+function checkRemindersHit(rawNum, ctx){
+  const n = normNum(rawNum);
+  const r = REMINDERS.find(x=>normNum(x.num) === n);
+  if(!r) return false;
+  currentReminderId = r.id;
+  const box = document.getElementById('reminderBox');
+  box.innerHTML = `<div class="rem-ico">🔔</div>
+    <div class="rem-title">REMINDER!</div>
+    <div class="rem-num">${esc(r.num)}</div>
+    ${r.note ? `<div class="rem-note">${esc(r.note)}</div>` : ''}
+    <div class="rem-sub">Ye order ab aa gaya hai (${ctx === 'manual' ? 'manual add' : 'scan'}).</div>
+    <div class="rem-btns">
+      <button class="btn primary" onclick="doneReminderHit()">✅ Done — reminder hatao</button>
+      <button class="btn" onclick="closeReminderModal()">Baad me — yaad rakhna</button>
+    </div>`;
+  document.getElementById('reminderModal').classList.add('show');
+  vibrate([60,40,60]);
+  return true;
+}
+function doneReminderHit(){
+  if(currentReminderId){
+    REMINDERS = REMINDERS.filter(r=>r.id !== currentReminderId);
+    saveReminders();
+    renderReminderList();
+  }
+  closeReminderModal();
+  toast('✅ Reminder done');
+}
+function closeReminderModal(){
+  document.getElementById('reminderModal').classList.remove('show');
+  currentReminderId = null;
+}
+function openQuickReminder(prefill){
+  document.getElementById('addRemNum').value = prefill || '';
+  document.getElementById('addRemNote').value = '';
+  document.getElementById('addRemModal').classList.add('show');
+  setTimeout(()=>{ const el = document.getElementById('addRemNum'); if(el) el.focus(); }, 60);
+}
+function closeAddRemModal(){ document.getElementById('addRemModal').classList.remove('show'); }
+function saveQuickReminder(){
+  const numEl = document.getElementById('addRemNum');
+  const noteEl = document.getElementById('addRemNote');
+  if(addReminder(numEl.value, noteEl.value)){
+    closeAddRemModal();
+    toast('🔔 Reminder save ho gaya');
+  }
+}
+
+/* ---------- TRASH ---------- */
+function restoreFromTrash(id){
+  const t = TRASH.find(x=>x.id === id);
+  if(!t) return;
+  if(ORDERS.some(o=>normNum(o.num) === normNum(t.num))){
+    toast(`Order ${t.num} pehle se list me hai — restore nahi hua`);
+    return;
+  }
+  const o = {
+    id: uid(), num: t.num, cat: t.cat, ts: t.ts, remarks: t.remarks || '', reason: t.reason || '',
+    seq: (t.seq && t.seq > 0) ? t.seq : nextSeq()
+  };
+  if(o.seq > SEQ){ SEQ = o.seq; try{ localStorage.setItem(LS.seq, String(SEQ)); }catch(e){} }
+  if(!CATS.some(c=>c.name === o.cat)){
+    CATS.push({name:o.cat, color: CAT_PALETTE[CATS.length % CAT_PALETTE.length]});
+    saveCats();
+  }
+  ORDERS.push(o);
+  TRASH = TRASH.filter(x=>x.id !== id);
+  saveOrders(); saveTrash();
+  refreshAfterChange();
+  toast(`♻️ ${o.num} wapas aa gaya`);
+}
+function emptyTrash(){
+  if(!TRASH.length) return;
+  if(!confirm('Trash khali karein? Sab wapas nahi aa sakega.')) return;
+  TRASH = [];
+  saveTrash();
+  renderTrash();
+  toast('Trash khali');
 }
 function renderTrash(){
-  const box=document.getElementById('trashList');if(!box)return;
-  if(!TRASH.length){box.innerHTML='<div class="hint">Trash khaali hai.</div>';return}
-  box.innerHTML=TRASH.slice().sort(function(a,b){return (b.delAt||0)-(a.delAt||0)}).map(function(t){
-    return '<div class="tr-row"><div><b>'+esc(t.num)+'</b> '+catPillHTML(t.cat)+'<div class="hint">'+esc(fmtLeft(t.delAt))+'</div></div>'
-      +'<div><button class="icon-btn" onclick="restoreFromTrash(\''+t.id+'\')">♻️</button> <button class="icon-btn" onclick="purgeOne(\''+t.id+'\')">❌</button></div></div>';
-  }).join('');
-}
-function renderSettings(){
-  const pc=printCols;
-  document.getElementById('printColsChips').innerHTML=[['auto','Auto'],['2','2'],['3','3'],['4','4']].map(function(d){
-    return '<button class="chip '+(pc===d[0]?'on':'')+'" onclick="setPrintCols(\''+d[0]+'\')">'+d[1]+'</button>';
-  }).join('');
-  document.getElementById('printColsDesc').textContent=pc==='auto'?'Auto: Screen par 2 columns, Print par 3 columns. Har order ek line me.':'Screen aur Print dono par '+pc+' columns.';
-  document.getElementById('scanLayoutChips').innerHTML=[1,2,3,4].map(function(n){
-    return '<button class="chip '+(scanLayout===n?'on':'')+'" onclick="setScanLayout('+n+')">'+esc(SCAN_LAYOUT_NAMES[n])+'</button>';
-  }).join('');
-  renderCatSettings();
-  renderSettingsReminders();
-  renderTrash();
-  document.getElementById('infoBox').innerHTML='<div>Version: <b>'+esc(APP_VER)+'</b></div>'
-    +'<div>Orders: '+ORDERS.length+'</div>'
-    +'<div>Categories: '+CATS.length+'</div>'
-    +'<div>Reminders: '+REMINDERS.length+'</div>'
-    +'<div>Trash: '+TRASH.length+' (24 ghante me auto-delete)</div>'
-    +'<div style="margin-top:6px;color:#64748b">Data sirf is device me (offline) save hota hai.</div>';
+  purgeTrash();
+  const el = document.getElementById('trashList');
+  if(!el) return;
+  if(!TRASH.length){ el.innerHTML = `<div class="hint">Trash khali hai</div>`; return; }
+  const arr = TRASH.slice().sort((a,b)=> (b.deletedAt||0) - (a.deletedAt||0));
+  el.innerHTML = arr.map(t=>`<div class="trash-row">
+    <div>
+      <b>${esc(t.num)}</b> <span class="hint" style="margin:0">${esc(t.cat)} · ${esc(fmtDateTimeShort(t.ts))}</span>
+      <div class="hint" style="margin:0">Delete: ${esc(fmtDateTimeShort(t.deletedAt))} · baqi ${esc(fmtLeft((t.deletedAt||0) + 86400000))}</div>
+    </div>
+    <button class="btn" onclick="restoreFromTrash('${t.id}')">♻️ Restore</button>
+  </div>`).join('');
 }
 
-/* ============ BACKUP ============ */
+/* ---------- BACKUP ---------- */
 function buildBackup(){
-  return {app:'OrderManager',version:APP_VER,exportedAt:new Date().toISOString(),categories:CATS,orders:ORDERS,reminders:REMINDERS,trash:TRASH,settings:{printCols:printCols,scanLayout:scanLayout,listSort:listSort}};
+  return {
+    app:'OrderManager', version:VERSION, exportedAt:new Date().toISOString(),
+    categories:CATS, orders:ORDERS, reminders:REMINDERS, trash:TRASH,
+    settings:{printCols:PRINT_COLS, scanLayout:SCAN_LAYOUT, listSort:LIST_SORT}
+  };
+}
+function backupFileName(){
+  const d = new Date();
+  return 'order-manager-backup-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '.json';
 }
 async function shareBackup(){
-  const json=JSON.stringify(buildBackup(),null,1);
-  try{
-    const file=new File([json],'order-manager-backup-'+ymdStamp()+'.json',{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:'Order Manager Backup'});
-      toast('Backup share ho gaya ✓');
-      return;
+  const json = JSON.stringify(buildBackup());
+  let file = null;
+  try{ file = new File([json], backupFileName(), {type:'application/json'}); }catch(e){}
+  if(navigator.share){
+    if(navigator.canShare && file){
+      try{
+        if(navigator.canShare({files:[file]})){
+          await navigator.share({files:[file], title:'Order Manager Backup', text:'Order Manager backup'});
+          toast('📤 Backup share ho gaya');
+          return;
+        }
+      }catch(e){ if(e && e.name === 'AbortError') return; }
     }
-  }catch(e){if(e&&e.name==='AbortError')return}
-  document.getElementById('shareText').value=json;
+    try{
+      await navigator.share({title:'Order Manager Backup', text: json});
+      toast('📤 Backup share ho gaya');
+      return;
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  openShareHelp(json);
+}
+function openShareHelp(json){
+  window._backupJson = json;
+  const m = document.getElementById('shareHelpMsg'); if(m) m.textContent = '';
   document.getElementById('shareModal').classList.add('show');
 }
-function closeShareModal(){document.getElementById('shareModal').classList.remove('show')}
-function downloadBackup(){
-  const json=document.getElementById('shareText').value||JSON.stringify(buildBackup(),null,1);
-  downloadBlob(new Blob([json],{type:'application/json'}),'order-manager-backup-'+ymdStamp()+'.json');
-  closeShareModal();toast('Backup download ho gaya ✓');
+function closeShareHelp(){ document.getElementById('shareModal').classList.remove('show'); }
+function helpDownloadBackup(){
+  const blob = new Blob([window._backupJson || '{}'], {type:'application/json'});
+  downloadBlob(backupFileName(), blob);
+  const m = document.getElementById('shareHelpMsg');
+  if(m) m.textContent = '⬇️ File download ho gayi — WhatsApp/Drive me bhej do.';
+  toast('⬇️ Backup download ho gaya');
 }
-function copyBackup(){
-  const json=document.getElementById('shareText').value||JSON.stringify(buildBackup(),null,1);
-  fallbackCopy(json,function(){toast('Backup copy ho gaya ✓')});
-}
-function restoreBackup(){document.getElementById('restoreFile').click()}
-function onRestoreFile(ev){
-  const file=ev.target.files&&ev.target.files[0];ev.target.value='';
-  if(!file)return;
-  const rd=new FileReader();
-  rd.onload=function(){
+async function helpTextShare(){
+  const json = window._backupJson || '';
+  if(navigator.share){
     try{
-      const j=JSON.parse(rd.result);
-      if(!j||j.app!=='OrderManager'||!Array.isArray(j.orders))throw new Error('bad');
-      if(!confirm('Restore karega aur mojooda data replace ho jayega. Continue?'))return;
-      CATS=(Array.isArray(j.categories)&&j.categories.length)?j.categories.filter(function(c){return c&&c.name}).map(function(c){return {name:String(c.name),color:c.color||'#64748b'}}):DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color}});
-      ORDERS=j.orders.filter(function(o){return o&&o.num}).map(function(o){return {id:o.id||uid(),num:String(o.num),cat:String(o.cat||CATS[0].name),ts:Number(o.ts)||Date.now(),remarks:o.remarks||'',reason:o.reason||'',seq:Number(o.seq)||0}});
-      REMINDERS=Array.isArray(j.reminders)?j.reminders.filter(function(r){return r&&r.num}).map(function(r){return {id:r.id||uid(),num:String(r.num),note:r.note||'',ts:Number(r.ts)||Date.now(),snoozeUntil:Number(r.snoozeUntil)||undefined}}):[];
-      TRASH=Array.isArray(j.trash)?j.trash.filter(function(t){return t&&t.num}).map(function(t){return Object.assign({},t,{id:t.id||uid(),delAt:Number(t.delAt)||Date.now()})}):[];
-      const s=j.settings||{};
-      printCols=['auto','2','3','4'].indexOf(String(s.printCols))>=0?String(s.printCols):'auto';
-      scanLayout=[1,2,3,4].indexOf(Number(s.scanLayout))>=0?Number(s.scanLayout):3;
-      listSort=(s.listSort==='tarteeb')?'tarteeb':'new';
-      try{
-        localStorage.setItem(LS.COLS,printCols);
-        localStorage.setItem(LS.SCANL,String(scanLayout));
-        localStorage.setItem(LS.SORT,listSort);
-      }catch(e){}
-      if(!CATS.some(function(c){return c.name===batchCat}))batchCat=CATS[0].name;
-      try{localStorage.setItem(LS.LAST,batchCat)}catch(e){}
-      saveCats();saveOrders();writeJson(LS.TRASH,TRASH);saveReminders();
-      fixSeq();applyScanLayout();renderAll();
-      toast('Restore ho gaya ✓');
-    }catch(e){toast('Backup file sahi nahi hai','err')}
+      await navigator.share({title:'Order Manager Backup', text: json});
+      const m = document.getElementById('shareHelpMsg'); if(m) m.textContent = '📤 Share ho gaya.';
+      return;
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  helpCopyBackup();
+}
+async function helpCopyBackup(){
+  const json = window._backupJson || '';
+  let ok = false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(json);
+      ok = true;
+    }
+  }catch(e){}
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = json;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){}
+  }
+  const m = document.getElementById('shareHelpMsg');
+  if(m) m.textContent = ok ? '📄 Backup copy ho gaya — kahin paste karke save karo.' : 'Copy nahi hua — download option try karo.';
+  if(ok) toast('📄 Backup copy ho gaya');
+}
+function restoreBackup(ev){
+  const input = ev.target;
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    input.value = '';
+    let data;
+    try{ data = JSON.parse(String(reader.result || '')); }catch(e){ toast('❌ Backup file theek nahi hai'); return; }
+    const srcOrders = Array.isArray(data) ? data : (data && Array.isArray(data.orders) ? data.orders : null);
+    if(!srcOrders){ toast('❌ Backup me orders nahi mile'); return; }
+
+    const existing = new Set(ORDERS.map(o=>normNum(o.num)));
+    TRASH.forEach(t=>existing.add(normNum(t.num)));
+
+    const newOrders = [];
+    let skipped = 0;
+    srcOrders.forEach(raw=>{
+      if(!raw || raw.num==null || !raw.cat || raw.ts==null){ skipped++; return; }
+      const n = normNum(raw.num);
+      if(!n || existing.has(n)){ skipped++; return; }
+      existing.add(n);
+      newOrders.push({
+        id:uid(), num:String(raw.num).trim(), cat:String(raw.cat), ts:Number(raw.ts)||Date.now(),
+        remarks:String(raw.remarks||''), reason:String(raw.reason||''), seq:0
+      });
+    });
+
+    const newCats = [];
+    if(data && Array.isArray(data.categories)){
+      data.categories.forEach(c=>{
+        if(!c || !c.name) return;
+        const name = String(c.name).trim();
+        if(!name) return;
+        if(CATS.some(x=>x.name === name) || newCats.some(x=>x.name === name)) return;
+        newCats.push({name, color: validHex(c.color) ? c.color : CAT_PALETTE[(CATS.length + newCats.length) % CAT_PALETTE.length]});
+      });
+    }
+    newOrders.forEach(o=>{
+      if(!CATS.some(c=>c.name === o.cat) && !newCats.some(c=>c.name === o.cat)){
+        newCats.push({name:o.cat, color: CAT_PALETTE[(CATS.length + newCats.length) % CAT_PALETTE.length]});
+      }
+    });
+
+    const newRems = [];
+    if(data && Array.isArray(data.reminders)){
+      data.reminders.forEach(r=>{
+        if(!r || r.num==null) return;
+        const n = normNum(r.num);
+        if(!n) return;
+        if(existing.has(n) || REMINDERS.some(x=>normNum(x.num) === n) || newRems.some(x=>normNum(x.num) === n)) return;
+        newRems.push({id:uid(), num:String(r.num).trim(), note:String(r.note||''), ts:Number(r.ts)||Date.now()});
+      });
+    }
+
+    if(!newOrders.length && !newRems.length && !newCats.length){
+      toast(`⚠️ Backup me kuch naya nahi (${skipped} skip hue)`);
+      return;
+    }
+    if(!confirm(`Backup me se:\n• ${newOrders.length} naye order\n• ${newRems.length} reminder\n• ${newCats.length} nayi category\n${skipped} duplicate/invalid skip hue.\n\nAdd karein?`)) return;
+
+    CATS = CATS.concat(newCats);
+    newOrders.forEach(o=>{ o.seq = nextSeq(); ORDERS.push(o); });
+    newRems.forEach(r=>REMINDERS.push(r));
+
+    if(data && data.settings){
+      const s = data.settings;
+      if(['auto','2','3','4'].includes(s.printCols)){ PRINT_COLS = s.printCols; try{ localStorage.setItem(LS.printCols, PRINT_COLS); }catch(e){} }
+      const sl = Number(s.scanLayout);
+      if([1,2,3,4].includes(sl)){ SCAN_LAYOUT = sl; try{ localStorage.setItem(LS.scanLayout, String(sl)); }catch(e){} }
+      if(['new','tarteeb'].includes(s.listSort)){ LIST_SORT = s.listSort; try{ localStorage.setItem(LS.listSort, LIST_SORT); }catch(e){} }
+    }
+    if(newCats.length) saveCats();
+    if(newRems.length) saveReminders();
+    saveOrders();
+    refreshAfterChange();
+    toast(`✅ Restore ho gaya — ${newOrders.length} orders add`);
   };
-  rd.readAsText(file);
+  reader.onerror = ()=>{ input.value = ''; toast('❌ File read nahi hui'); };
+  reader.readAsText(file);
 }
 
-/* ============ TABS ============ */
-function switchTab(name){
-  activeTab=name;
-  document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id==='tab-'+name)});
-  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)});
-  if(name==='report')renderReport();
-  if(name==='list')renderList();
-  if(name==='settings')renderSettings();
-  if(name==='home'){renderDashboard();renderHomeReminders()}
+/* ---------- SCANNER ---------- */
+function openBatchModal(){
+  stopCamera();
+  pendingDup = null;
+  lastDetect = {code:'', t:0};
+  recentScans = [];
+  torchOn = false;
+  const last = localStorage.getItem(LS.lastCat) || '';
+  const sugg = CATS.some(c=>c.name === last) ? last : '';
+  const modal = document.getElementById('batchModal');
+  modal.className = 'modal show';
+  const box = document.getElementById('batchBox');
+  box.className = 'modal-box scan-modal';
+  box.innerHTML = `<div class="scan-head"><div class="scan-title">📷 Scan — category chuno</div><button class="xbtn" onclick="closeBatch()">✕</button></div>
+    <div class="pick-cats">
+      ${CATS.map(c=>`<button class="chip big ${c.name===sugg?'on':''}" data-cat="${esc(c.name)}" onclick="chooseScanCat(this.dataset.cat)">${esc(c.name)}</button>`).join('')}
+    </div>
+    <div class="hint">Category chunne ke baad camera khulega. Har scan turant save hota hai — koi Save/Done button nahi.</div>`;
 }
+function chooseScanCat(name){
+  if(!CATS.some(c=>c.name === name)) return;
+  batchCat = name;
+  mCat = name;
+  try{ localStorage.setItem(LS.lastCat, name); }catch(e){}
+  pendingDup = null;
+  renderScannerUI();
+  startCamera();
+}
+function closeBatch(){
+  stopCamera();
+  pendingDup = null;
+  const m = document.getElementById('batchModal');
+  m.className = 'modal';
+  const b = document.getElementById('batchBox');
+  b.className = 'modal-box scan-modal';
+  b.innerHTML = '';
+}
+function camWrapHTML(full, extra){
+  return `<div class="cam-wrap ${full?'full':''}">
+    <video id="camVideo" playsinline muted autoplay></video>
+    <div class="cam-overlay"><div class="scan-frame"></div></div>
+    <div class="cam-bar">
+      <span class="cam-res" id="camRes"></span>
+      <button class="cam-btn hidden" id="torchBtn" type="button" title="Torch">🔦</button>
+    </div>
+    ${extra || ''}
+  </div>`;
+}
+function scanCatChipsInner(){
+  return CATS.map(c=>`<button class="chip scat ${c.name===batchCat?'on':''}" data-cat="${esc(c.name)}" onclick="setBatchCat(this.dataset.cat)">${esc(c.name)}</button>`).join('');
+}
+function renderScannerUI(){
+  const modal = document.getElementById('batchModal');
+  const box = document.getElementById('batchBox');
+  const lay = SCAN_LAYOUT;
+  const full = (lay === 2 || lay === 4);
+  modal.className = 'modal show' + (full ? ' full' : '');
+  box.className = 'modal-box scan-modal' + (full ? ' full' : '');
+  let h = `<div class="scan-head"><div class="scan-title">📷 Scan — <span id="scanCatName">${esc(batchCat)}</span></div><button class="xbtn" onclick="closeBatch()">✕</button></div>`;
+  if(lay === 1){
+    h += `<div class="chips">${scanCatChipsInner()}</div>`;
+    h += `<div style="margin-top:8px">${camWrapHTML(false)}</div>`;
+    h += `<div class="lastScan" id="lastScan">Abhi koi scan nahi</div>`;
+  } else if(lay === 2){
+    h += `<div class="chips" style="margin-bottom:8px">${scanCatChipsInner()}</div>`;
+    h += camWrapHTML(true, `<div class="v2-flash" id="v2Flash"><div class="v2-num" id="v2FlashNum"></div></div>`);
+  } else if(lay === 3){
+    h += `<div class="chips" style="margin-bottom:8px">${scanCatChipsInner()}</div>`;
+    h += camWrapHTML(false);
+    h += `<div class="v3-result"><div class="v3-ok" id="brOk">—</div><div class="v3-num" id="brNum">—</div><div class="v3-time" id="brTime">Scan ka intezar...</div></div>`;
+    h += `<div class="recent" id="recentScans"></div>`;
+  } else {
+    h += camWrapHTML(false);
+    h += `<div class="v4-sheet">
+      <div class="v4-row"><span class="v4-num" id="v4Num">—</span><span class="cat-pill" id="v4CatPill" style="${pillStyle(catColor(batchCat))}">${esc(batchCat)}</span></div>
+      <div class="v4-meta"><span id="v4MetaCat">${esc(batchCat)}</span> · <span id="v4MetaTime">—</span></div>
+      <div class="v4-picker" id="v4Picker">${scanCatChipsInner()}</div>
+    </div>`;
+  }
+  h += `<div class="scan-msg" id="scanMsg"></div>`;
+  h += `<div id="pendingDupWrap">${pendingDupHTML('')}</div>`;
+  h += manualRowHTML(false);
+  box.innerHTML = h;
+  syncScanLabels();
+  renderRecentScans();
+}
+function setBatchCat(name){
+  if(!CATS.some(c=>c.name === name)) return;
+  batchCat = name;
+  mCat = name;
+  try{ localStorage.setItem(LS.lastCat, name); }catch(e){}
+  syncScanLabels();
+  updatePendingDup();
+}
+function syncScanLabels(){
+  const nm = document.getElementById('scanCatName');
+  if(nm) nm.textContent = batchCat;
+  document.querySelectorAll('.scat').forEach(b=>b.classList.toggle('on', b.dataset.cat === batchCat));
+  const p = document.getElementById('v4CatPill');
+  if(p){ p.textContent = batchCat; p.setAttribute('style', pillStyle(catColor(batchCat))); }
+  const mc = document.getElementById('v4MetaCat');
+  if(mc) mc.textContent = batchCat;
+}
+function pendingDupHTML(extra){
+  if(!pendingDup) return '';
+  const o = ORDERS.find(x=>x.id === pendingDup.id);
+  if(!o) return '';
+  return `<div class="dup-card">
+    <div>⚠️ <b>${esc(o.num)}</b> pehle se <b>${esc(o.cat)}</b> me hai</div>
+    <div style="margin-top:5px">${esc(batchCat)} me transfer karna hai? Date wahi rahegi.</div>
+    <div class="dup-btns">
+      <button class="btn warn" onclick="movePendingToBatchCat()">➡️ ${esc(batchCat)} me le jao</button>
+      <button class="btn" onclick="clearPendingDup()">Nahi</button>
+    </div>
+  </div>${extra || ''}`;
+}
+function updatePendingDup(){
+  const w = document.getElementById('pendingDupWrap');
+  if(w) w.innerHTML = pendingDupHTML('');
+}
+function clearPendingDup(){ pendingDup = null; updatePendingDup(); }
+function manualRowHTML(dark){
+  return `<div class="scan-manual ${dark?'dark':''}">
+    <input type="text" id="scanManualInput" autocomplete="off" placeholder="Number type karo..." onkeydown="if(event.key==='Enter'){event.preventDefault();scanManualAdd();}">
+    <button class="btn primary" type="button" onclick="scanManualAdd()">Add</button>
+  </div>`;
+}
+function scanManualAdd(){
+  const el = document.getElementById('scanManualInput');
+  if(!el) return;
+  const v = (el.value || '').trim();
+  el.value = '';
+  if(!v) return;
+  handleScan(v, true);
+  el.focus();
+}
+function setScanMsg(msg){
+  const el = document.getElementById('scanMsg');
+  if(el) el.textContent = msg;
+}
+function recordScan(kind, num, cat, timeStr){
+  const icon = kind === 'ok' ? '✅' : (kind === 'move' ? '➡️' : (kind === 'dup' ? '⚠️' : '❌'));
+  const tm = timeStr || fmtTime(Date.now());
+  recentScans.unshift({kind, num, cat, time:tm});
+  if(recentScans.length > 8) recentScans.pop();
+  renderRecentScans();
+
+  const lay = SCAN_LAYOUT;
+  if(lay === 1){
+    const el = document.getElementById('lastScan');
+    if(el) el.innerHTML = `${icon} <b>${esc(num)}</b> — ${esc(cat)} · ${esc(tm)}${kind==='dup' ? ' · pehle se hai' : ''}`;
+  } else if(lay === 2){
+    const fl = document.getElementById('v2Flash');
+    const fn = document.getElementById('v2FlashNum');
+    if(fl && fn){
+      fn.textContent = icon + ' ' + num;
+      fl.classList.toggle('err', kind === 'err' || kind === 'dup');
+      fl.classList.add('show');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(()=>{ const f = document.getElementById('v2Flash'); if(f) f.classList.remove('show'); }, 1100);
+    }
+  } else if(lay === 3){
+    const ok = document.getElementById('brOk');
+    const nm = document.getElementById('brNum');
+    const tEl = document.getElementById('brTime');
+    if(ok) ok.textContent = icon;
+    if(nm) nm.textContent = num;
+    if(tEl) tEl.textContent = cat + ' · ' + tm + (kind === 'dup' ? ' · pehle se hai' : '');
+  } else {
+    const nm = document.getElementById('v4Num');
+    const mc = document.getElementById('v4MetaCat');
+    const mt = document.getElementById('v4MetaTime');
+    if(nm) nm.textContent = num;
+    if(mc) mc.textContent = cat;
+    if(mt) mt.textContent = icon + ' ' + tm + (kind === 'dup' ? ' · pehle se' : '');
+    const p = document.getElementById('v4CatPill');
+    if(p){ p.textContent = cat; p.setAttribute('style', pillStyle(catColor(cat))); }
+  }
+}
+function renderRecentScans(){
+  const el = document.getElementById('recentScans');
+  if(!el) return;
+  if(!recentScans.length){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div style="font-weight:800;color:#475569;margin-bottom:3px">Recent</div>` +
+    recentScans.slice(0, 6).map(r=>{
+      const icon = r.kind === 'ok' ? '✅' : (r.kind === 'move' ? '➡️' : (r.kind === 'dup' ? '⚠️' : '❌'));
+      return `<div class="r-row"><span>${icon} <b>${esc(r.num)}</b></span><span>${esc(r.cat)} · ${esc(r.time)}</span></div>`;
+    }).join('');
+}
+function handleScan(code, manual){
+  const raw = String(code==null?'':code).trim();
+  const n = normNum(raw);
+  if(!n) return;
+  if(!batchCat || !CATS.some(c=>c.name === batchCat)){ toast('Pehle category chuno'); return; }
+  const now = Date.now();
+  if(!manual && lastDetect.code === n && (now - lastDetect.t) < 2000) return;
+  lastDetect = {code:n, t:now};
+
+  const ex = ORDERS.find(o=>normNum(o.num) === n);
+  if(ex){
+    if(ex.cat === batchCat){
+      beepErr();
+      pendingDup = null; updatePendingDup();
+      setScanMsg(`⚠️ Order ${ex.num} pehle se ${ex.cat} me hai`);
+      recordScan('err', ex.num, ex.cat, fmtTime(ex.ts));
+      toast(`⚠️ ${ex.num} pehle se ${ex.cat} me hai`);
+      checkRemindersHit(n, 'scan');
+      return;
+    }
+    beepErr();
+    pendingDup = {id:ex.id, num:ex.num};
+    updatePendingDup();
+    setScanMsg(`⚠️ Order ${ex.num} pehle se ${ex.cat} me hai — ${batchCat} me le jao?`);
+    recordScan('dup', ex.num, ex.cat, fmtTime(ex.ts));
+    checkRemindersHit(n, 'scan');
+    return;
+  }
+
+  pendingDup = null; updatePendingDup();
+  const o = {id:uid(), num:raw, cat:batchCat, ts:Date.now(), remarks:'', reason:'', seq:nextSeq()};
+  ORDERS.push(o);
+  saveOrders();
+  beepOk();
+  recordScan('ok', o.num, o.cat, fmtTime(o.ts));
+  setScanMsg(`✅ ${o.num} save ho gaya — ${o.cat}`);
+  toast(`✅ ${o.num} save ho gaya`);
+  refreshAfterChange();
+  checkRemindersHit(n, 'scan');
+}
+function movePendingToBatchCat(){
+  if(!pendingDup) return;
+  const o = ORDERS.find(x=>x.id === pendingDup.id);
+  pendingDup = null; updatePendingDup();
+  if(!o) return;
+  if(o.cat === batchCat) return;
+  const old = o.cat;
+  o.cat = batchCat;
+  saveOrders();
+  beepOk();
+  recordScan('move', o.num, o.cat, fmtTime(Date.now()));
+  setScanMsg(`➡️ ${o.num} ab ${o.cat} me — date wahi rahi`);
+  toast(`➡️ ${o.num}: ${old} → ${o.cat} (date wahi)`);
+  refreshAfterChange();
+}
+function stopCamera(){
+  camToken++;
+  if(scanTimer){ clearInterval(scanTimer); scanTimer = null; }
+  if(camStream){
+    try{ camStream.getTracks().forEach(t=>t.stop()); }catch(e){}
+    camStream = null;
+  }
+  const v = document.getElementById('camVideo');
+  if(v){ try{ v.srcObject = null; }catch(e){} }
+  torchOn = false;
+  detectBusy = false;
+}
+async function startCamera(){
+  stopCamera();
+  const token = ++camToken;
+  const video = document.getElementById('camVideo');
+  if(!video) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setScanMsg('Camera support nahi hai — neeche number type karo');
+    return;
+  }
+  const tries = [
+    {video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false},
+    {video:{facingMode:'environment'}, audio:false},
+    {video:true, audio:false}
+  ];
+  let stream = null, lastErr = null;
+  for(const c of tries){
+    try{ stream = await navigator.mediaDevices.getUserMedia(c); break; }
+    catch(e){ lastErr = e; }
+  }
+  if(token !== camToken){ if(stream) stream.getTracks().forEach(t=>t.stop()); return; }
+  if(!stream){
+    setScanMsg('Camera nahi khula — permission check karo' + (lastErr && lastErr.name === 'NotAllowedError' ? ' (Allow karo)' : ''));
+    return;
+  }
+  camStream = stream;
+  try{ video.srcObject = stream; }catch(e){}
+  try{ await video.play(); }catch(e){}
+  if(!video.videoWidth){
+    await new Promise(res=>{
+      let done = false;
+      const fin = ()=>{ if(done) return; done = true; res(); };
+      video.onloadedmetadata = fin;
+      setTimeout(fin, 1500);
+    });
+  }
+  if(token !== camToken){ stopCamera(); return; }
+
+  const track = stream.getVideoTracks()[0];
+  let st = {};
+  try{ st = track.getSettings ? track.getSettings() : {}; }catch(e){}
+  let w = st.width || video.videoWidth || 0;
+  let h = st.height || video.videoHeight || 0;
+  if(w && w < 640){
+    try{ await track.applyConstraints({width:{ideal:1280}, height:{ideal:720}}); }catch(e){}
+    try{ st = track.getSettings ? track.getSettings() : {}; }catch(e){}
+    w = st.width || video.videoWidth || w;
+    h = st.height || video.videoHeight || h;
+  }
+  const resEl = document.getElementById('camRes');
+  if(resEl) resEl.textContent = (w && h) ? ('• Cam ' + w + '×' + h) : '';
+
+  setupTorch(track);
+
+  if(!('BarcodeDetector' in window)){
+    setScanMsg('Is browser me barcode detector nahi — neeche number type karo');
+    return;
+  }
+  if(!detector){
+    try{ detector = await createDetector(); }catch(e){ detector = null; }
+  }
+  if(!detector){
+    setScanMsg('Barcode detector start nahi hua — number type karo');
+    return;
+  }
+  if(token !== camToken) return;
+  const tb = document.getElementById('torchBtn');
+  const torchOk = tb && !tb.classList.contains('hidden');
+  setScanMsg(torchOk ? 'Camera on — order scan karo' : 'Camera on — torch chahiye to notification bar se on karo');
+  startScanLoop(token);
+}
+async function createDetector(){
+  if(typeof BarcodeDetector === 'undefined') throw new Error('no');
+  const want = ['ean_13','ean_8','code_128','code_39','upc_a','upc_e','qr_code','itf','codabar'];
+  if(BarcodeDetector.getSupportedFormats){
+    try{
+      const sup = await BarcodeDetector.getSupportedFormats();
+      const formats = want.filter(f=>sup.includes(f));
+      if(formats.length) return new BarcodeDetector({formats});
+    }catch(e){}
+  }
+  return new BarcodeDetector();
+}
+function setupTorch(track){
+  const btn = document.getElementById('torchBtn');
+  if(!btn) return;
+  let caps = {};
+  try{ caps = track.getCapabilities ? track.getCapabilities() : {}; }catch(e){}
+  if(caps && caps.torch){
+    btn.classList.remove('hidden');
+    btn.onclick = toggleTorch;
+  } else {
+    btn.classList.add('hidden');
+    btn.onclick = null;
+  }
+}
+async function toggleTorch(){
+  if(!camStream) return;
+  const track = camStream.getVideoTracks()[0];
+  if(!track) return;
+  const next = !torchOn;
+  try{
+    await track.applyConstraints({advanced:[{torch:next}]});
+    torchOn = next;
+    const b = document.getElementById('torchBtn');
+    if(b) b.classList.toggle('on', torchOn);
+  }catch(e){
+    torchOn = false;
+    toast('Torch is browser me nahi chalta — notification bar se on karo');
+  }
+}
+function startScanLoop(token){
+  if(scanTimer) clearInterval(scanTimer);
+  scanTimer = setInterval(()=>{
+    if(token === camToken) scanTick(token);
+    else { clearInterval(scanTimer); scanTimer = null; }
+  }, 140);
+}
+async function scanTick(token){
+  if(token !== camToken) return;
+  if(detectBusy) return;
+  const rem = document.getElementById('reminderModal');
+  if(rem && rem.classList.contains('show')) return;
+  const video = document.getElementById('camVideo');
+  if(!video || video.readyState < 2 || !detector) return;
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if(!vw || !vh) return;
+  detectBusy = true;
+  try{
+    const maxW = 800;
+    const scale = Math.min(1, maxW / vw);
+    const cw = Math.max(1, Math.round(vw * scale));
+    const ch = Math.max(1, Math.round(vh * scale));
+    if(!scanCanvas){
+      scanCanvas = document.createElement('canvas');
+      scanCtx = scanCanvas.getContext('2d', {willReadFrequently:true});
+    }
+    if(scanCanvas.width !== cw) scanCanvas.width = cw;
+    if(scanCanvas.height !== ch) scanCanvas.height = ch;
+    scanCtx.drawImage(video, 0, 0, cw, ch);
+    const codes = await detector.detect(scanCanvas);
+    if(token !== camToken) return;
+    if(codes && codes.length){
+      const raw = codes[0] && codes[0].rawValue;
+      if(raw) handleScan(raw, false);
+    }
+  }catch(e){
+    // busy / unsupported frame — ignore
+  }finally{
+    detectBusy = false;
+  }
+}
+
+/* ---------- refresh / init ---------- */
 function renderAll(){
-  renderDashboard();
-  renderHomeReminders();
+  renderHome();
+  renderAddChips();
   renderList();
-  if(activeTab==='report')renderReport();
-  renderSettings();
-  updateBellBadge();
+  renderReport();
+  renderSettingsDynamic();
 }
-function refreshAfterChange(){renderAll()}
-
-/* ============ INIT ============ */
+function refreshAfterChange(){
+  renderHome();
+  renderAddChips();
+  renderList();
+  if(currentTab === 'report') renderReport();
+  if(currentTab === 'settings') renderSettingsDynamic();
+}
 function init(){
   loadState();
-  const vb=document.getElementById('verBadge');if(vb)vb.textContent=APP_VER;
-  ensurePrintStyle();
-  applyScanLayout();
-  window.addEventListener('afterprint',cleanupPrint);
-  ['pointerdown','touchstart','click'].forEach(function(ev){
-    document.addEventListener(ev,function(){getAC()},{once:true,passive:true});
-  });
-  switchTab('home');
+  purgeTrash();
+  const md = document.getElementById('mDate');
+  if(md) md.max = todayYMD();
   renderAll();
-  setInterval(function(){
-    purgeTrash();
-    updateBellBadge();
-    renderHomeReminders();
-    if(activeTab==='settings'){renderSettingsReminders();renderTrash()}
-  },60000);
-  setTimeout(maybeShowOpenReminders,900);
+  setInterval(()=>{ if(purgeTrash()) renderTrash(); }, 60000);
+  const unlock = ()=>{ ensureAudio(); };
+  document.addEventListener('pointerdown', unlock, {once:true});
+  document.addEventListener('keydown', unlock, {once:true});
 }
 init();
 </script>
