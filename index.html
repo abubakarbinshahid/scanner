@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f172a">
-<title>Order Manager v9.13</title>
+<title>Order Manager v9.14</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -23,7 +23,6 @@ button{font-family:inherit;cursor:pointer}
 .hint{font-size:11px;color:#64748b;line-height:1.5}
 .icon-btn{border:none;background:#f1f5f9;border-radius:8px;width:28px;height:28px;font-size:13px}
 
-/* HEADER */
 .app-head{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;border-radius:10px;background:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:18px}
@@ -33,19 +32,16 @@ button{font-family:inherit;cursor:pointer}
 .bell-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
 .bell-badge.show{display:flex}
 
-/* TABS */
 .tab{display:none;padding:10px}
 .tab.active{display:block}
 .card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
 .card-title{font-weight:800;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .cnt{background:#e2e8f0;color:#334155;border-radius:8px;padding:1px 6px;font-size:11px;font-weight:700}
 
-/* CHIPS */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600}
 .chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
 
-/* DASHBOARD */
 .dash-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .dash-title{font-weight:800;font-size:13px}
 .dash-stats{display:flex;gap:8px;margin-bottom:10px}
@@ -53,7 +49,6 @@ button{font-family:inherit;cursor:pointer}
 .dnum{font-size:20px;font-weight:800;color:#0f172a}
 .dlab{font-size:10px;color:#64748b;font-weight:600}
 
-/* QUICK ACTIONS */
 .quick-actions{display:flex;gap:8px;margin-bottom:10px}
 .qa{flex:1;border:none;border-radius:14px;color:#fff;padding:12px 6px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
 .qa.scan{background:#2563eb}
@@ -63,7 +58,6 @@ button{font-family:inherit;cursor:pointer}
 .qa-badge{position:absolute;top:6px;right:10px;background:#fff;color:#b45309;border-radius:9px;font-size:10px;font-weight:800;padding:1px 6px;display:none}
 .qa-badge.show{display:block}
 
-/* HOME REMINDERS */
 .hrem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #fde68a;background:#fffbeb;border-radius:10px;padding:8px;margin-bottom:6px}
 .hrem-main{min-width:0}
 .hrem-num{font-weight:800;font-size:13px}
@@ -73,7 +67,6 @@ button{font-family:inherit;cursor:pointer}
 .hrem-snz{border:1px solid #fcd34d;background:#fff;border-radius:8px;font-size:11px;font-weight:700;padding:5px 7px;color:#92400e}
 .hrem-done{border:none;background:#059669;color:#fff;border-radius:8px;font-size:12px;font-weight:800;padding:5px 8px}
 
-/* LIST */
 .ord-table{width:100%;border-collapse:collapse;font-size:12px}
 .ord-table th{font-size:10px;color:#64748b;text-align:left;padding:6px 4px;border-bottom:1px solid #e2e8f0}
 .ord-table td{padding:7px 4px;border-bottom:1px solid #f1f5f9;vertical-align:top}
@@ -85,7 +78,6 @@ button{font-family:inherit;cursor:pointer}
 .c-time{font-size:9px;color:#64748b}
 .cat-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;white-space:nowrap}
 
-/* SEARCH CARDS */
 .sr-card{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
 .sr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sr-num{font-weight:800;font-size:15px}
@@ -98,7 +90,6 @@ button{font-family:inherit;cursor:pointer}
 .sr-acts{display:flex;gap:6px;margin-top:8px}
 .sr-chips{margin-top:8px}
 
-/* DETAIL */
 .d-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .d-num{font-size:24px;font-weight:900}
 .d-date{font-size:20px;font-weight:800;margin-top:8px}
@@ -107,7 +98,6 @@ button{font-family:inherit;cursor:pointer}
 .d-rem{margin-top:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px;font-size:12px;color:#92400e;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .d-lbl{font-size:11px;font-weight:700;color:#64748b;margin:10px 0 5px}
 
-/* MODALS */
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center;z-index:110}
 .modal.show{display:flex}
 .m-box{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:14px;max-height:92vh;overflow:auto}
@@ -115,7 +105,6 @@ button{font-family:inherit;cursor:pointer}
 .m-x{border:none;background:#f1f5f9;border-radius:8px;width:30px;height:30px;font-size:15px}
 .mm-warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px;font-size:12px;margin-top:10px}
 
-/* SCANNER */
 .scan-modal{align-items:stretch;background:#000}
 .scan-box{width:100%;max-width:640px;margin:0 auto;background:#0b1220;color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 .scan-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0f172a}
@@ -148,7 +137,6 @@ button{font-family:inherit;cursor:pointer}
 #batchModal[data-layout="4"] .sr-big{font-size:18px}
 #batchModal[data-layout="4"] .scan-recent{display:none}
 
-/* REMINDERS OVERLAY */
 #reminderModal{align-items:stretch;background:rgba(15,23,42,.85)}
 .rm-box{width:100%;max-width:560px;margin:0 auto;background:#fff;height:100vh;height:100dvh;overflow:auto;padding:16px;display:flex;flex-direction:column}
 .rm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -175,7 +163,6 @@ button{font-family:inherit;cursor:pointer}
 .rm-hit-acts{width:100%;max-width:340px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
 .rm-hit-acts .row{gap:6px}
 
-/* SETTINGS */
 .cat-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f5f9}
 .cat-name{flex:1;font-weight:700;font-size:13px}
 input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
@@ -184,18 +171,15 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
 .info-box{font-size:12px;color:#334155;line-height:1.7}
 .tr-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
 
-/* TABBAR */
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;z-index:60;padding:4px 4px 6px}
 .tb{flex:1;border:none;background:none;font-size:10px;font-weight:700;color:#64748b;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0}
 .tb span{font-size:18px}
 .tb.on{color:#2563eb}
 
-/* TOAST */
 .toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,10px);background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:500;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.err{background:#b91c1c}
 
-/* REPORT (SCREEN ONLY) */
 @media screen{
   .rep-wrap{background:#fff;border-radius:14px;padding:10px}
   .rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap}
@@ -212,9 +196,9 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   .cat-table td:last-child{border-right:none}
   .cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
   .cc-count{font-size:9px;color:#64748b;font-weight:700;margin-left:3px}
-  .ord-item{display:block;padding:2px 0}
+  .ord-item{display:block;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .ord-no{font-size:12px;font-weight:700;color:#0f172a}
-  .ord-note{display:block;font-size:9px;color:#475569;line-height:1.25;margin-top:1px}
+  .ord-note{display:inline;font-size:9px;color:#475569;line-height:1.25;margin-left:4px}
   .rep-empty{font-size:12px;color:#64748b;padding:8px 2px}
 }
 
@@ -233,14 +217,13 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
     <div class="logo">📦</div>
     <div>
       <div class="app-name">Order Manager</div>
-      <div class="app-sub">Offline · <span id="verBadge">v9.13</span></div>
+      <div class="app-sub">Offline · <span id="verBadge">v9.14</span></div>
     </div>
   </div>
   <button class="bell-btn" onclick="openRemindersOverlay()">🔔<span class="bell-badge" id="bellBadge">0</span></button>
 </header>
 
 <main>
-<!-- HOME -->
 <section id="tab-home" class="tab active">
   <div class="card">
     <div class="dash-top">
@@ -265,7 +248,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </section>
 
-<!-- LIST -->
 <section id="tab-list" class="tab">
   <div class="card">
     <input id="listSearch" class="inp" placeholder="Search order no / remarks / reason..." oninput="renderList()">
@@ -286,7 +268,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </section>
 
-<!-- REPORT -->
 <section id="tab-report" class="tab">
   <div class="card">
     <div class="chips" id="repRangeChips"></div>
@@ -300,11 +281,10 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
       <button class="btn pri" onclick="printReport()">🖨 Print</button>
     </div>
     <div id="reportArea" style="margin-top:10px"></div>
-    <div class="hint" style="margin-top:8px">Print tip: Print naye tab me khulega — wahan se Print / Save as PDF karo. Scale 100% rakho.</div>
+    <div class="hint" style="margin-top:8px">Print tip: App ke 🖨 Print button se karein — naye tab me khulega, wahan se Print / Save as PDF. Orders ek line me aayenge.</div>
   </div>
 </section>
 
-<!-- SETTINGS -->
 <section id="tab-settings" class="tab">
   <div class="card">
     <div class="card-title">📊 Report Columns</div>
@@ -353,7 +333,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
 </section>
 </main>
 
-<!-- SCANNER MODAL -->
 <div id="batchModal" class="modal scan-modal" data-layout="3" style="z-index:110">
   <div class="scan-box">
     <div class="scan-top">
@@ -382,7 +361,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </div>
 
-<!-- MANUAL ADD MODAL -->
 <div id="manualModal" class="modal" style="z-index:112">
   <div class="m-box">
     <div class="m-head"><span>➕ Manual Add</span><button class="m-x" onclick="closeManual()">✕</button></div>
@@ -409,7 +387,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </div>
 
-<!-- DETAIL MODAL -->
 <div id="detailModal" class="modal" style="z-index:115">
   <div class="m-box">
     <div class="m-head"><span>Order Detail</span><button class="m-x" onclick="closeDetail()">✕</button></div>
@@ -417,7 +394,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </div>
 
-<!-- SHARE MODAL -->
 <div id="shareModal" class="modal" style="z-index:120">
   <div class="m-box">
     <div class="m-head"><span>Backup share karo</span><button class="m-x" onclick="closeShareModal()">✕</button></div>
@@ -430,7 +406,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </div>
 
-<!-- ADD REMINDER MODAL -->
 <div id="addRemModal" class="modal" style="z-index:125">
   <div class="m-box">
     <div class="m-head"><span>🔔 Reminder</span><button class="m-x" onclick="closeAddRemModal()">✕</button></div>
@@ -442,7 +417,6 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
   </div>
 </div>
 
-<!-- REMINDER OVERLAY -->
 <div id="reminderModal" class="modal" style="z-index:300"><div class="rm-box" id="remBox"></div></div>
 
 <div id="toast" class="toast"></div>
@@ -456,15 +430,13 @@ input[type=color]{width:30px;height:26px;border:none;background:none;padding:0}
 </nav>
 
 <script>
-/* ============================ CONSTANTS ============================ */
-const APP_VER='v9.13';
+const APP_VER='v9.14';
 const LS={ORD:'om_orders',CAT:'om_categories',LAST:'om_last_cat',SEQ:'om_seq',TRASH:'om_trash',REM:'om_reminders',COLS:'om_print_cols',SCANL:'om_scan_layout',SORT:'om_list_sort'};
 const DEFAULT_CATS=[{name:'Today',color:'#3b82f6'},{name:'Packed',color:'#0891b2'},{name:'Dispatch Today',color:'#f59e0b'},{name:'Return Today',color:'#ef4444'},{name:'Replacement',color:'#8b5cf6'}];
 const CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#10b981','#f97316','#ec4899','#6366f1','#14b8a6','#eab308','#84cc16','#06b6d4','#a855f7','#e11d48','#64748b'];
 const SCAN_LAYOUT_NAMES={1:'1 · Compact',2:'2 · Full Screen',3:'3 · Big Result',4:'4 · Minimal'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-/* ============================ STATE ============================ */
 let CATS=[],ORDERS=[],TRASH=[],REMINDERS=[];
 let seqCounter=0;
 let batchCat='Today';
@@ -480,34 +452,34 @@ let pendingDup=null;
 let mmCat='',mmDupId=null,newCatColor=CAT_PALETTE[0];
 let detailId=null;
 let remOverlayMode=null,remHitId=null;
+let detectedFmts='';
 
-/* EDIT: PRINT_DOC_CSS (standalone print doc + word) */
+/* PRINT DOC CSS (standalone print / word) */
 const PRINT_DOC_CSS=`
-@page{size:auto;margin:8mm}
-html,body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{margin:6mm}
+html,body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 *{box-sizing:border-box}
-.rep-wrap{width:100%;padding:0;border:none;background:transparent}
-.rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:1.6pt solid #0f172a;padding-bottom:1.6mm;margin-bottom:3mm;flex-wrap:wrap}
-.rep-title{font-size:16pt;font-weight:800;letter-spacing:.5px}
+.rep-wrap{width:100%}
+.rep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:1.4pt solid #0f172a;padding-bottom:1.5mm;margin-bottom:2.5mm;flex-wrap:wrap}
+.rep-title{font-size:15pt;font-weight:800;letter-spacing:.5px}
 .rep-sub{font-size:8pt;color:#475569}
-.day-block{margin:0 0 5mm;break-inside:auto}
-.p-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.2pt solid #0f172a;padding-bottom:1mm;margin-bottom:1.2mm;break-inside:avoid;break-after:avoid}
-.dh-date{font-size:10.5pt;font-weight:800}
+.day-block{margin:0 0 4mm;page-break-inside:auto;break-inside:auto}
+.p-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.1pt solid #0f172a;padding-bottom:1mm;margin-bottom:1mm;page-break-after:avoid;break-after:avoid}
+.dh-date{font-size:11pt;font-weight:800}
 .dh-meta{font-size:8pt;color:#475569;font-weight:700}
-.carry-line{font-size:7.5pt;font-weight:800;color:#0e7490;margin:0 0 1.2mm;break-after:avoid}
-.rep-empty{font-size:10pt;color:#64748b;padding:2mm 0}
-.p-cols{column-gap:5mm;column-fill:balance}
-.p-cat{break-inside:avoid;margin:0 0 2.5mm}
-.p-cat-h{font-size:8pt;font-weight:800;border-left:2.2pt solid #64748b;border-bottom:.8pt solid #cbd5e1;padding:0 0 .8mm 1.4mm;margin-bottom:1mm;break-after:avoid;break-inside:avoid}
+.carry-line{font-size:7.5pt;font-weight:800;color:#0e7490;margin:0 0 1mm;page-break-after:avoid;break-after:avoid}
+.rep-empty{font-size:9pt;color:#64748b;padding:2mm 0}
+.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;page-break-inside:auto;break-inside:auto;margin:0 0 2mm}
+.cat-table thead{display:table-header-group}
+.cat-table th{text-align:left;font-size:8pt;font-weight:800;color:#0f172a;border-top:2.2pt solid #64748b;border-bottom:.8pt solid #cbd5e1;padding:1mm 1mm 1mm 1.5mm;page-break-after:avoid;break-after:avoid}
+.cat-table td{vertical-align:top;padding:.8mm 1mm;page-break-inside:auto;break-inside:auto}
 .cp-dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-right:1.2mm;vertical-align:middle}
 .cc-count{font-size:6.5pt;color:#475569;font-weight:700;margin-left:.8mm}
-.p-items{font-size:0}
-.ord-item{display:inline-block;vertical-align:top;margin:0 2mm .9mm 0;max-width:100%;font-size:0}
-.ord-no{font-size:8.5pt;font-weight:700;line-height:1.3;white-space:nowrap}
+.ord-item{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:8pt;padding:.35mm 0}
+.ord-no{font-weight:700;color:#0f172a}
 .ord-note{font-size:6.5pt;color:#475569;line-height:1.2;margin-left:.8mm}
 `;
 
-/* ============================ HELPERS ============================ */
 function readJson(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
 function writeJson(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function pad2(n){return String(n).padStart(2,'0')}
@@ -523,7 +495,6 @@ function lumOf(hex){let c=String(hex||'#64748b').replace('#','');if(c.length===3
 function pillStyle(name){const c=catColor(name);return 'background:'+c+';color:'+(lumOf(c)>0.62?'#111827':'#ffffff')}
 function catPillHTML(name){return '<span class="cat-pill" style="'+pillStyle(name)+'">'+esc(name)+'</span>'}
 
-/* ============================ DATES ============================ */
 function ymdOf(ts){const d=new Date(ts);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
 function ymdStart(ymd){const p=ymd.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],0,0,0,0).getTime()}
 function ymdEnd(ymd){const p=ymd.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]+1,0,0,0,0).getTime()}
@@ -538,21 +509,18 @@ function fmtDateTimeShort(ts){return fmtDateFull(ts)+' '+fmtTime(ts)}
 function weekdayName(ts){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(ts).getDay()]}
 function ymdStamp(){const d=new Date();return ''+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())}
 
-/* ============================ TOAST / AUDIO ============================ */
 let toastT=null;
 function toast(msg,type){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.className='toast show'+(type==='err'?' err':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className='toast'+(type==='err'?' err':'')},2300)}
 let AC=null;
-function getAC(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended'){AC.resume()}return AC}catch(e){return null}}
+function getAC(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended'){try{AC.resume()}catch(_){}}return AC}catch(e){return null}}
 function tone(ac,f,dur,at,gain){try{const o=ac.createOscillator();const g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.value=gain;o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+dur+0.02)}catch(e){}}
 function vibrate(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
-function beepOk(){const ac=getAC();if(ac){const t=ac.currentTime;tone(ac,2200,0.15,t,0.85);tone(ac,2200,0.15,t+0.22,0.85)}vibrate([40,30,60])}
-function beepErr(){const ac=getAC();if(ac){const t=ac.currentTime;tone(ac,450,0.08,t,0.75);tone(ac,450,0.08,t+0.14,0.75);tone(ac,450,0.08,t+0.28,0.75)}vibrate([80,60,80])}
+function beepOk(){const ac=getAC();if(ac){try{if(ac.resume)ac.resume()}catch(e){}const t=ac.currentTime;tone(ac,2200,0.15,t,0.85);tone(ac,2200,0.15,t+0.22,0.85)}vibrate([40,30,60])}
+function beepErr(){const ac=getAC();if(ac){try{if(ac.resume)ac.resume()}catch(e){}const t=ac.currentTime;tone(ac,450,0.08,t,0.75);tone(ac,450,0.08,t+0.14,0.75);tone(ac,450,0.08,t+0.28,0.75)}vibrate([80,60,80])}
 
-/* ============================ DOWNLOAD / CSV ============================ */
 function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(u)}catch(e){}a.remove()},1500)}
 function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
 
-/* ============================ STORAGE ============================ */
 function saveOrders(){writeJson(LS.ORD,ORDERS)}
 function saveCats(){writeJson(LS.CAT,CATS)}
 function saveReminders(){writeJson(LS.REM,REMINDERS)}
@@ -584,7 +552,6 @@ function fixSeq(){
 }
 function nextSeq(){seqCounter++;try{localStorage.setItem(LS.SEQ,String(seqCounter))}catch(e){}return seqCounter}
 
-/* ============================ ORDER CORE ============================ */
 function addOrder(num,cat,ts,remarks,reason){
   const o={id:uid(),num:num,cat:cat,ts:ts,remarks:remarks||'',reason:reason||'',seq:nextSeq()};
   ORDERS.push(o);saveOrders();return o;
@@ -629,13 +596,11 @@ function fmtLeft(delAt){
   return h+'h '+m+'m left';
 }
 
-/* ============================ REMINDER CORE ============================ */
 function reminderForNum(num){const n=normNum(num);return REMINDERS.find(function(r){return normNum(r.num)===n})||null}
 function dueReminders(){const now=Date.now();return REMINDERS.filter(function(r){return !r.snoozeUntil||r.snoozeUntil<=now}).sort(function(a,b){return a.ts-b.ts})}
 function tomorrow9(){const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d.getTime()}
 function reminderAge(r){const days=Math.max(0,Math.floor((startOfDayTs(Date.now())-startOfDayTs(r.ts))/86400000));return days===0?'aaj':(days===1?'kal':days+' din')}
 
-/* ============================ RANGES ============================ */
 function rangeFor(key,from,to){
   const now=Date.now(),t0=startOfDayTs(now);
   if(key==='today')return {start:t0,end:now,label:'Today · '+fmtDateFull(now)};
@@ -653,7 +618,6 @@ function rangeFor(key,from,to){
 }
 function currentRepRange(){return rangeFor(repRange,repFrom,repTo)}
 
-/* ============================ REPORT MODEL ============================ */
 function reportCols(print){
   const v=String(printCols||'auto');
   if(v==='2'||v==='3'||v==='4')return Number(v);
@@ -716,16 +680,21 @@ function dayBlockScreen(b,perRow){
 }
 function dayBlockPrint(b,perRow){
   const d=fmtDateFull(b.dayStart)+' · '+weekdayName(b.dayStart);
-  let h='<section class="day-block"><div class="p-head"><span class="dh-date">'+esc(d)+'</span><span class="dh-meta">Total: '+b.total+' · Packed Pending: '+b.packedPending+'</span></div>';
+  let h='<section class="day-block">';
+  h+='<div class="p-head"><span class="dh-date">'+esc(d)+'</span><span class="dh-meta">Total: '+b.total+' · Packed Pending: '+b.packedPending+'</span></div>';
   if(b.packedPending>0)h+='<div class="carry-line">PACKED PENDING → '+b.packedPending+'</div>';
   if(!b.cols.length)h+='<div class="rep-empty">Is din koi order nahi.</div>';
-  else{
-    h+='<div class="p-cols" style="column-count:'+perRow+'">';
-    b.cols.forEach(function(c){
-      h+='<div class="p-cat"><div class="p-cat-h" style="border-left-color:'+c.color+'"><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">'+c.items.length+'</span></div><div class="p-items">'+c.items.map(ordItemHTML).join(' ')+'</div></div>';
+  else chunkCols(b.cols,perRow).forEach(function(ch){
+    h+='<table class="cat-table"><thead><tr>';
+    ch.forEach(function(c){
+      h+='<th style="border-top:2.2pt solid '+c.color+'"><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">'+c.items.length+'</span></th>';
     });
-    h+='</div>';
-  }
+    h+='</tr></thead><tbody><tr>';
+    ch.forEach(function(c){
+      h+='<td>'+c.items.map(ordItemHTML).join('')+'</td>';
+    });
+    h+='</tr></tbody></table>';
+  });
   return h+'</section>';
 }
 function repHTML(print){
@@ -735,12 +704,11 @@ function repHTML(print){
   return '<div class="rep-wrap">'+head+(body||'<div class="rep-empty">Is range me koi order nahi.</div>')+'</div>';
 }
 
-/* ============================ EXPORTS / PRINT ============================ */
 function ensurePrintStyle(){
   if(document.getElementById('printDocStyle'))return;
   const st=document.createElement('style');st.id='printDocStyle';st.setAttribute('media','print');st.textContent=PRINT_DOC_CSS;document.head.appendChild(st);
 }
-function wordCSS(){return PRINT_DOC_CSS+'\n@page{size:A4 landscape;mso-page-orientation:landscape;margin:8mm}\nbody{font-size:10px}'}
+function wordCSS(){return PRINT_DOC_CSS+'\n@page{size:A4 landscape;mso-page-orientation:landscape;margin:8mm}'}
 function printReport(){
   const inner=repHTML(true);
   const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Order Report</title><style>'+PRINT_DOC_CSS+'</style></head><body>'+inner+'</body></html>';
@@ -777,7 +745,6 @@ function exportCSV(){
   toast('CSV export ho gaya ✓');
 }
 
-/* ============================ SCANNER (v9.10 style) ============================ */
 let camStream=null,videoEl=null,scanCanvas=null,scanCtx=null,detector=null,scanRunning=false,scanTickTimer=null,detectBusy=false,torchOn=false,lastScanCode='',lastScanTs=0,scanPaused=false;
 
 async function ensureDetector(){
@@ -793,8 +760,18 @@ async function ensureDetector(){
   }catch(e){detector=null}
   return detector;
 }
+async function diagnoseFormats(){
+  try{
+    if(!window.BarcodeDetector){detectedFmts='BarcodeDetector nahi hai is browser me';return}
+    if(typeof BarcodeDetector.getSupportedFormats!=='function'){detectedFmts='check support nahi (shayad sirf QR)';return}
+    const sup=await BarcodeDetector.getSupportedFormats();
+    detectedFmts=(sup&&sup.length)?sup.join(', '):'(khaali — sirf QR)';
+  }catch(e){detectedFmts='check fail'}
+  if(activeTab==='settings')renderSettings();
+}
 async function startCamera(){
   if(scanRunning)return;
+  getAC();
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Camera support nahi hai','err');return}
     camStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
@@ -872,6 +849,7 @@ function renderScanRecent(){
   box.innerHTML=recentScans.length?recentScans.map(function(n){return '<span class="rc-chip">'+esc(n)+'</span>'}).join(''):'<span class="rc-chip" style="opacity:.6">Recent scans yahan aayenge</span>';
 }
 function openBatchModal(){
+  getAC();
   applyScanLayout();
   document.getElementById('batchModal').classList.add('show');
   renderScanCats();renderScanRecent();hideScanDup();
@@ -927,7 +905,6 @@ function handleScan(raw,manual){
   checkRemindersHit(num);
 }
 
-/* ============================ MANUAL ADD ============================ */
 function renderManualCats(){
   const box=document.getElementById('mmCatChips');if(!box)return;
   box.innerHTML=CATS.map(function(c){
@@ -995,7 +972,6 @@ function mmDupChangeCat(){
 }
 function mmCancelDup(){mmDupId=null;document.getElementById('mmWarn').style.display='none'}
 
-/* ============================ DETAIL ============================ */
 function openDetail(id){
   detailId=id;
   renderDetail();
@@ -1038,7 +1014,6 @@ function fallbackCopy(text,done){
   }catch(e){toast('Copy nahi hua','err')}
 }
 
-/* ============================ LIST / SEARCH ============================ */
 function setListRange(k){
   listRange=k;
   if(k==='custom'){
@@ -1137,7 +1112,6 @@ function renderList(){
   }).join('');
 }
 
-/* ============================ DASHBOARD ============================ */
 function setDashPeriod(k){dashPeriod=k;renderDashboard()}
 function renderDashboard(){
   const defs=[['today','Today'],['yesterday','Yesterday'],['week','7 Days'],['month','30 Days']];
@@ -1157,7 +1131,6 @@ function renderDashboard(){
   }
 }
 
-/* ============================ REPORT UI ============================ */
 function setRepRange(k){
   repRange=k;
   if(k==='custom'){
@@ -1179,7 +1152,6 @@ function renderReport(){
   document.getElementById('reportArea').innerHTML=repHTML(false);
 }
 
-/* ============================ REMINDER UI ============================ */
 function updateBellBadge(){
   const n=dueReminders().length;
   const bb=document.getElementById('bellBadge');
@@ -1321,7 +1293,6 @@ function saveQuickReminder(){
   toast('Reminder set ✓');
 }
 
-/* ============================ SETTINGS ============================ */
 function setPrintCols(v){printCols=v;try{localStorage.setItem(LS.COLS,v)}catch(e){}renderSettings();if(activeTab==='report')renderReport();toast('Report columns: '+v)}
 function setScanLayout(n){scanLayout=n;try{localStorage.setItem(LS.SCANL,String(n))}catch(e){}applyScanLayout();renderSettings();toast('Scanner layout: '+SCAN_LAYOUT_NAMES[n])}
 function pickNewCatColor(c){newCatColor=c;renderCatSettings()}
@@ -1401,10 +1372,10 @@ function renderSettings(){
     +'<div>Categories: '+CATS.length+'</div>'
     +'<div>Reminders: '+REMINDERS.length+'</div>'
     +'<div>Trash: '+TRASH.length+' (24 ghante me auto-delete)</div>'
+    +'<div style="margin-top:6px">Formats: <b>'+esc(detectedFmts||'check ho raha hai…')+'</b></div>'
     +'<div style="margin-top:6px;color:#64748b">Data sirf is device me (offline) save hota hai.</div>';
 }
 
-/* ============================ BACKUP ============================ */
 function buildBackup(){
   return {app:'OrderManager',version:APP_VER,exportedAt:new Date().toISOString(),categories:CATS,orders:ORDERS,reminders:REMINDERS,trash:TRASH,settings:{printCols:printCols,scanLayout:scanLayout,listSort:listSort}};
 }
@@ -1464,7 +1435,6 @@ function onRestoreFile(ev){
   rd.readAsText(file);
 }
 
-/* ============================ TABS / RENDER ALL ============================ */
 function switchTab(name){
   activeTab=name;
   document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id==='tab-'+name)});
@@ -1484,15 +1454,18 @@ function renderAll(){
 }
 function refreshAfterChange(){renderAll()}
 
-/* ============================ INIT ============================ */
 function init(){
   loadState();
   const vb=document.getElementById('verBadge');if(vb)vb.textContent=APP_VER;
   ensurePrintStyle();
   applyScanLayout();
   window.addEventListener('afterprint',cleanupPrint);
+  const unlockAudio=function(){getAC();try{document.removeEventListener('pointerdown',unlockAudio,true);document.removeEventListener('touchstart',unlockAudio,true)}catch(e){}};
+  document.addEventListener('pointerdown',unlockAudio,true);
+  document.addEventListener('touchstart',unlockAudio,true);
   switchTab('home');
   renderAll();
+  diagnoseFormats();
   setInterval(function(){
     purgeTrash();
     updateBellBadge();
