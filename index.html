@@ -3,56 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<meta name="theme-color" content="#0f172a">
-<title>Order Manager v9.14</title>
+<meta name="theme-color" content="#0a1020">
+<title>Order Manager v9.16</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#0f172a;color:#e2e8f0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:14px;padding-bottom:78px}
+body{margin:0;background:#0a1020;color:#e2e8f0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:14px;padding-bottom:84px}
 .app{max-width:780px;margin:0 auto;padding:10px 12px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 12px}
-.brand{font-size:19px;font-weight:800;letter-spacing:.3px}
-.brand span{color:#60a5fa}
-.ver{font-size:10px;font-weight:700;color:#94a3b8;background:#1e293b;border:1px solid #334155;border-radius:20px;padding:2px 8px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:12px}
-.card h3{margin:0 0 10px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.2px}
+.brand .gift{font-size:20px;line-height:1}
+.ver{font-size:10px;font-weight:800;color:#dbeafe;background:#1d4ed8;border-radius:20px;padding:3px 8px}
+.bellbtn{position:relative;background:#101a2c;border:1px solid #1d2b42;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;color:#e2e8f0;font-family:inherit}
+.bellbtn .badge,.qbadge{position:absolute;background:#dc2626;color:#fff;font-size:10px;font-weight:800;border-radius:20px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.bellbtn .badge{top:-4px;right:-4px}
+.card{background:#101a2c;border:1px solid #1d2b42;border-radius:14px;padding:12px;margin-bottom:12px}
+.cardhead{font-size:11px;font-weight:800;color:#8ba0b8;letter-spacing:.6px;margin-bottom:8px}
+.quickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.qbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:none;border-radius:16px;padding:14px 6px;cursor:pointer;font-family:inherit;color:#fff;min-height:86px}
+.qbtn:active{transform:scale(.98)}
+.qbtn .qi{font-size:24px;line-height:1}
+.qbtn .ql{font-size:12.5px;font-weight:800;letter-spacing:.2px}
+.qbtn.blue{background:linear-gradient(160deg,#2f7bff,#1d4ed8)}
+.qbtn.green{background:linear-gradient(160deg,#16a34a,#0f8a44)}
+.qbtn.orange{background:linear-gradient(160deg,#f59e0b,#ea580c)}
+.qbadge{top:6px;right:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:#16233a;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.pill.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#101a2c;border:1px solid #1d2b42;border-radius:12px;padding:10px 3px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:800;color:#fff}
+.stat span{font-size:8.5px;font-weight:700;color:#8ba0b8;letter-spacing:.3px}
+.premcard{background:#1b1a14!important;border-color:#b45309!important}
+.prem-head{font-size:12px;font-weight:800;color:#f59e0b;letter-spacing:.4px;margin-bottom:8px}
+.prem-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #3a2c12}
+.prem-item:first-of-type{border-top:none;padding-top:0}
+.prem-num{font-size:16px;font-weight:800;color:#fff}
+.prem-when{font-size:11px;font-weight:700;color:#fbbf24;margin-left:4px}
+.prem-text{font-size:12px;color:#cbd5e1;margin-top:2px}
+.donebtn{background:#16a34a;border:none;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;flex:none}
+.catb-row{display:flex;align-items:center;gap:8px;padding:7px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.catb-name{font-size:12.5px;font-weight:700;color:#cbd5e1;width:116px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catb-track{flex:1;height:5px;border-radius:6px;background:#1c2940;overflow:hidden}
+.catb-fill{height:100%;border-radius:6px}
+.catb-count{width:26px;text-align:right;font-size:12.5px;font-weight:800;color:#e2e8f0;flex:none}
+.rec-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #1d2b42;cursor:pointer}
+.rec-row:first-of-type{border-top:none}
+.rec-num{font-weight:800;font-size:13.5px;color:#fff}
+.rec-meta{font-size:11px;color:#8ba0b8;margin-top:1px}
+.hint{font-size:11px;color:#8ba0b8;line-height:1.55}
 .btn{background:#2563eb;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn:active{transform:scale(.98)}
-.btn.sec{background:#334155;color:#e2e8f0}
+.btn.sec{background:#1c2940;color:#e2e8f0}
 .btn.dang{background:#dc2626}
 .btn.ok{background:#059669}
 .btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
 .btn.blk{width:100%;display:block}
 .tab{display:none}
 .tab.active{display:block}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#1e293b;border-top:1px solid #334155;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-.bottomnav .nb{flex:1;background:none;border:none;color:#94a3b8;font-size:10.5px;font-weight:700;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#0d1526;border-top:1px solid #1d2b42;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav .nb{flex:1;background:none;border:none;color:#7c8fa8;font-size:10px;font-weight:700;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
 .bottomnav .nb .ico{font-size:19px;line-height:1}
-.bottomnav .nb.active{color:#60a5fa}
-input,select,textarea{width:100%;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:10px;font-size:14px;font-family:inherit}
+.bottomnav .nb.active{color:#3b82f6}
+input,select,textarea{width:100%;background:#0a1020;border:1px solid #23324a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:14px;font-family:inherit}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#2563eb}
-label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0 4px}
+label{font-size:11.5px;font-weight:700;color:#8ba0b8;display:block;margin:10px 0 4px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hint{font-size:11px;color:#94a3b8;line-height:1.55}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stat{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:8px;text-align:center}
-.stat b{display:block;font-size:18px;color:#60a5fa}
-.stat span{font-size:10px;color:#94a3b8}
-.seg{display:inline-flex;background:#0f172a;border:1px solid #334155;border-radius:20px;padding:2px;gap:2px;flex:none}
-.seg .sg{background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:18px;cursor:pointer;font-family:inherit;line-height:1}
-.seg .sg.on{background:#2563eb;color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#0f172a;border:1px solid #334155;color:#cbd5e1;border-radius:20px;padding:6px 10px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit}
+.chip{background:#0a1020;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:6px 10px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip .cnt{font-size:10px;opacity:.75}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
-.ord-chip{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ord-chip{background:#0a1020;border:1px solid #1d2b42;border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .ord-chip .n{font-weight:800;font-size:14px}
-.ord-chip .nt{font-size:11px;color:#94a3b8;margin-top:2px}
-.xbtn{background:#334155;border:none;color:#e2e8f0;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer;flex:none;font-family:inherit}
-.cat-row{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #334155;cursor:pointer}
+.ord-chip .nt{font-size:11px;color:#8ba0b8;margin-top:2px}
+.xbtn{background:#1c2940;border:none;color:#e2e8f0;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer;flex:none;font-family:inherit}
+.cat-row{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #1d2b42;cursor:pointer}
 .cat-row:last-child{border-bottom:none}
-.cat-row .cnt{margin-left:auto;font-size:12px;color:#94a3b8;font-weight:700}
-.rem-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;margin-bottom:8px}
+.cat-row .cnt{margin-left:auto;font-size:12px;color:#8ba0b8;font-weight:700}
+.rem-item{background:#0a1020;border:1px solid #1d2b42;border-radius:10px;padding:8px;margin-bottom:8px}
 .rem-txt{font-size:13px;font-weight:700}
 .palette{display:flex;flex-wrap:wrap;gap:6px}
 .sw{width:26px;height:26px;border-radius:8px;border:2px solid transparent;cursor:pointer}
@@ -61,28 +90,31 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
 .mini{padding:6px 8px;font-size:12px;width:auto}
 .modal{position:fixed;inset:0;background:rgba(2,6,23,.82);display:none;align-items:center;justify-content:center;padding:14px;z-index:110}
 .modal.show{display:flex}
-.modal .box{background:#1e293b;border:1px solid #334155;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:14px}
+.modal .box{background:#101a2c;border:1px solid #23324a;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:14px}
 .modal .box h3{margin:0 0 10px;font-size:15px;font-weight:800}
 .modal.full{padding:0;align-items:stretch}
 .modal.full .box{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;border:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#0f172a;border:1px solid #475569;color:#e2e8f0;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:400;max-width:90%;text-align:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0a1020;border:1px solid #475569;color:#e2e8f0;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:400;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #printArea{display:none}
 /* scan screen */
 .scan-box{background:#0b1220}
-.scan-top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;background:#0f172a;flex:none}
+.scan-top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;background:#0a1020;flex:none}
 .scan-video-wrap{position:relative;flex:1;min-height:170px;background:#000;overflow:hidden}
 #scanVideo{width:100%;height:100%;object-fit:cover;display:block}
 .scan-frame{position:absolute;left:8%;right:8%;top:26%;height:36%;border:2px solid #38bdf8;border-radius:12px;box-shadow:0 0 0 2000px rgba(2,6,23,.45);pointer-events:none}
 .scan-laser{position:absolute;left:10%;right:10%;height:2px;background:#ef4444;box-shadow:0 0 10px #ef4444;top:30%;animation:laser 1.8s infinite ease-in-out;pointer-events:none}
 @keyframes laser{0%{top:28%}50%{top:58%}100%{top:28%}}
 .scan-status{position:absolute;left:8px;right:8px;bottom:8px;font-size:11px;color:#e2e8f0;background:rgba(2,6,23,.72);border-radius:8px;padding:6px 8px;text-align:center}
-.scan-result{padding:8px 12px;font-size:13px;font-weight:700;color:#94a3b8;background:#0f172a;text-align:center;flex:none}
+.scan-result{padding:8px 12px;font-size:13px;font-weight:700;color:#94a3b8;background:#0a1020;text-align:center;flex:none}
 .scan-result.ok{color:#4ade80}
 .scan-result.err{color:#f87171}
-.scan-body{padding:10px 12px 14px;background:#0f172a;overflow-y:auto;max-height:48%;flex:none}
-.scan-dup{position:absolute;left:10px;right:10px;bottom:10px;background:#1e293b;border:1px solid #f59e0b;border-radius:12px;padding:10px;font-size:12px;z-index:5}
+.scan-body{padding:10px 12px 14px;background:#0a1020;overflow-y:auto;max-height:52%;flex:none}
+.scan-dup{position:absolute;left:10px;right:10px;bottom:10px;background:#101a2c;border:1px solid #f59e0b;border-radius:12px;padding:10px;font-size:12px;z-index:5}
 .scan-recent{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.rchip{background:#101a2c;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:5px 6px 5px 10px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.rchx{background:#1c2940;border:none;color:#f87171;border-radius:50%;width:20px;height:20px;font-size:11px;line-height:1;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.rchx:active{background:#dc2626;color:#fff}
 .scan-box.lay2 .scan-frame{top:18%;height:52%}
 .scan-box.lay3 .scan-result{font-size:20px;padding:14px 12px}
 .scan-box.lay3 .scan-result.ok{color:#4ade80}
@@ -95,24 +127,31 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
 
 <div class="app">
   <div class="topbar">
-    <div class="brand">Order <span>Manager</span></div>
-    <span class="ver" id="verBadge">v9.14</span>
+    <div class="brand"><span class="gift">🎁</span> Order Manager <span class="ver" id="verBadge">v9.16</span></div>
+    <button class="bellbtn" onclick="openRemindersOverlay()">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button>
   </div>
 
   <main>
     <!-- ================= HOME ================= -->
     <section id="tab-home" class="tab active">
-      <div class="card">
-        <button class="btn blk" style="padding:16px;font-size:16px" onclick="openScan()">📷 Scan karein (Barcode)</button>
-        <button class="btn sec blk" style="margin-top:8px" onclick="openManual()">⌨ Manual order add</button>
+      <div class="quickrow">
+        <button class="qbtn blue" onclick="openScan()"><span class="qi">📷</span><span class="ql">Scan</span></button>
+        <button class="qbtn green" onclick="openManual()"><span class="qi">➕</span><span class="ql">Manual Add</span></button>
+        <button class="qbtn orange" onclick="openAddRem()"><span class="qi">🔔</span><span class="ql">Reminder</span><span class="qbadge" id="remQuickBadge" style="display:none">0</span></button>
       </div>
-      <div class="card" id="homeStats"></div>
+
       <div class="card">
-        <h3>🔔 Reminders <span id="homeRemSnoozed" style="font-size:11px;color:#f59e0b;font-weight:600"></span></h3>
-        <div id="homeReminders"></div>
-        <button class="btn sec sm" style="margin-top:8px" onclick="openAddRem()">+ Naya reminder</button>
+        <div class="cardhead">📅 PERIOD</div>
+        <div class="pills" id="homePeriods"></div>
       </div>
+
+      <div class="statgrid" id="homeStats"></div>
+
+      <div class="card premcard" id="homePendingRem" style="display:none"></div>
+
       <div class="card" id="homeCats"></div>
+
+      <div class="card" id="homeRecent"></div>
     </section>
 
     <!-- ================= LIST ================= -->
@@ -162,9 +201,9 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
           <button class="btn sec" onclick="exportWord()">📄 Word</button>
           <button class="btn sec" onclick="exportCSV()">📊 CSV</button>
         </div>
-        <div class="hint" style="margin-top:10px">Category naam upar column me, orders neeche tarteeb se. Order ke sath na time, na date.<br><b style="color:#fbbf24">Print: A4 + Landscape + Scale 100% + Headers &amp; footers OFF.</b> Agar items phir bhi 2 page par split hon — Scale ko 90% kar dein.</div>
+        <div class="hint" style="margin-top:10px">Category naam upar column me, orders neeche tarteeb se. Order ke sath na time, na date.<br><b style="color:#fbbf24">Print: A4 + Landscape + Scale 100% + Headers &amp; footers OFF.</b></div>
       </div>
-      <div class="card"><h3>👁 Preview</h3><div id="repPreview" class="rep-preview"></div></div>
+      <div class="card"><h3 style="margin:0 0 10px;font-size:14px;font-weight:800">👁 Preview</h3><div id="repPreview" class="rep-preview"></div></div>
     </section>
 
     <!-- ================= SEARCH ================= -->
@@ -178,27 +217,27 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
     <!-- ================= SETTINGS ================= -->
     <section id="tab-settings" class="tab">
       <div class="card">
-        <h3>🔊 Scanner Beep</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🔊 Scanner Beep</h3>
         <div id="beepUI"></div>
       </div>
       <div class="card">
-        <h3>📱 Scan Layout</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">📱 Scan Layout</h3>
         <div id="layoutUI"></div>
       </div>
       <div class="card">
-        <h3>📦 Categories</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">📦 Categories</h3>
         <div id="catUI"></div>
       </div>
       <div class="card">
-        <h3>🔔 Reminders</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🔔 Reminders</h3>
         <div id="setReminders"></div>
       </div>
       <div class="card">
-        <h3>🗑 Trash (24h)</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🗑 Trash (24h)</h3>
         <div id="trashUI"></div>
       </div>
       <div class="card">
-        <h3>💾 Backup / Restore</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">💾 Backup / Restore</h3>
         <div class="row">
           <button class="btn" onclick="shareBackup()">⬆ Backup lein</button>
           <label class="btn sec" style="margin:0;display:inline-block;cursor:pointer">
@@ -209,7 +248,7 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
         <div class="hint" style="margin-top:8px">Backup me orders, categories, trash, reminders aur settings sab shamil hain.</div>
       </div>
       <div class="card">
-        <h3>🧩 Tools</h3>
+        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🧩 Tools</h3>
         <button class="btn sec sm" onclick="runDupCheck()">Duplicate numbers check</button>
       </div>
     </section>
@@ -218,7 +257,7 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
   <nav class="bottomnav">
     <button class="nb active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
     <button class="nb" data-tab="list" onclick="switchTab('list')"><span class="ico">📋</span>List</button>
-    <button class="nb" data-tab="report" onclick="switchTab('report')"><span class="ico">🖨</span>Report</button>
+    <button class="nb" data-tab="report" onclick="switchTab('report')"><span class="ico">📊</span>Report</button>
     <button class="nb" data-tab="search" onclick="switchTab('search')"><span class="ico">🔍</span>Search</button>
     <button class="nb" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙</span>Settings</button>
   </nav>
@@ -248,6 +287,7 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
         <input id="scanManual" placeholder="Ya number manually likhein" inputmode="numeric" style="flex:1">
         <button class="btn sm" onclick="scanManualAdd()">Add</button>
       </div>
+      <div class="hint" style="margin-top:8px">Recent scans — galat scan ho to <b style="color:#f87171">✕</b> dabayein (order trash me jayega)</div>
       <div class="scan-recent" id="scanRecent"></div>
     </div>
   </div>
@@ -321,9 +361,9 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
   <div class="box">
     <h3>🔔 Naya Reminder</h3>
     <label>Kya yaad dilana hai? *</label>
-    <input id="remText" placeholder="e.g. Order 4001 ka note bhejna">
+    <input id="remText" placeholder="e.g. hold — customer ko call karna">
     <label>Order number (optional — scan par hit hoga)</label>
-    <input id="remNum" placeholder="e.g. 4001" inputmode="numeric">
+    <input id="remNum" placeholder="e.g. 4435" inputmode="numeric">
     <label>Kab yaad dilayein?</label>
     <select id="remWhen">
       <option value="now">Abhi</option>
@@ -337,10 +377,10 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
   </div>
 </div>
 
-<!-- ================= DUE REMINDERS OVERLAY ================= -->
+<!-- ================= REMINDERS OVERLAY ================= -->
 <div class="modal" id="reminderModal" style="z-index:300">
   <div class="box">
-    <h3>⏰ Reminders Due</h3>
+    <h3>⏰ Reminders</h3>
     <div id="reminderList"></div>
     <button class="btn sec blk" style="margin-top:6px" onclick="closeModal('reminderModal')">Baad me</button>
   </div>
@@ -350,13 +390,13 @@ label{font-size:11.5px;font-weight:700;color:#94a3b8;display:block;margin:10px 0
 
 <script>
 /* ============================================================
-   ORDER MANAGER v9.14
+   ORDER MANAGER v9.16 — screenshot layout
    ============================================================ */
-const VERSION='v9.14';
+const VERSION='v9.16';
 const DAY=86400000;
 const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',
   rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',
-  beep:'om_scanner_beep',beepVol:'om_beep_vol',homeDay:'om_home_day'};
+  beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period'};
 
 const DEFAULT_CATS=[
   {name:'Today',color:'#3b82f6'},
@@ -368,6 +408,8 @@ const DEFAULT_CATS=[
 const CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#ec4899','#10b981','#84cc16',
   '#f97316','#6366f1','#14b8a6','#eab308','#a855f7','#06b6d4','#f43f5e','#64748b'];
 const SCAN_LAYOUT_NAMES=['Compact','Full Screen','Big Result','Minimal'];
+const PERIOD_KEYS=['today','yesterday','week','month','year','all'];
+const PERIOD_LABELS={today:'Today',yesterday:'Yesterday',week:'Week',month:'Month',year:'Year',all:'All'};
 
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -402,6 +444,14 @@ function fmtWhen(r){
   if(d.toDateString()===tm.toDateString()) return 'Kal '+hhmm;
   return d.toLocaleDateString('en-GB')+' '+hhmm;
 }
+function shortWhen(r){
+  const at=(r&&(r.snoozeUntil||r.at))||0; if(!at) return '';
+  const d=new Date(at), now=new Date();
+  if(d.toDateString()===now.toDateString()) return 'ajj';
+  const tm=new Date(now); tm.setDate(tm.getDate()+1);
+  if(d.toDateString()===tm.toDateString()) return 'kal';
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+}
 function dateStamp(){return new Date().toISOString().slice(0,10);}
 function closeModal(id){const m=$('#'+id); if(m) m.classList.remove('show');}
 function copyTxt(t){
@@ -420,11 +470,11 @@ function next9AM(){const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,
 /* ---------- state ---------- */
 let orders=[],cats=[],trash=[],reminders=[];
 let curTab='home';
+let homePeriod='today';
 let listCat='all', listSearch='';
 let listSearchTimer=null, searchTimer=null;
 let repRangeSel='today';
 let detailId=null;
-let homeDay='today';
 let scanCat=null, scanStream=null, scanTimer=null, detector=null, lastScanAt=0, lastScanVal='';
 let pendingDup=null, recentScans=[], torchOn=false;
 let newCatColor=CAT_PALETTE[0], editingCat=-1;
@@ -435,7 +485,8 @@ function loadAll(){
   if(!Array.isArray(cats)||!cats.length) cats=JSON.parse(JSON.stringify(DEFAULT_CATS));
   trash=jget(LS.trash,[]); if(!Array.isArray(trash)) trash=[];
   reminders=jget(LS.rem,[]); if(!Array.isArray(reminders)) reminders=[];
-  homeDay=(jget(LS.homeDay,'today')==='yesterday')?'yesterday':'today';
+  const hp=jget(LS.homePeriod,'today');
+  homePeriod=PERIOD_KEYS.includes(hp)?hp:'today';
 }
 function saveOrders(){safeSet(LS.orders,orders);}
 function saveCats(){safeSet(LS.cats,cats);}
@@ -444,7 +495,7 @@ function saveRem(){safeSet(LS.rem,reminders);}
 function nextId(pfx){let n=parseInt(jget(LS.seq,0),10)||0; n++; safeSet(LS.seq,n); return pfx+n.toString(36)+Math.random().toString(36).slice(2,5);}
 
 /* ============================================================
-   BEEP SYSTEM — loud (square/sawtooth + compressor) + volume
+   BEEP SYSTEM — loud square/sawtooth + compressor + volume
    ============================================================ */
 const BEEP_OPTIONS={
   default:{
@@ -700,8 +751,6 @@ function deleteCatUI(i){
   toast('🗑 Category delete: '+c.name);
   refreshAfterChange(); renderCatUI();
 }
-
-/* ---------- list sort / cols ---------- */
 function setListSort(v){ safeSet(LS.listSort,v||'new'); renderList(); }
 function setPrintCols(v){ safeSet(LS.printCols,String(v||'auto')); renderReportTab(); }
 function onRepRangeChange(){ repRangeSel=$('#repRange').value; renderReportTab(); }
@@ -709,6 +758,7 @@ function onRepRangeChange(){ repRangeSel=$('#repRange').value; renderReportTab()
 /* ============================================================
    REMINDERS
    ============================================================ */
+function activeReminders(){ return reminders.filter(r=>!r.done); }
 function reminderDue(r){ if(!r||r.done) return false; const at=r.snoozeUntil||r.at||0; return Date.now()>=at; }
 function dueReminders(){ return reminders.filter(reminderDue); }
 function openAddRem(){
@@ -728,14 +778,15 @@ function saveReminder(){
   saveRem();
   closeModal('addRemModal');
   toast('🔔 Reminder set');
-  renderHomeReminders(); renderSettingsReminders();
+  renderHomePendingReminders(); renderSettingsReminders(); updateBadges();
+  if(w==='now') setTimeout(()=>openRemindersOverlay(),400);
 }
 function reminderDoneItem(id){
   const r=reminders.find(x=>x.id===id); if(!r) return;
   r.done=true; r.doneAt=Date.now();
   saveRem();
   toast('✓ Reminder done');
-  renderHomeReminders(); renderSettingsReminders();
+  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
   refreshReminderOverlay();
 }
 function reminderSnooze(id,type){
@@ -743,7 +794,7 @@ function reminderSnooze(id,type){
   r.snoozeUntil=(type==='tom')?next9AM():Date.now()+3600000;
   saveRem();
   toast(type==='tom'?'🌅 Kal 9:00 AM ke liye snooze':'⏱ 1 ghante ke liye snooze');
-  renderHomeReminders(); renderSettingsReminders();
+  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
   refreshReminderOverlay();
 }
 function reminderUnsnooze(id){
@@ -751,39 +802,48 @@ function reminderUnsnooze(id){
   r.snoozeUntil=0; r.at=Date.now();
   saveRem();
   toast('↩ Unsnooze — abhi due');
-  renderHomeReminders(); renderSettingsReminders();
+  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
 }
 function reminderDelete(id){
   reminders=reminders.filter(x=>x.id!==id);
   saveRem();
-  renderHomeReminders(); renderSettingsReminders();
+  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
+  refreshReminderOverlay();
 }
 function openRemindersOverlay(list){
-  const arr=(list&&list.length)?list:dueReminders();
-  if(!arr.length) return;
-  $('#reminderList').innerHTML=arr.map(r=>
-    '<div class="rem-item">'+
-      '<div class="rem-txt">'+esc(r.text)+'</div>'+
-      '<div class="hint">'+(r.num?'Order #'+esc(r.num)+' · ':'')+esc(fmtWhen(r)||'Abhi')+'</div>'+
+  const arr=(list&&list.length)?list:activeReminders();
+  if(!arr.length){ toast('Koi reminder nahi'); return; }
+  const sorted=arr.slice().sort((a,b)=>{
+    const da=reminderDue(a)?0:1, db=reminderDue(b)?0:1;
+    if(da!==db) return da-db;
+    return (a.snoozeUntil||a.at||0)-(b.snoozeUntil||b.at||0);
+  });
+  $('#reminderList').innerHTML=sorted.map(r=>{
+    const sn=r.snoozeUntil&&r.snoozeUntil>Date.now();
+    const due=reminderDue(r);
+    return '<div class="rem-item">'+
+      '<div class="rem-txt">'+(due?'🔴 ':(sn?'⏱ ':''))+(r.num?('#'+esc(r.num)+' · '):'')+esc(r.text)+'</div>'+
+      '<div class="hint">'+(sn?('Snoozed: '+esc(fmtWhen({snoozeUntil:r.snoozeUntil}))):(due?'Abhi due':esc(fmtWhen(r)||'')))+'</div>'+
       '<div class="row" style="margin-top:6px">'+
         '<button class="btn ok sm" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button>'+
         '<button class="btn sec sm" onclick="reminderSnooze(\''+r.id+'\',\'1h\')">⏱ 1h</button>'+
         '<button class="btn sec sm" onclick="reminderSnooze(\''+r.id+'\',\'tom\')">🌅 Kal 9AM</button>'+
       '</div>'+
-    '</div>').join('');
+    '</div>';
+  }).join('');
   $('#reminderModal').classList.add('show');
 }
 function refreshReminderOverlay(){
   const m=$('#reminderModal');
   if(!m||!m.classList.contains('show')) return;
-  const list=dueReminders();
+  const list=activeReminders();
   if(!list.length){ m.classList.remove('show'); return; }
   openRemindersOverlay(list);
 }
 function maybeShowOpenReminders(){
   if($('#reminderModal').classList.contains('show')) return;
   if(document.querySelector('.modal.show')) return;
-  if(dueReminders().length) openRemindersOverlay();
+  if(dueReminders().length) openRemindersOverlay(dueReminders());
 }
 function checkRemindersHit(num){
   if(!num) return false;
@@ -793,35 +853,21 @@ function checkRemindersHit(num){
   const due=hits.filter(reminderDue);
   hits.forEach(r=>{r.done=true;r.doneAt=Date.now();});
   saveRem();
-  renderHomeReminders(); renderSettingsReminders();
+  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
   if(due.length) openRemindersOverlay(due);
   return true;
 }
-function renderHomeReminders(){
-  const el=$('#homeReminders'); if(!el) return;
-  const act=reminders.filter(r=>!r.done);
-  const snoozed=act.filter(r=>r.snoozeUntil&&r.snoozeUntil>Date.now());
-  const badge=$('#homeRemSnoozed');
-  if(badge) badge.textContent=snoozed.length?('· '+snoozed.length+' snoozed'):'';
-  if(!act.length){ el.innerHTML='<div class="hint">Koi reminder nahi — "+ Naya reminder" se add karein.</div>'; return; }
-  el.innerHTML=act.slice(0,4).map(r=>{
-    const due=reminderDue(r);
-    const sn=r.snoozeUntil&&r.snoozeUntil>Date.now();
-    return '<div class="rem-item"><div class="rem-txt">'+(due?'🔴 ':(sn?'⏱ ':''))+esc(r.text)+'</div>'+
-      '<div class="hint">'+(r.num?'Order #'+esc(r.num)+' · ':'')+(due?'Abhi due':esc(fmtWhen(r)||''))+'</div></div>';
-  }).join('')+(act.length>4?'<div class="hint">+'+(act.length-4)+' aur...</div>':'');
-}
 function renderSettingsReminders(){
   const el=$('#setReminders'); if(!el) return;
-  const act=reminders.filter(r=>!r.done);
+  const act=activeReminders();
   let h='';
   if(!act.length) h='<div class="hint">Koi reminder nahi.</div>';
   else h=act.map(r=>{
     const sn=r.snoozeUntil&&r.snoozeUntil>Date.now();
     const due=reminderDue(r);
     return '<div class="rem-item">'+
-      '<div class="rem-txt">'+esc(r.text)+'</div>'+
-      '<div class="hint">'+(r.num?'Order #'+esc(r.num)+' · ':'')+(sn?'⏱ Snoozed: '+esc(fmtWhen({snoozeUntil:r.snoozeUntil})):(due?'🔴 Due':'⏰ '+esc(fmtWhen(r))))+'</div>'+
+      '<div class="rem-txt">'+esc(r.text)+(r.num?' <span style="color:#8ba0b8;font-size:11px">#'+esc(r.num)+'</span>':'')+'</div>'+
+      '<div class="hint">'+(sn?'⏱ Snoozed: '+esc(fmtWhen({snoozeUntil:r.snoozeUntil})):(due?'🔴 Due':'⏰ '+esc(fmtWhen(r))))+'</div>'+
       '<div class="row" style="margin-top:6px">'+
         '<button class="btn ok sm" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button>'+
         (sn?'<button class="btn sec sm" onclick="reminderUnsnooze(\''+r.id+'\')">↩ Unsnooze</button>'
@@ -863,13 +909,26 @@ function renderScanCats(){
 function pickScanCat(i){ const c=cats[i]; if(!c) return; scanCat=c.name; renderScanCats(); }
 function renderScanRecent(){
   const el=$('#scanRecent'); if(!el) return;
-  el.innerHTML=recentScans.map(r=>'<span class="chip"><span class="dot" style="background:'+r.color+'"></span>'+esc(r.num)+'</span>').join('');
+  if(!recentScans.length){ el.innerHTML='<span class="hint">Abhi koi scan nahi.</span>'; return; }
+  el.innerHTML=recentScans.map((r,i)=>{
+    const c=cats.find(x=>x.name===r.cat)||{color:'#64748b'};
+    return '<span class="rchip"><span class="dot" style="background:'+c.color+'"></span>'+esc(r.num)+
+      '<button class="rchx" onclick="deleteRecentScan('+i+')" aria-label="Delete">✕</button></span>';
+  }).join('');
 }
 function pushRecent(num,cat){
-  const c=cats.find(x=>x.name===cat)||{color:'#64748b'};
-  recentScans.unshift({num:num,color:c.color});
+  recentScans=recentScans.filter(r=>r.num!==num);
+  recentScans.unshift({num:num,cat:cat});
   if(recentScans.length>6) recentScans.pop();
   renderScanRecent();
+}
+function deleteRecentScan(i){
+  const r=recentScans[i]; if(!r) return;
+  recentScans.splice(i,1);
+  renderScanRecent();
+  const o=orders.find(x=>String(x.num).toLowerCase()===String(r.num).toLowerCase());
+  if(o){ deleteOrder(o.id); refreshAfterChange(); }
+  else toast('Chip hata diya');
 }
 async function createDetectorAsync(){
   if(!('BarcodeDetector' in window)) return null;
@@ -884,7 +943,7 @@ async function openScan(){
   $('#scanModal').classList.add('show');
   scanCat=scanCat||jget(LS.lastCat,(cats[0]||{name:''}).name);
   if(!cats.some(c=>c.name===scanCat)) scanCat=cats[0].name;
-  pendingDup=null; $('#scanDup').style.display='none';
+  clearPendingDup();
   $('#scanResult').className='scan-result';
   showScanResult('Barcode ko frame ke andar rakhein');
   const sel=$('#scanLayoutSel');
@@ -1014,57 +1073,126 @@ function scanManualAdd(){
 }
 
 /* ============================================================
-   HOME / LIST / SEARCH / SETTINGS RENDER
+   HOME — screenshot layout
    ============================================================ */
-function homeDayRange(){
-  const s=new Date(); s.setHours(0,0,0,0);
-  if(homeDay==='yesterday') s.setDate(s.getDate()-1);
-  const from=s.getTime();
-  return {from:from,to:from+DAY,label:homeDay==='yesterday'?'Kal':'Aaj',dayStart:from};
+function periodRange(p){
+  const now=new Date();
+  const to=new Date(now); to.setHours(23,59,59,999);
+  let from=new Date(now); from.setHours(0,0,0,0);
+  if(p==='yesterday'){ from.setDate(from.getDate()-1); to.setDate(to.getDate()-1); }
+  else if(p==='week'){ const dow=(from.getDay()+6)%7; from.setDate(from.getDate()-dow); }
+  else if(p==='month'){ from.setDate(1); }
+  else if(p==='year'){ from.setMonth(0,1); }
+  else if(p==='all'){ from=new Date(2000,0,1); }
+  return {from:from.getTime(),to:to.getTime()};
 }
-function homeDayOrders(){
-  const r=homeDayRange();
-  return orders.filter(o=>o.ts>=r.from&&o.ts<r.to);
+function periodOrders(){
+  const r=periodRange(homePeriod);
+  return orders.filter(o=>o.ts>=r.from&&o.ts<=r.to);
 }
-function setHomeDay(v){
-  homeDay=(v==='yesterday')?'yesterday':'today';
-  safeSet(LS.homeDay,homeDay);
+function setHomePeriod(k){
+  if(!PERIOD_KEYS.includes(k)) k='today';
+  homePeriod=k;
+  safeSet(LS.homePeriod,k);
   renderHome();
 }
-function renderHome(){ renderHomeStats(); renderHomeReminders(); renderHomeCats(); }
+function updateBadges(){
+  const act=activeReminders().length;
+  const bb=$('#bellBadge');
+  if(bb){ bb.style.display=act?'flex':'none'; bb.textContent=act; }
+  const qb=$('#remQuickBadge');
+  if(qb){ qb.style.display=act?'flex':'none'; qb.textContent=act; }
+}
+function renderHome(){
+  renderHomePeriods();
+  renderHomeStats();
+  renderHomePendingReminders();
+  renderHomeCats();
+  renderHomeRecent();
+  updateBadges();
+}
+function renderHomePeriods(){
+  const el=$('#homePeriods'); if(!el) return;
+  el.innerHTML=PERIOD_KEYS.map(k=>'<button class="pill '+(homePeriod===k?'on':'')+'" onclick="setHomePeriod(\''+k+'\')">'+PERIOD_LABELS[k]+'</button>').join('');
+}
 function renderHomeStats(){
   const el=$('#homeStats'); if(!el) return;
-  const r=homeDayRange();
-  const dayOrders=homeDayOrders();
-  const statPacked=dayOrders.filter(o=>/pack/i.test(o.cat)).length;
-  const due=dueReminders().length;
+  const arr=periodOrders();
+  const total=arr.length;
+  const packed=arr.filter(o=>/pack/i.test(o.cat)).length;
+  const disp=arr.filter(o=>/dispatch/i.test(o.cat)).length;
+  const ret=arr.filter(o=>/return/i.test(o.cat)).length;
   el.innerHTML=
-    '<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">'+
-      '<h3 style="margin:0">📊 Dashboard</h3>'+
-      '<div class="seg">'+
-        '<button class="sg '+(homeDay==='today'?'on':'')+'" onclick="setHomeDay(\'today\')">Aaj</button>'+
-        '<button class="sg '+(homeDay==='yesterday'?'on':'')+'" onclick="setHomeDay(\'yesterday\')">Kal</button>'+
-      '</div>'+
-    '</div>'+
-    '<div class="stats">'+
-      '<div class="stat"><b>'+dayOrders.length+'</b><span>'+r.label+' ke</span></div>'+
-      '<div class="stat"><b>'+orders.length+'</b><span>Total</span></div>'+
-      '<div class="stat"><b>'+statPacked+'</b><span>Packed</span></div>'+
-      '<div class="stat"><b>'+due+'</b><span>Due 🔔</span></div>'+
-    '</div>'+
-    '<div class="hint" style="margin-top:8px">📅 '+esc(fmtDay(r.dayStart))+'</div>';
+    '<div class="stat"><b>'+total+'</b><span>TOTAL</span></div>'+
+    '<div class="stat"><b>'+packed+'</b><span>PACKED PENDING</span></div>'+
+    '<div class="stat"><b>'+disp+'</b><span>DISPATCH</span></div>'+
+    '<div class="stat"><b>'+ret+'</b><span>RETURN</span></div>';
+}
+function renderHomePendingReminders(){
+  const el=$('#homePendingRem'); if(!el) return;
+  const act=activeReminders();
+  if(!act.length){ el.style.display='none'; return; }
+  el.style.display='block';
+  let h='<div class="prem-head">🔔 PENDING REMINDERS ('+act.length+')</div>';
+  const sorted=act.slice().sort((a,b)=>(a.snoozeUntil||a.at||0)-(b.snoozeUntil||b.at||0)).slice(0,4);
+  sorted.forEach(r=>{
+    const when=shortWhen(r);
+    let head, sub;
+    if(r.num){
+      head='<div class="prem-num">'+esc(r.num)+(when?' <span class="prem-when">'+esc(when)+'</span>':'')+'</div>';
+      sub='<div class="prem-text">📋 '+esc(r.text)+'</div>';
+    }else{
+      head='<div class="prem-num" style="font-size:13.5px">'+esc(r.text)+'</div>';
+      sub=when?'<div class="prem-text">⏰ '+esc(fmtWhen(r))+'</div>':'';
+    }
+    h+='<div class="prem-item">'+
+      '<div style="min-width:0">'+head+sub+'</div>'+
+      '<button class="donebtn" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button>'+
+    '</div>';
+  });
+  if(act.length>4) h+='<div class="hint" style="margin-top:6px">+'+(act.length-4)+' aur reminders...</div>';
+  el.innerHTML=h;
 }
 function renderHomeCats(){
   const el=$('#homeCats'); if(!el) return;
-  const r=homeDayRange();
-  const dayOrders=homeDayOrders();
-  el.innerHTML='<h3>📦 Categories <span style="font-size:11px;color:#94a3b8;font-weight:600">· '+r.label+'</span></h3>'+cats.map((c,i)=>{
-    const n=dayOrders.filter(o=>o.cat===c.name).length;
-    return '<div class="cat-row" onclick="gotoCatIdx('+i+')"><span class="dot" style="background:'+c.color+'"></span><span style="font-weight:700">'+esc(c.name)+'</span><span class="cnt">'+n+'</span></div>';
-  }).join('');
+  const arr=periodOrders();
+  const counts=cats.map(c=>arr.filter(o=>o.cat===c.name).length);
+  const max=Math.max(1,Math.max.apply(null,counts.length?counts:[0]));
+  let h='<div class="cardhead">🏷 CATEGORY BREAKDOWN</div>';
+  cats.forEach((c,i)=>{
+    const n=counts[i];
+    const w=n?Math.max(6,Math.round(n/max*100)):0;
+    h+='<div class="catb-row">'+
+      '<span class="dot" style="background:'+c.color+'"></span>'+
+      '<span class="catb-name">'+esc(c.name)+'</span>'+
+      '<div class="catb-track"><div class="catb-fill" style="width:'+w+'%;background:'+c.color+'"></div></div>'+
+      '<span class="catb-count">'+n+'</span>'+
+    '</div>';
+  });
+  el.innerHTML=h;
 }
-function gotoCatIdx(i){ const c=cats[i]; if(!c) return; listCat=c.name; switchTab('list'); }
+function renderHomeRecent(){
+  const el=$('#homeRecent'); if(!el) return;
+  const arr=periodOrders().slice().sort((a,b)=>b.ts-a.ts).slice(0,5);
+  let h='<div class="cardhead">🕐 RECENT ORDERS</div>';
+  if(!arr.length){ h+='<div class="hint">Is period me koi order nahi.</div>'; }
+  else{
+    arr.forEach(o=>{
+      const c=cats.find(x=>x.name===o.cat)||{color:'#64748b'};
+      h+='<div class="rec-row" onclick="openDetail(\''+o.id+'\')">'+
+        '<span class="dot" style="background:'+c.color+'"></span>'+
+        '<div style="flex:1;min-width:0"><div class="rec-num">'+esc(o.num)+'</div>'+
+        '<div class="rec-meta">'+esc(o.cat)+' · '+fmtAgo(o.ts)+(o.note?' · '+esc(o.note):'')+'</div></div>'+
+        '<span style="color:#475569;font-size:16px">›</span>'+
+      '</div>';
+    });
+  }
+  el.innerHTML=h;
+}
 
+/* ============================================================
+   LIST / SEARCH
+   ============================================================ */
 function orderRowHTML(o){
   const c=cats.find(x=>x.name===o.cat)||{color:'#64748b'};
   return '<div class="ord-chip">'+
@@ -1108,7 +1236,7 @@ function renderList(){
   const ls=$('#listSort'); if(ls) ls.value=sort;
   const body=$('#listBody'); if(!body) return;
   if(!arr.length){ body.innerHTML='<div class="hint">Koi order nahi mila.</div>'; return; }
-  body.innerHTML='<h3>'+arr.length+' orders</h3>'+arr.map(orderRowHTML).join('');
+  body.innerHTML='<h3 style="margin:0 0 10px;font-size:14px;font-weight:800">'+arr.length+' orders</h3>'+arr.map(orderRowHTML).join('');
 }
 function onSearchInput(){
   clearTimeout(searchTimer);
@@ -1120,7 +1248,7 @@ function renderSearch(){
   const q=(inp&&inp.value||'').trim().toLowerCase();
   if(!q){ body.innerHTML='<div class="hint">Number, note ya category likh kar search karein.</div>'; return; }
   const arr=orders.filter(o=>o.num.toLowerCase().includes(q)||(o.note||'').toLowerCase().includes(q)||(o.cat||'').toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts);
-  body.innerHTML=arr.length?('<h3>'+arr.length+' result</h3>'+arr.map(orderRowHTML).join('')):'<div class="hint">Kuch nahi mila.</div>';
+  body.innerHTML=arr.length?('<h3 style="margin:0 0 10px;font-size:14px;font-weight:800">'+arr.length+' result</h3>'+arr.map(orderRowHTML).join('')):'<div class="hint">Kuch nahi mila.</div>';
 }
 
 /* ---------- detail / manual / batch ---------- */
@@ -1232,7 +1360,7 @@ function runDupCheck(){
 }
 
 /* ============================================================
-   SETTINGS RENDER
+   SETTINGS
    ============================================================ */
 function renderSettingsDynamic(){
   renderBeepUI(); renderLayoutUI(); renderCatUI(); renderSettingsReminders(); renderTrash();
@@ -1252,7 +1380,7 @@ function renderBeepUI(){
       '<button class="btn ok sm" onclick="testBeepOk()">▶ Test OK</button>'+
       '<button class="btn dang sm" onclick="testBeepErr()">▶ Test Error</button>'+
     '</div>'+
-    '<div class="hint" style="margin-top:8px">Phone ki <b>media volume full</b> rakhein. Zyada shor me <b>"Triple Loud"</b>, <b>"Long Beep"</b> ya <b>"Siren"</b> chunein. Volume 100% se bhi tez chahiye to "Triple Loud" + volume 100 rakhein.</div>';
+    '<div class="hint" style="margin-top:8px">Phone ki <b>media volume full</b> rakhein. Zyada shor me <b>"Triple Loud"</b>, <b>"Long Beep"</b> ya <b>"Siren"</b> chunein.</div>';
 }
 function renderLayoutUI(){
   const el=$('#layoutUI'); if(!el) return;
@@ -1297,16 +1425,16 @@ function renderTrash(){
   if(!trash.length){ el.innerHTML='<div class="hint">Trash khali hai.</div>'; return; }
   el.innerHTML=trash.map(t=>{
     const left=Math.max(0,DAY-(Date.now()-(t.delAt||0)));
-    const h=Math.floor(left/3600000), m=Math.floor((left%3600000)/60000);
+    const hh=Math.floor(left/3600000), mm=Math.floor((left%3600000)/60000);
     return '<div class="ord-chip">'+
-      '<div style="min-width:0;flex:1"><div class="n">'+esc(t.num)+'</div><div class="nt">'+esc(t.cat)+' · '+h+'h '+m+'m baki</div></div>'+
+      '<div style="min-width:0;flex:1"><div class="n">'+esc(t.num)+'</div><div class="nt">'+esc(t.cat)+' · '+hh+'h '+mm+'m baki</div></div>'+
       '<button class="btn ok sm" onclick="restoreFromTrash(\''+t.id+'\')">↩ Restore</button>'+
     '</div>';
   }).join('');
 }
 
 /* ============================================================
-   REPORT + PRINT + WORD + CSV
+   REPORT — no yellow pending line, compressed print
    ============================================================ */
 const REPORT_CSS=`
 .rep-wrap{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#0f172a}
@@ -1318,8 +1446,6 @@ const REPORT_CSS=`
 .day-head-tbl td{border:none;border-bottom:1px solid #94a3b8;padding:2px}
 .dh-date{font-size:11px;font-weight:800;line-height:1.2}
 .dh-meta{font-size:9px;color:#64748b;line-height:1.2}
-.carry-line{font-size:8.5px;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;padding:2px 4px;border-radius:4px;margin:2px 0;font-weight:700}
-.carry-num{font-weight:800}
 .cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2px}
 .cat-table th{font-size:9.5px;text-align:left;padding:2px 3px;border-top:2px solid #334155;border-bottom:1px solid #94a3b8;background:#f1f5f9}
 .cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:middle}
@@ -1345,9 +1471,6 @@ const REPORT_CSS=`
   #printArea .day-head-tbl td{padding:1px 2px;border-bottom:1px solid #64748b;page-break-inside:auto!important}
   #printArea .dh-date{font-size:10px;line-height:1.15}
   #printArea .dh-meta{font-size:8px;line-height:1.15}
-  #printArea .carry-line{font-size:7px;padding:1px 3px;margin:1px 0;border-radius:3px;
-    page-break-inside:auto!important;break-inside:auto!important}
-  #printArea .carry-num{font-size:7px}
   #printArea .cat-table{margin-top:1px;page-break-inside:auto!important;break-inside:auto!important}
   #printArea .cat-table thead{display:table-header-group}
   #printArea .cat-table tbody,#printArea .cat-table tr,#printArea .cat-table td{page-break-inside:auto!important;break-inside:auto!important}
@@ -1357,7 +1480,7 @@ const REPORT_CSS=`
   #printArea .cat-table td{padding:.5px 2px;border-width:.5px;border-style:solid;border-color:#cbd5e1}
   #printArea .ord-item{padding:0;page-break-inside:avoid;break-inside:avoid}
   #printArea .ord-no{font-size:9px;line-height:1.1}
-  #printArea .ord-note{font-size:6.5px;line-height:1.05;margin-top:0}
+  #printArea .ord-note{font-size:7px;line-height:1.05;margin-top:0}
 }`;
 
 function currentReportRange(){
@@ -1396,8 +1519,8 @@ function buildReportModel(){
       items:day.items.filter(o=>o.cat===c.name).sort((x,y)=>x.ts-y.ts)}));
     const other=day.items.filter(o=>!known.includes(o.cat));
     if(other.length) cols.push({name:'Other',color:'#64748b',items:other.sort((x,y)=>x.ts-y.ts)});
-    const carry=orders.filter(o=>o.ts<day.dayStart&&!/pack|dispatch/i.test(o.cat)).map(o=>({num:o.num,cat:o.cat}));
-    return {dayStart:day.dayStart,dayEnd:day.dayEnd,total:day.items.length,cols:cols,carry:carry};
+    const pending=orders.filter(o=>o.ts<day.dayStart&&!/pack|dispatch/i.test(o.cat)).length;
+    return {dayStart:day.dayStart,dayEnd:day.dayEnd,total:day.items.length,cols:cols,pending:pending};
   });
   return {range:r,label:repRangeLabel(r.key),blocks:blocks,total:inRange.length};
 }
@@ -1410,12 +1533,8 @@ function dayBlockHTML(b,print){
   let h='<div class="day-block">';
   h+='<table class="day-head-tbl"><tr><td>'+
       '<div class="dh-date">'+esc(fmtDay(b.dayStart))+'</div>'+
-      '<div class="dh-meta">'+b.total+' orders'+(b.carry.length?' · Pending: '+b.carry.length:'')+'</div>'+
+      '<div class="dh-meta">'+b.total+' orders'+(b.pending?' · Pending: '+b.pending:'')+'</div>'+
      '</td></tr></table>';
-  if(b.carry.length){
-    const list=b.carry.slice(0,12).map(c=>'<span class="carry-num">'+esc(c.num)+'</span> ('+esc(c.cat)+')').join(' · ');
-    h+='<div class="carry-line">Pending (pehle se): '+list+(b.carry.length>12?' +'+(b.carry.length-12)+' aur':'')+'</div>';
-  }
   for(let i=0;i<b.cols.length;i+=per){
     const group=b.cols.slice(i,i+per);
     h+='<table class="cat-table"><thead><tr>';
@@ -1466,7 +1585,6 @@ function wordCSS(){
     '.day-block{margin-bottom:6px}'+
     '.dh-date{font-size:11px;font-weight:800}'+
     '.dh-meta{font-size:8px;color:#666}'+
-    '.carry-line{font-size:8px;background:#fef3c7;border:1px solid #fcd34d;padding:2px 4px;font-weight:700}'+
     '.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2px}'+
     '.cat-table th{font-size:9px;text-align:left;padding:2px 3px;background:#f1f5f9;border:1px solid #999}'+
     '.cat-table td{font-size:9px;padding:1px 3px;border:.5px solid #bbbbbb;vertical-align:top}'+
@@ -1504,7 +1622,7 @@ function buildBackup(){
     orders:orders, categories:cats, trash:trash, reminders:reminders,
     settings:{printCols:jget(LS.printCols,'auto'),scanLayout:String(jget(LS.scanLayout,'1')),
       listSort:jget(LS.listSort,'new'),beep:currentBeepKey(),beepVol:jget(LS.beepVol,100),
-      homeDay:homeDay}
+      homePeriod:homePeriod}
   };
 }
 function shareBackup(){
@@ -1524,7 +1642,7 @@ async function nativeShare(){
     }
     if(navigator.share){ await navigator.share({title:'Order Manager Backup',text:json}); return; }
     toast('Share support nahi — Download .json use karein');
-  }catch(e){ /* cancel */ }
+  }catch(e){}
 }
 function restoreFromText(){
   const ta=$('#shareText'); if(!ta) return;
@@ -1550,7 +1668,7 @@ function restoreBackup(data){
     if(s.listSort) safeSet(LS.listSort,s.listSort);
     if(s.beep&&BEEP_OPTIONS[s.beep]) safeSet(LS.beep,s.beep);
     if(s.beepVol!=null) safeSet(LS.beepVol,parseInt(s.beepVol,10)||100);
-    if(s.homeDay) homeDay=(s.homeDay==='yesterday')?'yesterday':'today';
+    if(s.homePeriod&&PERIOD_KEYS.includes(s.homePeriod)) homePeriod=s.homePeriod;
   }
   saveOrders(); saveCats(); saveTrash(); saveRem();
   closeModal('shareModal');
@@ -1593,6 +1711,7 @@ function refreshAfterChange(){
   else if(curTab==='report') renderReportTab();
   else if(curTab==='settings') renderSettingsDynamic();
   else renderHome();
+  updateBadges();
 }
 function init(){
   loadAll();
@@ -1604,14 +1723,14 @@ function init(){
   setTimeout(()=>{ if(dueReminders().length) openRemindersOverlay(); },700);
   setInterval(()=>{
     purgeTrash();
-    renderHomeReminders();
+    renderHomePendingReminders();
     renderSettingsReminders();
-    if(curTab==='home') renderHomeStats();
+    if(curTab==='home'){ renderHomeStats(); renderHomeCats(); renderHomeRecent(); }
     if(curTab==='settings') renderTrash();
+    updateBadges();
     maybeShowOpenReminders();
   },60000);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) maybeShowOpenReminders(); });
-  /* esc/enter shortcuts */
   document.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&e.target&&e.target.id==='scanManual'){ e.preventDefault(); scanManualAdd(); }
   });
