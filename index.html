@@ -185,25 +185,26 @@ input[type=file]{display:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #printArea{display:none}
 @media print{
-  @page{size:A4 landscape;margin:7mm}
+  @page{size:A4 landscape;margin:6mm 7mm}
   html,body{height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important}
   body{display:block!important}
   body > *:not(#printArea){display:none!important}
-  #printArea{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important;border:0!important;box-shadow:none!important}
-  #printArea .rep-wrap{background:#fff!important;border-radius:0!important;padding:0!important;margin:0!important}
-  #printArea .rep-top{page-break-after:auto!important;break-after:auto!important;page-break-inside:avoid;break-inside:avoid;padding-bottom:3px!important;margin-bottom:6px!important}
+  #printArea{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important;border:0!important;box-shadow:none!important;page-break-inside:auto!important;break-inside:auto!important;orphans:1;widows:1}
+  #printArea .rep-wrap{background:#fff!important;border-radius:0!important;padding:0!important;margin:0!important;page-break-inside:auto!important;break-inside:auto!important}
+  #printArea .rep-top{page-break-inside:auto!important;break-inside:auto!important;page-break-after:auto!important;break-after:auto!important;padding-bottom:3px!important;margin-bottom:6px!important}
   #printArea .rep-title{font-size:15px!important}
   #printArea .rep-sub{font-size:8.5px!important}
-  #printArea .day-block{page-break-inside:auto!important;break-inside:auto!important;margin-bottom:6px!important}
+  #printArea .day-block{page-break-inside:auto!important;break-inside:auto!important;page-break-before:auto!important;break-before:auto!important;page-break-after:auto!important;break-after:auto!important;margin-bottom:6px!important;orphans:1;widows:1}
   #printArea .day-block:last-child{margin-bottom:0!important}
-  #printArea .day-head-tbl{page-break-after:avoid!important;break-after:avoid!important;page-break-inside:avoid!important;break-inside:avoid!important}
+  #printArea .day-head-tbl{page-break-inside:auto!important;break-inside:auto!important;page-break-after:auto!important;break-after:auto!important}
   #printArea .day-head-tbl td{padding:2px!important}
   #printArea .dh-date{font-size:11px!important}
   #printArea .dh-meta{font-size:9px!important}
-  #printArea .carry-line{page-break-inside:avoid!important;break-inside:avoid!important;font-size:8.5px!important;padding:2px 4px!important;margin:2px 0!important}
-  #printArea .cat-table{page-break-inside:auto!important;break-inside:auto!important}
+  #printArea .carry-line{page-break-inside:auto!important;break-inside:auto!important;font-size:8.5px!important;padding:2px 4px!important;margin:2px 0!important}
+  #printArea .cat-table{page-break-inside:auto!important;break-inside:auto!important;page-break-before:auto!important;break-before:auto!important;page-break-after:auto!important;break-after:auto!important;width:100%!important}
   #printArea .cat-table thead{display:table-header-group}
-  #printArea .cat-table tr{page-break-inside:avoid!important;break-inside:avoid!important}
+  #printArea .cat-table tbody{page-break-inside:auto!important;break-inside:auto!important}
+  #printArea .cat-table tr{page-break-inside:auto!important;break-inside:auto!important;page-break-before:auto!important;break-before:auto!important;page-break-after:auto!important;break-after:auto!important}
   #printArea .cat-table th{font-size:9.5px!important;padding:2px 3px!important;border-top-width:2px!important}
   #printArea .cat-table td{padding:1.5px 3px!important}
   #printArea .ord-item{page-break-inside:avoid!important;break-inside:avoid!important}
@@ -314,6 +315,15 @@ input[type=file]{display:none}
         <h3>📷 Scanner Layout</h3>
         <div class="chips" id="scanLayoutChips"></div>
         <div class="hint" id="scanLayoutDesc" style="margin-top:6px"></div>
+      </div>
+      <div class="card">
+        <h3>🔊 Scanner Beep Sound</h3>
+        <div class="chips" id="beepChips"></div>
+        <div class="hint" id="beepDesc" style="margin-top:6px"></div>
+        <div class="chips" style="margin-top:8px">
+          <button class="btn" onclick="testBeepOk()">▶ Test OK beep</button>
+          <button class="btn" onclick="testBeepErr()">▶ Test Error beep</button>
+        </div>
       </div>
       <div class="card">
         <h3>🏷 Categories</h3>
@@ -434,7 +444,7 @@ input[type=file]{display:none}
   </div>
 </div>
 
-<!-- FULL SCREEN REMINDER OVERLAY (hit / open) -->
+<!-- FULL SCREEN REMINDER OVERLAY -->
 <div id="reminderModal"></div>
 
 <div class="toast" id="toast"></div>
@@ -443,7 +453,7 @@ input[type=file]{display:none}
 <script>
 /* ================= CONSTANTS ================= */
 const VERSION = 'v9.11';
-const LS = { orders:'om_orders', categories:'om_categories', lastCat:'om_last_cat', seq:'om_seq', trash:'om_trash', reminders:'om_reminders', printCols:'om_print_cols', scanLayout:'om_scan_layout', listSort:'om_list_sort' };
+const LS = { orders:'om_orders', categories:'om_categories', lastCat:'om_last_cat', seq:'om_seq', trash:'om_trash', reminders:'om_reminders', printCols:'om_print_cols', scanLayout:'om_scan_layout', listSort:'om_list_sort', scannerBeep:'om_scanner_beep' };
 const DEFAULT_CATS = [
   {name:'Today', color:'#3b82f6'},
   {name:'Packed', color:'#0891b2'},
@@ -456,9 +466,53 @@ const SCAN_LAYOUT_NAMES = {1:'1 · Compact',2:'2 · Full Screen',3:'3 · Big Res
 const SCAN_LAYOUT_SHORT = {1:'Compact',2:'Full',3:'Big Result',4:'Minimal'};
 const RANGE_NAMES = {today:'Today', yesterday:'Yesterday', week:'Week', month:'Month', custom:'Custom', all:'All'};
 
+/* ===== BEEP SOUND PROFILES ===== */
+const BEEP_OPTIONS = {
+  default: {
+    name: 'Default (double)',
+    desc: 'OK = double high beep · Error = triple low beep',
+    ok: [[2200,150,'sine',0.85,0], [2200,150,'sine',0.85,220]],
+    err: [[450,80,'sine',0.75,0], [450,80,'sine',0.75,140], [450,80,'sine',0.75,280]],
+    vibrateOk: [40,30,60],
+    vibrateErr: [80,60,80]
+  },
+  single: {
+    name: 'Single beep',
+    desc: 'OK = ek high beep · Error = ek low beep',
+    ok: [[1800,200,'sine',0.85,0]],
+    err: [[400,250,'sine',0.75,0]],
+    vibrateOk: [50],
+    vibrateErr: [100]
+  },
+  triple: {
+    name: 'Triple (square)',
+    desc: 'OK = 3 sharp beeps · Error = 3 low beeps',
+    ok: [[1600,80,'square',0.6,0], [1600,80,'square',0.6,120], [1600,80,'square',0.6,240]],
+    err: [[350,80,'square',0.55,0], [350,80,'square',0.55,120], [350,80,'square',0.55,240]],
+    vibrateOk: [40,30,40,30,40],
+    vibrateErr: [60,40,60,40,60]
+  },
+  chime: {
+    name: 'Chime (rising)',
+    desc: 'OK = rising 3-tone · Error = falling 3-tone',
+    ok: [[1200,120,'sine',0.7,0], [1600,120,'sine',0.7,150], [2200,180,'sine',0.7,300]],
+    err: [[800,120,'sine',0.7,0], [600,120,'sine',0.7,150], [400,200,'sine',0.7,300]],
+    vibrateOk: [30,20,30,20,30],
+    vibrateErr: [50,30,50,30,50]
+  },
+  mute: {
+    name: 'Mute (vibrate only)',
+    desc: 'Koi sound nahi — sirf phone vibrate karega',
+    ok: [],
+    err: [],
+    vibrateOk: [60],
+    vibrateErr: [100,50,100]
+  }
+};
+
 /* ================= STATE ================= */
 let ORDERS=[], CATS=[], TRASH=[], REMINDERS=[];
-let PRINT_COLS='auto', SCAN_LAYOUT=3, LIST_SORT='new';
+let PRINT_COLS='auto', SCAN_LAYOUT=3, LIST_SORT='new', SCANNER_BEEP='default';
 let seqCounter=0;
 let currentTab='home';
 let homeRange='today';
@@ -560,6 +614,8 @@ function loadState(){
   if(!(sl>=1 && sl<=4)) sl = 3;
   SCAN_LAYOUT = sl;
   LIST_SORT = localStorage.getItem(LS.listSort)==='tarteeb' ? 'tarteeb' : 'new';
+  const sb = localStorage.getItem(LS.scannerBeep);
+  SCANNER_BEEP = (sb && BEEP_OPTIONS[sb]) ? sb : 'default';
   seqCounter = parseInt(localStorage.getItem(LS.seq)||'0',10)||0;
   ORDERS = ORDERS.filter(function(o){ return o && o.num; }).map(function(o){
     return { id:o.id||uid(), num:normNum(o.num), cat:o.cat||'Today', ts:Number(o.ts)||Date.now(), remarks:o.remarks||'', reason:o.reason||'', seq:Number(o.seq)||0 };
@@ -718,8 +774,6 @@ function reminderHitHTML(r){
     '<button class="rm-ok" onclick="reminderHitOK()">OK</button>'+
   '</div>';
 }
-// FIX #5: clear ALL matching reminders (order added = reminder served),
-// but only show hit overlay for reminders that were actually DUE (respect snooze).
 function checkRemindersHit(num){
   const n = normNum(num);
   const allHits = REMINDERS.filter(function(r){ return normNum(r.num)===n; });
@@ -782,7 +836,6 @@ function renderHomeReminders(){
   if(!card || !box) return;
   if(!REMINDERS.length){ card.style.display='none'; return; }
   card.style.display='block';
-  // FIX #10: show total + snoozed count so badge (due) vs card (total) mismatch is clear
   if(cnt){
     const dueCount = dueReminders().length;
     let txt = '('+REMINDERS.length+')';
@@ -846,7 +899,6 @@ function renderHome(){
   const r = rangeFor(homeRange,'','');
   const arr = ORDERS.filter(function(o){ return inRange(o.ts, r); });
   const st = document.getElementById('statTotal'); if(st) st.textContent = arr.length;
-  // FIX #1: use `arr` (period-filtered) not `ORDERS` (all-time)
   const sp = document.getElementById('statPacked'); if(sp) sp.textContent = arr.filter(function(o){ return /pack/i.test(o.cat); }).length;
   const sd = document.getElementById('statDispatch'); if(sd) sd.textContent = arr.filter(function(o){ return /dispatch/i.test(o.cat); }).length;
   const sr = document.getElementById('statReturn'); if(sr) sr.textContent = arr.filter(function(o){ return /return/i.test(o.cat); }).length;
@@ -877,18 +929,13 @@ function renderHome(){
 function setListSort(v){ LIST_SORT = (v==='tarteeb') ? 'tarteeb' : 'new'; safeSet(LS.listSort, LIST_SORT); renderList(); }
 function setListRange(k){ listRange = k; renderList(); }
 function setListCat(c){ listCat = c; renderList(); }
-
-// FIX #8: debounce for search input
 let _listSearchDebounce = null;
 function onListSearchInput(){
   clearTimeout(_listSearchDebounce);
   _listSearchDebounce = setTimeout(renderList, 150);
 }
-
 function renderList(){
-  // FIX #2: guard — reset stale listCat if its category was renamed/deleted
   if(listCat && !CATS.some(function(c){ return c.name===listCat; })) listCat = '';
-
   const fromEl = document.getElementById('listFrom');
   const toEl = document.getElementById('listTo');
   if(fromEl && !fromEl.value) fromEl.value = todayYMD();
@@ -957,13 +1004,11 @@ function renderList(){
 }
 
 /* ================= SEARCH ================= */
-// FIX #8: debounce for search input
 let _searchDebounce = null;
 function onSearchInput(){
   clearTimeout(_searchDebounce);
   _searchDebounce = setTimeout(renderSearch, 150);
 }
-
 function renderSearch(){
   const inp = document.getElementById('searchInput');
   const box = document.getElementById('searchResults');
@@ -1014,7 +1059,6 @@ function openDetail(id){
   const box = document.getElementById('detailBox');
   if(!box) return;
   const o = ORDERS.find(function(x){ return x.id===id; });
-  // FIX #3: error path now includes a close button
   if(!o){
     box.innerHTML = '<div class="mhead"><div class="mtitle">Order Detail</div><button class="xbtn" onclick="closeDetail()">✕</button></div>'+
       '<div class="hint" style="padding:20px">Order nahi mila.</div>';
@@ -1203,24 +1247,26 @@ function renderReportTab(){
   const rw = document.getElementById('reportWrap');
   if(rw) rw.innerHTML = repHTML(false);
 }
-// FIX #7 + #8: sync window.print() (preserves user gesture) + fallback cleanup timer
 function printReport(){
   const pa = document.getElementById('printArea');
   if(!pa) return;
   pa.innerHTML = repHTML(true);
-  document.body.classList.add('printing');
   void pa.offsetHeight;
   try{ window.print(); }catch(e){}
-  clearTimeout(window._printCleanupT);
-  window._printCleanupT = setTimeout(cleanupPrint, 60000);
-}
-function cleanupPrint(){
-  document.body.classList.remove('printing');
-  const pa = document.getElementById('printArea');
-  if(pa) pa.innerHTML = '';
 }
 function wordCSS(){
-  return '@page{size:A4 landscape;margin:8mm}body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;margin:0;padding:0}'+REPORT_CSS+'.rep-wrap{padding:0;border-radius:0;margin:0}.cat-table td{padding:2px 3px}.ord-no{font-size:10.5px}.cat-table th{font-size:9.5px}.ord-note{font-size:8px}';
+  return '@page{size:A4 landscape;margin:8mm}'+
+    'body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;margin:0;padding:0}'+
+    REPORT_CSS+
+    '.rep-wrap{padding:0;border-radius:0;margin:0}'+
+    '.cat-table td{padding:2px 3px}'+
+    '.ord-no{font-size:10.5px}'+
+    '.cat-table th{font-size:9.5px}'+
+    '.ord-note{font-size:8px}'+
+    '.day-block{page-break-inside:auto!important}'+
+    '.cat-table{page-break-inside:auto!important}'+
+    '.cat-table tr{page-break-inside:auto!important}'+
+    '.ord-item{page-break-inside:avoid!important}';
 }
 function exportWord(){
   const doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Order Report</title><style>'+wordCSS()+'</style></head><body>'+repHTML(true)+'</body></html>';
@@ -1451,7 +1497,6 @@ function handleScan(code, manual){
   const n = normNum(code);
   if(!n) return;
   const now = Date.now();
-  // FIX #6: cooldown reduced 2000ms → 800ms (fast intentional rescan possible)
   if(!manual && n===lastScanCode && now-lastScanTs < 800) return;
   lastScanCode = n; lastScanTs = now;
   if(!batchCat){ beepErr(); setScanResult(n, 'err', 'Pehle category chunein'); return; }
@@ -1600,7 +1645,6 @@ function renameCategory(old){
   if(CATS.some(function(c){ return c.name.toLowerCase()===name.toLowerCase(); })){ toast('Naam pehle se hai'); return; }
   CATS.forEach(function(c){ if(c.name===old) c.name=name; });
   ORDERS.forEach(function(o){ if(o.cat===old) o.cat=name; });
-  // FIX #2: keep listCat in sync with rename
   if(listCat === old) listCat = name;
   if(manCat === old) manCat = name;
   saveCats(); saveOrders();
@@ -1613,7 +1657,6 @@ function deleteCategory(name){
   if(ORDERS.some(function(o){ return o.cat===name; })){ toast('Is category me orders hain — pehle transfer karein'); return; }
   if(!confirm('Category "'+name+'" delete?')) return;
   CATS = CATS.filter(function(c){ return c.name!==name; });
-  // FIX #2: reset listCat if it pointed to deleted category
   if(listCat === name) listCat = '';
   if(manCat === name) manCat = CATS[0] ? CATS[0].name : '';
   saveCats();
@@ -1657,6 +1700,17 @@ function renderSettingsDynamic(){
     const d = document.getElementById('scanLayoutDesc');
     if(d) d.textContent = SCAN_LAYOUT_NAMES[SCAN_LAYOUT];
   }
+  const bc = document.getElementById('beepChips');
+  if(bc){
+    bc.innerHTML = Object.keys(BEEP_OPTIONS).map(function(k){
+      return '<button class="chip'+(SCANNER_BEEP===k?' active':'')+'" data-beep="'+k+'" onclick="setScannerBeep(this.dataset.beep)">'+esc(BEEP_OPTIONS[k].name)+'</button>';
+    }).join('');
+    const d = document.getElementById('beepDesc');
+    if(d){
+      const opt = BEEP_OPTIONS[SCANNER_BEEP];
+      d.textContent = opt ? opt.desc : '';
+    }
+  }
   const cl = document.getElementById('catsList');
   if(cl){
     cl.innerHTML = CATS.map(function(c){
@@ -1678,9 +1732,38 @@ function renderSettingsDynamic(){
   if(ib) ib.innerHTML = '<b>Version '+VERSION+'</b><br>Orders • Categories • Reminders • Trash<br>Data sirf isi browser me save rehta hai.<br>Chrome + camera permission recommended.';
 }
 
+/* ================= SCANNER BEEP CONTROL ================= */
+function setScannerBeep(key){
+  if(!BEEP_OPTIONS[key]) return;
+  SCANNER_BEEP = key;
+  safeSet(LS.scannerBeep, key);
+  renderSettingsDynamic();
+  // Play OK sample so user hears what they just selected
+  const cfg = BEEP_OPTIONS[key];
+  if(cfg.ok && cfg.ok.length){
+    playTones(cfg.ok);
+    if(cfg.vibrateOk && cfg.vibrateOk.length) vibrate(cfg.vibrateOk);
+  }
+  toast('🔊 Beep: ' + cfg.name);
+}
+function testBeepOk(){
+  const cfg = BEEP_OPTIONS[SCANNER_BEEP] || BEEP_OPTIONS.default;
+  if(cfg.ok && cfg.ok.length){
+    playTones(cfg.ok);
+    if(cfg.vibrateOk && cfg.vibrateOk.length) vibrate(cfg.vibrateOk);
+  } else toast('Mute mode — koi sound nahi');
+}
+function testBeepErr(){
+  const cfg = BEEP_OPTIONS[SCANNER_BEEP] || BEEP_OPTIONS.default;
+  if(cfg.err && cfg.err.length){
+    playTones(cfg.err);
+    if(cfg.vibrateErr && cfg.vibrateErr.length) vibrate(cfg.vibrateErr);
+  } else toast('Mute mode — koi sound nahi');
+}
+
 /* ================= BACKUP / RESTORE ================= */
 function buildBackup(){
-  return { app:'OrderManager', version:VERSION, exportedAt:new Date().toISOString(), categories:CATS, orders:ORDERS, reminders:REMINDERS, trash:TRASH, settings:{printCols:PRINT_COLS, scanLayout:SCAN_LAYOUT, listSort:LIST_SORT} };
+  return { app:'OrderManager', version:VERSION, exportedAt:new Date().toISOString(), categories:CATS, orders:ORDERS, reminders:REMINDERS, trash:TRASH, settings:{printCols:PRINT_COLS, scanLayout:SCAN_LAYOUT, listSort:LIST_SORT, scannerBeep:SCANNER_BEEP} };
 }
 async function shareBackup(){
   const json = JSON.stringify(buildBackup(), null, 2);
@@ -1751,6 +1834,7 @@ function restoreBackup(data){
   SCAN_LAYOUT = clampInt(st.scanLayout, 1, 4);
   if(!(st.scanLayout>=1 && st.scanLayout<=4)) SCAN_LAYOUT = 3;
   LIST_SORT = (st.listSort==='tarteeb') ? 'tarteeb' : 'new';
+  SCANNER_BEEP = (st.scannerBeep && BEEP_OPTIONS[st.scannerBeep]) ? st.scannerBeep : 'default';
 
   seqCounter = 0;
   ORDERS.forEach(function(o){ if(o.seq>seqCounter) seqCounter=o.seq; });
@@ -1760,6 +1844,7 @@ function restoreBackup(data){
   safeSet(LS.printCols, PRINT_COLS);
   safeSet(LS.scanLayout, String(SCAN_LAYOUT));
   safeSet(LS.listSort, LIST_SORT);
+  safeSet(LS.scannerBeep, SCANNER_BEEP);
   safeSet(LS.seq, String(seqCounter));
   closeShareModal();
   refreshAfterChange();
@@ -1833,9 +1918,21 @@ function tone(freq, dur, type, gain, delay){
     osc.start(t0); osc.stop(t0 + dur/1000 + 0.02);
   }catch(e){}
 }
+function playTones(tones){
+  if(!tones || !tones.length) return;
+  tones.forEach(function(t){ tone(t[0], t[1], t[2], t[3], t[4]); });
+}
 function vibrate(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
-function beepOk(){ tone(2200,150,'sine',0.85,0); tone(2200,150,'sine',0.85,220); vibrate([40,30,60]); }
-function beepErr(){ tone(450,80,'sine',0.75,0); tone(450,80,'sine',0.75,140); tone(450,80,'sine',0.75,280); vibrate([80,60,80]); }
+function beepOk(){
+  const cfg = BEEP_OPTIONS[SCANNER_BEEP] || BEEP_OPTIONS.default;
+  if(cfg.ok && cfg.ok.length) playTones(cfg.ok);
+  if(cfg.vibrateOk && cfg.vibrateOk.length) vibrate(cfg.vibrateOk);
+}
+function beepErr(){
+  const cfg = BEEP_OPTIONS[SCANNER_BEEP] || BEEP_OPTIONS.default;
+  if(cfg.err && cfg.err.length) playTones(cfg.err);
+  if(cfg.vibrateErr && cfg.vibrateErr.length) vibrate(cfg.vibrateErr);
+}
 
 /* ================= INIT ================= */
 function init(){
@@ -1852,7 +1949,6 @@ function init(){
   switchTab('home');
 
   setTimeout(maybeShowOpenReminders, 900);
-  window.addEventListener('afterprint', cleanupPrint);
 
   setInterval(function(){
     purgeTrash();
