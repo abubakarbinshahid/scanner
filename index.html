@@ -184,47 +184,86 @@ input[type=file]{display:none}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:9px 14px;border-radius:12px;font-size:12.5px;z-index:400;opacity:0;pointer-events:none;transition:.2s;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #printArea{display:none}
+/* =========================================================
+   PRINT / PDF  —  v9.12  (compressed pagination fix)
+   ---------------------------------------------------------
+   Container (day-block / table / tbody / tr / td) = auto
+   Sirf individual .ord-item = avoid
+   Font + padding + line-height ~30% compress taake
+   46 items ek A4 landscape page me fit ho jayein
+   ========================================================= */
 @media print{
-  @page{size:A4 landscape;margin:6mm 7mm}
+  @page{size:A4 landscape;margin:5mm 6mm}
   html,body{height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important}
   body{display:block!important}
   body > *:not(#printArea){display:none!important}
   #printArea{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important;border:0!important;box-shadow:none!important;page-break-inside:auto!important;break-inside:auto!important;orphans:1;widows:1}
-  #printArea .rep-wrap{background:#fff!important;border-radius:0!important;padding:0!important;margin:0!important;page-break-inside:auto!important;break-inside:auto!important}
-  #printArea .rep-top{page-break-inside:auto!important;break-inside:auto!important;page-break-after:auto!important;break-after:auto!important;padding-bottom:3px!important;margin-bottom:6px!important}
-  #printArea .rep-title{font-size:15px!important}
-  #printArea .rep-sub{font-size:8.5px!important}
-  #printArea .day-block{page-break-inside:auto!important;break-inside:auto!important;page-break-before:auto!important;break-before:auto!important;page-break-after:auto!important;break-after:auto!important;margin-bottom:6px!important;orphans:1;widows:1}
-  #printArea .day-block:last-child{margin-bottom:0!important}
-  #printArea .day-head-tbl{page-break-inside:auto!important;break-inside:auto!important;page-break-after:auto!important;break-after:auto!important}
-  #printArea .day-head-tbl td{padding:2px!important}
-  #printArea .dh-date{font-size:11px!important}
-  #printArea .dh-meta{font-size:9px!important}
-  #printArea .carry-line{page-break-inside:auto!important;break-inside:auto!important;font-size:8.5px!important;padding:2px 4px!important;margin:2px 0!important}
-  #printArea .cat-table{page-break-inside:auto!important;break-inside:auto!important;page-break-before:auto!important;break-before:auto!important;page-break-after:auto!important;break-after:auto!important;width:100%!important}
+
+  /* ---- Containers -> auto (page break in between rows allowed) ---- */
+  #printArea .rep-wrap,
+  #printArea .day-block,
+  #printArea .cat-table,
+  #printArea .cat-table tbody,
+  #printArea .cat-table tr,
+  #printArea .cat-table td{
+    page-break-inside:auto!important;
+    break-inside:auto!important;
+  }
   #printArea .cat-table thead{display:table-header-group}
-  #printArea .cat-table tbody{page-break-inside:auto!important;break-inside:auto!important}
-  #printArea .cat-table tr{page-break-inside:auto!important;break-inside:auto!important;page-break-before:auto!important;break-before:auto!important;page-break-after:auto!important;break-after:auto!important}
-  #printArea .cat-table th{font-size:9.5px!important;padding:2px 3px!important;border-top-width:2px!important}
-  #printArea .cat-table td{padding:1.5px 3px!important}
-  #printArea .ord-item{page-break-inside:avoid!important;break-inside:avoid!important}
-  #printArea .ord-no{font-size:10.5px!important;line-height:1.25!important}
-  #printArea .ord-note{font-size:8px!important}
-  #printArea .cc-count{font-size:8px!important}
+  #printArea .cat-table tr{
+    page-break-before:auto!important;break-before:auto!important;
+    page-break-after:auto!important;break-after:auto!important;
+  }
+  #printArea .day-block{
+    page-break-before:auto!important;break-before:auto!important;
+    page-break-after:auto!important;break-after:auto!important;
+    margin-bottom:4px!important;orphans:1;widows:1;
+  }
+  #printArea .day-block:last-child{margin-bottom:0!important}
+
+  /* ---- Report header (compressed) ---- */
+  #printArea .rep-wrap{background:#fff!important;border-radius:0!important;padding:0!important;margin:0!important}
+  #printArea .rep-top{page-break-after:auto!important;break-after:auto!important;padding-bottom:2px!important;margin-bottom:3px!important;border-bottom-width:1.5px!important}
+  #printArea .rep-title{font-size:13px!important;letter-spacing:.4px!important}
+  #printArea .rep-sub{font-size:7.5px!important;line-height:1.2!important}
+
+  /* ---- Day header row ---- */
+  #printArea .day-head-tbl{page-break-inside:auto!important;break-inside:auto!important;page-break-after:auto!important;break-after:auto!important;margin-bottom:1px!important}
+  #printArea .day-head-tbl td{padding:1px 2px!important;border-bottom-width:1px!important}
+  #printArea .dh-date{font-size:10px!important;line-height:1.15!important}
+  #printArea .dh-meta{font-size:8px!important;line-height:1.15!important}
+
+  /* ---- PACKED PENDING carry line ---- */
+  #printArea .carry-line{page-break-inside:auto!important;break-inside:auto!important;font-size:7px!important;line-height:1.15!important;padding:1px 3px!important;margin:1px 0!important;border-radius:3px!important}
+  #printArea .carry-lbl{margin-right:2px!important}
+  #printArea .carry-num{font-size:7px!important}
+
+  /* ---- Category table ---- */
+  #printArea .cat-table{width:100%!important;margin-top:1px!important}
+  #printArea .cat-table th{font-size:8px!important;line-height:1.15!important;padding:1px 2px!important;border-top-width:1.5px!important;border-bottom-width:.5px!important}
+  #printArea .cp-dot{font-size:7px!important;margin-right:2px!important}
+  #printArea .cc-count{font-size:7px!important}
+  #printArea .cat-table td{padding:.5px 2px!important;border-bottom-width:.5px!important;border-left-width:.5px!important}
+
+  /* ---- Individual order item  (ONLY this is break-inside:avoid) ---- */
+  #printArea .ord-item{
+    padding:0!important;
+    page-break-inside:avoid!important;
+    break-inside:avoid!important;
+  }
+  #printArea .ord-no{font-size:9px!important;line-height:1.1!important;font-weight:700!important}
+  #printArea .ord-note{font-size:6.5px!important;line-height:1.05!important;margin-top:0!important;color:#475569!important}
 }
 </style>
 <style id="reportStyle"></style>
 </head>
 <body>
-
 <div class="app">
   <header class="topbar">
-    <div class="brand">📦 <span>Order Manager</span> <span class="ver" id="verBadge">v9.11</span></div>
+    <div class="brand">📦 <span>Order Manager</span> <span class="ver" id="verBadge">v9.12</span></div>
     <button class="bell-btn" onclick="openRemindersOverlay()" title="Reminders">🔔<span class="bell-badge" id="bellBadge">0</span></button>
   </header>
-
   <main class="content">
-
     <section class="tab active" id="tab-home">
       <div class="quick-actions">
         <button class="qa scan" onclick="openBatchModal()">📷<span>Scan</span></button>
@@ -254,7 +293,6 @@ input[type=file]{display:none}
         <div id="homeRecent"></div>
       </div>
     </section>
-
     <section class="tab" id="tab-list">
       <div class="card">
         <div class="mhead">
@@ -280,7 +318,6 @@ input[type=file]{display:none}
         </table>
       </div>
     </section>
-
     <section class="tab" id="tab-report">
       <div class="card">
         <div class="chips" id="repRangeChips"></div>
@@ -293,18 +330,16 @@ input[type=file]{display:none}
           <button class="btn" onclick="exportWord()">📄 Word</button>
           <button class="btn" onclick="exportCSV()">📊 CSV</button>
         </div>
-        <div class="hint" style="margin-top:8px">Category naam upar column me, orders neeche tarteeb se. Order ke sath na time, na date.<br>Print: A4 landscape, Scale 100%, Headers &amp; footers OFF.</div>
+        <div class="hint" style="margin-top:8px">Category naam upar column me, orders neeche tarteeb se. Order ke sath na time, na date.<br><b style="color:#fbbf24">Print: A4 + Landscape + Scale 100% + Headers &amp; footers OFF.</b> Agar items phir bhi 2 page par split hon — Scale ko 90% kar dein.</div>
       </div>
       <div id="reportWrap"></div>
     </section>
-
     <section class="tab" id="tab-search">
       <div class="card">
         <input id="searchInput" class="search-input" placeholder="Order no / remarks / reason..." oninput="onSearchInput()" autocomplete="off">
       </div>
       <div id="searchResults"></div>
     </section>
-
     <section class="tab" id="tab-settings">
       <div class="card">
         <h3>🎨 Report Columns</h3>
@@ -362,9 +397,7 @@ input[type=file]{display:none}
         <div id="infoBox" class="hint"></div>
       </div>
     </section>
-
   </main>
-
   <nav class="bottomnav">
     <button class="nb active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
     <button class="nb" data-tab="list" onclick="switchTab('list')">📋<span>List</span></button>
@@ -373,7 +406,6 @@ input[type=file]{display:none}
     <button class="nb" data-tab="settings" onclick="switchTab('settings')">⚙️<span>Settings</span></button>
   </nav>
 </div>
-
 <!-- SCAN / BATCH MODAL -->
 <div class="modal" id="batchModal">
   <div class="modal-box" id="batchBox">
@@ -403,7 +435,6 @@ input[type=file]{display:none}
     <div id="recentScans"></div>
   </div>
 </div>
-
 <!-- MANUAL ADD MODAL -->
 <div class="modal" id="manualModal">
   <div class="modal-box">
@@ -420,17 +451,14 @@ input[type=file]{display:none}
     <button class="primary" onclick="addManual()">Save Order</button>
   </div>
 </div>
-
 <!-- DETAIL MODAL -->
 <div class="modal" id="detailModal">
   <div class="modal-box" id="detailBox"></div>
 </div>
-
 <!-- SHARE FALLBACK MODAL -->
 <div class="modal" id="shareModal">
   <div class="modal-box" id="shareBox"></div>
 </div>
-
 <!-- QUICK ADD REMINDER MODAL -->
 <div class="modal" id="addRemModal">
   <div class="modal-box">
@@ -443,16 +471,13 @@ input[type=file]{display:none}
     <button class="primary" onclick="saveQuickReminder()">Save Reminder</button>
   </div>
 </div>
-
 <!-- FULL SCREEN REMINDER OVERLAY -->
 <div id="reminderModal"></div>
-
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
-
 <script>
 /* ================= CONSTANTS ================= */
-const VERSION = 'v9.11';
+const VERSION = 'v9.12';
 const LS = { orders:'om_orders', categories:'om_categories', lastCat:'om_last_cat', seq:'om_seq', trash:'om_trash', reminders:'om_reminders', printCols:'om_print_cols', scanLayout:'om_scan_layout', listSort:'om_list_sort', scannerBeep:'om_scanner_beep' };
 const DEFAULT_CATS = [
   {name:'Today', color:'#3b82f6'},
@@ -465,51 +490,26 @@ const CAT_PALETTE = ['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#10b981'
 const SCAN_LAYOUT_NAMES = {1:'1 · Compact',2:'2 · Full Screen',3:'3 · Big Result',4:'4 · Minimal'};
 const SCAN_LAYOUT_SHORT = {1:'Compact',2:'Full',3:'Big Result',4:'Minimal'};
 const RANGE_NAMES = {today:'Today', yesterday:'Yesterday', week:'Week', month:'Month', custom:'Custom', all:'All'};
-
 /* ===== BEEP SOUND PROFILES ===== */
 const BEEP_OPTIONS = {
-  default: {
-    name: 'Default (double)',
-    desc: 'OK = double high beep · Error = triple low beep',
-    ok: [[2200,150,'sine',0.85,0], [2200,150,'sine',0.85,220]],
-    err: [[450,80,'sine',0.75,0], [450,80,'sine',0.75,140], [450,80,'sine',0.75,280]],
-    vibrateOk: [40,30,60],
-    vibrateErr: [80,60,80]
-  },
-  single: {
-    name: 'Single beep',
-    desc: 'OK = ek high beep · Error = ek low beep',
-    ok: [[1800,200,'sine',0.85,0]],
-    err: [[400,250,'sine',0.75,0]],
-    vibrateOk: [50],
-    vibrateErr: [100]
-  },
-  triple: {
-    name: 'Triple (square)',
-    desc: 'OK = 3 sharp beeps · Error = 3 low beeps',
-    ok: [[1600,80,'square',0.6,0], [1600,80,'square',0.6,120], [1600,80,'square',0.6,240]],
-    err: [[350,80,'square',0.55,0], [350,80,'square',0.55,120], [350,80,'square',0.55,240]],
-    vibrateOk: [40,30,40,30,40],
-    vibrateErr: [60,40,60,40,60]
-  },
-  chime: {
-    name: 'Chime (rising)',
-    desc: 'OK = rising 3-tone · Error = falling 3-tone',
-    ok: [[1200,120,'sine',0.7,0], [1600,120,'sine',0.7,150], [2200,180,'sine',0.7,300]],
-    err: [[800,120,'sine',0.7,0], [600,120,'sine',0.7,150], [400,200,'sine',0.7,300]],
-    vibrateOk: [30,20,30,20,30],
-    vibrateErr: [50,30,50,30,50]
-  },
-  mute: {
-    name: 'Mute (vibrate only)',
-    desc: 'Koi sound nahi — sirf phone vibrate karega',
-    ok: [],
-    err: [],
-    vibrateOk: [60],
-    vibrateErr: [100,50,100]
-  }
+  default: { name:'Default (double)', desc:'OK = double high beep · Error = triple low beep',
+    ok:[[2200,150,'sine',0.85,0],[2200,150,'sine',0.85,220]],
+    err:[[450,80,'sine',0.75,0],[450,80,'sine',0.75,140],[450,80,'sine',0.75,280]],
+    vibrateOk:[40,30,60], vibrateErr:[80,60,80] },
+  single: { name:'Single beep', desc:'OK = ek high beep · Error = ek low beep',
+    ok:[[1800,200,'sine',0.85,0]], err:[[400,250,'sine',0.75,0]],
+    vibrateOk:[50], vibrateErr:[100] },
+  triple: { name:'Triple (square)', desc:'OK = 3 sharp beeps · Error = 3 low beeps',
+    ok:[[1600,80,'square',0.6,0],[1600,80,'square',0.6,120],[1600,80,'square',0.6,240]],
+    err:[[350,80,'square',0.55,0],[350,80,'square',0.55,120],[350,80,'square',0.55,240]],
+    vibrateOk:[40,30,40,30,40], vibrateErr:[60,40,60,40,60] },
+  chime: { name:'Chime (rising)', desc:'OK = rising 3-tone · Error = falling 3-tone',
+    ok:[[1200,120,'sine',0.7,0],[1600,120,'sine',0.7,150],[2200,180,'sine',0.7,300]],
+    err:[[800,120,'sine',0.7,0],[600,120,'sine',0.7,150],[400,200,'sine',0.7,300]],
+    vibrateOk:[30,20,30,20,30], vibrateErr:[50,30,50,30,50] },
+  mute: { name:'Mute (vibrate only)', desc:'Koi sound nahi — sirf phone vibrate karega',
+    ok:[], err:[], vibrateOk:[60], vibrateErr:[100,50,100] }
 };
-
 /* ================= STATE ================= */
 let ORDERS=[], CATS=[], TRASH=[], REMINDERS=[];
 let PRINT_COLS='auto', SCAN_LAYOUT=3, LIST_SORT='new', SCANNER_BEEP='default';
@@ -526,7 +526,6 @@ let camStream=null, camToken=0, scanTimer=null, detector=null, detectBusy=false,
 let remOverlayMode=null, remOverlayHits=[];
 const scanCanvas = document.createElement('canvas');
 const scanCtx = scanCanvas.getContext('2d');
-
 /* ================= UTILS ================= */
 function uid(){ return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 function normNum(s){ return String(s==null?'':s).trim().replace(/\s+/g,'').toUpperCase(); }
@@ -535,7 +534,6 @@ function numCmp(a,b){ return String(a||'').localeCompare(String(b||''), undefine
 function clampInt(v,a,b){ let n=parseInt(v,10); if(isNaN(n)) return a; if(n<a) n=a; if(n>b) n=b; return n; }
 function byTimeSeq(a,b){ return (a.ts-b.ts) || ((a.seq||0)-(b.seq||0)); }
 function orderNote(o){ return [o.remarks, o.reason].filter(function(x){ return x && String(x).trim(); }).map(function(x){ return String(x).trim(); }).join(' · '); }
-
 /* ================= CAT HELPERS ================= */
 function catObj(name){ for(let i=0;i<CATS.length;i++){ if(CATS[i].name===name) return CATS[i]; } return {name:name, color:'#64748b'}; }
 function catColor(name){ return catObj(name).color; }
@@ -549,7 +547,6 @@ function lumOf(hex){
 }
 function pillStyle(name){ const c=catColor(name); return 'background:'+c+';color:'+(lumOf(c)>0.6?'#111827':'#ffffff'); }
 function catPillHTML(name){ return '<span class="catPill" style="'+pillStyle(name)+'">'+esc(name)+'</span>'; }
-
 /* ================= DATES ================= */
 function startOfDayTs(ts){ const d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
 function addDaysTs(ts,n){ const d=new Date(ts); d.setDate(d.getDate()+n); d.setHours(0,0,0,0); return d.getTime(); }
@@ -579,7 +576,6 @@ function rangeFor(key, fromYMD, toYMD){
   }
 }
 function inRange(ts, r){ if(!r) return true; return ts >= r.from && ts < addDaysTs(r.to,1); }
-
 /* ================= STORAGE ================= */
 let _storageWarned = false;
 function safeSet(key, val){
@@ -598,7 +594,6 @@ function saveCats(){ safeSet(LS.categories, JSON.stringify(CATS)); }
 function saveTrash(){ safeSet(LS.trash, JSON.stringify(TRASH)); }
 function saveReminders(){ safeSet(LS.reminders, JSON.stringify(REMINDERS)); }
 function nextSeq(){ seqCounter++; safeSet(LS.seq, String(seqCounter)); return seqCounter; }
-
 function loadState(){
   try{ ORDERS = JSON.parse(localStorage.getItem(LS.orders)||'[]')||[]; }catch(e){ ORDERS=[]; }
   if(!Array.isArray(ORDERS)) ORDERS=[];
@@ -634,7 +629,6 @@ function loadState(){
   });
   purgeTrash();
 }
-
 /* ================= ORDERS CORE ================= */
 function addOrder(data){
   const n = normNum(data.num);
@@ -697,14 +691,12 @@ function emptyTrash(){
   TRASH = [];
   saveTrash(); renderTrash(); toast('Trash khali');
 }
-
 /* ================= REMINDERS ================= */
 function reminderForNum(num){ const n=normNum(num); return REMINDERS.find(function(r){ return normNum(r.num)===n; }) || null; }
 function reminderDue(r){ return !r.snoozeUntil || r.snoozeUntil <= Date.now(); }
 function dueReminders(){ return REMINDERS.filter(reminderDue); }
 function reminderAge(ts){ const d=Math.floor((startOfDayTs(Date.now())-startOfDayTs(ts))/86400000); if(d<=0) return 'aaj'; if(d===1) return 'kal'; return d+' din'; }
 function tomorrow9(){ const d=new Date(); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); return d.getTime(); }
-
 function addReminder(num, note){
   const n = normNum(num);
   if(!n){ toast('Order number likhein'); return false; }
@@ -737,7 +729,6 @@ function reminderUnsnooze(id){
   renderRemindersUI();
   toast('⏰ Snooze hataya');
 }
-
 function reminderItemHTML(r){
   const snz = r.snoozeUntil && r.snoozeUntil > Date.now();
   let h = '<div class="rm-item'+(snz?' snz':'')+'">';
@@ -886,7 +877,6 @@ function saveQuickReminder(){
   }
 }
 function addReminderFromSearch(num){ openQuickReminder(num); }
-
 /* ================= HOME ================= */
 function setHomeRange(k){ homeRange = k; renderHome(); }
 function renderHome(){
@@ -902,7 +892,6 @@ function renderHome(){
   const sp = document.getElementById('statPacked'); if(sp) sp.textContent = arr.filter(function(o){ return /pack/i.test(o.cat); }).length;
   const sd = document.getElementById('statDispatch'); if(sd) sd.textContent = arr.filter(function(o){ return /dispatch/i.test(o.cat); }).length;
   const sr = document.getElementById('statReturn'); if(sr) sr.textContent = arr.filter(function(o){ return /return/i.test(o.cat); }).length;
-
   const cb = document.getElementById('homeCatBreak');
   if(cb){
     let h='';
@@ -913,7 +902,6 @@ function renderHome(){
     });
     cb.innerHTML = h || '<div class="hint">Koi data nahi</div>';
   }
-
   const hr = document.getElementById('homeRecent');
   if(hr){
     const rec = arr.slice().sort(function(a,b){ return (b.ts-a.ts)||((b.seq||0)-(a.seq||0)); }).slice(0,6);
@@ -921,10 +909,8 @@ function renderHome(){
       return '<div class="hrec" onclick="openDetail(\''+o.id+'\')"><span class="hrec-num">'+esc(o.num)+'</span>'+catPillHTML(o.cat)+'<span class="hrec-t">'+esc(fmtTime(o.ts))+'</span></div>';
     }).join('') : '<div class="hint">Is period me koi order nahi.</div>';
   }
-
   renderHomeReminders();
 }
-
 /* ================= LIST ================= */
 function setListSort(v){ LIST_SORT = (v==='tarteeb') ? 'tarteeb' : 'new'; safeSet(LS.listSort, LIST_SORT); renderList(); }
 function setListRange(k){ listRange = k; renderList(); }
@@ -943,17 +929,14 @@ function renderList(){
   const r = rangeFor(listRange, fromEl?fromEl.value:'', toEl?toEl.value:'');
   const sEl = document.getElementById('listSearch');
   const q = (sEl ? sEl.value : '').trim().toLowerCase();
-
   const cr = document.getElementById('listCustomRange');
   if(cr) cr.style.display = (listRange==='custom') ? 'block' : 'none';
-
   const rc = document.getElementById('listRangeChips');
   if(rc){
     rc.innerHTML = ['all','today','yesterday','week','month','custom'].map(function(k){
       return '<button class="chip'+(listRange===k?' active':'')+'" onclick="setListRange(\''+k+'\')">'+RANGE_NAMES[k]+'</button>';
     }).join('');
   }
-
   const base = ORDERS.filter(function(o){
     if(!inRange(o.ts, r)) return false;
     if(q){
@@ -962,7 +945,6 @@ function renderList(){
     }
     return true;
   });
-
   const cc = document.getElementById('listCatChips');
   if(cc){
     let h = '<button class="chip'+(listCat===''?' active':'')+'" onclick="setListCat(\'\')">All <span class="cnt">('+base.length+')</span></button>';
@@ -972,18 +954,14 @@ function renderList(){
     });
     cc.innerHTML = h;
   }
-
   let arr = listCat ? base.filter(function(o){ return o.cat===listCat; }) : base.slice();
   if(LIST_SORT==='tarteeb') arr.sort(function(a,b){ return numCmp(a.num,b.num); });
   else arr.sort(function(a,b){ return (b.ts-a.ts)||((b.seq||0)-(a.seq||0)); });
-
   const sn = document.getElementById('sortNewBtn'), stBtn = document.getElementById('sortTartBtn');
   if(sn) sn.classList.toggle('active', LIST_SORT==='new');
   if(stBtn) stBtn.classList.toggle('active', LIST_SORT==='tarteeb');
-
   const countEl = document.getElementById('listCount');
   if(countEl) countEl.textContent = arr.length + ' order' + (arr.length===1?'':'s');
-
   const tb = document.getElementById('listBody');
   if(!tb) return;
   if(!arr.length){ tb.innerHTML = '<tr><td colspan="5" class="emptyrow">Koi order nahi.</td></tr>'; return; }
@@ -1002,7 +980,6 @@ function renderList(){
     '</tr>';
   }).join('');
 }
-
 /* ================= SEARCH ================= */
 let _searchDebounce = null;
 function onSearchInput(){
@@ -1019,7 +996,6 @@ function renderSearch(){
   const matches = ORDERS.filter(function(o){
     return normNum(o.num).toLowerCase().indexOf(qn)>=0 || (o.remarks||'').toLowerCase().indexOf(q)>=0 || (o.reason||'').toLowerCase().indexOf(q)>=0;
   }).sort(function(a,b){ return (b.ts-a.ts)||((b.seq||0)-(a.seq||0)); });
-
   let h = '';
   if(!matches.length) h += '<div class="card"><div class="hint">Koi order nahi mila.</div></div>';
   matches.slice(0,60).forEach(function(o){
@@ -1053,7 +1029,6 @@ function renderSearch(){
   });
   box.innerHTML = h;
 }
-
 /* ================= DETAIL ================= */
 function openDetail(id){
   const box = document.getElementById('detailBox');
@@ -1087,7 +1062,6 @@ function openDetail(id){
   document.getElementById('detailModal').classList.add('show');
 }
 function closeDetail(){ document.getElementById('detailModal').classList.remove('show'); }
-
 /* ================= REPORT ================= */
 const REPORT_CSS = `
 .rep-wrap{background:#fff;color:#0f172a;border-radius:14px;padding:14px;font-family:Arial,Helvetica,sans-serif;margin-bottom:14px}
@@ -1112,7 +1086,6 @@ const REPORT_CSS = `
 .ord-no{font-size:12px;font-weight:700;line-height:1.35;word-break:break-all}
 .ord-note{font-size:9px;color:#475569;line-height:1.25;margin-top:1px}
 `;
-
 function reportCols(print){
   if(PRINT_COLS==='2'||PRINT_COLS==='3'||PRINT_COLS==='4') return parseInt(PRINT_COLS,10);
   return print ? 3 : 2;
@@ -1154,7 +1127,6 @@ function buildReportModel(){
   if(end > today) end = today;
   if(start > end) start = end;
   if((end - start)/86400000 > 2000) start = addDaysTs(end, -2000);
-
   const blocks = [];
   for(let d = end; d >= start; d = addDaysTs(d, -1)){
     const dayStart = d;
@@ -1211,7 +1183,7 @@ function dayBlockHTML(b, print){
         h += '<tr>';
         chunk.forEach(function(c){
           const o = c.items[r];
-          h += '<td>'+(o ? ordItemHTML(o) : '&nbsp;')+'</td>';
+          h += '<td>'+(o ? ordItemHTML(o) : '')+'</td>';
         });
         h += '</tr>';
       }
@@ -1292,7 +1264,6 @@ function downloadBlob(blob, name){
     setTimeout(function(){ try{ a.remove(); URL.revokeObjectURL(url); }catch(e){} }, 1500);
   }catch(e){ toast('Download nahi hua'); }
 }
-
 /* ================= SCANNER ================= */
 function scanCatChipsInner(){
   let h='';
@@ -1375,7 +1346,6 @@ function chooseScanCat(name){
 }
 function setBatchCat(name){ batchCat = name; renderScannerUI(); }
 function syncScanLabels(){ /* reserved */ }
-
 function createDetectorAsync(){
   return new Promise(function(resolve){
     if(!('BarcodeDetector' in window)){ resolve(null); return; }
@@ -1569,7 +1539,6 @@ function dupChangeCat(){
   transferOrder(id, batchCat);
   beepOk();
 }
-
 /* ================= MANUAL ADD MODAL ================= */
 function computeManualTs(dstr){
   const today = todayYMD();
@@ -1622,7 +1591,6 @@ function addManual(){
   toast('✔ '+n+' add ho gaya');
   checkRemindersHit(n);
 }
-
 /* ================= SETTINGS ================= */
 function setNewCatColor(c){ newCatColor = c; renderSettingsDynamic(); }
 function addCategory(){
@@ -1731,14 +1699,12 @@ function renderSettingsDynamic(){
   const ib = document.getElementById('infoBox');
   if(ib) ib.innerHTML = '<b>Version '+VERSION+'</b><br>Orders • Categories • Reminders • Trash<br>Data sirf isi browser me save rehta hai.<br>Chrome + camera permission recommended.';
 }
-
 /* ================= SCANNER BEEP CONTROL ================= */
 function setScannerBeep(key){
   if(!BEEP_OPTIONS[key]) return;
   SCANNER_BEEP = key;
   safeSet(LS.scannerBeep, key);
   renderSettingsDynamic();
-  // Play OK sample so user hears what they just selected
   const cfg = BEEP_OPTIONS[key];
   if(cfg.ok && cfg.ok.length){
     playTones(cfg.ok);
@@ -1760,7 +1726,6 @@ function testBeepErr(){
     if(cfg.vibrateErr && cfg.vibrateErr.length) vibrate(cfg.vibrateErr);
   } else toast('Mute mode — koi sound nahi');
 }
-
 /* ================= BACKUP / RESTORE ================= */
 function buildBackup(){
   return { app:'OrderManager', version:VERSION, exportedAt:new Date().toISOString(), categories:CATS, orders:ORDERS, reminders:REMINDERS, trash:TRASH, settings:{printCols:PRINT_COLS, scanLayout:SCAN_LAYOUT, listSort:LIST_SORT, scannerBeep:SCANNER_BEEP} };
@@ -1813,7 +1778,6 @@ function onRestoreFile(e){
 function restoreBackup(data){
   if(!data || data.app!=='OrderManager' || !Array.isArray(data.orders)){ toast('Ye Order Manager backup nahi lagta'); return; }
   if(!confirm('Restore karein? Is device ka data replace ho jayega.')) return;
-
   if(Array.isArray(data.categories) && data.categories.length){
     CATS = data.categories.filter(function(c){ return c && c.name; }).map(function(c){
       return { name:String(c.name), color:(/^#[0-9a-fA-F]{6}$/.test(c.color||'') ? c.color : '#64748b') };
@@ -1835,11 +1799,9 @@ function restoreBackup(data){
   if(!(st.scanLayout>=1 && st.scanLayout<=4)) SCAN_LAYOUT = 3;
   LIST_SORT = (st.listSort==='tarteeb') ? 'tarteeb' : 'new';
   SCANNER_BEEP = (st.scannerBeep && BEEP_OPTIONS[st.scannerBeep]) ? st.scannerBeep : 'default';
-
   seqCounter = 0;
   ORDERS.forEach(function(o){ if(o.seq>seqCounter) seqCounter=o.seq; });
   ORDERS.forEach(function(o){ if(!o.seq) o.seq = ++seqCounter; });
-
   saveOrders(); saveCats(); saveReminders(); saveTrash();
   safeSet(LS.printCols, PRINT_COLS);
   safeSet(LS.scanLayout, String(SCAN_LAYOUT));
@@ -1851,7 +1813,6 @@ function restoreBackup(data){
   renderSettingsDynamic();
   toast('✔ Restore ho gaya');
 }
-
 /* ================= TABS / RENDER ================= */
 function switchTab(name){
   currentTab = name;
@@ -1884,7 +1845,6 @@ function refreshAfterChange(){
     if(el && el.classList.contains('show')) el.innerHTML = remindersListHTML();
   }
 }
-
 /* ================= TOAST + BEEP ================= */
 let toastTimer = null;
 function toast(msg){
@@ -1933,23 +1893,18 @@ function beepErr(){
   if(cfg.err && cfg.err.length) playTones(cfg.err);
   if(cfg.vibrateErr && cfg.vibrateErr.length) vibrate(cfg.vibrateErr);
 }
-
 /* ================= INIT ================= */
 function init(){
   loadState();
   const rs = document.getElementById('reportStyle');
   if(rs) rs.textContent = REPORT_CSS;
-
   const today = todayYMD();
   ['repFrom','repTo'].forEach(function(id){ const el=document.getElementById(id); if(el && !el.value) el.value = today; });
   const md = document.getElementById('mDate'); if(md){ md.max = today; md.value = today; }
   const manD = document.getElementById('manDate'); if(manD) manD.max = today;
-
   renderAll();
   switchTab('home');
-
   setTimeout(maybeShowOpenReminders, 900);
-
   setInterval(function(){
     purgeTrash();
     updateBellBadge();
