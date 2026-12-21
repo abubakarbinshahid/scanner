@@ -1,1089 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0a1020">
-<title>Order Manager v9.16</title>
+<title>Order Manager v9.17</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#0a1020;color:#e2e8f0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:14px;padding-bottom:84px}
-.app{max-width:780px;margin:0 auto;padding:10px 12px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 12px}
-.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.2px}
-.brand .gift{font-size:20px;line-height:1}
-.ver{font-size:10px;font-weight:800;color:#dbeafe;background:#1d4ed8;border-radius:20px;padding:3px 8px}
-.bellbtn{position:relative;background:#101a2c;border:1px solid #1d2b42;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;color:#e2e8f0;font-family:inherit}
-.bellbtn .badge,.qbadge{position:absolute;background:#dc2626;color:#fff;font-size:10px;font-weight:800;border-radius:20px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.bellbtn .badge{top:-4px;right:-4px}
+html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eef7;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:84px;overflow-x:hidden}
+button,input,select,textarea{font-family:inherit}
+.topbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0d1526;border-bottom:1px solid #1d2b42;position:sticky;top:0;z-index:50}
+.brand{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+#verBadge{font-size:9.5px;font-weight:800;background:#1d4ed8;color:#dbeafe;padding:3px 7px;border-radius:20px}
+.spacer{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:#101a2c;border:1px solid #1d2b42;color:#e8eef7;font-size:17px;position:relative;display:grid;place-items:center;cursor:pointer}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.hide{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:12px}
 .card{background:#101a2c;border:1px solid #1d2b42;border-radius:14px;padding:12px;margin-bottom:12px}
-.cardhead{font-size:11px;font-weight:800;color:#8ba0b8;letter-spacing:.6px;margin-bottom:8px}
+.cardhead{font-size:11px;font-weight:800;letter-spacing:.6px;color:#8ba0b8;margin-bottom:10px}
+.hint{font-size:11px;color:#8ba0b8;line-height:1.5}
+.tab{display:none}
+.tab.on{display:block}
+/* quick buttons */
 .quickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.qbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:none;border-radius:16px;padding:14px 6px;cursor:pointer;font-family:inherit;color:#fff;min-height:86px}
-.qbtn:active{transform:scale(.98)}
-.qbtn .qi{font-size:24px;line-height:1}
-.qbtn .ql{font-size:12.5px;font-weight:800;letter-spacing:.2px}
+.qbtn{min-height:86px;border:0;border-radius:16px;color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qbtn .qi{font-size:24px;line-height:1;font-style:normal}
+.qbtn .ql{font-size:12.5px;font-weight:800}
 .qbtn.blue{background:linear-gradient(160deg,#2f7bff,#1d4ed8)}
 .qbtn.green{background:linear-gradient(160deg,#16a34a,#0f8a44)}
 .qbtn.orange{background:linear-gradient(160deg,#f59e0b,#ea580c)}
-.qbadge{top:6px;right:8px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:#16233a;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.qbadge{position:absolute;top:8px;right:8px;min-width:18px;height:18px;border-radius:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+/* pills */
+.pillrow{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:#16233a;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer}
 .pill.on{background:#2563eb;border-color:#2563eb;color:#fff}
+/* stats */
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#101a2c;border:1px solid #1d2b42;border-radius:12px;padding:10px 3px;text-align:center}
-.stat b{display:block;font-size:20px;font-weight:800;color:#fff}
-.stat span{font-size:8.5px;font-weight:700;color:#8ba0b8;letter-spacing:.3px}
+.stat b{display:block;font-size:20px;font-weight:800;color:#fff;line-height:1.1}
+.stat span{font-size:8.5px;font-weight:700;color:#8ba0b8;text-transform:uppercase;letter-spacing:.3px}
+/* pending reminders */
 .premcard{background:#1b1a14!important;border-color:#b45309!important}
-.prem-head{font-size:12px;font-weight:800;color:#f59e0b;letter-spacing:.4px;margin-bottom:8px}
-.prem-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #3a2c12}
-.prem-item:first-of-type{border-top:none;padding-top:0}
+.prem-head{color:#f59e0b;font-size:12px;font-weight:800;margin-bottom:4px}
+.prem-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #3a2c12}
 .prem-num{font-size:16px;font-weight:800;color:#fff}
-.prem-when{font-size:11px;font-weight:700;color:#fbbf24;margin-left:4px}
-.prem-text{font-size:12px;color:#cbd5e1;margin-top:2px}
-.donebtn{background:#16a34a;border:none;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;flex:none}
-.catb-row{display:flex;align-items:center;gap:8px;padding:7px 0}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
-.catb-name{font-size:12.5px;font-weight:700;color:#cbd5e1;width:116px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prem-when{color:#fbbf24;font-size:11px;font-weight:700}
+.prem-text{font-size:12px;color:#cbd5e1}
+.donebtn{background:#16a34a;border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}
+/* category breakdown */
+.catb-row{display:flex;align-items:center;gap:8px;padding:7px 0;cursor:pointer}
+.catb-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.catb-name{font-size:12.5px;font-weight:700;width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto}
 .catb-track{flex:1;height:5px;border-radius:6px;background:#1c2940;overflow:hidden}
 .catb-fill{height:100%;border-radius:6px}
-.catb-count{width:26px;text-align:right;font-size:12.5px;font-weight:800;color:#e2e8f0;flex:none}
+.catb-count{width:26px;text-align:right;font-size:12.5px;font-weight:800;color:#fff;flex:0 0 auto}
+/* rows */
 .rec-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #1d2b42;cursor:pointer}
-.rec-row:first-of-type{border-top:none}
-.rec-num{font-weight:800;font-size:13.5px;color:#fff}
-.rec-meta{font-size:11px;color:#8ba0b8;margin-top:1px}
-.hint{font-size:11px;color:#8ba0b8;line-height:1.55}
-.btn{background:#2563eb;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.btn:active{transform:scale(.98)}
-.btn.sec{background:#1c2940;color:#e2e8f0}
-.btn.dang{background:#dc2626}
-.btn.ok{background:#059669}
-.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
-.btn.blk{width:100%;display:block}
-.tab{display:none}
-.tab.active{display:block}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#0d1526;border-top:1px solid #1d2b42;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-.bottomnav .nb{flex:1;background:none;border:none;color:#7c8fa8;font-size:10px;font-weight:700;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
-.bottomnav .nb .ico{font-size:19px;line-height:1}
-.bottomnav .nb.active{color:#3b82f6}
-input,select,textarea{width:100%;background:#0a1020;border:1px solid #23324a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:14px;font-family:inherit}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2563eb}
-label{font-size:11.5px;font-weight:700;color:#8ba0b8;display:block;margin:10px 0 4px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#0a1020;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:6px 10px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit}
-.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.chip .cnt{font-size:10px;opacity:.75}
-.ord-chip{background:#0a1020;border:1px solid #1d2b42;border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.ord-chip .n{font-weight:800;font-size:14px}
-.ord-chip .nt{font-size:11px;color:#8ba0b8;margin-top:2px}
-.xbtn{background:#1c2940;border:none;color:#e2e8f0;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer;flex:none;font-family:inherit}
-.cat-row{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #1d2b42;cursor:pointer}
-.cat-row:last-child{border-bottom:none}
-.cat-row .cnt{margin-left:auto;font-size:12px;color:#8ba0b8;font-weight:700}
-.rem-item{background:#0a1020;border:1px solid #1d2b42;border-radius:10px;padding:8px;margin-bottom:8px}
-.rem-txt{font-size:13px;font-weight:700}
-.palette{display:flex;flex-wrap:wrap;gap:6px}
-.sw{width:26px;height:26px;border-radius:8px;border:2px solid transparent;cursor:pointer}
-.sw.on{border-color:#fff}
-.rep-preview{background:#fff;border-radius:10px;padding:8px;overflow-x:auto}
-.mini{padding:6px 8px;font-size:12px;width:auto}
-.modal{position:fixed;inset:0;background:rgba(2,6,23,.82);display:none;align-items:center;justify-content:center;padding:14px;z-index:110}
-.modal.show{display:flex}
-.modal .box{background:#101a2c;border:1px solid #23324a;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:14px}
-.modal .box h3{margin:0 0 10px;font-size:15px;font-weight:800}
-.modal.full{padding:0;align-items:stretch}
-.modal.full .box{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;border:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0a1020;border:1px solid #475569;color:#e2e8f0;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:400;max-width:90%;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-#printArea{display:none}
-/* scan screen */
-.scan-box{background:#0b1220}
-.scan-top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;background:#0a1020;flex:none}
-.scan-video-wrap{position:relative;flex:1;min-height:170px;background:#000;overflow:hidden}
-#scanVideo{width:100%;height:100%;object-fit:cover;display:block}
-.scan-frame{position:absolute;left:8%;right:8%;top:26%;height:36%;border:2px solid #38bdf8;border-radius:12px;box-shadow:0 0 0 2000px rgba(2,6,23,.45);pointer-events:none}
-.scan-laser{position:absolute;left:10%;right:10%;height:2px;background:#ef4444;box-shadow:0 0 10px #ef4444;top:30%;animation:laser 1.8s infinite ease-in-out;pointer-events:none}
-@keyframes laser{0%{top:28%}50%{top:58%}100%{top:28%}}
-.scan-status{position:absolute;left:8px;right:8px;bottom:8px;font-size:11px;color:#e2e8f0;background:rgba(2,6,23,.72);border-radius:8px;padding:6px 8px;text-align:center}
-.scan-result{padding:8px 12px;font-size:13px;font-weight:700;color:#94a3b8;background:#0a1020;text-align:center;flex:none}
-.scan-result.ok{color:#4ade80}
-.scan-result.err{color:#f87171}
-.scan-body{padding:10px 12px 14px;background:#0a1020;overflow-y:auto;max-height:52%;flex:none}
-.scan-dup{position:absolute;left:10px;right:10px;bottom:10px;background:#101a2c;border:1px solid #f59e0b;border-radius:12px;padding:10px;font-size:12px;z-index:5}
-.scan-recent{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.rchip{background:#101a2c;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:5px 6px 5px 10px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
-.rchx{background:#1c2940;border:none;color:#f87171;border-radius:50%;width:20px;height:20px;font-size:11px;line-height:1;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.rec-row:first-child{border-top:0}
+.rec-num{font-size:13px;font-weight:800;color:#fff}
+.rec-cat{font-size:10.5px;font-weight:700;color:#8ba0b8}
+.rec-chev{color:#475569;font-size:16px;margin-left:auto}
+/* nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#0d1526;border-top:1px solid #1d2b42;display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
+.nb{background:0;border:0;color:#7c8fa8;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.nb i{font-size:18px;font-style:normal}
+.nb.on{color:#3b82f6}
+/* toast */
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:400;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(4,8,16,.82);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#0f1a2e;border:1px solid #1d2b42;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:14px}
+.sheet-title{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.fld{width:100%;background:#16233a;border:1px solid #23324a;color:#e8eef7;border-radius:11px;padding:11px 12px;font-size:14px;outline:none;margin-bottom:10px}
+.fld:focus{border-color:#2563eb}
+.lbl{display:block;font-size:11px;font-weight:700;color:#8ba0b8;margin-bottom:5px}
+.btn{border:0;border-radius:11px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#2563eb}
+.btn.green{background:#16a34a}.btn.red{background:#dc2626}.btn.gray{background:#243045}.btn.orange{background:#ea580c}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+/* scan */
+#scanModal{align-items:stretch;background:#000}
+.scanwrap{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;height:100%;background:#0a1020}
+.scanhead{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.scan-title{font-size:14px;font-weight:800;flex:1}
+.sbtn{width:38px;height:38px;border-radius:11px;background:#16233a;border:1px solid #23324a;color:#e8eef7;font-size:16px;cursor:pointer}
+.videoBox{position:relative;flex:1;background:#000;overflow:hidden;min-height:170px}
+.videoBox video{width:100%;height:100%;object-fit:cover;display:block}
+.reticle{position:absolute;left:10%;right:10%;top:32%;height:26%;border:2px solid #22c55e;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
+.scanres{padding:10px 12px;font-size:13px;font-weight:700;color:#93c5fd;min-height:44px}
+.scanres.ok{color:#4ade80}
+.scanres.err{color:#f87171}
+.scanres.warn{color:#fbbf24}
+.scanwrap.lay2 .videoBox{min-height:68vh}
+.scanwrap.lay3 .scanres{font-size:22px;font-weight:900;color:#fff;text-align:center;padding:14px 12px}
+.scanwrap.lay4 .videoBox{flex:0 0 40vh}
+.scanwrap.lay4 .reticle{border-color:#3b82f6}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.rchip{display:flex;align-items:center;gap:6px;background:#16233a;border:1px solid #23324a;border-radius:20px;padding:5px 6px 5px 10px;font-size:12px;font-weight:800;color:#e2e8f0}
+.rchip .rcdot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.rchx{width:20px;height:20px;border-radius:50%;border:0;background:#22314a;color:#f87171;font-size:12px;font-weight:900;display:grid;place-items:center;cursor:pointer}
 .rchx:active{background:#dc2626;color:#fff}
-.scan-box.lay2 .scan-frame{top:18%;height:52%}
-.scan-box.lay3 .scan-result{font-size:20px;padding:14px 12px}
-.scan-box.lay3 .scan-result.ok{color:#4ade80}
-.scan-box.lay4 .scan-recent{display:none}
-.scan-box.lay4 .scan-status{display:none}
+/* print area */
+#printArea{display:none}
 </style>
 <style id="reportStyle"></style>
 </head>
 <body>
 
-<div class="app">
-  <div class="topbar">
-    <div class="brand"><span class="gift">🎁</span> Order Manager <span class="ver" id="verBadge">v9.16</span></div>
-    <button class="bellbtn" onclick="openRemindersOverlay()">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button>
+<div class="topbar">
+  <div class="brand">🎁 Order Manager <span id="verBadge">v9.17</span></div>
+  <div class="spacer"></div>
+  <button class="iconbtn" onclick="openRemindersOverlay()">🔔<span class="badge hide" id="bellBadge">0</span></button>
+</div>
+
+<!-- HOME -->
+<div id="tab-home" class="tab on">
+  <div class="wrap">
+    <div class="quickrow">
+      <button class="qbtn blue" onclick="openScan()"><span class="qi">📷</span><span class="ql">Scan</span></button>
+      <button class="qbtn green" onclick="openManual()"><span class="qi">✚</span><span class="ql">Manual Add</span></button>
+      <button class="qbtn orange" onclick="openAddRem()"><span class="qi">⏰</span><span class="ql">Reminder</span><span class="qbadge hide" id="remQuickBadge">0</span></button>
+    </div>
+    <div class="card">
+      <div class="cardhead">📅 PERIOD</div>
+      <div class="pillrow" id="homePills"></div>
+    </div>
+    <div class="statgrid" id="homeStats"></div>
+    <div id="homePending"></div>
+    <div class="card">
+      <div class="cardhead">🏷 CATEGORY BREAKDOWN</div>
+      <div id="homeCats"></div>
+    </div>
+    <div class="card">
+      <div class="cardhead">🕐 RECENT ORDERS</div>
+      <div id="homeRecent"></div>
+    </div>
   </div>
+</div>
 
-  <main>
-    <!-- ================= HOME ================= -->
-    <section id="tab-home" class="tab active">
-      <div class="quickrow">
-        <button class="qbtn blue" onclick="openScan()"><span class="qi">📷</span><span class="ql">Scan</span></button>
-        <button class="qbtn green" onclick="openManual()"><span class="qi">➕</span><span class="ql">Manual Add</span></button>
-        <button class="qbtn orange" onclick="openAddRem()"><span class="qi">🔔</span><span class="ql">Reminder</span><span class="qbadge" id="remQuickBadge" style="display:none">0</span></button>
+<!-- LIST -->
+<div id="tab-list" class="tab">
+  <div class="wrap">
+    <div class="card">
+      <input id="listSearch" class="fld" inputmode="text" placeholder="🔍 Search number / note / category..." oninput="onListSearch()">
+      <div class="btnrow">
+        <select id="listCatFilter" class="fld" style="flex:1;margin:0" onchange="listCatFilter=this.value;renderList()"></select>
+        <select id="listSortSel" class="fld" style="flex:1;margin:0" onchange="setListSort(this.value)"></select>
       </div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn gray" style="flex:1" onclick="toggleSelMode()" id="selModeBtn">☑ Select</button>
+      </div>
+    </div>
+    <div class="card" style="padding:8px 12px">
+      <div class="cardhead" id="listCount" style="margin:6px 0">📋 0 orders</div>
+      <div id="listRows"></div>
+    </div>
+  </div>
+</div>
 
-      <div class="card">
-        <div class="cardhead">📅 PERIOD</div>
-        <div class="pills" id="homePeriods"></div>
+<!-- REPORT -->
+<div id="tab-report" class="tab">
+  <div class="wrap">
+    <div class="card">
+      <div class="cardhead">📊 REPORT</div>
+      <select id="repRange" class="fld" onchange="renderReport()">
+        <option value="today">Aaj</option>
+        <option value="yesterday">Kal</option>
+        <option value="3d">Aakhri 3 din</option>
+        <option value="7d">Aakhri 7 din</option>
+        <option value="30d">Aakhri 30 din</option>
+        <option value="all">Sab orders</option>
+      </select>
+      <div class="btnrow">
+        <button class="btn" style="flex:1" onclick="printReport()">🖨 Print / PDF</button>
+        <button class="btn gray" onclick="exportWord()">📄 Word</button>
+        <button class="btn gray" onclick="exportCSV()">📊 CSV</button>
       </div>
+    </div>
+    <div id="reportArea"></div>
+  </div>
+</div>
 
-      <div class="statgrid" id="homeStats"></div>
+<!-- SEARCH -->
+<div id="tab-search" class="tab">
+  <div class="wrap">
+    <div class="card">
+      <div class="cardhead">🔍 SEARCH</div>
+      <input id="searchInput" class="fld" inputmode="text" placeholder="Number, note ya category..." oninput="onSearchInput()">
+    </div>
+    <div class="card" style="padding:8px 12px">
+      <div class="cardhead" id="searchCount" style="margin:6px 0">Results</div>
+      <div id="searchRows"></div>
+    </div>
+  </div>
+</div>
 
-      <div class="card premcard" id="homePendingRem" style="display:none"></div>
+<!-- SETTINGS -->
+<div id="tab-settings" class="tab">
+  <div class="wrap">
+    <div class="card">
+      <div class="cardhead">🔊 SCANNER BEEP</div>
+      <label class="lbl">Beep sound</label>
+      <select id="beepSel" class="fld" onchange="setBeep(this.value)"></select>
+      <div class="hint" id="beepDesc"></div>
+      <label class="lbl" style="margin-top:10px">Volume <span id="beepVolLbl"></span></label>
+      <input type="range" id="beepVol" min="10" max="100" step="5" style="width:100%" oninput="setBeepVol(this.value)">
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn green" onclick="testBeepOk()">▶ Test OK</button>
+        <button class="btn red" onclick="testBeepErr()">▶ Test Error</button>
+      </div>
+      <div class="hint" style="margin-top:8px">Tip: phone ka media volume bhi full rakhen.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">📷 SCAN LAYOUT</div>
+      <div class="pillrow" id="layPills"></div>
+    </div>
+    <div class="card">
+      <div class="cardhead">🏷 CATEGORIES</div>
+      <div id="catList"></div>
+      <div style="height:8px"></div>
+      <div class="btnrow">
+        <input id="newCatName" class="fld" style="flex:1;margin:0" inputmode="text" placeholder="Nayi category ka naam">
+        <button class="btn green" onclick="addCategory()">Add</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardhead">💾 BACKUP / RESTORE</div>
+      <div class="btnrow">
+        <button class="btn" style="flex:1" onclick="backupJSON()">⬇ Backup JSON</button>
+        <button class="btn gray" style="flex:1" onclick="document.getElementById('restoreFile').click()">⬆ Restore</button>
+      </div>
+      <input type="file" id="restoreFile" accept=".json,application/json" class="hide" onchange="restoreJSON(this)">
+      <div class="hint" style="margin-top:8px">Backup me orders, categories, reminders, trash sab kuch aa jata hy.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">🗑 TRASH (24 ghante)</div>
+      <div id="trashList"></div>
+    </div>
+  </div>
+</div>
 
-      <div class="card" id="homeCats"></div>
+<div class="bottomnav">
+  <button class="nb on" data-tab="home" onclick="switchTab('home')"><i>🏠</i>Home</button>
+  <button class="nb" data-tab="list" onclick="switchTab('list')"><i>📋</i>List</button>
+  <button class="nb" data-tab="report" onclick="switchTab('report')"><i>📊</i>Report</button>
+  <button class="nb" data-tab="search" onclick="switchTab('search')"><i>🔍</i>Search</button>
+  <button class="nb" data-tab="settings" onclick="switchTab('settings')"><i>⚙</i>Settings</button>
+</div>
 
-      <div class="card" id="homeRecent"></div>
-    </section>
+<!-- SCAN MODAL -->
+<div class="modal" id="scanModal">
+  <div class="scanwrap lay1" id="scanWrap">
+    <div class="scanhead">
+      <div class="scan-title">📷 Scan</div>
+      <button class="sbtn" onclick="toggleTorch()">🔆</button>
+      <button class="sbtn" onclick="closeScan()">✕</button>
+    </div>
+    <div class="videoBox"><video id="cam" playsinline muted></video><div class="reticle"></div></div>
+    <div class="scanres" id="scanRes">Camera on kar raha hoon...</div>
+    <div style="padding:0 12px 8px;display:flex;gap:6px">
+      <select id="scanCat" class="fld" style="margin:0;flex:1;padding:9px 8px;font-size:12px" onchange="scanCat=this.value;lsSet(LS.lastCat,scanCat)"></select>
+      <input id="scanManual" class="fld" style="margin:0;flex:1;padding:9px 10px;font-size:13px" inputmode="text" placeholder="Number likhen" onkeydown="if(event.key==='Enter')scanManualAdd()">
+      <button class="btn green" style="padding:9px 12px" onclick="scanManualAdd()">Add</button>
+    </div>
+    <div class="hint" style="padding:0 12px 6px">Recent scans — galat scan ho to ✕ dabayein (order trash me jayega)</div>
+    <div class="rchips" id="recentChips"></div>
+  </div>
+</div>
 
-    <!-- ================= LIST ================= -->
-    <section id="tab-list" class="tab">
-      <div class="card">
-        <input id="listSearch" placeholder="🔍 Number ya note search..." oninput="onListSearchInput()">
-        <div class="row" style="margin-top:8px">
-          <select id="listSort" class="mini" onchange="setListSort(this.value)">
-            <option value="new">Naye pehle</option>
-            <option value="old">Purane pehle</option>
-            <option value="cat">Category ke hisab se</option>
-          </select>
-          <button class="btn sec sm" onclick="openBatch()">⚙ Batch</button>
-        </div>
-        <div class="chips" id="listChips" style="margin-top:8px"></div>
-      </div>
-      <div class="card" id="listBody"></div>
-    </section>
-
-    <!-- ================= REPORT ================= -->
-    <section id="tab-report" class="tab">
-      <div class="card">
-        <div class="row">
-          <div style="flex:1;min-width:120px">
-            <label style="margin-top:0">Range</label>
-            <select id="repRange" onchange="onRepRangeChange()">
-              <option value="today">Aaj</option>
-              <option value="yesterday">Kal</option>
-              <option value="3d">Aakhri 3 din</option>
-              <option value="7d">Aakhri 7 din</option>
-              <option value="30d">Aakhri 30 din</option>
-              <option value="all">Sab orders</option>
-            </select>
-          </div>
-          <div style="flex:1;min-width:120px">
-            <label style="margin-top:0">Columns</label>
-            <select id="repCols" onchange="setPrintCols(this.value)">
-              <option value="auto">Auto</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-            </select>
-          </div>
-        </div>
-        <div class="row" style="margin-top:10px">
-          <button class="btn" onclick="printReport()">🖨 Print / PDF</button>
-          <button class="btn sec" onclick="exportWord()">📄 Word</button>
-          <button class="btn sec" onclick="exportCSV()">📊 CSV</button>
-        </div>
-        <div class="hint" style="margin-top:10px">Category naam upar column me, orders neeche tarteeb se. Order ke sath na time, na date.<br><b style="color:#fbbf24">Print: A4 + Landscape + Scale 100% + Headers &amp; footers OFF.</b></div>
-      </div>
-      <div class="card"><h3 style="margin:0 0 10px;font-size:14px;font-weight:800">👁 Preview</h3><div id="repPreview" class="rep-preview"></div></div>
-    </section>
-
-    <!-- ================= SEARCH ================= -->
-    <section id="tab-search" class="tab">
-      <div class="card">
-        <input id="searchInput" placeholder="🔍 Order number, note ya category..." oninput="onSearchInput()">
-      </div>
-      <div class="card" id="searchBody"></div>
-    </section>
-
-    <!-- ================= SETTINGS ================= -->
-    <section id="tab-settings" class="tab">
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🔊 Scanner Beep</h3>
-        <div id="beepUI"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">📱 Scan Layout</h3>
-        <div id="layoutUI"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">📦 Categories</h3>
-        <div id="catUI"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🔔 Reminders</h3>
-        <div id="setReminders"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🗑 Trash (24h)</h3>
-        <div id="trashUI"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">💾 Backup / Restore</h3>
-        <div class="row">
-          <button class="btn" onclick="shareBackup()">⬆ Backup lein</button>
-          <label class="btn sec" style="margin:0;display:inline-block;cursor:pointer">
-            ⬇ Restore file
-            <input type="file" accept=".json,application/json" id="restoreFile" onchange="onRestoreFile(event)" style="display:none">
-          </label>
-        </div>
-        <div class="hint" style="margin-top:8px">Backup me orders, categories, trash, reminders aur settings sab shamil hain.</div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 10px;font-size:14px;font-weight:800">🧩 Tools</h3>
-        <button class="btn sec sm" onclick="runDupCheck()">Duplicate numbers check</button>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottomnav">
-    <button class="nb active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
-    <button class="nb" data-tab="list" onclick="switchTab('list')"><span class="ico">📋</span>List</button>
-    <button class="nb" data-tab="report" onclick="switchTab('report')"><span class="ico">📊</span>Report</button>
-    <button class="nb" data-tab="search" onclick="switchTab('search')"><span class="ico">🔍</span>Search</button>
-    <button class="nb" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙</span>Settings</button>
-  </nav>
+<!-- GENERIC SHEET -->
+<div class="modal" id="modalHost" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet" id="modalSheet"></div>
 </div>
 
 <div id="printArea"></div>
-
-<!-- ================= SCAN MODAL ================= -->
-<div class="modal full" id="scanModal" style="z-index:100">
-  <div class="box scan-box lay1" id="scanBox">
-    <div class="scan-top">
-      <button class="xbtn" onclick="closeScan()">✕</button>
-      <select id="scanLayoutSel" class="mini" onchange="setScanLayout(this.value)"></select>
-      <button class="xbtn" id="torchBtn" onclick="toggleTorch()">🔆</button>
-    </div>
-    <div class="scan-video-wrap">
-      <video id="scanVideo" playsinline muted autoplay></video>
-      <div class="scan-frame"></div>
-      <div class="scan-laser"></div>
-      <div class="scan-status" id="scanStatus">Camera khul raha hai...</div>
-      <div class="scan-dup" id="scanDup" style="display:none"></div>
-    </div>
-    <div class="scan-result" id="scanResult">Barcode ko frame ke andar rakhein</div>
-    <div class="scan-body">
-      <div class="chips" id="scanCats"></div>
-      <div class="row" style="margin-top:8px">
-        <input id="scanManual" placeholder="Ya number manually likhein" inputmode="numeric" style="flex:1">
-        <button class="btn sm" onclick="scanManualAdd()">Add</button>
-      </div>
-      <div class="hint" style="margin-top:8px">Recent scans — galat scan ho to <b style="color:#f87171">✕</b> dabayein (order trash me jayega)</div>
-      <div class="scan-recent" id="scanRecent"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= MANUAL ADD ================= -->
-<div class="modal" id="manualModal" style="z-index:112">
-  <div class="box">
-    <h3>⌨ Manual Order</h3>
-    <label>Order number *</label>
-    <input id="manNum" placeholder="e.g. 4001" inputmode="numeric">
-    <label>Note (optional)</label>
-    <input id="manNote" placeholder="e.g. 2 pcs, blue">
-    <label>Category</label>
-    <select id="manCat"></select>
-    <div class="row" style="margin-top:12px">
-      <button class="btn" onclick="saveManual()">✓ Save</button>
-      <button class="btn sec" onclick="closeModal('manualModal')">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= DETAIL ================= -->
-<div class="modal" id="detailModal" style="z-index:115">
-  <div class="box" id="detailBody"></div>
-</div>
-
-<!-- ================= BATCH ================= -->
-<div class="modal" id="batchModal" style="z-index:110">
-  <div class="box">
-    <h3>⚙ Batch Actions</h3>
-    <label>Kis category ka</label>
-    <select id="batchFrom"></select>
-    <label>Target category (transfer ke liye)</label>
-    <select id="batchTo"></select>
-    <div class="row" style="margin-top:12px">
-      <button class="btn ok" onclick="batchTransfer()">⇄ Sab transfer</button>
-      <button class="btn dang" onclick="batchDelete()">🗑 Sab delete</button>
-      <button class="btn sec" onclick="closeModal('batchModal')">Band</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= DUP CHECK ================= -->
-<div class="modal" id="dupModal" style="z-index:118">
-  <div class="box">
-    <h3>🧩 Duplicate Numbers</h3>
-    <div id="dupBody"></div>
-    <button class="btn sec blk" style="margin-top:10px" onclick="closeModal('dupModal')">Band</button>
-  </div>
-</div>
-
-<!-- ================= SHARE / BACKUP ================= -->
-<div class="modal" id="shareModal" style="z-index:120">
-  <div class="box">
-    <h3>💾 Backup / Restore</h3>
-    <label>Backup JSON (copy kar ke kahin save karein)</label>
-    <textarea id="shareText" rows="6" style="font-size:11px"></textarea>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" onclick="downloadBackup()">⬇ Download .json</button>
-      <button class="btn sec" onclick="nativeShare()">📤 Share</button>
-    </div>
-    <label style="margin-top:14px">Ya JSON paste kar ke restore karein</label>
-    <button class="btn ok sm" onclick="restoreFromText()">♻ Restore from text</button>
-    <button class="btn sec blk" style="margin-top:14px" onclick="closeModal('shareModal')">Band</button>
-  </div>
-</div>
-
-<!-- ================= ADD REMINDER ================= -->
-<div class="modal" id="addRemModal" style="z-index:125">
-  <div class="box">
-    <h3>🔔 Naya Reminder</h3>
-    <label>Kya yaad dilana hai? *</label>
-    <input id="remText" placeholder="e.g. hold — customer ko call karna">
-    <label>Order number (optional — scan par hit hoga)</label>
-    <input id="remNum" placeholder="e.g. 4435" inputmode="numeric">
-    <label>Kab yaad dilayein?</label>
-    <select id="remWhen">
-      <option value="now">Abhi</option>
-      <option value="1h">1 ghante baad</option>
-      <option value="tom">Kal 9:00 AM</option>
-    </select>
-    <div class="row" style="margin-top:12px">
-      <button class="btn" onclick="saveReminder()">✓ Save</button>
-      <button class="btn sec" onclick="closeModal('addRemModal')">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= REMINDERS OVERLAY ================= -->
-<div class="modal" id="reminderModal" style="z-index:300">
-  <div class="box">
-    <h3>⏰ Reminders</h3>
-    <div id="reminderList"></div>
-    <button class="btn sec blk" style="margin-top:6px" onclick="closeModal('reminderModal')">Baad me</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div id="toast"></div>
 
 <script>
-/* ============================================================
-   ORDER MANAGER v9.16 — screenshot layout
-   ============================================================ */
-const VERSION='v9.16';
-const DAY=86400000;
-const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',
-  rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',
-  beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period'};
+/* ================= 1. CONST & STATE ================= */
+const VERSION='v9.17';
+const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period'};
 
-const DEFAULT_CATS=[
-  {name:'Today',color:'#3b82f6'},
-  {name:'Packed',color:'#0891b2'},
-  {name:'Dispatch Today',color:'#f59e0b'},
-  {name:'Return Today',color:'#ef4444'},
-  {name:'Replacement',color:'#8b5cf6'}
-];
-const CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#ec4899','#10b981','#84cc16',
-  '#f97316','#6366f1','#14b8a6','#eab308','#a855f7','#06b6d4','#f43f5e','#64748b'];
-const SCAN_LAYOUT_NAMES=['Compact','Full Screen','Big Result','Minimal'];
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('⚠ Storage full — Settings se backup lein!');return false}}
+function safeSet(k,v){return lsSet(k,v)}
+
+const DEFAULT_CATS=[{id:'c1',name:'Today',color:'#3b82f6'},{id:'c2',name:'Packed',color:'#0891b2'},{id:'c3',name:'Dispatch Today',color:'#f59e0b'},{id:'c4',name:'Return Today',color:'#ef4444'},{id:'c5',name:'Replacement',color:'#8b5cf6'}];
+const CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#10b981','#ec4899','#f97316','#14b8a6','#6366f1','#84cc16','#eab308','#06b6d4','#a855f7','#f43f5e','#22c55e'];
+
+let orders=lsGet(LS.orders,[])||[];
+let cats=lsGet(LS.cats,null)||DEFAULT_CATS.slice();
+if(cats.length&&typeof cats[0]==='string')cats=cats.map((n,i)=>({id:'c'+(i+1),name:n,color:CAT_PALETTE[i%CAT_PALETTE.length]}));
+if(!cats.length)cats=DEFAULT_CATS.slice();
+let trash=lsGet(LS.trash,[])||[];
+let reminders=lsGet(LS.rem,[])||[];
+let lastCat=lsGet(LS.lastCat,cats[0].name);
+if(!cats.some(c=>c.name===lastCat))lastCat=cats[0].name;
+let seqNo=lsGet(LS.seq,0)||0;
+let printCols=lsGet(LS.printCols,3)||3;
+let scanLayout=lsGet(LS.scanLayout,1)||1;
+let listSort=lsGet(LS.listSort,'new')||'new';
+let beepKey=lsGet(LS.beep,'default')||'default';
+let beepVol=lsGet(LS.beepVol,100);if(!(beepVol>0))beepVol=100;
+let homePeriod=lsGet(LS.homePeriod,'today')||'today';
+let currentTab='home';
+
+/* ================= 2. UTILS ================= */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function toast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),ms||2000)}
+function p2(n){return n<10?'0'+n:''+n}
+function fmtD(ts){const d=new Date(ts);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()}
+function fmtT(ts){const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())}
+function fmtDT(ts){return fmtD(ts)+', '+fmtT(ts)}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dayLabel(ts){const d=new Date(ts);return DOW[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
+function fmtWhen(ts){const d=new Date(ts);return d.getDate()+' '+MON[d.getMonth()]+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function catByName(n){return cats.find(c=>c.name===n)}
+function catColor(n){const c=catByName(n);return c?c.color:'#64748b'}
+function download(name,content,type){
+  try{
+    const b=new Blob([content],{type:type||'text/plain'});
+    const u=URL.createObjectURL(b);const a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(u)},400);
+  }catch(e){toast('Download nahi ho saka')}
+}
+function saveOrders(){lsSet(LS.orders,orders)}
+function saveCats(){lsSet(LS.cats,cats)}
+function saveTrash(){lsSet(LS.trash,trash)}
+function saveRem(){lsSet(LS.rem,reminders)}
+
+/* ================= 3. ORDERS CRUD ================= */
+function isReturnCat(c){return /return/i.test(c||'')}
+
+function addOrder(data){
+  const num=String(data.num==null?'':data.num).trim().replace(/^#/,'');
+  const cat=data.cat||lastCat;
+  const note=(data.note||'').trim();
+  const force=!!data.force;
+  if(num&&!force&&!isReturnCat(cat)){
+    const dup=orders.find(o=>String(o.num).toLowerCase()===num.toLowerCase());
+    if(dup)return {ok:false,msg:'Ye number pehle se mojod hy ('+dup.cat+')',dup:dup};
+  }
+  const order={id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:num||('L'+(++seqNo)),cat:cat,note:note,ts:Date.now()};
+  orders.unshift(order);
+  lastCat=cat;lsSet(LS.lastCat,lastCat);lsSet(LS.seq,seqNo);
+  saveOrders();
+  return {ok:true,order:order};
+}
+
+function deleteOrder(id){
+  const i=orders.findIndex(o=>o.id===id);
+  if(i<0)return;
+  const o=orders.splice(i,1)[0];
+  o.delAt=Date.now();
+  trash.unshift(o);
+  saveOrders();saveTrash();purgeTrash();
+}
+
+function purgeTrash(){
+  const cut=Date.now()-24*3600*1000;
+  const before=trash.length;
+  trash=trash.filter(t=>(t.delAt||0)>cut);
+  if(trash.length!==before)saveTrash();
+}
+
+function restoreFromTrash(id){
+  const i=trash.findIndex(t=>t.id===id);
+  if(i<0)return;
+  const o=trash.splice(i,1)[0];
+  delete o.delAt;
+  if(!isReturnCat(o.cat)&&orders.some(x=>String(x.num).toLowerCase()===String(o.num).toLowerCase())){
+    toast('Ye number pehle se mojod hy — phir bhi restore kiya');
+  }
+  orders.unshift(o);
+  saveOrders();saveTrash();
+  refreshAfterChange();
+  toast('↩ Order wapis aa gaya');
+}
+
+/* ================= 4. HOME ================= */
 const PERIOD_KEYS=['today','yesterday','week','month','year','all'];
 const PERIOD_LABELS={today:'Today',yesterday:'Yesterday',week:'Week',month:'Month',year:'Year',all:'All'};
 
-/* ---------- helpers ---------- */
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function jget(k,d){try{const v=localStorage.getItem(k);if(v==null)return d;try{return JSON.parse(v);}catch(e){return v;}}catch(e){return d;}}
-function safeSet(k,val){
-  try{localStorage.setItem(k,JSON.stringify(val));return true;}
-  catch(e){ if(!safeSet._t||Date.now()-safeSet._t>3000){safeSet._t=Date.now();toast('⚠ Storage full — Settings se backup lein!');} return false;}
-}
-let toastTimer=null;
-function toast(msg){
-  const t=$('#toast'); if(!t) return;
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2300);
-}
-function fmtAgo(ts){
-  const m=Math.floor((Date.now()-ts)/60000);
-  if(m<1) return 'abhi';
-  if(m<60) return m+'m';
-  const h=Math.floor(m/60); if(h<24) return h+'h';
-  const d=Math.floor(h/24); if(d<30) return d+'d';
-  return new Date(ts).toLocaleDateString('en-GB');
-}
-function fmtDay(ts){return new Date(ts).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});}
-function fmtWhen(r){
-  const t=(r&&(r.snoozeUntil||r.at))||0; if(!t) return '';
-  const d=new Date(t), now=new Date();
-  const hhmm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  if(d.toDateString()===now.toDateString()) return 'Aaj '+hhmm;
-  const tm=new Date(now); tm.setDate(tm.getDate()+1);
-  if(d.toDateString()===tm.toDateString()) return 'Kal '+hhmm;
-  return d.toLocaleDateString('en-GB')+' '+hhmm;
-}
-function shortWhen(r){
-  const at=(r&&(r.snoozeUntil||r.at))||0; if(!at) return '';
-  const d=new Date(at), now=new Date();
-  if(d.toDateString()===now.toDateString()) return 'ajj';
-  const tm=new Date(now); tm.setDate(tm.getDate()+1);
-  if(d.toDateString()===tm.toDateString()) return 'kal';
-  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
-}
-function dateStamp(){return new Date().toISOString().slice(0,10);}
-function closeModal(id){const m=$('#'+id); if(m) m.classList.remove('show');}
-function copyTxt(t){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(()=>toast('📋 Copy ho gaya'),()=>toast('Copy nahi hua'));
-  } else toast('📋 '+t);
-}
-function downloadBlob(blob,name){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url; a.download=name; document.body.appendChild(a); a.click();
-  setTimeout(()=>{try{URL.revokeObjectURL(url);a.remove();}catch(e){}},1600);
-}
-function next9AM(){const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d.getTime();}
-
-/* ---------- state ---------- */
-let orders=[],cats=[],trash=[],reminders=[];
-let curTab='home';
-let homePeriod='today';
-let listCat='all', listSearch='';
-let listSearchTimer=null, searchTimer=null;
-let repRangeSel='today';
-let detailId=null;
-let scanCat=null, scanStream=null, scanTimer=null, detector=null, lastScanAt=0, lastScanVal='';
-let pendingDup=null, recentScans=[], torchOn=false;
-let newCatColor=CAT_PALETTE[0], editingCat=-1;
-
-function loadAll(){
-  orders=jget(LS.orders,[]); if(!Array.isArray(orders)) orders=[];
-  cats=jget(LS.cats,null);
-  if(!Array.isArray(cats)||!cats.length) cats=JSON.parse(JSON.stringify(DEFAULT_CATS));
-  trash=jget(LS.trash,[]); if(!Array.isArray(trash)) trash=[];
-  reminders=jget(LS.rem,[]); if(!Array.isArray(reminders)) reminders=[];
-  const hp=jget(LS.homePeriod,'today');
-  homePeriod=PERIOD_KEYS.includes(hp)?hp:'today';
-}
-function saveOrders(){safeSet(LS.orders,orders);}
-function saveCats(){safeSet(LS.cats,cats);}
-function saveTrash(){safeSet(LS.trash,trash);}
-function saveRem(){safeSet(LS.rem,reminders);}
-function nextId(pfx){let n=parseInt(jget(LS.seq,0),10)||0; n++; safeSet(LS.seq,n); return pfx+n.toString(36)+Math.random().toString(36).slice(2,5);}
-
-/* ============================================================
-   BEEP SYSTEM — loud square/sawtooth + compressor + volume
-   ============================================================ */
-const BEEP_OPTIONS={
-  default:{
-    name:'Double Beep — Loud (default)',
-    desc:'2 × 2400Hz square. Tez aur saaf.',
-    ok:[{f:2400,d:.11,t:'square',g:.9},{f:2400,d:.13,t:'square',g:.9,dl:.16}],
-    err:[{f:420,d:.15,t:'square',g:.9},{f:300,d:.24,t:'square',g:.9,dl:.19}],
-    vok:[45],verr:[90,60,130]
-  },
-  loud:{
-    name:'Triple Loud — sabse zyada shor',
-    desc:'3 × 2800Hz square, full volume.',
-    ok:[{f:2800,d:.09,t:'square',g:.95},{f:2800,d:.09,t:'square',g:.95,dl:.13},{f:2800,d:.11,t:'square',g:.95,dl:.26}],
-    err:[{f:380,d:.13,t:'square',g:.95},{f:300,d:.13,t:'square',g:.95,dl:.16},{f:220,d:.22,t:'square',g:.95,dl:.32}],
-    vok:[35,35,60],verr:[100,60,130]
-  },
-  single:{
-    name:'Single Beep',
-    desc:'1 × 2500Hz — chhota aur saaf.',
-    ok:[{f:2500,d:.15,t:'square',g:.9}],
-    err:[{f:350,d:.3,t:'square',g:.9}],
-    vok:[40],verr:[130]
-  },
-  long:{
-    name:'Long Beep',
-    desc:'0.45 sec lambi beep — shor me asaan.',
-    ok:[{f:2300,d:.45,t:'square',g:.9}],
-    err:[{f:320,d:.6,t:'square',g:.9}],
-    vok:[120],verr:[160]
-  },
-  alarm:{
-    name:'Alarm Sweep',
-    desc:'Do baar upar-neeche sweep.',
-    ok:[{f:900,f2:2600,d:.2,t:'sawtooth',g:.85},{f:2600,f2:900,d:.2,t:'sawtooth',g:.85,dl:.2},{f:900,f2:2600,d:.18,t:'sawtooth',g:.85,dl:.42}],
-    err:[{f:2600,f2:700,d:.28,t:'sawtooth',g:.85},{f:2600,f2:700,d:.28,t:'sawtooth',g:.85,dl:.32}],
-    vok:[80,60,80],verr:[150,100,150]
-  },
-  chime:{
-    name:'Chime (music)',
-    desc:'Upar uthti 3 sur — pyari awaz.',
-    ok:[{f:1400,d:.13,t:'triangle',g:.9},{f:1900,d:.13,t:'triangle',g:.9,dl:.11},{f:2500,d:.22,t:'triangle',g:.95,dl:.24}],
-    err:[{f:1000,d:.16,t:'triangle',g:.9},{f:750,d:.16,t:'triangle',g:.9,dl:.16},{f:520,d:.3,t:'triangle',g:.9,dl:.34}],
-    vok:[40,40],verr:[80,120]
-  },
-  cash:{
-    name:'Cash Register',
-    desc:'Do tez ping + neeche thud.',
-    ok:[{f:3200,d:.08,t:'square',g:.8},{f:4200,d:.08,t:'square',g:.7,dl:.09},{f:250,d:.16,t:'sine',g:.9,dl:.2}],
-    err:[{f:300,d:.2,t:'square',g:.85},{f:200,d:.3,t:'square',g:.85,dl:.22}],
-    vok:[30,30,80],verr:[110,90]
-  },
-  robot:{
-    name:'Robot',
-    desc:'Sawtooth drop — 2 short.',
-    ok:[{f:2200,f2:1200,d:.1,t:'sawtooth',g:.9},{f:2200,f2:1200,d:.14,t:'sawtooth',g:.9,dl:.14}],
-    err:[{f:800,f2:180,d:.35,t:'sawtooth',g:.9}],
-    vok:[40,40],verr:[150]
-  },
-  siren:{
-    name:'Siren',
-    desc:'Do lambi sweeps — sabse nazar khenchne wali.',
-    ok:[{f:700,f2:2200,d:.35,t:'square',g:.8},{f:2200,f2:700,d:.35,t:'square',g:.8,dl:.36},{f:700,f2:2200,d:.3,t:'square',g:.8,dl:.74}],
-    err:[{f:2200,f2:600,d:.5,t:'square',g:.85},{f:2200,f2:600,d:.5,t:'square',g:.85,dl:.55}],
-    vok:[150,100,150],verr:[200,200]
-  },
-  mute:{
-    name:'Mute — sirf vibrate',
-    desc:'Koi awaz nahi, sirf phone hillay ga.',
-    ok:[],err:[],vok:[70],verr:[150,80,150]
-  }
-};
-
-let AC=null;
-function ensureAudio(){
-  const A=window.AudioContext||window.webkitAudioContext;
-  if(!A) return false;
-  if(!AC){ try{AC=new A();}catch(e){return false;} }
-  if(AC.state==='suspended'){ try{AC.resume();}catch(e){} }
-  return true;
-}
-function beepVolume(){let v=parseInt(jget(LS.beepVol,100),10); if(isNaN(v)) v=100; return Math.max(0,Math.min(100,v))/100;}
-function currentBeepKey(){const k=jget(LS.beep,'default'); return BEEP_OPTIONS[k]?k:'default';}
-function currentBeep(){return BEEP_OPTIONS[currentBeepKey()];}
-function vibrate(pat){ if(navigator.vibrate&&pat&&pat.length){ try{navigator.vibrate(pat);}catch(e){} } }
-
-function playTones(list){
-  if(!list||!list.length) return;
-  if(!ensureAudio()) return;
-  const vol=beepVolume(); if(vol<=0) return;
-  const master=AC.createGain();
-  master.gain.value=vol;
-  try{
-    const comp=AC.createDynamicsCompressor();
-    comp.threshold.value=-8; comp.knee.value=8; comp.ratio.value=12;
-    comp.attack.value=.002; comp.release.value=.12;
-    master.connect(comp); comp.connect(AC.destination);
-  }catch(e){ master.connect(AC.destination); }
-  const t0=AC.currentTime+0.012;
-  list.forEach(n=>{
-    const start=t0+(n.dl||0);
-    const dur=Math.max(.04,n.d||.12);
-    const osc=AC.createOscillator();
-    const g=AC.createGain();
-    osc.type=n.t||'square';
-    osc.frequency.setValueAtTime(n.f,start);
-    if(n.f2) osc.frequency.exponentialRampToValueAtTime(Math.max(40,n.f2),start+dur);
-    const peak=Math.min(.95,n.g==null?.9:n.g);
-    g.gain.setValueAtTime(.0001,start);
-    g.gain.exponentialRampToValueAtTime(peak,start+.008);
-    g.gain.setValueAtTime(peak,start+dur*.72);
-    g.gain.exponentialRampToValueAtTime(.0001,start+dur);
-    osc.connect(g); g.connect(master);
-    osc.start(start); osc.stop(start+dur+.03);
-  });
-  setTimeout(()=>{try{master.disconnect();}catch(e){}},3500);
-}
-function beepOk(){const o=currentBeep(); if(o.ok.length) playTones(o.ok); vibrate(o.vok);}
-function beepErr(){const o=currentBeep(); if(o.err.length) playTones(o.err); vibrate(o.verr);}
-function testBeepOk(){
-  ensureAudio();
-  const o=currentBeep();
-  if(!o.ok.length){ toast('🔇 Mute — sirf vibration'); vibrate(o.vok); return; }
-  playTones(o.ok); vibrate(o.vok);
-  toast('▶ '+o.name);
-}
-function testBeepErr(){
-  ensureAudio();
-  const o=currentBeep();
-  if(!o.err.length){ toast('🔇 Mute — sirf vibration'); vibrate(o.verr); return; }
-  playTones(o.err); vibrate(o.verr);
-  toast('▶ Error sound');
-}
-function setScannerBeep(key){
-  if(!BEEP_OPTIONS[key]) return;
-  safeSet(LS.beep,key);
-  renderBeepUI();
-  ensureAudio();
-  const o=BEEP_OPTIONS[key];
-  if(o.ok.length) playTones(o.ok); vibrate(o.vok);
-}
-function setBeepVol(v){
-  const n=Math.max(0,Math.min(100,parseInt(v,10)||0));
-  safeSet(LS.beepVol,n);
-  const lbl=$('#beepVolLbl'); if(lbl) lbl.textContent=n+'%';
-  clearTimeout(setBeepVol._t);
-  setBeepVol._t=setTimeout(()=>{ if(n>0) testBeepOk(); },220);
-}
-
-/* ============================================================
-   ORDERS / CATEGORIES
-   ============================================================ */
-function addOrder(data){
-  const num=String(data&&data.num||'').trim();
-  if(!num) return {ok:false,msg:'Order number khali hai'};
-  let cat=data.cat||jget(LS.lastCat,cats[0].name);
-  if(!cats.some(c=>c.name===cat)) cat=cats[0].name;
-  const dup=orders.find(o=>o.num.toLowerCase()===num.toLowerCase());
-  if(dup) return {ok:false,msg:'Ye order pehle se "'+dup.cat+'" me hai',dup};
-  const o={id:nextId('o'),num:num,cat:cat,note:String(data.note||'').trim(),ts:Date.now()};
-  orders.push(o);
-  safeSet(LS.lastCat,cat);
-  saveOrders();
-  return {ok:true,order:o};
-}
-function forceAdd(num,cat){
-  const o={id:nextId('o'),num:String(num).trim(),cat:cat,note:'',ts:Date.now()};
-  orders.push(o); saveOrders(); return o;
-}
-function transferOrder(id,newCat){
-  const o=orders.find(x=>x.id===id); if(!o) return false;
-  if(!cats.some(c=>c.name===newCat)) return false;
-  if(o.cat===newCat) return false;
-  o.cat=newCat;
-  saveOrders(); safeSet(LS.lastCat,newCat);
-  return true;
-}
-function deleteOrder(id){
-  const i=orders.findIndex(o=>o.id===id); if(i<0) return;
-  const o=orders[i];
-  orders.splice(i,1);
-  trash.unshift({id:o.id,num:o.num,cat:o.cat,note:o.note||'',ts:o.ts,delAt:Date.now()});
-  saveOrders(); saveTrash();
-  toast('🗑 Trash me gaya — 24h tak restore');
-}
-function delOrderUI(id){ deleteOrder(id); refreshAfterChange(); }
-function purgeTrash(){
-  const now=Date.now();
-  const keep=trash.filter(t=>now-(t.delAt||0)<DAY);
-  if(keep.length!==trash.length){ trash=keep; saveTrash(); }
-}
-function restoreFromTrash(id){
-  const i=trash.findIndex(t=>t.id===id); if(i<0) return;
-  const t=trash[i];
-  if(orders.some(o=>o.num.toLowerCase()===t.num.toLowerCase())){
-    toast('⚠ Ye number list me pehle se hai — restore nahi hua'); return;
-  }
-  if(!cats.some(c=>c.name===t.cat)){
-    cats.push({name:t.cat,color:CAT_PALETTE[cats.length%CAT_PALETTE.length]}); saveCats();
-  }
-  let oid=t.id;
-  if(orders.some(o=>o.id===oid)) oid=nextId('o');
-  orders.push({id:oid,num:t.num,cat:t.cat,note:t.note||'',ts:t.ts});
-  trash.splice(i,1);
-  saveOrders(); saveTrash();
-  toast('✅ Restore ho gaya: '+t.num);
-  refreshAfterChange();
-}
-
-/* ---------- category management ---------- */
-function addCategory(){
-  const inp=$('#newCatName'); if(!inp) return;
-  const name=inp.value.trim();
-  if(!name) return toast('⚠ Category ka naam likhein');
-  if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase())) return toast('⚠ Ye category pehle se hai');
-  cats.push({name:name,color:newCatColor});
-  saveCats(); newCatColor=CAT_PALETTE[cats.length%CAT_PALETTE.length];
-  toast('✅ Category add: '+name);
-  refreshAfterChange(); renderCatUI();
-}
-function pickCatColor(col){ newCatColor=col; renderCatUI(); }
-function renameCatUI(i){ editingCat=i; renderCatUI(); }
-function cancelRenameCat(){ editingCat=-1; renderCatUI(); }
-function saveRenameCat(i){
-  const c=cats[i]; if(!c) return;
-  const inp=$('#catRenameInput'); if(!inp) return;
-  const name=inp.value.trim();
-  if(!name) return toast('⚠ Naam khali hai');
-  if(cats.some((x,idx)=>idx!==i&&x.name.toLowerCase()===name.toLowerCase())) return toast('⚠ Ye naam pehle se hai');
-  const old=c.name;
-  c.name=name;
-  orders.forEach(o=>{ if(o.cat===old) o.cat=name; });
-  trash.forEach(t=>{ if(t.cat===old) t.cat=name; });
-  if(listCat===old) listCat=name;
-  if(scanCat===old) scanCat=name;
-  if(jget(LS.lastCat,'')===old) safeSet(LS.lastCat,name);
-  editingCat=-1;
-  saveCats(); saveOrders(); saveTrash();
-  toast('✎ Rename ho gaya: '+name);
-  refreshAfterChange(); renderCatUI();
-}
-function deleteCatUI(i){
-  const c=cats[i]; if(!c) return;
-  const inCat=orders.filter(o=>o.cat===c.name).length;
-  if(cats.length<=1) return toast('⚠ Kam se kam 1 category chahiye');
-  if(!confirm('"'+c.name+'" delete karein?'+(inCat?' Iske '+inCat+' orders pehli category me chale jayenge.':''))) return;
-  const target=cats.find((x,idx)=>idx!==i);
-  orders.forEach(o=>{ if(o.cat===c.name) o.cat=target.name; });
-  trash.forEach(t=>{ if(t.cat===c.name) t.cat=target.name; });
-  cats.splice(i,1);
-  if(listCat===c.name) listCat='all';
-  if(scanCat===c.name) scanCat=target.name;
-  saveCats(); saveOrders(); saveTrash();
-  toast('🗑 Category delete: '+c.name);
-  refreshAfterChange(); renderCatUI();
-}
-function setListSort(v){ safeSet(LS.listSort,v||'new'); renderList(); }
-function setPrintCols(v){ safeSet(LS.printCols,String(v||'auto')); renderReportTab(); }
-function onRepRangeChange(){ repRangeSel=$('#repRange').value; renderReportTab(); }
-
-/* ============================================================
-   REMINDERS
-   ============================================================ */
-function activeReminders(){ return reminders.filter(r=>!r.done); }
-function reminderDue(r){ if(!r||r.done) return false; const at=r.snoozeUntil||r.at||0; return Date.now()>=at; }
-function dueReminders(){ return reminders.filter(reminderDue); }
-function openAddRem(){
-  $('#remText').value=''; $('#remNum').value=''; $('#remWhen').value='now';
-  $('#addRemModal').classList.add('show');
-  setTimeout(()=>{try{$('#remText').focus();}catch(e){}},120);
-}
-function saveReminder(){
-  const text=$('#remText').value.trim();
-  if(!text) return toast('⚠ Text likhein');
-  const num=$('#remNum').value.trim();
-  const w=$('#remWhen').value;
-  let at=Date.now();
-  if(w==='1h') at=Date.now()+3600000;
-  else if(w==='tom') at=next9AM();
-  reminders.push({id:nextId('r'),text:text,num:num,at:at,snoozeUntil:0,done:false,createdAt:Date.now()});
-  saveRem();
-  closeModal('addRemModal');
-  toast('🔔 Reminder set');
-  renderHomePendingReminders(); renderSettingsReminders(); updateBadges();
-  if(w==='now') setTimeout(()=>openRemindersOverlay(),400);
-}
-function reminderDoneItem(id){
-  const r=reminders.find(x=>x.id===id); if(!r) return;
-  r.done=true; r.doneAt=Date.now();
-  saveRem();
-  toast('✓ Reminder done');
-  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
-  refreshReminderOverlay();
-}
-function reminderSnooze(id,type){
-  const r=reminders.find(x=>x.id===id); if(!r) return;
-  r.snoozeUntil=(type==='tom')?next9AM():Date.now()+3600000;
-  saveRem();
-  toast(type==='tom'?'🌅 Kal 9:00 AM ke liye snooze':'⏱ 1 ghante ke liye snooze');
-  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
-  refreshReminderOverlay();
-}
-function reminderUnsnooze(id){
-  const r=reminders.find(x=>x.id===id); if(!r) return;
-  r.snoozeUntil=0; r.at=Date.now();
-  saveRem();
-  toast('↩ Unsnooze — abhi due');
-  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
-}
-function reminderDelete(id){
-  reminders=reminders.filter(x=>x.id!==id);
-  saveRem();
-  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
-  refreshReminderOverlay();
-}
-function openRemindersOverlay(list){
-  const arr=(list&&list.length)?list:activeReminders();
-  if(!arr.length){ toast('Koi reminder nahi'); return; }
-  const sorted=arr.slice().sort((a,b)=>{
-    const da=reminderDue(a)?0:1, db=reminderDue(b)?0:1;
-    if(da!==db) return da-db;
-    return (a.snoozeUntil||a.at||0)-(b.snoozeUntil||b.at||0);
-  });
-  $('#reminderList').innerHTML=sorted.map(r=>{
-    const sn=r.snoozeUntil&&r.snoozeUntil>Date.now();
-    const due=reminderDue(r);
-    return '<div class="rem-item">'+
-      '<div class="rem-txt">'+(due?'🔴 ':(sn?'⏱ ':''))+(r.num?('#'+esc(r.num)+' · '):'')+esc(r.text)+'</div>'+
-      '<div class="hint">'+(sn?('Snoozed: '+esc(fmtWhen({snoozeUntil:r.snoozeUntil}))):(due?'Abhi due':esc(fmtWhen(r)||'')))+'</div>'+
-      '<div class="row" style="margin-top:6px">'+
-        '<button class="btn ok sm" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button>'+
-        '<button class="btn sec sm" onclick="reminderSnooze(\''+r.id+'\',\'1h\')">⏱ 1h</button>'+
-        '<button class="btn sec sm" onclick="reminderSnooze(\''+r.id+'\',\'tom\')">🌅 Kal 9AM</button>'+
-      '</div>'+
-    '</div>';
-  }).join('');
-  $('#reminderModal').classList.add('show');
-}
-function refreshReminderOverlay(){
-  const m=$('#reminderModal');
-  if(!m||!m.classList.contains('show')) return;
-  const list=activeReminders();
-  if(!list.length){ m.classList.remove('show'); return; }
-  openRemindersOverlay(list);
-}
-function maybeShowOpenReminders(){
-  if($('#reminderModal').classList.contains('show')) return;
-  if(document.querySelector('.modal.show')) return;
-  if(dueReminders().length) openRemindersOverlay(dueReminders());
-}
-function checkRemindersHit(num){
-  if(!num) return false;
-  const n=String(num).toLowerCase();
-  const hits=reminders.filter(r=>!r.done&&r.num&&String(r.num).toLowerCase()===n);
-  if(!hits.length) return false;
-  const due=hits.filter(reminderDue);
-  hits.forEach(r=>{r.done=true;r.doneAt=Date.now();});
-  saveRem();
-  renderHomePendingReminders(); updateBadges(); renderSettingsReminders();
-  if(due.length) openRemindersOverlay(due);
-  return true;
-}
-function renderSettingsReminders(){
-  const el=$('#setReminders'); if(!el) return;
-  const act=activeReminders();
-  let h='';
-  if(!act.length) h='<div class="hint">Koi reminder nahi.</div>';
-  else h=act.map(r=>{
-    const sn=r.snoozeUntil&&r.snoozeUntil>Date.now();
-    const due=reminderDue(r);
-    return '<div class="rem-item">'+
-      '<div class="rem-txt">'+esc(r.text)+(r.num?' <span style="color:#8ba0b8;font-size:11px">#'+esc(r.num)+'</span>':'')+'</div>'+
-      '<div class="hint">'+(sn?'⏱ Snoozed: '+esc(fmtWhen({snoozeUntil:r.snoozeUntil})):(due?'🔴 Due':'⏰ '+esc(fmtWhen(r))))+'</div>'+
-      '<div class="row" style="margin-top:6px">'+
-        '<button class="btn ok sm" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button>'+
-        (sn?'<button class="btn sec sm" onclick="reminderUnsnooze(\''+r.id+'\')">↩ Unsnooze</button>'
-           :'<button class="btn sec sm" onclick="reminderSnooze(\''+r.id+'\',\'1h\')">⏱ 1h</button>')+
-        '<button class="btn dang sm" onclick="reminderDelete(\''+r.id+'\')">🗑</button>'+
-      '</div></div>';
-  }).join('');
-  el.innerHTML=h+'<button class="btn sec sm" style="margin-top:8px" onclick="openAddRem()">+ Naya reminder</button>';
-}
-
-/* ============================================================
-   SCANNER
-   ============================================================ */
-function applyScanLayout(){
-  const lay=String(jget(LS.scanLayout,'1'));
-  const box=$('#scanBox'); if(!box) return;
-  box.classList.remove('lay1','lay2','lay3','lay4');
-  box.classList.add('lay'+(['1','2','3','4'].includes(lay)?lay:'1'));
-}
-function setScanLayout(v){
-  const s=String(v||'1');
-  safeSet(LS.scanLayout,s);
-  applyScanLayout();
-  const a=$('#scanLayoutSel'); if(a) a.value=s;
-  const b=$('#laySel'); if(b) b.value=s;
-  toast('📱 Scan layout: '+(SCAN_LAYOUT_NAMES[parseInt(s,10)-1]||'Compact'));
-}
-function setScanStatus(t){const el=$('#scanStatus'); if(el) el.textContent=t;}
-function showScanResult(msg,kind){
-  const el=$('#scanResult'); if(!el) return;
-  el.textContent=msg;
-  el.className='scan-result'+(kind?' '+kind:'');
-}
-function renderScanCats(){
-  const el=$('#scanCats'); if(!el) return;
-  el.innerHTML=cats.map((c,i)=>
-    '<button class="chip '+(c.name===scanCat?'on':'')+'" onclick="pickScanCat('+i+')"><span class="dot" style="background:'+c.color+'"></span>'+esc(c.name)+'</button>').join('');
-}
-function pickScanCat(i){ const c=cats[i]; if(!c) return; scanCat=c.name; renderScanCats(); }
-function renderScanRecent(){
-  const el=$('#scanRecent'); if(!el) return;
-  if(!recentScans.length){ el.innerHTML='<span class="hint">Abhi koi scan nahi.</span>'; return; }
-  el.innerHTML=recentScans.map((r,i)=>{
-    const c=cats.find(x=>x.name===r.cat)||{color:'#64748b'};
-    return '<span class="rchip"><span class="dot" style="background:'+c.color+'"></span>'+esc(r.num)+
-      '<button class="rchx" onclick="deleteRecentScan('+i+')" aria-label="Delete">✕</button></span>';
-  }).join('');
-}
-function pushRecent(num,cat){
-  recentScans=recentScans.filter(r=>r.num!==num);
-  recentScans.unshift({num:num,cat:cat});
-  if(recentScans.length>6) recentScans.pop();
-  renderScanRecent();
-}
-function deleteRecentScan(i){
-  const r=recentScans[i]; if(!r) return;
-  recentScans.splice(i,1);
-  renderScanRecent();
-  const o=orders.find(x=>String(x.num).toLowerCase()===String(r.num).toLowerCase());
-  if(o){ deleteOrder(o.id); refreshAfterChange(); }
-  else toast('Chip hata diya');
-}
-async function createDetectorAsync(){
-  if(!('BarcodeDetector' in window)) return null;
-  try{
-    const formats=['ean_13','ean_8','code_128','code_39','code_93','upc_a','upc_e','itf','codabar','qr_code'];
-    try{ return new window.BarcodeDetector({formats:formats}); }
-    catch(e){ return new window.BarcodeDetector(); }
-  }catch(e){ return null; }
-}
-async function openScan(){
-  ensureAudio();
-  $('#scanModal').classList.add('show');
-  scanCat=scanCat||jget(LS.lastCat,(cats[0]||{name:''}).name);
-  if(!cats.some(c=>c.name===scanCat)) scanCat=cats[0].name;
-  clearPendingDup();
-  $('#scanResult').className='scan-result';
-  showScanResult('Barcode ko frame ke andar rakhein');
-  const sel=$('#scanLayoutSel');
-  if(sel) sel.value=String(jget(LS.scanLayout,'1'));
-  renderScanCats(); renderScanRecent(); applyScanLayout();
-  await startCamera();
-}
-async function startCamera(){
-  const v=$('#scanVideo');
-  stopCamera();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    setScanStatus('Camera support nahi — number manually likhein'); return;
-  }
-  try{
-    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-    v.srcObject=scanStream;
-    try{ await v.play(); }catch(e){}
-    detector=await createDetectorAsync();
-    setScanStatus(detector?'Barcode dhoondein...':'Barcode detect support nahi — number manually likhein');
-    startScanTick();
-  }catch(e){
-    setScanStatus('Camera nahi khula ('+(e&&e.name||'error')+') — number manually likhein');
-  }
-}
-function startScanTick(){
-  clearInterval(scanTimer);
-  scanTimer=setInterval(async()=>{
-    const modal=$('#scanModal');
-    if(!modal||!modal.classList.contains('show')) return;
-    const v=$('#scanVideo'); if(!v||!v.videoWidth) return;
-    if(!detector) return;
-    try{
-      const codes=await detector.detect(v);
-      if(codes&&codes.length){
-        const val=(codes[0].rawValue||'').trim();
-        if(val) handleScan(val);
-      }
-    }catch(e){}
-  },180);
-}
-function stopCamera(){
-  clearInterval(scanTimer); scanTimer=null;
-  try{ if(scanStream) scanStream.getTracks().forEach(t=>t.stop()); }catch(e){}
-  scanStream=null; torchOn=false;
-  const v=$('#scanVideo'); if(v){ try{v.srcObject=null;}catch(e){} }
-}
-function closeScan(){
-  stopCamera();
-  const m=$('#scanModal'); if(m) m.classList.remove('show');
-}
-async function toggleTorch(){
-  if(!scanStream) return toast('Camera band hai');
-  try{
-    const track=scanStream.getVideoTracks()[0];
-    const caps=track.getCapabilities?track.getCapabilities():{};
-    if(!caps||!caps.torch) return toast('Is camera me torch nahi');
-    torchOn=!torchOn;
-    await track.applyConstraints({advanced:[{torch:torchOn}]});
-    toast(torchOn?'🔆 Torch ON':'🔆 Torch OFF');
-  }catch(e){ toast('Torch nahi chala'); }
-}
-function handleScan(code){
-  const val=String(code||'').trim();
-  if(!val) return;
-  const now=Date.now();
-  if(val===lastScanVal&&now-lastScanAt<800) return;
-  lastScanAt=now; lastScanVal=val;
-  const cat=scanCat||cats[0].name;
-  const res=addOrder({num:val,cat:cat});
-  if(res.ok){
-    beepOk();
-    showScanResult('✅ '+val+' → '+cat,'ok');
-    pushRecent(val,cat);
-    refreshAfterChange();
-    checkRemindersHit(val);
-  }else if(res.dup){
-    beepErr();
-    showScanResult('⚠ '+val+' pehle se "'+res.dup.cat+'" me hai','err');
-    showPendingDup(val,res.dup);
-  }else{
-    beepErr();
-    showScanResult('⚠ '+res.msg,'err');
-  }
-}
-function showPendingDup(val,dup){
-  pendingDup={num:val,dup:dup};
-  const el=$('#scanDup');
-  el.style.display='block';
-  el.innerHTML='<div style="font-weight:800;color:#fbbf24">⚠ '+esc(val)+' pehle se "'+esc(dup.cat)+'" me hai</div>'+
-    '<div class="hint" style="margin-top:2px">'+(dup.note?'📝 '+esc(dup.note)+' · ':'')+fmtAgo(dup.ts)+'</div>'+
-    '<div class="row" style="margin-top:8px">'+
-      '<button class="btn ok sm" onclick="dupChangeCat()">⇄ "'+esc(scanCat||'')+'" me le aayein</button>'+
-      '<button class="btn sec sm" onclick="dupAddAnyway()">+ Phir bhi add</button>'+
-      '<button class="btn sec sm" onclick="clearPendingDup()">✕</button>'+
-    '</div>';
-}
-function clearPendingDup(){ pendingDup=null; const el=$('#scanDup'); if(el) el.style.display='none'; }
-function dupChangeCat(){
-  if(!pendingDup) return;
-  const target=scanCat||cats[0].name;
-  const ok=transferOrder(pendingDup.dup.id,target);
-  if(ok){
-    beepOk();
-    showScanResult('⇄ '+pendingDup.num+' → '+target,'ok');
-    pushRecent(pendingDup.num,target);
-    refreshAfterChange();
-    checkRemindersHit(pendingDup.num);
-  }else{
-    showScanResult('Ye order pehle se isi category me hai','err');
-  }
-  clearPendingDup();
-}
-function dupAddAnyway(){
-  if(!pendingDup) return;
-  const o=forceAdd(pendingDup.num,scanCat||cats[0].name);
-  beepOk();
-  showScanResult('✅ '+o.num+' (duplicate) → '+o.cat,'ok');
-  pushRecent(o.num,o.cat);
-  clearPendingDup();
-  refreshAfterChange();
-}
-function scanManualAdd(){
-  const inp=$('#scanManual'); if(!inp) return;
-  const v=inp.value.trim(); if(!v) return;
-  inp.value=''; lastScanVal='';
-  handleScan(v);
-}
-
-/* ============================================================
-   HOME — screenshot layout
-   ============================================================ */
 function periodRange(p){
   const now=new Date();
-  const to=new Date(now); to.setHours(23,59,59,999);
-  let from=new Date(now); from.setHours(0,0,0,0);
-  if(p==='yesterday'){ from.setDate(from.getDate()-1); to.setDate(to.getDate()-1); }
-  else if(p==='week'){ const dow=(from.getDay()+6)%7; from.setDate(from.getDate()-dow); }
-  else if(p==='month'){ from.setDate(1); }
-  else if(p==='year'){ from.setMonth(0,1); }
-  else if(p==='all'){ from=new Date(2000,0,1); }
+  const from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
+  const to=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
+  if(p==='yesterday'){from.setDate(from.getDate()-1);to.setDate(to.getDate()-1)}
+  else if(p==='week'){const dow=(from.getDay()+6)%7;from.setDate(from.getDate()-dow)}
+  else if(p==='month'){from.setDate(1)}
+  else if(p==='year'){from.setMonth(0,1)}
+  else if(p==='all'){from.setFullYear(2000,0,1)}
   return {from:from.getTime(),to:to.getTime()};
 }
 function periodOrders(){
@@ -1091,651 +403,975 @@ function periodOrders(){
   return orders.filter(o=>o.ts>=r.from&&o.ts<=r.to);
 }
 function setHomePeriod(k){
-  if(!PERIOD_KEYS.includes(k)) k='today';
-  homePeriod=k;
-  safeSet(LS.homePeriod,k);
-  renderHome();
+  homePeriod=k;lsSet(LS.homePeriod,k);renderHome();
 }
-function updateBadges(){
-  const act=activeReminders().length;
-  const bb=$('#bellBadge');
-  if(bb){ bb.style.display=act?'flex':'none'; bb.textContent=act; }
-  const qb=$('#remQuickBadge');
-  if(qb){ qb.style.display=act?'flex':'none'; qb.textContent=act; }
-}
+
 function renderHome(){
-  renderHomePeriods();
-  renderHomeStats();
-  renderHomePendingReminders();
-  renderHomeCats();
-  renderHomeRecent();
-  updateBadges();
+  renderPills();renderHomeStats();renderHomePendingReminders();renderHomeCats();renderHomeRecent();updateBadges();
 }
-function renderHomePeriods(){
-  const el=$('#homePeriods'); if(!el) return;
-  el.innerHTML=PERIOD_KEYS.map(k=>'<button class="pill '+(homePeriod===k?'on':'')+'" onclick="setHomePeriod(\''+k+'\')">'+PERIOD_LABELS[k]+'</button>').join('');
+function renderPills(){
+  const el=document.getElementById('homePills');if(!el)return;
+  el.innerHTML=PERIOD_KEYS.map(k=>`<button class="pill ${homePeriod===k?'on':''}" onclick="setHomePeriod('${k}')">${PERIOD_LABELS[k]}</button>`).join('');
 }
 function renderHomeStats(){
-  const el=$('#homeStats'); if(!el) return;
-  const arr=periodOrders();
-  const total=arr.length;
-  const packed=arr.filter(o=>/pack/i.test(o.cat)).length;
-  const disp=arr.filter(o=>/dispatch/i.test(o.cat)).length;
-  const ret=arr.filter(o=>/return/i.test(o.cat)).length;
-  el.innerHTML=
-    '<div class="stat"><b>'+total+'</b><span>TOTAL</span></div>'+
-    '<div class="stat"><b>'+packed+'</b><span>PACKED PENDING</span></div>'+
-    '<div class="stat"><b>'+disp+'</b><span>DISPATCH</span></div>'+
-    '<div class="stat"><b>'+ret+'</b><span>RETURN</span></div>';
+  const list=periodOrders();
+  const total=list.length;
+  const packed=list.filter(o=>/pack/i.test(o.cat)).length;
+  const disp=list.filter(o=>/dispatch/i.test(o.cat)).length;
+  const ret=list.filter(o=>isReturnCat(o.cat)).length;
+  const el=document.getElementById('homeStats');
+  if(!el)return;
+  el.innerHTML=`
+    <div class="stat"><b>${total}</b><span>Total</span></div>
+    <div class="stat"><b>${packed}</b><span>Packed Pending</span></div>
+    <div class="stat"><b>${disp}</b><span>Dispatch</span></div>
+    <div class="stat"><b>${ret}</b><span>Return</span></div>`;
+}
+function shortWhen(r){
+  const t=r.snoozeUntil||r.at;const d=new Date(t);const n=new Date();
+  const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+  const b=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+  const diff=Math.round((b-a)/86400000);
+  if(diff===0)return 'ajj '+p2(d.getHours())+':'+p2(d.getMinutes());
+  if(diff===1)return 'kal';
+  return d.getDate()+' '+MON[d.getMonth()];
 }
 function renderHomePendingReminders(){
-  const el=$('#homePendingRem'); if(!el) return;
-  const act=activeReminders();
-  if(!act.length){ el.style.display='none'; return; }
-  el.style.display='block';
-  let h='<div class="prem-head">🔔 PENDING REMINDERS ('+act.length+')</div>';
-  const sorted=act.slice().sort((a,b)=>(a.snoozeUntil||a.at||0)-(b.snoozeUntil||b.at||0)).slice(0,4);
-  sorted.forEach(r=>{
-    const when=shortWhen(r);
-    let head, sub;
+  const el=document.getElementById('homePending');if(!el)return;
+  const list=activeReminders().slice().sort((a,b)=>(a.snoozeUntil||a.at)-(b.snoozeUntil||b.at));
+  if(!list.length){el.innerHTML='';return}
+  let h=`<div class="card premcard"><div class="prem-head">⏳ PENDING REMINDERS (${list.length})</div>`;
+  list.slice(0,4).forEach(r=>{
     if(r.num){
-      head='<div class="prem-num">'+esc(r.num)+(when?' <span class="prem-when">'+esc(when)+'</span>':'')+'</div>';
-      sub='<div class="prem-text">📋 '+esc(r.text)+'</div>';
+      h+=`<div class="prem-item">
+        <div style="flex:1;min-width:0">
+          <div class="prem-num">#${esc(r.num)} <span class="prem-when">${esc(shortWhen(r))}</span></div>
+          <div class="prem-text">📋 ${esc(r.text||'')}</div>
+        </div>
+        <button class="donebtn" onclick="reminderDoneItem('${r.id}')">✓ Done</button>
+      </div>`;
     }else{
-      head='<div class="prem-num" style="font-size:13.5px">'+esc(r.text)+'</div>';
-      sub=when?'<div class="prem-text">⏰ '+esc(fmtWhen(r))+'</div>':'';
+      h+=`<div class="prem-item">
+        <div style="flex:1;min-width:0">
+          <div class="prem-text" style="font-size:13px;font-weight:700;color:#fff">${esc(r.text||'')}</div>
+          <div class="prem-when">⏰ ${esc(fmtWhen(r.snoozeUntil||r.at))}</div>
+        </div>
+        <button class="donebtn" onclick="reminderDoneItem('${r.id}')">✓ Done</button>
+      </div>`;
     }
-    h+='<div class="prem-item">'+
-      '<div style="min-width:0">'+head+sub+'</div>'+
-      '<button class="donebtn" onclick="reminderDoneItem(\''+r.id+'\')">✓ Done</button>'+
-    '</div>';
   });
-  if(act.length>4) h+='<div class="hint" style="margin-top:6px">+'+(act.length-4)+' aur reminders...</div>';
+  if(list.length>4)h+=`<div class="hint" style="padding-top:8px">+${list.length-4} aur reminders... (🔔 dabayein)</div>`;
+  h+='</div>';
   el.innerHTML=h;
 }
 function renderHomeCats(){
-  const el=$('#homeCats'); if(!el) return;
-  const arr=periodOrders();
-  const counts=cats.map(c=>arr.filter(o=>o.cat===c.name).length);
-  const max=Math.max(1,Math.max.apply(null,counts.length?counts:[0]));
-  let h='<div class="cardhead">🏷 CATEGORY BREAKDOWN</div>';
-  cats.forEach((c,i)=>{
-    const n=counts[i];
-    const w=n?Math.max(6,Math.round(n/max*100)):0;
-    h+='<div class="catb-row">'+
-      '<span class="dot" style="background:'+c.color+'"></span>'+
-      '<span class="catb-name">'+esc(c.name)+'</span>'+
-      '<div class="catb-track"><div class="catb-fill" style="width:'+w+'%;background:'+c.color+'"></div></div>'+
-      '<span class="catb-count">'+n+'</span>'+
-    '</div>';
-  });
-  el.innerHTML=h;
+  const el=document.getElementById('homeCats');if(!el)return;
+  const list=periodOrders();
+  const counts=cats.map(c=>({c:c,n:list.filter(o=>o.cat===c.name).length}));
+  const max=Math.max(1,...counts.map(x=>x.n));
+  el.innerHTML=counts.map(x=>`
+    <div class="catb-row" onclick="jumpCat('${esc(x.c.name)}')">
+      <span class="catb-dot" style="background:${x.c.color}"></span>
+      <span class="catb-name">${esc(x.c.name)}</span>
+      <span class="catb-track"><span class="catb-fill" style="width:${x.n?Math.max(6,Math.round(x.n/max*100)):0}%;background:${x.c.color};display:block"></span></span>
+      <span class="catb-count">${x.n}</span>
+    </div>`).join('');
+}
+function jumpCat(name){
+  listCatFilter=name;
+  const sel=document.getElementById('listCatFilter');if(sel)sel.value=name;
+  switchTab('list');
 }
 function renderHomeRecent(){
-  const el=$('#homeRecent'); if(!el) return;
-  const arr=periodOrders().slice().sort((a,b)=>b.ts-a.ts).slice(0,5);
-  let h='<div class="cardhead">🕐 RECENT ORDERS</div>';
-  if(!arr.length){ h+='<div class="hint">Is period me koi order nahi.</div>'; }
-  else{
-    arr.forEach(o=>{
-      const c=cats.find(x=>x.name===o.cat)||{color:'#64748b'};
-      h+='<div class="rec-row" onclick="openDetail(\''+o.id+'\')">'+
-        '<span class="dot" style="background:'+c.color+'"></span>'+
-        '<div style="flex:1;min-width:0"><div class="rec-num">'+esc(o.num)+'</div>'+
-        '<div class="rec-meta">'+esc(o.cat)+' · '+fmtAgo(o.ts)+(o.note?' · '+esc(o.note):'')+'</div></div>'+
-        '<span style="color:#475569;font-size:16px">›</span>'+
-      '</div>';
-    });
-  }
-  el.innerHTML=h;
+  const el=document.getElementById('homeRecent');if(!el)return;
+  const list=periodOrders().slice().sort((a,b)=>b.ts-a.ts).slice(0,5);
+  if(!list.length){el.innerHTML='<div class="hint">Is period me koi order nahi.</div>';return}
+  el.innerHTML=list.map(o=>`
+    <div class="rec-row" onclick="openDetail('${o.id}')">
+      <span class="catb-dot" style="background:${catColor(o.cat)}"></span>
+      <div style="flex:1;min-width:0">
+        <div class="rec-num">#${esc(o.num)}</div>
+        <div class="rec-cat">${esc(o.cat)} · ${fmtD(o.ts)} ${fmtT(o.ts).slice(0,5)}</div>
+      </div>
+      <span class="rec-chev">›</span>
+    </div>`).join('');
+}
+function updateBadges(){
+  const n=activeReminders().length;
+  const b=document.getElementById('bellBadge');const q=document.getElementById('remQuickBadge');
+  if(b){b.textContent=n;b.classList.toggle('hide',n===0)}
+  if(q){q.textContent=n;q.classList.toggle('hide',n===0)}
 }
 
-/* ============================================================
-   LIST / SEARCH
-   ============================================================ */
-function orderRowHTML(o){
-  const c=cats.find(x=>x.name===o.cat)||{color:'#64748b'};
-  return '<div class="ord-chip">'+
-    '<div style="min-width:0;flex:1" onclick="openDetail(\''+o.id+'\')">'+
-      '<div class="n">'+esc(o.num)+'</div>'+
-      '<div class="nt"><span class="dot" style="background:'+c.color+'"></span> '+esc(o.cat)+' · '+fmtAgo(o.ts)+(o.note?' · 📝 '+esc(o.note):'')+'</div>'+
-    '</div>'+
-    '<button class="xbtn" onclick="openDetail(\''+o.id+'\')">⇄</button>'+
-    '<button class="xbtn" onclick="delOrderUI(\''+o.id+'\')">🗑</button>'+
-  '</div>';
+/* ================= 5. LIST ================= */
+let listQuery='';
+let listCatFilter='__all';
+let selMode=false;
+let selIds=new Set();
+function onListSearch(){
+  clearTimeout(window._lst);
+  window._lst=setTimeout(()=>{listQuery=document.getElementById('listSearch').value.trim();renderList()},150);
 }
-function onListSearchInput(){
-  clearTimeout(listSearchTimer);
-  listSearchTimer=setTimeout(()=>{ const i=$('#listSearch'); listSearch=i?i.value:''; renderList(); },150);
-}
-function pickListCat(i){
-  listCat=(i<0)?'all':(cats[i]?cats[i].name:'all');
+function setListSort(v){listSort=v;lsSet(LS.listSort,v);renderList()}
+function toggleSelMode(){
+  selMode=!selMode;selIds.clear();
+  const b=document.getElementById('selModeBtn');
+  if(b)b.textContent=selMode?'✕ Cancel Select':'☑ Select';
   renderList();
 }
+function toggleSel(id){
+  if(selIds.has(id))selIds.delete(id);else selIds.add(id);
+  renderList();
+}
+function listRowsHTML(list){
+  if(!list.length)return '<div class="hint">Koi order nahi.</div>';
+  return list.map(o=>`
+    <div class="rec-row">
+      ${selMode?`<button class="rchx" style="background:${selIds.has(o.id)?'#2563eb':'#22314a'};color:#fff" onclick="event.stopPropagation();toggleSel('${o.id}')">${selIds.has(o.id)?'✓':''}</button>`:''}
+      <span class="catb-dot" style="background:${catColor(o.cat)}"></span>
+      <div style="flex:1;min-width:0" onclick="openDetail('${o.id}')">
+        <div class="rec-num">#${esc(o.num)}</div>
+        <div class="rec-cat">${esc(o.cat)} · ${fmtD(o.ts)} ${fmtT(o.ts).slice(0,5)}${o.note?' · '+esc(o.note):''}</div>
+      </div>
+      <span class="rec-chev" onclick="openDetail('${o.id}')">›</span>
+    </div>`).join('');
+}
 function renderList(){
-  if(listCat!=='all'&&!cats.some(c=>c.name===listCat)) listCat='all';
-  const q=(listSearch||'').trim().toLowerCase();
-  const matchQ=o=>!q||o.num.toLowerCase().includes(q)||(o.note||'').toLowerCase().includes(q);
-  const base=orders.filter(matchQ);
-  const sort=jget(LS.listSort,'new');
-  const arr=base.filter(o=>listCat==='all'||o.cat===listCat);
-  arr.sort((a,b)=>{
-    if(sort==='old') return a.ts-b.ts;
-    if(sort==='cat') return a.cat.localeCompare(b.cat)||b.ts-a.ts;
-    return b.ts-a.ts;
-  });
-  const chipsEl=$('#listChips');
-  if(chipsEl){
-    let ch='<button class="chip '+(listCat==='all'?'on':'')+'" onclick="pickListCat(-1)">Sab <span class="cnt">'+base.length+'</span></button>';
-    cats.forEach((c,i)=>{
-      const n=base.filter(o=>o.cat===c.name).length;
-      ch+='<button class="chip '+(listCat===c.name?'on':'')+'" onclick="pickListCat('+i+')"><span class="dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cnt">'+n+'</span></button>';
-    });
-    chipsEl.innerHTML=ch;
+  const rows=document.getElementById('listRows');if(!rows)return;
+  let list=orders.slice();
+  if(listCatFilter!=='__all')list=list.filter(o=>o.cat===listCatFilter);
+  if(listQuery){
+    const q=listQuery.toLowerCase();
+    list=list.filter(o=>String(o.num).toLowerCase().includes(q)||String(o.note||'').toLowerCase().includes(q)||String(o.cat).toLowerCase().includes(q));
   }
-  const ls=$('#listSort'); if(ls) ls.value=sort;
-  const body=$('#listBody'); if(!body) return;
-  if(!arr.length){ body.innerHTML='<div class="hint">Koi order nahi mila.</div>'; return; }
-  body.innerHTML='<h3 style="margin:0 0 10px;font-size:14px;font-weight:800">'+arr.length+' orders</h3>'+arr.map(orderRowHTML).join('');
-}
-function onSearchInput(){
-  clearTimeout(searchTimer);
-  searchTimer=setTimeout(renderSearch,150);
-}
-function renderSearch(){
-  const body=$('#searchBody'); if(!body) return;
-  const inp=$('#searchInput');
-  const q=(inp&&inp.value||'').trim().toLowerCase();
-  if(!q){ body.innerHTML='<div class="hint">Number, note ya category likh kar search karein.</div>'; return; }
-  const arr=orders.filter(o=>o.num.toLowerCase().includes(q)||(o.note||'').toLowerCase().includes(q)||(o.cat||'').toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts);
-  body.innerHTML=arr.length?('<h3 style="margin:0 0 10px;font-size:14px;font-weight:800">'+arr.length+' result</h3>'+arr.map(orderRowHTML).join('')):'<div class="hint">Kuch nahi mila.</div>';
-}
+  if(listSort==='new')list.sort((a,b)=>b.ts-a.ts);
+  else if(listSort==='old')list.sort((a,b)=>a.ts-b.ts);
+  else if(listSort==='num')list.sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+  else list.sort((a,b)=>String(a.cat).localeCompare(String(b.cat))||b.ts-a.ts);
 
-/* ---------- detail / manual / batch ---------- */
-function openManual(){
-  const sel=$('#manCat');
-  sel.innerHTML=cats.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join('');
-  const last=jget(LS.lastCat,cats[0].name);
-  sel.value=cats.some(c=>c.name===last)?last:cats[0].name;
-  if(listCat!=='all'&&cats.some(c=>c.name===listCat)) sel.value=listCat;
-  $('#manNum').value=''; $('#manNote').value='';
-  $('#manualModal').classList.add('show');
-  setTimeout(()=>{try{$('#manNum').focus();}catch(e){}},120);
-}
-function saveManual(){
-  const num=$('#manNum').value.trim();
-  const note=$('#manNote').value.trim();
-  const cat=$('#manCat').value;
-  const res=addOrder({num:num,note:note,cat:cat});
-  if(!res.ok){ toast('⚠ '+res.msg); return; }
-  beepOk();
-  closeModal('manualModal');
-  toast('✅ Order add: '+res.order.num+' → '+res.order.cat);
-  refreshAfterChange();
-  checkRemindersHit(res.order.num);
-}
-function openDetail(id){
-  detailId=id;
-  const box=$('#detailBody'); if(!box) return;
-  const o=orders.find(x=>x.id===id);
-  if(!o){
-    box.innerHTML='<h3>Order</h3><div class="hint">Order nahi mila (shayad delete ho gaya).</div>'+
-      '<button class="btn sec blk" style="margin-top:10px" onclick="closeModal(\'detailModal\')">Band karein</button>';
-    $('#detailModal').classList.add('show'); return;
+  const cEl=document.getElementById('listCount');
+  if(cEl){
+    cEl.textContent='📋 '+list.length+' orders'+(selMode?' — '+selIds.size+' selected':'');
   }
-  const c=cats.find(x=>x.name===o.cat)||{color:'#64748b'};
-  box.innerHTML=
-    '<div style="font-size:21px;font-weight:800">'+esc(o.num)+'</div>'+
-    '<div class="hint" style="margin-top:2px">'+new Date(o.ts).toLocaleString('en-GB')+'</div>'+
-    '<div style="margin-top:8px;font-size:13px"><span class="dot" style="background:'+c.color+'"></span> '+esc(o.cat)+'</div>'+
-    (o.note?'<div style="margin-top:6px;font-size:13px">📝 '+esc(o.note)+'</div>':'')+
-    '<label>Category badlein</label>'+
-    '<select id="detailCat">'+cats.map(x=>'<option value="'+esc(x.name)+'" '+(x.name===o.cat?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'+
-    '<div class="row" style="margin-top:12px">'+
-      '<button class="btn ok sm" onclick="detailTransfer()">⇄ Transfer</button>'+
-      '<button class="btn sec sm" onclick="copyDetailNum()">📋 Copy</button>'+
-      '<button class="btn dang sm" onclick="detailDelete()">🗑 Delete</button>'+
-      '<button class="btn sec sm" onclick="closeModal(\'detailModal\')">Band</button>'+
-    '</div>';
-  $('#detailModal').classList.add('show');
-}
-function copyDetailNum(){ const o=orders.find(x=>x.id===detailId); if(o) copyTxt(o.num); }
-function detailTransfer(){
-  const o=orders.find(x=>x.id===detailId); if(!o){ toast('Order nahi mila'); return; }
-  const nc=$('#detailCat').value;
-  if(nc===o.cat){ toast('Category pehle se wahi hai'); return; }
-  transferOrder(o.id,nc);
-  beepOk();
-  toast('⇄ '+o.num+' → '+nc);
-  closeModal('detailModal');
-  refreshAfterChange();
-  checkRemindersHit(o.num);
-}
-function detailDelete(){
-  const o=orders.find(x=>x.id===detailId); if(!o) return;
-  closeModal('detailModal');
-  delOrderUI(o.id);
-}
-function openBatch(){
-  const opts=cats.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+' ('+orders.filter(o=>o.cat===c.name).length+')</option>').join('');
-  const f=$('#batchFrom'), t=$('#batchTo');
-  f.innerHTML=opts; t.innerHTML=opts;
-  if(listCat!=='all'&&cats.some(c=>c.name===listCat)) f.value=listCat;
-  if(cats.length>1) t.selectedIndex=(f.selectedIndex+1)%cats.length;
-  $('#batchModal').classList.add('show');
-}
-function batchTransfer(){
-  const from=$('#batchFrom').value, to=$('#batchTo').value;
-  if(from===to) return toast('⚠ Same category chuni hai');
-  let n=0;
-  orders.forEach(o=>{ if(o.cat===from){ o.cat=to; n++; } });
-  saveOrders();
-  closeModal('batchModal');
-  toast(n?('⇄ '+n+' orders "'+to+'" me transfer'):'Koi order nahi mila');
-  refreshAfterChange();
+  let bar='';
+  if(selMode&&selIds.size){
+    bar=`<div class="btnrow" style="padding:8px 0;border-top:1px solid #1d2b42">
+      <button class="btn" style="flex:1" onclick="batchTransfer()">➡ Transfer</button>
+      <button class="btn red" style="flex:1" onclick="batchDelete()">🗑 Delete</button>
+    </div>`;
+  }
+  rows.innerHTML=listRowsHTML(list)+bar;
+  const catSel=document.getElementById('listCatFilter');
+  if(catSel){
+    catSel.innerHTML='<option value="__all">Sab categories</option>'+cats.map(c=>`<option value="${esc(c.name)}" ${listCatFilter===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
+  }
+  const sortSel=document.getElementById('listSortSel');
+  if(sortSel){
+    sortSel.innerHTML=[['new','Naye pehle'],['old','Purane pehle'],['num','Number'],['cat','Category']]
+      .map(a=>`<option value="${a[0]}" ${listSort===a[0]?'selected':''}>${a[1]}</option>`).join('');
+  }
 }
 function batchDelete(){
-  const from=$('#batchFrom').value;
-  const arr=orders.filter(o=>o.cat===from);
-  if(!arr.length) return toast('Is category me koi order nahi');
-  if(!confirm('"'+from+'" ke '+arr.length+' orders trash me bhejein? (24h tak restore ho sakte hain)')) return;
-  arr.forEach(o=>{
-    trash.unshift({id:o.id,num:o.num,cat:o.cat,note:o.note||'',ts:o.ts,delAt:Date.now()});
+  if(!selIds.size)return;
+  if(!confirm(selIds.size+' orders trash me bhej dein?'))return;
+  [...selIds].forEach(id=>deleteOrder(id));
+  selIds.clear();
+  refreshAfterChange();toast('🗑 Trash me bhej diye');
+}
+function batchTransfer(){
+  if(!selIds.size)return;
+  const opts=cats.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+  openSheet(`
+    <div class="sheet-title">➡ Transfer ${selIds.size} orders</div>
+    <label class="lbl">Nayi category</label>
+    <select id="bCat" class="fld">${opts}</select>
+    <div class="hint" style="margin-bottom:10px">Return category me transfer karne par purana record bhi rahega aur Return ka naya record add hoga.</div>
+    <button class="btn green" style="width:100%" onclick="doBatchTransfer()">Transfer karen</button>`);
+}
+function doBatchTransfer(){
+  const nc=document.getElementById('bCat').value;
+  const ids=[...selIds];
+  let added=0;
+  ids.forEach(id=>{
+    const o=orders.find(x=>x.id===id);if(!o)return;
+    if(isReturnCat(nc)&&orders.some(x=>x.id!==o.id&&String(x.num).toLowerCase()===String(o.num).toLowerCase())){
+      const r=addOrder({num:o.num,cat:nc,note:o.note});
+      if(r.ok)added++;
+    }else{o.cat=nc}
   });
-  orders=orders.filter(o=>o.cat!==from);
-  saveOrders(); saveTrash();
-  closeModal('batchModal');
-  toast('🗑 '+arr.length+' orders trash me');
+  saveOrders();selIds.clear();selMode=false;
+  const b=document.getElementById('selModeBtn');if(b)b.textContent='☑ Select';
+  closeSheet();refreshAfterChange();
+  toast(added?('✔ '+added+' Return records add hue (original bhi rahe)'):'✔ Transfer ho gaya');
+}
+
+/* ================= 6. DETAIL SHEET ================= */
+function openSheet(html){
+  const sh=document.getElementById('modalSheet');
+  sh.innerHTML=html;sh.scrollTop=0;
+  document.getElementById('modalHost').classList.add('open');
+}
+function closeSheet(){document.getElementById('modalHost').classList.remove('open')}
+
+function openDetail(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  const catOpts=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===o.cat?'selected':''}>${esc(c.name)}</option>`).join('');
+  openSheet(`
+    <div class="sheet-title">📦 #${esc(o.num)}</div>
+    <label class="lbl">Category</label>
+    <select id="dCat" class="fld">${catOpts}</select>
+    <label class="lbl">Remark / Note</label>
+    <input id="dNote" class="fld" inputmode="text" value="${esc(o.note||'')}" placeholder="Remark">
+    <div class="hint" style="margin-bottom:10px">Banaya gaya: ${fmtDT(o.ts)}</div>
+    <div class="btnrow">
+      <button class="btn green" style="flex:1" onclick="saveDetail('${o.id}')">💾 Save</button>
+      <button class="btn red" onclick="delFromDetail('${o.id}')">🗑 Delete</button>
+    </div>`);
+}
+function saveDetail(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  const nc=document.getElementById('dCat').value;
+  const nn=document.getElementById('dNote').value.trim();
+  if(isReturnCat(nc)&&orders.some(x=>x.id!==o.id&&String(x.num).toLowerCase()===String(o.num).toLowerCase())){
+    const r=addOrder({num:o.num,cat:nc,note:nn});
+    o.note=nn;
+    saveOrders();closeSheet();refreshAfterChange();
+    if(r.ok)toast('↩ Return record add ho gaya — purana bhi rahega');
+    return;
+  }
+  o.cat=nc;o.note=nn;
+  saveOrders();closeSheet();refreshAfterChange();
+  toast('✔ Save ho gaya');
+}
+function delFromDetail(id){
+  if(!confirm('Ye order trash me bhej dein?'))return;
+  deleteOrder(id);closeSheet();refreshAfterChange();toast('🗑 Trash me bhej diya');
+}
+
+/* ================= 7. SCAN ================= */
+let stream=null,detector=null,scanTimer=null,lastScanVal='',lastScanAt=0,torchOn=false,pendingDup=null,scanCat=lastCat,recentScans=[];
+
+function openScan(){
+  scanCat=lastCat;
+  const w=document.getElementById('scanWrap');
+  w.className='scanwrap lay'+(scanLayout||1);
+  renderScanCat();
+  document.getElementById('scanModal').classList.add('open');
+  setScanRes('Camera on kar raha hoon...','');
+  startCamera();
+}
+function renderScanCat(){
+  const s=document.getElementById('scanCat');if(!s)return;
+  s.innerHTML=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===scanCat?'selected':''}>${esc(c.name)}</option>`).join('');
+}
+function setScanRes(msg,cls){
+  const el=document.getElementById('scanRes');
+  el.textContent=msg;
+  el.className='scanres '+(cls||'');
+}
+async function createDetectorAsync(){
+  if(!('BarcodeDetector' in window))return null;
+  try{
+    const fmts=await window.BarcodeDetector.getSupportedFormats();
+    const want=['ean_13','ean_8','code_128','code_39','code_93','upc_a','upc_e','itf','codabar','qr_code'];
+    const use=want.filter(f=>fmts.includes(f));
+    return new window.BarcodeDetector({formats:use.length?use:undefined});
+  }catch(e){
+    try{return new window.BarcodeDetector()}catch(e2){return null}
+  }
+}
+async function startCamera(){
+  const v=document.getElementById('cam');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    v.srcObject=stream;await v.play();
+    torchOn=false;
+    detector=await createDetectorAsync();
+    if(!detector)setScanRes('BarcodeDetector support nahi — neeche number likh kar add karen','warn');
+    else setScanRes('Camera tayyar — barcode samne rakhen','');
+    startScanTick();
+  }catch(e){
+    setScanRes('Camera nahi chal saka: '+((e&&e.message)||e),'err');
+  }
+}
+function startScanTick(){
+  stopScanTick();
+  scanTimer=setInterval(async()=>{
+    const v=document.getElementById('cam');
+    const modal=document.getElementById('scanModal');
+    if(!detector||!v||!modal.classList.contains('open')||v.readyState<2)return;
+    try{
+      const codes=await detector.detect(v);
+      if(codes&&codes.length){
+        const val=String(codes[0].rawValue||'').trim();
+        if(val){
+          const now=Date.now();
+          if(val===lastScanVal&&now-lastScanAt<800)return;
+          lastScanVal=val;lastScanAt=now;
+          handleScan(val);
+        }
+      }
+    }catch(e){}
+  },180);
+}
+function stopScanTick(){if(scanTimer){clearInterval(scanTimer);scanTimer=null}}
+async function toggleTorch(){
+  try{
+    if(!stream)return;
+    const tr=stream.getVideoTracks()[0];
+    torchOn=!torchOn;
+    await tr.applyConstraints({advanced:[{torch:torchOn}]});
+  }catch(e){toast('Torch support nahi')}
+}
+function stopCamera(){
+  stopScanTick();
+  try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}catch(e){}
+  const v=document.getElementById('cam');if(v)v.srcObject=null;
+}
+function closeScan(){
+  stopCamera();
+  document.getElementById('scanModal').classList.remove('open');
   refreshAfterChange();
 }
-function runDupCheck(){
-  const map=new Map();
-  orders.forEach(o=>{ const k=o.num.toLowerCase(); if(!map.has(k)) map.set(k,[]); map.get(k).push(o); });
-  const dups=Array.from(map.values()).filter(a=>a.length>1);
-  const body=$('#dupBody');
-  if(!dups.length) body.innerHTML='<div class="hint">✅ Koi duplicate number nahi mila.</div>';
-  else body.innerHTML=dups.map(a=>'<div class="rem-item"><div class="rem-txt">'+esc(a[0].num)+' ('+a.length+'×)</div>'+
-    '<div class="hint">'+a.map(o=>esc(o.cat)+' · '+fmtAgo(o.ts)).join(' | ')+'</div></div>').join('');
-  $('#dupModal').classList.add('show');
-}
-
-/* ============================================================
-   SETTINGS
-   ============================================================ */
-function renderSettingsDynamic(){
-  renderBeepUI(); renderLayoutUI(); renderCatUI(); renderSettingsReminders(); renderTrash();
-}
-function renderBeepUI(){
-  const el=$('#beepUI'); if(!el) return;
-  const k=currentBeepKey();
-  const vol=parseInt(jget(LS.beepVol,100),10)||100;
-  const opts=Object.keys(BEEP_OPTIONS).map(key=>'<option value="'+key+'" '+(key===k?'selected':'')+'>'+esc(BEEP_OPTIONS[key].name)+'</option>').join('');
-  el.innerHTML=
-    '<label>Beep ki awaz</label>'+
-    '<select id="beepSel" onchange="setScannerBeep(this.value)">'+opts+'</select>'+
-    '<div class="hint" style="margin-top:6px">'+esc(BEEP_OPTIONS[k].desc)+'</div>'+
-    '<label>Awaz ka volume: <span id="beepVolLbl" style="color:#60a5fa">'+vol+'%</span></label>'+
-    '<input type="range" id="beepVol" min="0" max="100" step="5" value="'+vol+'" oninput="setBeepVol(this.value)">'+
-    '<div class="row" style="margin-top:10px">'+
-      '<button class="btn ok sm" onclick="testBeepOk()">▶ Test OK</button>'+
-      '<button class="btn dang sm" onclick="testBeepErr()">▶ Test Error</button>'+
-    '</div>'+
-    '<div class="hint" style="margin-top:8px">Phone ki <b>media volume full</b> rakhein. Zyada shor me <b>"Triple Loud"</b>, <b>"Long Beep"</b> ya <b>"Siren"</b> chunein.</div>';
-}
-function renderLayoutUI(){
-  const el=$('#layoutUI'); if(!el) return;
-  const cur=String(jget(LS.scanLayout,'1'));
-  el.innerHTML='<label>Scan screen ka layout</label>'+
-    '<select id="laySel" onchange="setScanLayout(this.value)">'+
-    SCAN_LAYOUT_NAMES.map((n,i)=>'<option value="'+(i+1)+'" '+(cur===String(i+1)?'selected':'')+'>'+(i+1)+' · '+esc(n)+'</option>').join('')+
-    '</select>'+
-    '<div class="hint" style="margin-top:6px">Layout scan screen ke upar se bhi badla ja sakta hai.</div>';
-  const s=$('#scanLayoutSel');
-  if(s) s.innerHTML=SCAN_LAYOUT_NAMES.map((n,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(n)+'</option>').join('');
-}
-function renderCatUI(){
-  const el=$('#catUI'); if(!el) return;
-  let h=cats.map((c,i)=>{
-    const n=orders.filter(o=>o.cat===c.name).length;
-    if(editingCat===i){
-      return '<div class="rem-item"><div class="row">'+
-        '<input id="catRenameInput" value="'+esc(c.name)+'" style="flex:1;min-width:120px">'+
-        '<button class="btn ok sm" onclick="saveRenameCat('+i+')">✓</button>'+
-        '<button class="btn sec sm" onclick="cancelRenameCat()">✕</button>'+
-      '</div></div>';
-    }
-    return '<div class="cat-row">'+
-      '<span class="dot" style="background:'+c.color+'"></span>'+
-      '<span style="font-weight:700">'+esc(c.name)+'</span>'+
-      '<span class="cnt">'+n+'</span>'+
-      '<button class="xbtn" onclick="renameCatUI('+i+')">✎</button>'+
-      '<button class="xbtn" onclick="deleteCatUI('+i+')">🗑</button>'+
-    '</div>';
-  }).join('');
-  h+='<label>Nayi category</label>'+
-     '<input id="newCatName" placeholder="Category ka naam">'+
-     '<div class="palette" style="margin-top:8px">'+
-       CAT_PALETTE.map(col=>'<button class="sw '+(col===newCatColor?'on':'')+'" style="background:'+col+'" onclick="pickCatColor(\''+col+'\')"></button>').join('')+
-     '</div>'+
-     '<button class="btn sm" style="margin-top:8px" onclick="addCategory()">+ Category add</button>';
-  el.innerHTML=h;
-}
-function renderTrash(){
-  const el=$('#trashUI'); if(!el) return;
-  if(!trash.length){ el.innerHTML='<div class="hint">Trash khali hai.</div>'; return; }
-  el.innerHTML=trash.map(t=>{
-    const left=Math.max(0,DAY-(Date.now()-(t.delAt||0)));
-    const hh=Math.floor(left/3600000), mm=Math.floor((left%3600000)/60000);
-    return '<div class="ord-chip">'+
-      '<div style="min-width:0;flex:1"><div class="n">'+esc(t.num)+'</div><div class="nt">'+esc(t.cat)+' · '+hh+'h '+mm+'m baki</div></div>'+
-      '<button class="btn ok sm" onclick="restoreFromTrash(\''+t.id+'\')">↩ Restore</button>'+
-    '</div>';
-  }).join('');
-}
-
-/* ============================================================
-   REPORT — no yellow pending line, compressed print
-   ============================================================ */
-const REPORT_CSS=`
-.rep-wrap{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#0f172a}
-.rep-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f172a;padding:3px 0;margin-bottom:6px}
-.rep-title{font-size:16px;font-weight:800;letter-spacing:.5px}
-.rep-sub{font-size:9px;color:#475569}
-.day-block{margin-bottom:6px}
-.day-head-tbl{width:100%;border-collapse:collapse}
-.day-head-tbl td{border:none;border-bottom:1px solid #94a3b8;padding:2px}
-.dh-date{font-size:11px;font-weight:800;line-height:1.2}
-.dh-meta{font-size:9px;color:#64748b;line-height:1.2}
-.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2px}
-.cat-table th{font-size:9.5px;text-align:left;padding:2px 3px;border-top:2px solid #334155;border-bottom:1px solid #94a3b8;background:#f1f5f9}
-.cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:middle}
-.cc-count{font-size:8px;color:#64748b;font-weight:600}
-.cat-table td{padding:1.5px 3px;border:.5px solid #cbd5e1;vertical-align:top}
-.ord-item{padding:0 0 1px}
-.ord-no{font-size:10.5px;font-weight:800;line-height:1.25;display:block}
-.ord-note{font-size:8px;color:#64748b;line-height:1.15;display:block;margin-top:1px}
-@media print{
-  @page{size:A4 landscape;margin:5mm 6mm}
-  html,body{background:#fff!important;margin:0!important;padding:0!important;color:#000}
-  body > *:not(#printArea){display:none!important}
-  #printArea{display:block!important;position:static!important;width:auto!important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #printArea .rep-wrap{padding:0;page-break-inside:auto!important;break-inside:auto!important}
-  #printArea .rep-top{padding:2px 0;margin-bottom:3px;border-bottom:1.5px solid #0f172a;
-    page-break-inside:auto!important;break-inside:auto!important;page-break-after:auto!important}
-  #printArea .rep-title{font-size:13px;letter-spacing:.4px}
-  #printArea .rep-sub{font-size:7.5px;line-height:1.2}
-  #printArea .day-block{margin-bottom:4px;page-break-inside:auto!important;break-inside:auto!important;
-    page-break-before:auto!important;page-break-after:auto!important}
-  #printArea .day-block:last-child{margin-bottom:0}
-  #printArea .day-head-tbl td{padding:1px 2px;border-bottom:1px solid #64748b;page-break-inside:auto!important}
-  #printArea .dh-date{font-size:10px;line-height:1.15}
-  #printArea .dh-meta{font-size:8px;line-height:1.15}
-  #printArea .cat-table{margin-top:1px;page-break-inside:auto!important;break-inside:auto!important}
-  #printArea .cat-table thead{display:table-header-group}
-  #printArea .cat-table tbody,#printArea .cat-table tr,#printArea .cat-table td{page-break-inside:auto!important;break-inside:auto!important}
-  #printArea .cat-table th{font-size:8px;padding:1px 2px;border-top:1.5px solid #334155;border-bottom:.5px solid #94a3b8}
-  #printArea .cp-dot{width:7px;height:7px;margin-right:2px}
-  #printArea .cc-count{font-size:7px}
-  #printArea .cat-table td{padding:.5px 2px;border-width:.5px;border-style:solid;border-color:#cbd5e1}
-  #printArea .ord-item{padding:0;page-break-inside:avoid;break-inside:avoid}
-  #printArea .ord-no{font-size:9px;line-height:1.1}
-  #printArea .ord-note{font-size:7px;line-height:1.05;margin-top:0}
-}`;
-
-function currentReportRange(){
-  const v=repRangeSel||'today';
-  const now=new Date();
-  const end=new Date(now); end.setHours(23,59,59,999);
-  let start=new Date(now); start.setHours(0,0,0,0);
-  if(v==='yesterday'){ start.setDate(start.getDate()-1); end.setDate(end.getDate()-1); }
-  else if(v==='3d') start.setDate(start.getDate()-2);
-  else if(v==='7d') start.setDate(start.getDate()-6);
-  else if(v==='30d') start.setDate(start.getDate()-29);
-  else if(v==='all') start=new Date(2000,0,1);
-  return {key:v,from:start.getTime(),to:end.getTime()};
-}
-function repRangeLabel(key){
-  return {today:'Aaj',yesterday:'Kal','3d':'Aakhri 3 din','7d':'Aakhri 7 din','30d':'Aakhri 30 din',all:'Sab orders'}[key]||key;
-}
-function reportCols(print){
-  const v=String(jget(LS.printCols,'auto'));
-  if(v==='2'||v==='3'||v==='4') return parseInt(v,10);
-  return print?3:2;
-}
-function buildReportModel(){
-  const r=currentReportRange();
-  const inRange=orders.filter(o=>o.ts>=r.from&&o.ts<=r.to);
-  const map=new Map();
-  inRange.forEach(o=>{
-    const d=new Date(o.ts); d.setHours(0,0,0,0);
-    const k=d.getTime();
-    if(!map.has(k)) map.set(k,{dayStart:k,dayEnd:k+DAY-1,items:[]});
-    map.get(k).items.push(o);
-  });
-  const known=cats.map(c=>c.name);
-  const blocks=Array.from(map.values()).sort((a,b)=>b.dayStart-a.dayStart).map(day=>{
-    const cols=cats.map(c=>({name:c.name,color:c.color,
-      items:day.items.filter(o=>o.cat===c.name).sort((x,y)=>x.ts-y.ts)}));
-    const other=day.items.filter(o=>!known.includes(o.cat));
-    if(other.length) cols.push({name:'Other',color:'#64748b',items:other.sort((x,y)=>x.ts-y.ts)});
-    const pending=orders.filter(o=>o.ts<day.dayStart&&!/pack|dispatch/i.test(o.cat)).length;
-    return {dayStart:day.dayStart,dayEnd:day.dayEnd,total:day.items.length,cols:cols,pending:pending};
-  });
-  return {range:r,label:repRangeLabel(r.key),blocks:blocks,total:inRange.length};
-}
-function ordItemHTML(o){
-  return '<div class="ord-item"><span class="ord-no">'+esc(o.num)+'</span>'+
-    (o.note?'<span class="ord-note">'+esc(o.note)+'</span>':'')+'</div>';
-}
-function dayBlockHTML(b,print){
-  const per=reportCols(print);
-  let h='<div class="day-block">';
-  h+='<table class="day-head-tbl"><tr><td>'+
-      '<div class="dh-date">'+esc(fmtDay(b.dayStart))+'</div>'+
-      '<div class="dh-meta">'+b.total+' orders'+(b.pending?' · Pending: '+b.pending:'')+'</div>'+
-     '</td></tr></table>';
-  for(let i=0;i<b.cols.length;i+=per){
-    const group=b.cols.slice(i,i+per);
-    h+='<table class="cat-table"><thead><tr>';
-    group.forEach(c=>{
-      h+='<th><span class="cp-dot" style="background:'+c.color+'"></span>'+esc(c.name)+' <span class="cc-count">('+c.items.length+')</span></th>';
-    });
-    h+='</tr></thead><tbody>';
-    const maxN=Math.max(1,Math.max.apply(null,group.map(c=>c.items.length)));
-    for(let r2=0;r2<maxN;r2++){
-      h+='<tr>';
-      group.forEach(c=>{
-        const o=c.items[r2];
-        h+='<td>'+(o?ordItemHTML(o):'')+'</td>';
-      });
-      h+='</tr>';
-    }
-    h+='</tbody></table>';
+function handleScan(val){
+  const num=String(val).replace(/^#/,'');
+  const res=addOrder({num:num,cat:scanCat});
+  if(res.ok){
+    playTones(BEEP_OPTIONS[beepKey].ok);vibrate(BEEP_OPTIONS[beepKey].vok);
+    setScanRes('✔ '+num+' → '+scanCat,'ok');
+    pushRecent(num,scanCat);
+    refreshAfterChange();
+    checkRemindersHit(num);
+  }else{
+    playTones(BEEP_OPTIONS[beepKey].err);vibrate(BEEP_OPTIONS[beepKey].verr);
+    setScanRes('⚠ '+res.msg,'err');
+    showPendingDup(res.dup,num);
   }
-  h+='</div>';
-  return h;
+}
+function scanManualAdd(){
+  const el=document.getElementById('scanManual');
+  const v=el.value.trim();
+  if(!v)return;
+  el.value='';
+  handleScan(v);
+}
+function pushRecent(num,cat){
+  recentScans=recentScans.filter(r=>String(r.num).toLowerCase()!==String(num).toLowerCase());
+  recentScans.unshift({num:num,cat:cat});
+  if(recentScans.length>6)recentScans.length=6;
+  renderScanRecent();
+}
+function renderScanRecent(){
+  const el=document.getElementById('recentChips');if(!el)return;
+  el.innerHTML=recentScans.map((r,i)=>`<span class="rchip"><span class="rcdot" style="background:${catColor(r.cat)}"></span>#${esc(r.num)}<button class="rchx" onclick="deleteRecentScan(${i})">✕</button></span>`).join('');
+}
+function deleteRecentScan(i){
+  const r=recentScans[i];if(!r)return;
+  recentScans.splice(i,1);renderScanRecent();
+  const o=orders.find(x=>String(x.num).toLowerCase()===String(r.num).toLowerCase());
+  if(o){deleteOrder(o.id);refreshAfterChange();toast('🗑 Trash me bhej diya')}
+  else toast('Chip hata diya');
+}
+function showPendingDup(dup,num){
+  pendingDup={dup:dup,num:num};
+  const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
+  openSheet(`
+    <div class="sheet-title">⚠ Duplicate number</div>
+    <div class="hint">#${esc(num||dup.num)} pehle se mojod hy — <b>${esc(dup.cat)}</b> me (${fmtDT(dup.ts)}).</div>
+    <div style="height:12px"></div>
+    <button class="btn orange" style="width:100%;margin-bottom:8px" onclick="dupAddReturn()">↩ ${esc(retCat)} me add karen (purana bhi rahega)</button>
+    <button class="btn" style="width:100%;margin-bottom:8px" onclick="dupAddAnyway()">Phir bhi add karen</button>
+    <button class="btn gray" style="width:100%" onclick="clearPendingDup()">Cancel</button>`);
+}
+function dupAddAnyway(){
+  if(!pendingDup)return;
+  const r=addOrder({num:pendingDup.num,cat:scanCat,force:true});
+  clearPendingDup();
+  if(r.ok){setScanRes('✔ '+pendingDup.num+' add ho gaya','ok');pushRecent(r.order.num,scanCat);refreshAfterChange()}
+}
+function dupAddReturn(){
+  if(!pendingDup)return;
+  const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
+  const r=addOrder({num:pendingDup.num,cat:retCat});
+  clearPendingDup();
+  if(r.ok){setScanRes('↩ '+r.order.num+' → '+retCat,'ok');pushRecent(r.order.num,retCat);refreshAfterChange();toast('↩ Return me add ho gaya')}
+}
+function clearPendingDup(){pendingDup=null;closeSheet()}
+
+/* ================= 8. BEEP ================= */
+const BEEP_OPTIONS={
+  default:{name:'Default',desc:'2 × 2400Hz square — tez aur saaf',ok:[{f:2400,d:.07,t:'square',g:.9},{f:2400,d:.07,t:'square',g:.9}],err:[{f:900,d:.16,t:'sawtooth',g:.9},{f:600,d:.2,t:'sawtooth',g:.9}],vok:[35],verr:[60,50,60]},
+  loud:{name:'Triple Loud',desc:'3 × 2800Hz — sabse zyada shor',ok:[{f:2800,d:.06,t:'square',g:1},{f:2800,d:.06,t:'square',g:1},{f:2800,d:.09,t:'square',g:1}],err:[{f:1000,d:.14,t:'sawtooth',g:1},{f:700,d:.18,t:'sawtooth',g:1},{f:500,d:.22,t:'sawtooth',g:1}],vok:[30],verr:[60,40,60]},
+  single:{name:'Single',desc:'Ek 2500Hz beep',ok:[{f:2500,d:.1,t:'square',g:.9}],err:[{f:700,d:.25,t:'sawtooth',g:.9}],vok:[30],verr:[70]},
+  long:{name:'Long',desc:'2300Hz lambi beep',ok:[{f:2300,d:.45,t:'square',g:.9}],err:[{f:650,d:.5,t:'sawtooth',g:.9}],vok:[45],verr:[90]},
+  alarm:{name:'Alarm',desc:'Sawtooth sweep 900 ↔ 2600',ok:[{f:900,f2:2600,d:.22,t:'sawtooth',g:.9}],err:[{f:1400,f2:500,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
+  chime:{name:'Chime',desc:'Triangle 1400 → 1900 → 2500',ok:[{f:1400,d:.09,t:'triangle',g:.9},{f:1900,d:.09,t:'triangle',g:.9},{f:2500,d:.14,t:'triangle',g:.9}],err:[{f:1200,d:.1,t:'triangle',g:.9},{f:800,d:.2,t:'triangle',g:.9}],vok:[25],verr:[60]},
+  cash:{name:'Cash Register',desc:'3200/4200 ping + 250Hz thud',ok:[{f:3200,d:.06,t:'square',g:.8},{f:4200,d:.09,t:'square',g:.8},{f:250,d:.14,t:'sine',g:1}],err:[{f:400,d:.2,t:'square',g:.9}],vok:[30],verr:[70]},
+  robot:{name:'Robot',desc:'Sawtooth 2200 → 1200 × 2',ok:[{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9},{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9}],err:[{f:900,f2:300,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
+  siren:{name:'Siren',desc:'Square 700 ↔ 2200 × 3',ok:[{f:700,f2:2200,d:.16,t:'square',g:.9},{f:2200,f2:700,d:.16,t:'square',g:.9},{f:700,f2:2200,d:.16,t:'square',g:.9}],err:[{f:300,f2:900,d:.3,t:'square',g:.9}],vok:[45],verr:[90]},
+  mute:{name:'Mute',desc:'Sirf vibration, koi awaaz nahi',ok:[],err:[],vok:[60],verr:[120]}
+};
+let audioCtx=null;
+function ensureAudio(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    return audioCtx;
+  }catch(e){return null}
+}
+function beepVolume(){return Math.max(.05,Math.min(1,beepVol/100))}
+function vibrate(pat){try{if(navigator.vibrate)navigator.vibrate(pat||50)}catch(e){}}
+function playTones(list){
+  if(!list||!list.length)return;
+  try{
+    const ctx=ensureAudio();if(!ctx)return;
+    const master=ctx.createGain();
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-8;comp.knee.value=8;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.12;
+    master.connect(comp);comp.connect(ctx.destination);
+    master.gain.value=beepVolume();
+    let t=ctx.currentTime+.01;
+    list.forEach(n=>{
+      const o=ctx.createOscillator();const g=ctx.createGain();
+      o.type=n.t||'square';
+      o.frequency.setValueAtTime(n.f,t);
+      if(n.f2)o.frequency.exponentialRampToValueAtTime(n.f2,t+n.d);
+      const peak=n.g||1;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(peak,t+.008);
+      g.gain.setValueAtTime(peak,t+n.d*.72);
+      g.gain.exponentialRampToValueAtTime(.0001,t+n.d);
+      o.connect(g);g.connect(master);
+      o.start(t);o.stop(t+n.d+.02);
+      t+=n.d+(n.dl||.02);
+    });
+    setTimeout(()=>{try{master.disconnect()}catch(e){}},3500);
+  }catch(e){}
+}
+function testBeepOk(){ensureAudio();playTones(BEEP_OPTIONS[beepKey].ok);vibrate(BEEP_OPTIONS[beepKey].vok)}
+function testBeepErr(){ensureAudio();playTones(BEEP_OPTIONS[beepKey].err);vibrate(BEEP_OPTIONS[beepKey].verr)}
+function setBeep(k){
+  beepKey=k;lsSet(LS.beep,k);
+  const d=document.getElementById('beepDesc');
+  if(d)d.textContent=(BEEP_OPTIONS[k]||{}).desc||'';
+  testBeepOk();
+}
+function setBeepVol(v){
+  beepVol=+v||100;lsSet(LS.beepVol,beepVol);
+  const l=document.getElementById('beepVolLbl');if(l)l.textContent=beepVol+'%';
+  clearTimeout(window._bv);
+  window._bv=setTimeout(testBeepOk,220);
+}
+
+/* ================= 9. REMINDERS ================= */
+let remDelay=60;
+function activeReminders(){return reminders.filter(r=>!r.done)}
+function reminderDue(r){return (r.snoozeUntil||r.at)<=Date.now()}
+function reminderDoneItem(id){
+  const r=reminders.find(x=>x.id===id);if(!r)return;
+  r.done=true;r.doneAt=Date.now();saveRem();
+  closeSheet();refreshAfterChange();toast('✓ Reminder done');
+}
+function snoozeReminder(id,mins){
+  const r=reminders.find(x=>x.id===id);if(!r)return;
+  r.snoozeUntil=Date.now()+mins*60000;saveRem();
+  closeSheet();refreshAfterChange();toast('⏰ '+mins+' min baad yaad dilayenge');
+}
+function openAddRem(){
+  remDelay=60;
+  openSheet(`
+    <div class="sheet-title">⏰ Nayi Reminder</div>
+    <label class="lbl">Order number (optional)</label>
+    <input id="remNum" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 4707">
+    <label class="lbl">Remark</label>
+    <input id="remText" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="Wapis call karna hy...">
+    <label class="lbl">Kab yaad dilaye?</label>
+    <div class="pillrow" id="remWhen">
+      <button class="pill on" onclick="pickRemWhen(this,30)">30 min</button>
+      <button class="pill" onclick="pickRemWhen(this,60)">1 ghanta</button>
+      <button class="pill" onclick="pickRemWhen(this,'9am')">Kal 9 AM</button>
+    </div>
+    <div style="height:14px"></div>
+    <button class="btn green" style="width:100%" onclick="saveReminder()">💾 Save Reminder</button>`);
+}
+function pickRemWhen(btn,v){
+  remDelay=v;
+  document.querySelectorAll('#remWhen .pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+function saveReminder(){
+  const num=document.getElementById('remNum').value.trim();
+  const text=document.getElementById('remText').value.trim();
+  if(!num&&!text){toast('Number ya remark likhen');return}
+  let at;
+  if(remDelay==='9am'){
+    const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);at=d.getTime();
+  }else at=Date.now()+remDelay*60000;
+  reminders.push({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),num:num,text:text,at:at,done:false});
+  saveRem();closeSheet();refreshAfterChange();toast('⏰ Reminder set ho gayi');
+}
+function openRemindersOverlay(list){
+  let src=(list&&list.length)?list.slice():activeReminders().slice();
+  src.sort((a,b)=>(a.snoozeUntil||a.at)-(b.snoozeUntil||b.at));
+  if(!src.length){openSheet(`<div class="sheet-title">🔔 Reminders</div><div class="hint">Koi active reminder nahi.</div>`);return}
+  let h=`<div class="sheet-title">🔔 Reminders (${src.length})</div>`;
+  src.forEach(r=>{
+    const t=r.snoozeUntil||r.at;
+    h+=`<div class="prem-item">
+      <div style="flex:1;min-width:0">
+        ${r.num?`<div class="prem-num">#${esc(r.num)} <span class="prem-when">${reminderDue(r)?'abhi':''} ${esc(fmtWhen(t))}</span></div>`:''}
+        <div class="prem-text">${esc(r.text||'')}</div>
+      </div>
+      <div class="btnrow">
+        <button class="btn gray" style="padding:8px 10px;font-size:11px" onclick="snoozeReminder('${r.id}',60)">+1h</button>
+        <button class="donebtn" onclick="reminderDoneItem('${r.id}')">✓ Done</button>
+      </div>
+    </div>`;
+  });
+  openSheet(h);
+}
+function checkRemindersHit(num){
+  if(!num)return;
+  let changed=false;
+  reminders.forEach(r=>{
+    if(!r.done&&r.num&&String(r.num).toLowerCase()===String(num).toLowerCase()){r.done=true;r.doneAt=Date.now();changed=true}
+  });
+  if(changed){saveRem();refreshAfterChange();toast('✓ Reminder complete — order wapis aa gaya')}
+}
+let lastRemPopup=0;
+function maybeShowOpenReminders(){
+  const due=activeReminders().filter(r=>reminderDue(r));
+  if(due.length&&Date.now()-lastRemPopup>120000){
+    lastRemPopup=Date.now();
+    openRemindersOverlay(due);
+    playTones(BEEP_OPTIONS[beepKey].err);vibrate([100,60,100]);
+  }
+}
+
+/* ================= 10. REPORT ================= */
+const REP_LABELS={today:'Aaj',yesterday:'Kal','3d':'Aakhri 3 din','7d':'Aakhri 7 din','30d':'Aakhri 30 din',all:'Sab orders'};
+function repRangeKey(){const s=document.getElementById('repRange');return s?s.value:'today'}
+function repRangeBounds(key){
+  const now=new Date();
+  let from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
+  let to=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
+  if(key==='yesterday'){
+    from.setDate(from.getDate()-1);
+    to=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1,23,59,59,999);
+  }else if(key==='3d'){from.setDate(from.getDate()-2)}
+  else if(key==='7d'){from.setDate(from.getDate()-6)}
+  else if(key==='30d'){from.setDate(from.getDate()-29)}
+  else if(key==='all'){from=new Date(2000,0,1,0,0,0,0)}
+  return {from:from.getTime(),to:to.getTime()};
+}
+function countTotals(list){
+  let dispatch=0,rep=0,ret=0;
+  list.forEach(o=>{
+    if(isReturnCat(o.cat))ret++;
+    else if(/replacement/i.test(o.cat)||/\brep\b/i.test(o.cat))rep++;
+    else if(/dispatch/i.test(o.cat))dispatch++;
+  });
+  return {dispatch:dispatch,rep:rep,ret:ret};
+}
+const REPORT_CSS=`
+.rep{background:#fff;color:#0f172a;padding:14px 13px;border-radius:14px}
+.rep *{box-sizing:border-box}
+.rep-title{font-size:19px;font-weight:900;letter-spacing:.2px;color:#0f172a;line-height:1.2}
+.rep-sub{font-size:10.5px;color:#64748b;margin-top:3px}
+.rep-rule{height:3px;background:#0f172a;border-radius:2px;margin:9px 0 11px}
+.tot-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.tot{border:1px solid #cbd5e1;border-radius:9px;padding:7px 3px;text-align:center;background:#f8fafc}
+.tot b{display:block;font-size:18px;font-weight:900;color:#0f172a;line-height:1.1}
+.tot span{display:block;font-size:8px;font-weight:800;letter-spacing:.4px;color:#64748b;text-transform:uppercase;margin-top:3px}
+.tot.grand{background:#0f172a;border-color:#0f172a}
+.tot.grand b{color:#fff}
+.tot.grand span{color:#94a3b8}
+.day-block{margin-bottom:14px}
+.day-block:last-child{margin-bottom:0}
+.day-head-tbl{width:100%;border-collapse:collapse}
+.dh-date{font-size:14px;font-weight:900;color:#0f172a;text-align:left;padding:0}
+.dh-meta{font-size:10px;font-weight:700;color:#64748b;text-align:left;padding:1px 0 4px;border-bottom:2px solid #0f172a}
+.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:7px}
+.cat-table th{background:#f1f5f9;border:1px solid #cbd5e1;font-size:11px;font-weight:800;color:#0f172a;text-align:left;padding:5px 6px;vertical-align:top;line-height:1.25}
+.cat-table td{border:1px solid #dbe3ec;padding:4px 6px;vertical-align:top;height:21px}
+.thdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.ord-item{font-size:12.5px;font-weight:800;line-height:1.15;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord-note{font-size:8.5px;font-weight:600;color:#64748b}
+.rep-empty{font-size:11.5px;color:#64748b;padding:16px 0}
+@media print{
+  @page{size:A4 landscape;margin:6mm}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  body>*{display:none!important}
+  #printArea{display:block!important;position:static!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .rep{padding:0;border-radius:0;background:#fff}
+  .rep-title{font-size:15px}
+  .rep-sub{font-size:8px;margin-top:1px}
+  .rep-rule{height:2px;margin:5px 0 7px}
+  .tot-strip{gap:4px;margin-bottom:8px}
+  .tot{padding:4px 2px;border-radius:6px}
+  .tot b{font-size:14px}
+  .tot span{font-size:7px;margin-top:1px}
+  .dh-date{font-size:11.5px}
+  .dh-meta{font-size:7.5px;padding-bottom:3px}
+  .cat-table{margin-top:5px}
+  .cat-table th{font-size:8.5px;padding:2px 4px}
+  .cat-table td{padding:1px 4px;height:15px}
+  .ord-item{font-size:10.5px;line-height:1.1}
+  .ord-note{font-size:7px}
+  .day-block{margin-bottom:7px}
+  .day-block:last-child{margin-bottom:0}
+  .rep,.rep-rule,.tot-strip,.day-block,.day-head-tbl,.day-head-tbl tr,.day-head-tbl td,.cat-table,.cat-table tbody,.cat-table tr,.cat-table td,.cat-table th{page-break-inside:auto;break-inside:auto}
+  #printArea .ord-item{page-break-inside:avoid;break-inside:avoid}
+  thead{display:table-header-group}
+}
+`;
+function totBox(label,val,grand){
+  return `<div class="tot${grand?' grand':''}"><b>${val}</b><span>${label}</span></div>`;
 }
 function repHTML(print){
-  const m=buildReportModel();
-  let h='<div class="rep-wrap">';
-  h+='<div class="rep-top"><div><div class="rep-title">ORDER MANAGER — REPORT</div>'+
-     '<div class="rep-sub">'+esc(m.label)+' · '+m.total+' orders · '+new Date().toLocaleString('en-GB')+'</div></div></div>';
-  if(!m.blocks.length) h+='<div class="rep-sub" style="padding:10px 0">Is range me koi order nahi.</div>';
-  m.blocks.forEach(b=>{ h+=dayBlockHTML(b,print); });
-  h+='</div>';
-  return h;
+  const key=repRangeKey();
+  const b=repRangeBounds(key);
+  const list=orders.filter(o=>o.ts>=b.from&&o.ts<=b.to).slice().sort((a,c)=>a.ts-c.ts);
+  const label=REP_LABELS[key]||'Aaj';
+  const totals=countTotals(list);
+
+  const colCats=[];
+  cats.forEach(c=>{if(list.some(o=>o.cat===c.name))colCats.push(c)});
+  list.forEach(o=>{if(!colCats.some(c=>c.name===o.cat))colCats.push({name:o.cat,color:'#64748b'})});
+  const cols=colCats.length?colCats:[{name:'—',color:'#94a3b8'}];
+
+  const dayMap=new Map();
+  list.forEach(o=>{
+    const d=new Date(o.ts);d.setHours(0,0,0,0);
+    const k=d.getTime();
+    if(!dayMap.has(k))dayMap.set(k,[]);
+    dayMap.get(k).push(o);
+  });
+  const dayKeys=[...dayMap.keys()].sort((a,c)=>a-c);
+
+  let html=`<div class="rep-title">ORDER MANAGER — REPORT</div>
+    <div class="rep-sub">${esc(label)} · ${list.length} orders · ${fmtDT(Date.now())}</div>
+    <div class="rep-rule"></div>
+    <div class="tot-strip">
+      ${totBox('Dispatch',totals.dispatch)}
+      ${totBox('Replacement',totals.rep)}
+      ${totBox('Return',totals.ret)}
+      ${totBox('Grand Total',totals.dispatch+totals.rep,true)}
+    </div>`;
+
+  if(!dayKeys.length){
+    html+='<div class="rep-empty">Is range me koi order nahi.</div>';
+  }
+
+  dayKeys.forEach(k=>{
+    const items=dayMap.get(k);
+    const dt=countTotals(items);
+    const perCol=cols.map(c=>items.filter(o=>o.cat===c.name));
+    const maxN=Math.max(1,...perCol.map(a=>a.length));
+    let t=`<div class="day-block">
+      <table class="day-head-tbl"><tbody>
+        <tr><td class="dh-date">${dayLabel(k)}</td></tr>
+        <tr><td class="dh-meta">${items.length} orders · Dispatch ${dt.dispatch} · Replacement ${dt.rep} · Return ${dt.ret} · Grand Total ${dt.dispatch+dt.rep}</td></tr>
+      </tbody></table>`;
+    t+='<table class="cat-table"><thead><tr>';
+    cols.forEach((c,i)=>{
+      t+=`<th><span class="thdot" style="background:${c.color}"></span>${esc(c.name)} (${perCol[i].length})</th>`;
+    });
+    t+='</tr></thead><tbody>';
+    for(let r=0;r<maxN;r++){
+      t+='<tr>';
+      perCol.forEach(arr=>{
+        const o=arr[r];
+        if(o){
+          t+=`<td><div class="ord-item">#${esc(o.num)}${o.note?' <span class="ord-note">'+esc(o.note)+'</span>':''}</div></td>`;
+        }else{
+          t+='<td></td>';
+        }
+      });
+      t+='</tr>';
+    }
+    t+='</tbody></table></div>';
+    html+=t;
+  });
+
+  return `<div class="rep">${html}</div>`;
 }
-function renderReportTab(){
-  const rsel=$('#repRange'); if(rsel) rsel.value=repRangeSel;
-  const csel=$('#repCols'); if(csel) csel.value=String(jget(LS.printCols,'auto'));
-  const pv=$('#repPreview'); if(pv) pv.innerHTML=repHTML(false);
+function renderReport(){
+  const el=document.getElementById('reportArea');if(!el)return;
+  const st=document.getElementById('reportStyle');
+  if(st)st.textContent=REPORT_CSS;
+  el.innerHTML=repHTML(false);
 }
 function printReport(){
-  const pa=$('#printArea');
+  const pa=document.getElementById('printArea');
   pa.innerHTML=repHTML(true);
   void pa.offsetHeight;
   window.print();
 }
 function wordCSS(){
-  return '.rep-wrap{font-family:Arial,sans-serif;color:#0f172a}'+
-    '.rep-top{border-bottom:2px solid #0f172a;padding:3px 0;margin-bottom:6px}'+
-    '.rep-title{font-size:14px;font-weight:800}'+
-    '.rep-sub{font-size:8px;color:#555}'+
-    '.day-block{margin-bottom:6px}'+
-    '.dh-date{font-size:11px;font-weight:800}'+
-    '.dh-meta{font-size:8px;color:#666}'+
-    '.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2px}'+
-    '.cat-table th{font-size:9px;text-align:left;padding:2px 3px;background:#f1f5f9;border:1px solid #999}'+
-    '.cat-table td{font-size:9px;padding:1px 3px;border:.5px solid #bbbbbb;vertical-align:top}'+
-    '.ord-no{font-weight:800}'+
-    '.ord-note{font-size:7.5px;color:#555}'+
-    '.cp-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px}'+
-    '.cc-count{font-size:7px;color:#666}';
+  return `<style>
+  @page{size:A4 landscape;margin:12mm}
+  body{font-family:Arial,Helvetica,sans-serif;color:#0f172a}
+  .rep{width:100%}
+  .rep-title{font-size:18pt;font-weight:bold}
+  .rep-sub{font-size:9pt;color:#555;margin-top:2pt}
+  .rep-rule{border-top:2pt solid #000;margin:6pt 0}
+  .tot{border:1pt solid #999;padding:3pt;text-align:center;display:inline-block;width:23%;margin-right:.6%}
+  .tot b{display:block;font-size:13pt}
+  .tot span{font-size:7pt;color:#555;text-transform:uppercase}
+  .tot.grand{background:#000;color:#fff}
+  .tot.grand b{color:#fff}.tot.grand span{color:#bbb}
+  .day-block{margin-bottom:8pt}
+  .dh-date{font-size:12pt;font-weight:bold}
+  .dh-meta{font-size:8pt;color:#555;border-bottom:1.5pt solid #000;padding-bottom:2pt}
+  table{border-collapse:collapse;width:100%}
+  .cat-table th{border:.75pt solid #999;background:#eee;font-size:9pt;text-align:left;padding:2pt 4pt}
+  .cat-table td{border:.75pt solid #ccc;padding:1pt 4pt;height:12pt}
+  .ord-item{font-weight:bold;font-size:10pt}
+  .ord-note{font-size:7.5pt;color:#666;font-weight:normal}
+  </style>`;
 }
 function exportWord(){
-  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">'+
-    '<head><meta charset="utf-8"><title>Order Report</title><style>'+wordCSS()+'</style></head>'+
-    '<body>'+repHTML(true)+'</body></html>';
-  downloadBlob(new Blob([html],{type:'application/msword'}),'order-report-'+dateStamp()+'.doc');
+  const body=repHTML(true);
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">'+wordCSS()+'</head><body>'+body+'</body></html>';
+  download('order-report-'+fmtD(Date.now()).replace(/\//g,'-')+'.doc',html,'application/msword');
   toast('📄 Word file download ho gayi');
 }
 function exportCSV(){
-  const r=currentReportRange();
-  const rows=[['Date','Category','Order No','Note','Time']];
-  orders.filter(o=>o.ts>=r.from&&o.ts<=r.to).sort((a,b)=>a.ts-b.ts).forEach(o=>{
-    const d=new Date(o.ts);
-    rows.push([d.toLocaleDateString('en-GB'),o.cat,o.num,(o.note||'').replace(/[\r\n]+/g,' '),
-      d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})]);
+  const b=repRangeBounds(repRangeKey());
+  const list=orders.filter(o=>o.ts>=b.from&&o.ts<=b.to).slice().sort((a,c)=>a.ts-c.ts);
+  let csv='\ufeffDate,Time,Number,Category,Note\n';
+  list.forEach(o=>{
+    csv+=[fmtD(o.ts),fmtT(o.ts),o.num,o.cat,(o.note||'')].map(f=>'"'+String(f).replace(/"/g,'""')+'"').join(',')+'\n';
   });
-  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'orders-'+dateStamp()+'.csv');
+  download('orders-'+fmtD(Date.now()).replace(/\//g,'-')+'.csv',csv,'text/csv;charset=utf-8');
   toast('📊 CSV download ho gaya');
 }
 
-/* ============================================================
-   BACKUP / RESTORE
-   ============================================================ */
-function buildBackup(){
-  return {
-    app:'Order Manager', version:VERSION, exportedAt:new Date().toISOString(),
-    orders:orders, categories:cats, trash:trash, reminders:reminders,
-    settings:{printCols:jget(LS.printCols,'auto'),scanLayout:String(jget(LS.scanLayout,'1')),
-      listSort:jget(LS.listSort,'new'),beep:currentBeepKey(),beepVol:jget(LS.beepVol,100),
-      homePeriod:homePeriod}
-  };
+/* ================= 11. SEARCH ================= */
+function onSearchInput(){
+  clearTimeout(window._srch);
+  window._srch=setTimeout(renderSearch,150);
 }
-function shareBackup(){
-  const ta=$('#shareText'); if(ta) ta.value=JSON.stringify(buildBackup());
-  $('#shareModal').classList.add('show');
-}
-function downloadBackup(){
-  downloadBlob(new Blob([JSON.stringify(buildBackup())],{type:'application/json'}),'order-manager-backup-'+dateStamp()+'.json');
-  toast('⬇ Backup download');
-}
-async function nativeShare(){
-  const json=JSON.stringify(buildBackup());
-  try{
-    if(navigator.canShare){
-      const f=new File([json],'order-manager-backup-'+dateStamp()+'.json',{type:'application/json'});
-      if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'Order Manager Backup'}); return; }
-    }
-    if(navigator.share){ await navigator.share({title:'Order Manager Backup',text:json}); return; }
-    toast('Share support nahi — Download .json use karein');
-  }catch(e){}
-}
-function restoreFromText(){
-  const ta=$('#shareText'); if(!ta) return;
-  const txt=(ta.value||'').trim();
-  if(!txt) return toast('⚠ JSON paste karein');
-  let data;
-  try{ data=JSON.parse(txt); }catch(e){ return toast('⚠ JSON ghalat hai'); }
-  restoreBackup(data);
-}
-function restoreBackup(data){
-  if(!data||typeof data!=='object') return toast('⚠ File ghalat hai');
-  if(!confirm('Backup restore karein? Maujooda orders replace ho jayenge.')) return;
-  const o=data.orders||data.om_orders;
-  if(Array.isArray(o)) orders=o;
-  const c=data.categories||data.cats;
-  if(Array.isArray(c)&&c.length) cats=c;
-  if(Array.isArray(data.trash)) trash=data.trash;
-  if(Array.isArray(data.reminders)) reminders=data.reminders;
-  if(data.settings&&typeof data.settings==='object'){
-    const s=data.settings;
-    if(s.printCols!=null) safeSet(LS.printCols,String(s.printCols));
-    if(s.scanLayout!=null) safeSet(LS.scanLayout,String(s.scanLayout));
-    if(s.listSort) safeSet(LS.listSort,s.listSort);
-    if(s.beep&&BEEP_OPTIONS[s.beep]) safeSet(LS.beep,s.beep);
-    if(s.beepVol!=null) safeSet(LS.beepVol,parseInt(s.beepVol,10)||100);
-    if(s.homePeriod&&PERIOD_KEYS.includes(s.homePeriod)) homePeriod=s.homePeriod;
-  }
-  saveOrders(); saveCats(); saveTrash(); saveRem();
-  closeModal('shareModal');
-  toast('✅ Restore ho gaya ('+orders.length+' orders)');
-  refreshAfterChange();
-}
-function onRestoreFile(e){
-  const inp=e.target;
-  const f=inp.files&&inp.files[0];
-  if(!f) return;
-  const rd=new FileReader();
-  rd.onload=()=>{
-    try{ restoreBackup(JSON.parse(String(rd.result))); }
-    catch(err){ toast('⚠ File ghalat hai'); }
-    try{ inp.value=''; }catch(err){}
-  };
-  rd.readAsText(f);
+function renderSearch(){
+  const inp=document.getElementById('searchInput');
+  const q=(inp?inp.value:'').trim().toLowerCase();
+  const rows=document.getElementById('searchRows');
+  const cnt=document.getElementById('searchCount');
+  if(!rows)return;
+  if(!q){rows.innerHTML='<div class="hint">Number, note ya category likh kar search karen.</div>';if(cnt)cnt.textContent='Results';return}
+  const res=orders.filter(o=>String(o.num).toLowerCase().includes(q)||String(o.note||'').toLowerCase().includes(q)||String(o.cat).toLowerCase().includes(q))
+    .sort((a,b)=>b.ts-a.ts).slice(0,80);
+  if(cnt)cnt.textContent='🔍 '+res.length+' results';
+  rows.innerHTML=res.length?listRowsHTML(res):'<div class="hint">Kuch nahi mila.</div>';
 }
 
-/* ============================================================
-   NAV + REFRESH + INIT
-   ============================================================ */
+/* ================= 12. SETTINGS ================= */
+function renderSettings(){
+  const bs=document.getElementById('beepSel');
+  if(bs){
+    bs.innerHTML=Object.keys(BEEP_OPTIONS).map(k=>`<option value="${k}" ${beepKey===k?'selected':''}>${BEEP_OPTIONS[k].name}</option>`).join('');
+    const d=document.getElementById('beepDesc');
+    if(d)d.textContent=(BEEP_OPTIONS[beepKey]||{}).desc||'';
+  }
+  const bv=document.getElementById('beepVol');
+  if(bv)bv.value=beepVol;
+  const bl=document.getElementById('beepVolLbl');
+  if(bl)bl.textContent=beepVol+'%';
+
+  const lp=document.getElementById('layPills');
+  if(lp){
+    const names=['Compact','Full Screen','Big Result','Minimal'];
+    lp.innerHTML=names.map((n,i)=>`<button class="pill ${scanLayout===i+1?'on':''}" onclick="setScanLayout(${i+1})">${n}</button>`).join('');
+  }
+
+  const cl=document.getElementById('catList');
+  if(cl){
+    cl.innerHTML=cats.map(c=>{
+      const n=orders.filter(o=>o.cat===c.name).length;
+      return `<div class="catb-row" style="cursor:default">
+        <span class="catb-dot" style="background:${c.color}"></span>
+        <span class="catb-name">${esc(c.name)}</span>
+        <span class="catb-count" style="width:auto;margin-right:6px">${n}</span>
+        <button class="rchx" style="background:#22314a;color:#93c5fd" onclick="renameCategory('${c.id}')">✎</button>
+        <button class="rchx" onclick="deleteCategory('${c.id}')">🗑</button>
+      </div>`;
+    }).join('');
+  }
+
+  const tl=document.getElementById('trashList');
+  if(tl){
+    const left=trash.filter(t=>(t.delAt||0)>Date.now()-24*3600*1000);
+    if(!left.length){tl.innerHTML='<div class="hint">Trash khali hy.</div>';return}
+    tl.innerHTML=left.map(t=>{
+      const hrs=Math.max(0,Math.ceil(((t.delAt+24*3600*1000)-Date.now())/3600000));
+      return `<div class="rec-row" style="cursor:default">
+        <span class="catb-dot" style="background:${catColor(t.cat)}"></span>
+        <div style="flex:1;min-width:0">
+          <div class="rec-num">#${esc(t.num)}</div>
+          <div class="rec-cat">${esc(t.cat)} · ${hrs} ghante baad delete</div>
+        </div>
+        <button class="btn gray" style="padding:7px 10px;font-size:11px" onclick="restoreFromTrash('${t.id}')">↩ Restore</button>
+      </div>`;
+    }).join('');
+  }
+}
+function setScanLayout(n){scanLayout=n;lsSet(LS.scanLayout,n);renderSettings()}
+function addCategory(){
+  const el=document.getElementById('newCatName');
+  const name=el.value.trim();
+  if(!name){toast('Naam likhen');return}
+  if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Ye category pehle se hy');return}
+  cats.push({id:'c'+Date.now().toString(36),name:name,color:CAT_PALETTE[cats.length%CAT_PALETTE.length]});
+  el.value='';saveCats();renderSettings();refreshAfterChange();toast('✔ Category add ho gayi');
+}
+function renameCategory(id){
+  const c=cats.find(x=>x.id===id);if(!c)return;
+  const nn=prompt('Naya naam:',c.name);
+  if(!nn||!nn.trim()||nn.trim()===c.name)return;
+  const newName=nn.trim();
+  if(cats.some(x=>x.id!==id&&x.name.toLowerCase()===newName.toLowerCase())){toast('Ye naam pehle se hy');return}
+  orders.forEach(o=>{if(o.cat===c.name)o.cat=newName});
+  trash.forEach(o=>{if(o.cat===c.name)o.cat=newName});
+  if(lastCat===c.name)lastCat=newName;
+  if(scanCat===c.name)scanCat=newName;
+  c.name=newName;
+  saveCats();saveOrders();saveTrash();lsSet(LS.lastCat,lastCat);
+  refreshAfterChange();renderSettings();toast('✔ Rename ho gaya');
+}
+function deleteCategory(id){
+  const c=cats.find(x=>x.id===id);if(!c)return;
+  if(cats.length<=1){toast('Aakhri category delete nahi ho sakti');return}
+  const n=orders.filter(o=>o.cat===c.name).length;
+  if(n){toast('Pehle is category ke '+n+' orders transfer ya delete karen');return}
+  if(!confirm('"'+c.name+'" delete karein?'))return;
+  cats=cats.filter(x=>x.id!==id);saveCats();renderSettings();refreshAfterChange();
+  toast('🗑 Category delete ho gayi');
+}
+function backupJSON(){
+  const data={app:'Order Manager',version:VERSION,exportedAt:Date.now(),
+    orders:orders,categories:cats,reminders:reminders,trash:trash,
+    settings:{lastCat:lastCat,seq:seqNo,beep:beepKey,beepVol:beepVol,scanLayout:scanLayout,listSort:listSort,homePeriod:homePeriod,printCols:printCols}};
+  download('order-manager-backup-'+fmtD(Date.now()).replace(/\//g,'-')+'.json',JSON.stringify(data,null,2),'application/json');
+  toast('⬇ Backup download ho gaya');
+}
+function restoreJSON(input){
+  const f=input.files&&input.files[0];
+  if(!f)return;
+  const rd=new FileReader();
+  rd.onload=function(){
+    try{
+      const d=JSON.parse(rd.result);
+      if(!d||!Array.isArray(d.orders)){toast('❌ Ye valid backup file nahi hy');return}
+      if(!confirm('Restore karen? Mojooda orders replace ho jayenge.'))return;
+      orders=d.orders;
+      if(Array.isArray(d.categories)&&d.categories.length)cats=d.categories.map((c,i)=>typeof c==='string'?{id:'c'+i,name:c,color:CAT_PALETTE[i%CAT_PALETTE.length]}:c);
+      reminders=Array.isArray(d.reminders)?d.reminders:[];
+      trash=Array.isArray(d.trash)?d.trash:[];
+      if(d.settings){
+        lastCat=d.settings.lastCat||cats[0].name;
+        seqNo=d.settings.seq||0;
+        beepKey=d.settings.beep||'default';
+        beepVol=d.settings.beepVol||100;
+        scanLayout=d.settings.scanLayout||1;
+        listSort=d.settings.listSort||'new';
+        homePeriod=d.settings.homePeriod||'today';
+        printCols=d.settings.printCols||3;
+      }
+      saveOrders();saveCats();saveRem();saveTrash();
+      lsSet(LS.lastCat,lastCat);lsSet(LS.seq,seqNo);lsSet(LS.beep,beepKey);lsSet(LS.beepVol,beepVol);
+      lsSet(LS.scanLayout,scanLayout);lsSet(LS.listSort,listSort);lsSet(LS.homePeriod,homePeriod);
+      refreshAfterChange();renderSettings();
+      toast('✔ Restore ho gaya');
+    }catch(e){toast('❌ File parh nahi saka')}
+  };
+  rd.readAsText(f);
+  input.value='';
+}
+
+/* ================= 13. TABS & INIT ================= */
 function switchTab(name){
-  curTab=name;
-  $$('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+name));
-  $$('.nb').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
-  if(name==='home') renderHome();
-  else if(name==='list') renderList();
-  else if(name==='report') renderReportTab();
-  else if(name==='search') renderSearch();
-  else if(name==='settings') renderSettingsDynamic();
-  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+  currentTab=name;
+  ['home','list','report','search','settings'].forEach(t=>{
+    const el=document.getElementById('tab-'+t);
+    if(el)el.classList.toggle('on',t===name);
+  });
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  if(name==='home')renderHome();
+  else if(name==='list')renderList();
+  else if(name==='report')renderReport();
+  else if(name==='search')renderSearch();
+  else if(name==='settings')renderSettings();
+  window.scrollTo(0,0);
 }
 function refreshAfterChange(){
-  purgeTrash();
-  if(listCat!=='all'&&!cats.some(c=>c.name===listCat)) listCat='all';
-  if(curTab==='home') renderHome();
-  else if(curTab==='list') renderList();
-  else if(curTab==='search') renderSearch();
-  else if(curTab==='report') renderReportTab();
-  else if(curTab==='settings') renderSettingsDynamic();
-  else renderHome();
-  updateBadges();
+  saveOrders();updateBadges();renderHome();
+  if(currentTab==='list')renderList();
+  else if(currentTab==='report')renderReport();
+  else if(currentTab==='search')renderSearch();
+  else if(currentTab==='settings')renderSettings();
 }
-function init(){
-  loadAll();
-  const rs=document.getElementById('reportStyle');
-  if(rs) rs.textContent=REPORT_CSS;
+
+/* manual add sheet */
+function openManual(){
+  const opts=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===lastCat?'selected':''}>${esc(c.name)}</option>`).join('');
+  openSheet(`
+    <div class="sheet-title">✚ Manual Add</div>
+    <label class="lbl">Order number</label>
+    <input id="mNum" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 4707">
+    <label class="lbl">Category</label>
+    <select id="mCat" class="fld">${opts}</select>
+    <label class="lbl">Remark (optional)</label>
+    <input id="mNote" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="Rep / note...">
+    <button class="btn green" style="width:100%" onclick="saveManual()">💾 Add Order</button>`);
+}
+function saveManual(){
+  const num=document.getElementById('mNum').value.trim();
+  const cat=document.getElementById('mCat').value;
+  const note=document.getElementById('mNote').value.trim();
+  if(!num){toast('Number likhen');return}
+  const res=addOrder({num:num,cat:cat,note:note});
+  if(res.ok){
+    closeSheet();refreshAfterChange();
+    toast('✔ #'+num+' add ho gaya');
+    checkRemindersHit(num);
+  }else{
+    showPendingDup(res.dup,num);
+  }
+}
+
+/* INIT */
+(function init(){
+  const st=document.getElementById('reportStyle');
+  if(st)st.textContent=REPORT_CSS;
+
   purgeTrash();
-  applyScanLayout();
+  renderSettings();
+  renderHome();
   switchTab('home');
-  setTimeout(()=>{ if(dueReminders().length) openRemindersOverlay(); },700);
-  setInterval(()=>{
-    purgeTrash();
-    renderHomePendingReminders();
-    renderSettingsReminders();
-    if(curTab==='home'){ renderHomeStats(); renderHomeCats(); renderHomeRecent(); }
-    if(curTab==='settings') renderTrash();
-    updateBadges();
-    maybeShowOpenReminders();
-  },60000);
-  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) maybeShowOpenReminders(); });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&e.target&&e.target.id==='scanManual'){ e.preventDefault(); scanManualAdd(); }
+
+  document.addEventListener('click',function(){ensureAudio()},{once:true});
+
+  document.getElementById('scanModal').addEventListener('click',function(e){
+    if(e.target===this)closeScan();
   });
-}
-init();
+
+  setInterval(function(){
+    purgeTrash();
+    if(currentTab==='home')renderHome();
+    if(currentTab==='settings')renderSettings();
+    updateBadges();
+  },60000);
+
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){
+      purgeTrash();
+      maybeShowOpenReminders();
+      refreshAfterChange();
+    }
+  });
+  setTimeout(maybeShowOpenReminders,1500);
+})();
 </script>
 </body>
 </html>
