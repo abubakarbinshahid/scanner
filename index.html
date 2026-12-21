@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0a1020">
-<title>Order Manager v9.17</title>
+<title>Order Manager v9.18</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -23,7 +23,6 @@ button,input,select,textarea{font-family:inherit}
 .hint{font-size:11px;color:#8ba0b8;line-height:1.5}
 .tab{display:none}
 .tab.on{display:block}
-/* quick buttons */
 .quickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .qbtn{min-height:86px;border:0;border-radius:16px;color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .qbtn .qi{font-size:24px;line-height:1;font-style:normal}
@@ -32,16 +31,13 @@ button,input,select,textarea{font-family:inherit}
 .qbtn.green{background:linear-gradient(160deg,#16a34a,#0f8a44)}
 .qbtn.orange{background:linear-gradient(160deg,#f59e0b,#ea580c)}
 .qbadge{position:absolute;top:8px;right:8px;min-width:18px;height:18px;border-radius:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
-/* pills */
 .pillrow{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:#16233a;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer}
 .pill.on{background:#2563eb;border-color:#2563eb;color:#fff}
-/* stats */
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#101a2c;border:1px solid #1d2b42;border-radius:12px;padding:10px 3px;text-align:center}
 .stat b{display:block;font-size:20px;font-weight:800;color:#fff;line-height:1.1}
 .stat span{font-size:8.5px;font-weight:700;color:#8ba0b8;text-transform:uppercase;letter-spacing:.3px}
-/* pending reminders */
 .premcard{background:#1b1a14!important;border-color:#b45309!important}
 .prem-head{color:#f59e0b;font-size:12px;font-weight:800;margin-bottom:4px}
 .prem-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #3a2c12}
@@ -49,28 +45,23 @@ button,input,select,textarea{font-family:inherit}
 .prem-when{color:#fbbf24;font-size:11px;font-weight:700}
 .prem-text{font-size:12px;color:#cbd5e1}
 .donebtn{background:#16a34a;border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}
-/* category breakdown */
 .catb-row{display:flex;align-items:center;gap:8px;padding:7px 0;cursor:pointer}
 .catb-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}
 .catb-name{font-size:12.5px;font-weight:700;width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto}
 .catb-track{flex:1;height:5px;border-radius:6px;background:#1c2940;overflow:hidden}
 .catb-fill{height:100%;border-radius:6px}
 .catb-count{width:26px;text-align:right;font-size:12.5px;font-weight:800;color:#fff;flex:0 0 auto}
-/* rows */
 .rec-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #1d2b42;cursor:pointer}
 .rec-row:first-child{border-top:0}
 .rec-num{font-size:13px;font-weight:800;color:#fff}
 .rec-cat{font-size:10.5px;font-weight:700;color:#8ba0b8}
 .rec-chev{color:#475569;font-size:16px;margin-left:auto}
-/* nav */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#0d1526;border-top:1px solid #1d2b42;display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
 .nb{background:0;border:0;color:#7c8fa8;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
 .nb i{font-size:18px;font-style:normal}
 .nb.on{color:#3b82f6}
-/* toast */
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:400;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* modals */
 .modal{position:fixed;inset:0;background:rgba(4,8,16,.82);z-index:100;display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
 .sheet{background:#0f1a2e;border:1px solid #1d2b42;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:14px}
@@ -81,7 +72,6 @@ button,input,select,textarea{font-family:inherit}
 .btn{border:0;border-radius:11px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#2563eb}
 .btn.green{background:#16a34a}.btn.red{background:#dc2626}.btn.gray{background:#243045}.btn.orange{background:#ea580c}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
-/* scan */
 #scanModal{align-items:stretch;background:#000}
 .scanwrap{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;height:100%;background:#0a1020}
 .scanhead{display:flex;align-items:center;gap:8px;padding:10px 12px}
@@ -103,7 +93,6 @@ button,input,select,textarea{font-family:inherit}
 .rchip .rcdot{width:7px;height:7px;border-radius:50%;display:inline-block}
 .rchx{width:20px;height:20px;border-radius:50%;border:0;background:#22314a;color:#f87171;font-size:12px;font-weight:900;display:grid;place-items:center;cursor:pointer}
 .rchx:active{background:#dc2626;color:#fff}
-/* print area */
 #printArea{display:none}
 </style>
 <style id="reportStyle"></style>
@@ -111,7 +100,7 @@ button,input,select,textarea{font-family:inherit}
 <body>
 
 <div class="topbar">
-  <div class="brand">🎁 Order Manager <span id="verBadge">v9.17</span></div>
+  <div class="brand">🎁 Order Manager <span id="verBadge">v9.18</span></div>
   <div class="spacer"></div>
   <button class="iconbtn" onclick="openRemindersOverlay()">🔔<span class="badge hide" id="bellBadge">0</span></button>
 </div>
@@ -166,19 +155,34 @@ button,input,select,textarea{font-family:inherit}
   <div class="wrap">
     <div class="card">
       <div class="cardhead">📊 REPORT</div>
-      <select id="repRange" class="fld" onchange="renderReport()">
+      <label class="lbl">Kitne din ka report?</label>
+      <select id="repRange" class="fld" onchange="onRepRangeChange()">
         <option value="today">Aaj</option>
         <option value="yesterday">Kal</option>
         <option value="3d">Aakhri 3 din</option>
         <option value="7d">Aakhri 7 din</option>
         <option value="30d">Aakhri 30 din</option>
+        <option value="custom">📅 Custom date (khud chunen)</option>
         <option value="all">Sab orders</option>
+      </select>
+      <div id="repCustomBox" class="hide">
+        <label class="lbl">Date se (From)</label>
+        <input type="date" id="repFrom" class="fld" onchange="renderReport()">
+        <label class="lbl">Date tak (To)</label>
+        <input type="date" id="repTo" class="fld" onchange="renderReport()">
+      </div>
+      <label class="lbl">🖨 Print layout</label>
+      <select id="printModeSel" class="fld" onchange="setPrintMode(this.value)">
+        <option value="land">A4 Landscape — behtareen (PC/laptop)</option>
+        <option value="port">A4 Portrait</option>
+        <option value="compact">Compact — chhota (phone se PDF)</option>
       </select>
       <div class="btnrow">
         <button class="btn" style="flex:1" onclick="printReport()">🖨 Print / PDF</button>
         <button class="btn gray" onclick="exportWord()">📄 Word</button>
         <button class="btn gray" onclick="exportCSV()">📊 CSV</button>
       </div>
+      <div class="hint" style="margin-top:8px">Phone se "Save as PDF" karte waqt paper/orientation ka option nahi hota — isi liye phone par <b>Compact</b> layout chunen. PC par Print me <b>A4 + Landscape + Scale 100% + Headers &amp; footers OFF</b>.</div>
     </div>
     <div id="reportArea"></div>
   </div>
@@ -189,7 +193,18 @@ button,input,select,textarea{font-family:inherit}
   <div class="wrap">
     <div class="card">
       <div class="cardhead">🔍 SEARCH</div>
-      <input id="searchInput" class="fld" inputmode="text" placeholder="Number, note ya category..." oninput="onSearchInput()">
+      <input id="searchInput" class="fld" type="text" inputmode="text" placeholder="Number, note ya category..." oninput="onSearchInput()">
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label class="lbl">Date se (From)</label>
+          <input type="date" id="sFrom" class="fld" onchange="renderSearch()">
+        </div>
+        <div style="flex:1">
+          <label class="lbl">Date tak (To)</label>
+          <input type="date" id="sTo" class="fld" onchange="renderSearch()">
+        </div>
+      </div>
+      <button class="btn gray" style="width:100%" onclick="clearSearchDates()">✕ Date filter hatao</button>
     </div>
     <div class="card" style="padding:8px 12px">
       <div class="cardhead" id="searchCount" style="margin:6px 0">Results</div>
@@ -281,8 +296,8 @@ button,input,select,textarea{font-family:inherit}
 
 <script>
 /* ================= 1. CONST & STATE ================= */
-const VERSION='v9.17';
-const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period'};
+const VERSION='v9.18';
+const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period',printMode:'om_print_mode'};
 
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('⚠ Storage full — Settings se backup lein!');return false}}
@@ -306,6 +321,7 @@ let listSort=lsGet(LS.listSort,'new')||'new';
 let beepKey=lsGet(LS.beep,'default')||'default';
 let beepVol=lsGet(LS.beepVol,100);if(!(beepVol>0))beepVol=100;
 let homePeriod=lsGet(LS.homePeriod,'today')||'today';
+let printMode=lsGet(LS.printMode,'land')||'land';
 let currentTab='home';
 
 /* ================= 2. UTILS ================= */
@@ -315,6 +331,7 @@ function p2(n){return n<10?'0'+n:''+n}
 function fmtD(ts){const d=new Date(ts);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()}
 function fmtT(ts){const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())}
 function fmtDT(ts){return fmtD(ts)+', '+fmtT(ts)}
+function ymd(ts){const d=new Date(ts);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dayLabel(ts){const d=new Date(ts);return DOW[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
@@ -621,7 +638,7 @@ function openDetail(id){
     <label class="lbl">Category</label>
     <select id="dCat" class="fld">${catOpts}</select>
     <label class="lbl">Remark / Note</label>
-    <input id="dNote" class="fld" inputmode="text" value="${esc(o.note||'')}" placeholder="Remark">
+    <input id="dNote" class="fld" type="text" inputmode="text" autocomplete="off" value="${esc(o.note||'')}" placeholder="Remark">
     <div class="hint" style="margin-bottom:10px">Banaya gaya: ${fmtDT(o.ts)}</div>
     <div class="btnrow">
       <button class="btn green" style="flex:1" onclick="saveDetail('${o.id}')">💾 Save</button>
@@ -785,9 +802,10 @@ function showPendingDup(dup,num){
 }
 function dupAddAnyway(){
   if(!pendingDup)return;
-  const r=addOrder({num:pendingDup.num,cat:scanCat,force:true});
+  const nm=pendingDup.num;
+  const r=addOrder({num:nm,cat:scanCat,force:true});
   clearPendingDup();
-  if(r.ok){setScanRes('✔ '+pendingDup.num+' add ho gaya','ok');pushRecent(r.order.num,scanCat);refreshAfterChange()}
+  if(r.ok){setScanRes('✔ '+nm+' add ho gaya','ok');pushRecent(r.order.num,scanCat);refreshAfterChange()}
 }
 function dupAddReturn(){
   if(!pendingDup)return;
@@ -951,6 +969,7 @@ function maybeShowOpenReminders(){
 /* ================= 10. REPORT ================= */
 const REP_LABELS={today:'Aaj',yesterday:'Kal','3d':'Aakhri 3 din','7d':'Aakhri 7 din','30d':'Aakhri 30 din',all:'Sab orders'};
 function repRangeKey(){const s=document.getElementById('repRange');return s?s.value:'today'}
+
 function repRangeBounds(key){
   const now=new Date();
   let from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
@@ -962,7 +981,27 @@ function repRangeBounds(key){
   else if(key==='7d'){from.setDate(from.getDate()-6)}
   else if(key==='30d'){from.setDate(from.getDate()-29)}
   else if(key==='all'){from=new Date(2000,0,1,0,0,0,0)}
+  else if(key==='custom'){
+    const f=document.getElementById('repFrom'), t=document.getElementById('repTo');
+    const fv=f&&f.value?f.value:ymd(Date.now());
+    const tv=t&&t.value?t.value:ymd(Date.now());
+    from=new Date(fv+'T00:00:00');
+    to=new Date(tv+'T23:59:59');
+    if(isNaN(from.getTime()))from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
+    if(isNaN(to.getTime()))to=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
+  }
   return {from:from.getTime(),to:to.getTime()};
+}
+function onRepRangeChange(){
+  const k=repRangeKey();
+  const box=document.getElementById('repCustomBox');
+  if(box)box.classList.toggle('hide',k!=='custom');
+  if(k==='custom'){
+    const f=document.getElementById('repFrom'), t=document.getElementById('repTo');
+    if(f&&!f.value){const d=new Date();d.setDate(d.getDate()-6);f.value=ymd(d.getTime())}
+    if(t&&!t.value){t.value=ymd(Date.now())}
+  }
+  renderReport();
 }
 function countTotals(list){
   let dispatch=0,rep=0,ret=0;
@@ -973,7 +1012,8 @@ function countTotals(list){
   });
   return {dispatch:dispatch,rep:rep,ret:ret};
 }
-const REPORT_CSS=`
+
+const REP_SCREEN_CSS=`
 .rep{background:#fff;color:#0f172a;padding:14px 13px;border-radius:14px}
 .rep *{box-sizing:border-box}
 .rep-title{font-size:19px;font-weight:900;letter-spacing:.2px;color:#0f172a;line-height:1.2}
@@ -998,33 +1038,70 @@ const REPORT_CSS=`
 .ord-item{font-size:12.5px;font-weight:800;line-height:1.15;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ord-note{font-size:8.5px;font-weight:600;color:#64748b}
 .rep-empty{font-size:11.5px;color:#64748b;padding:16px 0}
+`;
+
+function buildReportCSS(){
+  const m=printMode||'land';
+  const compact=(m==='compact');
+  const portrait=(m==='port'||m==='compact');
+  const page=portrait?'A4 portrait':'A4 landscape';
+  const marg=compact?'4mm 5mm':'6mm';
+  const S=compact?{
+    title:'12px',sub:'7px',rm:'5px 0 6px',totb:'12px',tots:'6.5px',totp:'3px 2px',
+    date:'10px',meta:'7px',th:'7.5px',thp:'1.5px 3px',tdp:'.5px 3px',tdh:'12px',
+    ord:'9px',ordl:'1.05',note:'6.5px',dbc:'6px'
+  }:{
+    title:'14.5px',sub:'8px',rm:'5px 0 7px',totb:'14px',tots:'7px',totp:'4px 2px',
+    date:'11.5px',meta:'7.5px',th:'8.5px',thp:'2px 4px',tdp:'1px 4px',tdh:'15px',
+    ord:'10.5px',ordl:'1.1',note:'7px',dbc:'7px'
+  };
+  return REP_SCREEN_CSS + `
 @media print{
-  @page{size:A4 landscape;margin:6mm}
-  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  @page{size:${page};margin:${marg}}
+  html,body{background:#fff!important;color:#0f172a!important;padding:0!important;margin:0!important;
+    width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;position:static!important}
   body>*{display:none!important}
-  #printArea{display:block!important;position:static!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #printArea .rep{padding:0;border-radius:0;background:#fff}
-  .rep-title{font-size:15px}
-  .rep-sub{font-size:8px;margin-top:1px}
-  .rep-rule{height:2px;margin:5px 0 7px}
+  body>#printArea{display:block!important}
+  #printArea{display:block!important;position:static!important;width:auto!important;height:auto!important;
+    overflow:visible!important;margin:0!important;padding:0!important;page-break-inside:auto!important;break-inside:auto!important}
+  #printArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #printArea .rep{display:block!important;padding:0!important;margin:0!important;border-radius:0!important;background:#fff!important}
+  .rep-title{font-size:${S.title}}
+  .rep-sub{font-size:${S.sub};margin-top:1px}
+  .rep-rule{height:2px;margin:${S.rm}}
   .tot-strip{gap:4px;margin-bottom:8px}
-  .tot{padding:4px 2px;border-radius:6px}
-  .tot b{font-size:14px}
-  .tot span{font-size:7px;margin-top:1px}
-  .dh-date{font-size:11.5px}
-  .dh-meta{font-size:7.5px;padding-bottom:3px}
+  .tot{padding:${S.totp};border-radius:6px}
+  .tot b{font-size:${S.totb}}
+  .tot span{font-size:${S.tots};margin-top:1px}
+  .dh-date{font-size:${S.date}}
+  .dh-meta{font-size:${S.meta};padding-bottom:3px}
   .cat-table{margin-top:5px}
-  .cat-table th{font-size:8.5px;padding:2px 4px}
-  .cat-table td{padding:1px 4px;height:15px}
-  .ord-item{font-size:10.5px;line-height:1.1}
-  .ord-note{font-size:7px}
-  .day-block{margin-bottom:7px}
+  .cat-table th{font-size:${S.th};padding:${S.thp}}
+  .cat-table td{padding:${S.tdp};height:${S.tdh}}
+  .ord-item{font-size:${S.ord};line-height:${S.ordl}}
+  .ord-note{font-size:${S.note}}
+  .day-block{margin-bottom:${S.dbc}}
   .day-block:last-child{margin-bottom:0}
-  .rep,.rep-rule,.tot-strip,.day-block,.day-head-tbl,.day-head-tbl tr,.day-head-tbl td,.cat-table,.cat-table tbody,.cat-table tr,.cat-table td,.cat-table th{page-break-inside:auto;break-inside:auto}
-  #printArea .ord-item{page-break-inside:avoid;break-inside:avoid}
+
+  #printArea .day-block,#printArea .day-head-tbl,#printArea .day-head-tbl tbody,#printArea .day-head-tbl tr,
+  #printArea .cat-table,#printArea .cat-table tbody,#printArea .cat-table thead,#printArea .cat-table tr,
+  #printArea .cat-table td,#printArea .cat-table th{page-break-inside:auto;break-inside:auto}
+  #printArea .cat-table tr,#printArea .day-head-tbl tr{page-break-inside:avoid;break-inside:avoid}
+  #printArea .day-head-tbl{page-break-after:avoid;break-after:avoid}
   thead{display:table-header-group}
+  tfoot{display:table-footer-group}
 }
 `;
+}
+function applyReportCSS(){
+  const st=document.getElementById('reportStyle');
+  if(st)st.textContent=buildReportCSS();
+}
+function setPrintMode(v){
+  printMode=v;lsSet(LS.printMode,v);
+  applyReportCSS();renderReport();
+  toast(v==='compact'?'Compact layout on':'Layout: '+(v==='port'?'A4 Portrait':'A4 Landscape'));
+}
 function totBox(label,val,grand){
   return `<div class="tot${grand?' grand':''}"><b>${val}</b><span>${label}</span></div>`;
 }
@@ -1032,7 +1109,8 @@ function repHTML(print){
   const key=repRangeKey();
   const b=repRangeBounds(key);
   const list=orders.filter(o=>o.ts>=b.from&&o.ts<=b.to).slice().sort((a,c)=>a.ts-c.ts);
-  const label=REP_LABELS[key]||'Aaj';
+  let label=REP_LABELS[key]||'Aaj';
+  if(key==='custom')label='Custom: '+fmtD(b.from)+' – '+fmtD(b.to);
   const totals=countTotals(list);
 
   const colCats=[];
@@ -1098,11 +1176,11 @@ function repHTML(print){
 }
 function renderReport(){
   const el=document.getElementById('reportArea');if(!el)return;
-  const st=document.getElementById('reportStyle');
-  if(st)st.textContent=REPORT_CSS;
+  applyReportCSS();
   el.innerHTML=repHTML(false);
 }
 function printReport(){
+  applyReportCSS();
   const pa=document.getElementById('printArea');
   pa.innerHTML=repHTML(true);
   void pa.offsetHeight;
@@ -1153,16 +1231,34 @@ function onSearchInput(){
   clearTimeout(window._srch);
   window._srch=setTimeout(renderSearch,150);
 }
+function clearSearchDates(){
+  const f=document.getElementById('sFrom'), t=document.getElementById('sTo');
+  if(f)f.value=''; if(t)t.value='';
+  renderSearch();
+}
 function renderSearch(){
   const inp=document.getElementById('searchInput');
   const q=(inp?inp.value:'').trim().toLowerCase();
+  const fEl=document.getElementById('sFrom'), tEl=document.getElementById('sTo');
+  const fv=fEl?fEl.value:'';
+  const tv=tEl?tEl.value:'';
   const rows=document.getElementById('searchRows');
   const cnt=document.getElementById('searchCount');
   if(!rows)return;
-  if(!q){rows.innerHTML='<div class="hint">Number, note ya category likh kar search karen.</div>';if(cnt)cnt.textContent='Results';return}
-  const res=orders.filter(o=>String(o.num).toLowerCase().includes(q)||String(o.note||'').toLowerCase().includes(q)||String(o.cat).toLowerCase().includes(q))
-    .sort((a,b)=>b.ts-a.ts).slice(0,80);
-  if(cnt)cnt.textContent='🔍 '+res.length+' results';
+  if(!q&&!fv&&!tv){
+    rows.innerHTML='<div class="hint">Number, note ya category likh kar search karen — ya date se filter karen.</div>';
+    if(cnt)cnt.textContent='Results';
+    return;
+  }
+  const fTs=fv?new Date(fv+'T00:00:00').getTime():null;
+  const tTs=tv?new Date(tv+'T23:59:59').getTime():null;
+  const res=orders.filter(o=>{
+    if(q&&!(String(o.num).toLowerCase().includes(q)||String(o.note||'').toLowerCase().includes(q)||String(o.cat).toLowerCase().includes(q)))return false;
+    if(fTs!=null&&o.ts<fTs)return false;
+    if(tTs!=null&&o.ts>tTs)return false;
+    return true;
+  }).sort((a,b)=>b.ts-a.ts).slice(0,200);
+  if(cnt)cnt.textContent='🔍 '+res.length+' results'+(fv||tv?' (date filter)':'');
   rows.innerHTML=res.length?listRowsHTML(res):'<div class="hint">Kuch nahi mila.</div>';
 }
 
@@ -1215,6 +1311,8 @@ function renderSettings(){
       </div>`;
     }).join('');
   }
+  const pm=document.getElementById('printModeSel');
+  if(pm)pm.value=printMode;
 }
 function setScanLayout(n){scanLayout=n;lsSet(LS.scanLayout,n);renderSettings()}
 function addCategory(){
@@ -1251,7 +1349,7 @@ function deleteCategory(id){
 function backupJSON(){
   const data={app:'Order Manager',version:VERSION,exportedAt:Date.now(),
     orders:orders,categories:cats,reminders:reminders,trash:trash,
-    settings:{lastCat:lastCat,seq:seqNo,beep:beepKey,beepVol:beepVol,scanLayout:scanLayout,listSort:listSort,homePeriod:homePeriod,printCols:printCols}};
+    settings:{lastCat:lastCat,seq:seqNo,beep:beepKey,beepVol:beepVol,scanLayout:scanLayout,listSort:listSort,homePeriod:homePeriod,printCols:printCols,printMode:printMode}};
   download('order-manager-backup-'+fmtD(Date.now()).replace(/\//g,'-')+'.json',JSON.stringify(data,null,2),'application/json');
   toast('⬇ Backup download ho gaya');
 }
@@ -1277,10 +1375,13 @@ function restoreJSON(input){
         listSort=d.settings.listSort||'new';
         homePeriod=d.settings.homePeriod||'today';
         printCols=d.settings.printCols||3;
+        printMode=d.settings.printMode||'land';
       }
       saveOrders();saveCats();saveRem();saveTrash();
       lsSet(LS.lastCat,lastCat);lsSet(LS.seq,seqNo);lsSet(LS.beep,beepKey);lsSet(LS.beepVol,beepVol);
       lsSet(LS.scanLayout,scanLayout);lsSet(LS.listSort,listSort);lsSet(LS.homePeriod,homePeriod);
+      lsSet(LS.printMode,printMode);
+      applyReportCSS();
       refreshAfterChange();renderSettings();
       toast('✔ Restore ho gaya');
     }catch(e){toast('❌ File parh nahi saka')}
@@ -1299,7 +1400,7 @@ function switchTab(name){
   document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   if(name==='home')renderHome();
   else if(name==='list')renderList();
-  else if(name==='report')renderReport();
+  else if(name==='report'){const pm=document.getElementById('printModeSel');if(pm)pm.value=printMode;renderReport()}
   else if(name==='search')renderSearch();
   else if(name==='settings')renderSettings();
   window.scrollTo(0,0);
@@ -1312,7 +1413,6 @@ function refreshAfterChange(){
   else if(currentTab==='settings')renderSettings();
 }
 
-/* manual add sheet */
 function openManual(){
   const opts=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===lastCat?'selected':''}>${esc(c.name)}</option>`).join('');
   openSheet(`
@@ -1340,10 +1440,10 @@ function saveManual(){
   }
 }
 
-/* INIT */
 (function init(){
-  const st=document.getElementById('reportStyle');
-  if(st)st.textContent=REPORT_CSS;
+  applyReportCSS();
+  const pm=document.getElementById('printModeSel');
+  if(pm)pm.value=printMode;
 
   purgeTrash();
   renderSettings();
