@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0a1020">
-<title>Order Manager v9.19</title>
+<title>Order Manager v9.20</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -100,7 +100,7 @@ button,input,select,textarea{font-family:inherit}
 <body>
 
 <div class="topbar">
-  <div class="brand">🎁 Order Manager <span id="verBadge">v9.19</span></div>
+  <div class="brand">🎁 Order Manager <span id="verBadge">v9.20</span></div>
   <div class="spacer"></div>
   <button class="iconbtn" onclick="openRemindersOverlay()">🔔<span class="badge hide" id="bellBadge">0</span></button>
 </div>
@@ -299,7 +299,7 @@ button,input,select,textarea{font-family:inherit}
 
 <script>
 /* ================= 1. CONST & STATE ================= */
-const VERSION='v9.19';
+const VERSION='v9.20';
 const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period',printMode:'om_print_mode'};
 
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
@@ -324,7 +324,6 @@ let listSort=lsGet(LS.listSort,'new')||'new';
 let beepKey=lsGet(LS.beep,'default')||'default';
 let beepVol=lsGet(LS.beepVol,100);if(!(beepVol>0))beepVol=100;
 let homePeriod=lsGet(LS.homePeriod,'today')||'today';
-/* naya: phone par default Compact Portrait, PC par Landscape */
 let printMode=lsGet(LS.printMode,null)||((window.innerWidth<760)?'compact':'land');
 let currentTab='home';
 
@@ -795,29 +794,23 @@ function deleteRecentScan(i){
   else toast('Chip hata diya');
 }
 
-/* ⚠ DUPLICATE — same-day = sirf duplicate, purane din = Return option */
+/* ⚠ DUPLICATE — same-day = sirf message (koi popup nahi), purane din = Return option */
 function showPendingDup(dup,num){
-  pendingDup={dup:dup,num:num};
+  const nm=num||dup.num;
 
   if(sameDay(dup.ts)){
-    /* AAJ hi ka order hy → sirf DUPLICATE, Return nahi */
-    setScanRes('⚠ Duplicate — #'+(num||dup.num)+' aaj hi '+dup.cat+' me add ho chuka hy','err');
-    openSheet(`
-      <div class="sheet-title">⚠ Duplicate order</div>
-      <div class="hint">
-        #${esc(num||dup.num)} <b>aaj hi</b> <b>${esc(dup.cat)}</b> me add ho chuka hy (${fmtWhen(dup.ts)}).<br><br>
-        Same day dobara scan — is liye <b>Return nahi banaya</b>, sirf duplicate bataya hy. Order list me pehle se mojod hy.
-      </div>
-      <div style="height:14px"></div>
-      <button class="btn gray" style="width:100%" onclick="clearPendingDup()">Theek hy</button>`);
+    /* AAJ hi ka order → sirf laal message, koi sheet/popup nahi */
+    pendingDup=null;
+    setScanRes('⚠ Duplicate — #'+nm+' aaj hi add ho chuka hy ('+dup.cat+')','err');
     return;
   }
 
   /* Purane din ka order → ye asli Return hy */
+  pendingDup={dup:dup,num:num};
   const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
   openSheet(`
     <div class="sheet-title">⚠ Duplicate number</div>
-    <div class="hint">#${esc(num||dup.num)} pehle se mojod hy — <b>${esc(dup.cat)}</b> me (${fmtDT(dup.ts)}).<br>Ye purane din ka order hy — agar wapis aaya hy to Return me add karen.</div>
+    <div class="hint">#${esc(nm)} pehle se mojod hy — <b>${esc(dup.cat)}</b> me (${fmtDT(dup.ts)}).<br>Ye purane din ka order hy — agar wapis aaya hy to Return me add karen.</div>
     <div style="height:12px"></div>
     <button class="btn orange" style="width:100%;margin-bottom:8px" onclick="dupAddReturn()">↩ ${esc(retCat)} me add karen (purana bhi rahega)</button>
     <button class="btn" style="width:100%;margin-bottom:8px" onclick="dupAddAnyway()">Phir bhi add karen</button>
@@ -846,7 +839,7 @@ const BEEP_OPTIONS={
   loud:{name:'Triple Loud',desc:'3 × 2800Hz — sabse zyada shor',ok:[{f:2800,d:.06,t:'square',g:1},{f:2800,d:.06,t:'square',g:1},{f:2800,d:.09,t:'square',g:1}],err:[{f:1000,d:.14,t:'sawtooth',g:1},{f:700,d:.18,t:'sawtooth',g:1},{f:500,d:.22,t:'sawtooth',g:1}],vok:[30],verr:[60,40,60]},
   single:{name:'Single',desc:'Ek 2500Hz beep',ok:[{f:2500,d:.1,t:'square',g:.9}],err:[{f:700,d:.25,t:'sawtooth',g:.9}],vok:[30],verr:[70]},
   long:{name:'Long',desc:'2300Hz lambi beep',ok:[{f:2300,d:.45,t:'square',g:.9}],err:[{f:650,d:.5,t:'sawtooth',g:.9}],vok:[45],verr:[90]},
-  alarm:{name:'Alarm',desc:'Sawtooth sweep 900 ↔ 2600',ok:[{f:900,d:.22,t:'sawtooth',g:.9}],err:[{f:1400,f2:500,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
+  alarm:{name:'Alarm',desc:'Sawtooth sweep 900 ↔ 2600',ok:[{f:900,f2:2600,d:.22,t:'sawtooth',g:.9}],err:[{f:1400,f2:500,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
   chime:{name:'Chime',desc:'Triangle 1400 → 1900 → 2500',ok:[{f:1400,d:.09,t:'triangle',g:.9},{f:1900,d:.09,t:'triangle',g:.9},{f:2500,d:.14,t:'triangle',g:.9}],err:[{f:1200,d:.1,t:'triangle',g:.9},{f:800,d:.2,t:'triangle',g:.9}],vok:[25],verr:[60]},
   cash:{name:'Cash Register',desc:'3200/4200 ping + 250Hz thud',ok:[{f:3200,d:.06,t:'square',g:.8},{f:4200,d:.09,t:'square',g:.8},{f:250,d:.14,t:'sine',g:1}],err:[{f:400,d:.2,t:'square',g:.9}],vok:[30],verr:[70]},
   robot:{name:'Robot',desc:'Sawtooth 2200 → 1200 × 2',ok:[{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9},{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9}],err:[{f:900,f2:300,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
@@ -1071,7 +1064,6 @@ function buildReportCSS(){
   const page=portrait?'A4 portrait':'A4 landscape';
   const marg=compact?'4mm 5mm':'6mm';
 
-  /* Compact = portrait, chhote fonts/rows → page bilkul nahi katta */
   const S=compact?{
     title:'11.5px',sub:'6.8px',rm:'4px 0 5px',totb:'11.5px',tots:'6px',totp:'3px 2px',
     date:'9.5px',meta:'6.6px',th:'7px',thp:'1.2px 2.5px',tdp:'.4px 2.5px',tdh:'11px',
@@ -1466,7 +1458,11 @@ function saveManual(){
     toast('✔ #'+num+' add ho gaya');
     checkRemindersHit(num);
   }else{
-    showPendingDup(res.dup,num);
+    if(sameDay(res.dup.ts)){
+      toast('⚠ Duplicate — #'+num+' aaj hi add ho chuka hy ('+res.dup.cat+')',2600);
+    }else{
+      showPendingDup(res.dup,num);
+    }
   }
 }
 
