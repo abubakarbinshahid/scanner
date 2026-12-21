@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0a1020">
-<title>Order Manager v9.18</title>
+<title>Order Manager v9.19</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -100,7 +100,7 @@ button,input,select,textarea{font-family:inherit}
 <body>
 
 <div class="topbar">
-  <div class="brand">🎁 Order Manager <span id="verBadge">v9.18</span></div>
+  <div class="brand">🎁 Order Manager <span id="verBadge">v9.19</span></div>
   <div class="spacer"></div>
   <button class="iconbtn" onclick="openRemindersOverlay()">🔔<span class="badge hide" id="bellBadge">0</span></button>
 </div>
@@ -173,16 +173,19 @@ button,input,select,textarea{font-family:inherit}
       </div>
       <label class="lbl">🖨 Print layout</label>
       <select id="printModeSel" class="fld" onchange="setPrintMode(this.value)">
-        <option value="land">A4 Landscape — behtareen (PC/laptop)</option>
-        <option value="port">A4 Portrait</option>
-        <option value="compact">Compact — chhota (phone se PDF)</option>
+        <option value="land">A4 Landscape — PC/laptop (sabse saaf)</option>
+        <option value="port">A4 Portrait — normal</option>
+        <option value="compact">📱 Compact Portrait — phone PDF ke liye (page nahi katta)</option>
       </select>
       <div class="btnrow">
         <button class="btn" style="flex:1" onclick="printReport()">🖨 Print / PDF</button>
         <button class="btn gray" onclick="exportWord()">📄 Word</button>
         <button class="btn gray" onclick="exportCSV()">📊 CSV</button>
       </div>
-      <div class="hint" style="margin-top:8px">Phone se "Save as PDF" karte waqt paper/orientation ka option nahi hota — isi liye phone par <b>Compact</b> layout chunen. PC par Print me <b>A4 + Landscape + Scale 100% + Headers &amp; footers OFF</b>.</div>
+      <div class="hint" style="margin-top:8px">
+        <b>Portrait me print karna ho</b> to <b>📱 Compact Portrait</b> chunen — font/rows chhote ho jate hain aur 4-5 columns bhi page me fit ho jate hain, page beech se nahi katta.<br>
+        PC par: Paper <b>A4</b> · Layout <b>Portrait</b> · Scale <b>90%</b> · Headers &amp; footers <b>OFF</b>.
+      </div>
     </div>
     <div id="reportArea"></div>
   </div>
@@ -296,7 +299,7 @@ button,input,select,textarea{font-family:inherit}
 
 <script>
 /* ================= 1. CONST & STATE ================= */
-const VERSION='v9.18';
+const VERSION='v9.19';
 const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period',printMode:'om_print_mode'};
 
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
@@ -321,7 +324,8 @@ let listSort=lsGet(LS.listSort,'new')||'new';
 let beepKey=lsGet(LS.beep,'default')||'default';
 let beepVol=lsGet(LS.beepVol,100);if(!(beepVol>0))beepVol=100;
 let homePeriod=lsGet(LS.homePeriod,'today')||'today';
-let printMode=lsGet(LS.printMode,'land')||'land';
+/* naya: phone par default Compact Portrait, PC par Landscape */
+let printMode=lsGet(LS.printMode,null)||((window.innerWidth<760)?'compact':'land');
 let currentTab='home';
 
 /* ================= 2. UTILS ================= */
@@ -332,6 +336,7 @@ function fmtD(ts){const d=new Date(ts);return p2(d.getDate())+'/'+p2(d.getMonth(
 function fmtT(ts){const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())}
 function fmtDT(ts){return fmtD(ts)+', '+fmtT(ts)}
 function ymd(ts){const d=new Date(ts);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function sameDay(ts){const a=new Date(ts),b=new Date();return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dayLabel(ts){const d=new Date(ts);return DOW[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
@@ -789,12 +794,30 @@ function deleteRecentScan(i){
   if(o){deleteOrder(o.id);refreshAfterChange();toast('🗑 Trash me bhej diya')}
   else toast('Chip hata diya');
 }
+
+/* ⚠ DUPLICATE — same-day = sirf duplicate, purane din = Return option */
 function showPendingDup(dup,num){
   pendingDup={dup:dup,num:num};
+
+  if(sameDay(dup.ts)){
+    /* AAJ hi ka order hy → sirf DUPLICATE, Return nahi */
+    setScanRes('⚠ Duplicate — #'+(num||dup.num)+' aaj hi '+dup.cat+' me add ho chuka hy','err');
+    openSheet(`
+      <div class="sheet-title">⚠ Duplicate order</div>
+      <div class="hint">
+        #${esc(num||dup.num)} <b>aaj hi</b> <b>${esc(dup.cat)}</b> me add ho chuka hy (${fmtWhen(dup.ts)}).<br><br>
+        Same day dobara scan — is liye <b>Return nahi banaya</b>, sirf duplicate bataya hy. Order list me pehle se mojod hy.
+      </div>
+      <div style="height:14px"></div>
+      <button class="btn gray" style="width:100%" onclick="clearPendingDup()">Theek hy</button>`);
+    return;
+  }
+
+  /* Purane din ka order → ye asli Return hy */
   const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
   openSheet(`
     <div class="sheet-title">⚠ Duplicate number</div>
-    <div class="hint">#${esc(num||dup.num)} pehle se mojod hy — <b>${esc(dup.cat)}</b> me (${fmtDT(dup.ts)}).</div>
+    <div class="hint">#${esc(num||dup.num)} pehle se mojod hy — <b>${esc(dup.cat)}</b> me (${fmtDT(dup.ts)}).<br>Ye purane din ka order hy — agar wapis aaya hy to Return me add karen.</div>
     <div style="height:12px"></div>
     <button class="btn orange" style="width:100%;margin-bottom:8px" onclick="dupAddReturn()">↩ ${esc(retCat)} me add karen (purana bhi rahega)</button>
     <button class="btn" style="width:100%;margin-bottom:8px" onclick="dupAddAnyway()">Phir bhi add karen</button>
@@ -809,8 +832,9 @@ function dupAddAnyway(){
 }
 function dupAddReturn(){
   if(!pendingDup)return;
+  const nm=pendingDup.num;
   const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
-  const r=addOrder({num:pendingDup.num,cat:retCat});
+  const r=addOrder({num:nm,cat:retCat});
   clearPendingDup();
   if(r.ok){setScanRes('↩ '+r.order.num+' → '+retCat,'ok');pushRecent(r.order.num,retCat);refreshAfterChange();toast('↩ Return me add ho gaya')}
 }
@@ -822,7 +846,7 @@ const BEEP_OPTIONS={
   loud:{name:'Triple Loud',desc:'3 × 2800Hz — sabse zyada shor',ok:[{f:2800,d:.06,t:'square',g:1},{f:2800,d:.06,t:'square',g:1},{f:2800,d:.09,t:'square',g:1}],err:[{f:1000,d:.14,t:'sawtooth',g:1},{f:700,d:.18,t:'sawtooth',g:1},{f:500,d:.22,t:'sawtooth',g:1}],vok:[30],verr:[60,40,60]},
   single:{name:'Single',desc:'Ek 2500Hz beep',ok:[{f:2500,d:.1,t:'square',g:.9}],err:[{f:700,d:.25,t:'sawtooth',g:.9}],vok:[30],verr:[70]},
   long:{name:'Long',desc:'2300Hz lambi beep',ok:[{f:2300,d:.45,t:'square',g:.9}],err:[{f:650,d:.5,t:'sawtooth',g:.9}],vok:[45],verr:[90]},
-  alarm:{name:'Alarm',desc:'Sawtooth sweep 900 ↔ 2600',ok:[{f:900,f2:2600,d:.22,t:'sawtooth',g:.9}],err:[{f:1400,f2:500,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
+  alarm:{name:'Alarm',desc:'Sawtooth sweep 900 ↔ 2600',ok:[{f:900,d:.22,t:'sawtooth',g:.9}],err:[{f:1400,f2:500,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
   chime:{name:'Chime',desc:'Triangle 1400 → 1900 → 2500',ok:[{f:1400,d:.09,t:'triangle',g:.9},{f:1900,d:.09,t:'triangle',g:.9},{f:2500,d:.14,t:'triangle',g:.9}],err:[{f:1200,d:.1,t:'triangle',g:.9},{f:800,d:.2,t:'triangle',g:.9}],vok:[25],verr:[60]},
   cash:{name:'Cash Register',desc:'3200/4200 ping + 250Hz thud',ok:[{f:3200,d:.06,t:'square',g:.8},{f:4200,d:.09,t:'square',g:.8},{f:250,d:.14,t:'sine',g:1}],err:[{f:400,d:.2,t:'square',g:.9}],vok:[30],verr:[70]},
   robot:{name:'Robot',desc:'Sawtooth 2200 → 1200 × 2',ok:[{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9},{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9}],err:[{f:900,f2:300,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
@@ -1046,15 +1070,18 @@ function buildReportCSS(){
   const portrait=(m==='port'||m==='compact');
   const page=portrait?'A4 portrait':'A4 landscape';
   const marg=compact?'4mm 5mm':'6mm';
+
+  /* Compact = portrait, chhote fonts/rows → page bilkul nahi katta */
   const S=compact?{
-    title:'12px',sub:'7px',rm:'5px 0 6px',totb:'12px',tots:'6.5px',totp:'3px 2px',
-    date:'10px',meta:'7px',th:'7.5px',thp:'1.5px 3px',tdp:'.5px 3px',tdh:'12px',
-    ord:'9px',ordl:'1.05',note:'6.5px',dbc:'6px'
+    title:'11.5px',sub:'6.8px',rm:'4px 0 5px',totb:'11.5px',tots:'6px',totp:'3px 2px',
+    date:'9.5px',meta:'6.6px',th:'7px',thp:'1.2px 2.5px',tdp:'.4px 2.5px',tdh:'11px',
+    ord:'8.4px',ordl:'1.05',note:'6px',dbc:'5px'
   }:{
     title:'14.5px',sub:'8px',rm:'5px 0 7px',totb:'14px',tots:'7px',totp:'4px 2px',
     date:'11.5px',meta:'7.5px',th:'8.5px',thp:'2px 4px',tdp:'1px 4px',tdh:'15px',
     ord:'10.5px',ordl:'1.1',note:'7px',dbc:'7px'
   };
+
   return REP_SCREEN_CSS + `
 @media print{
   @page{size:${page};margin:${marg}}
@@ -1063,9 +1090,12 @@ function buildReportCSS(){
   body>*{display:none!important}
   body>#printArea{display:block!important}
   #printArea{display:block!important;position:static!important;width:auto!important;height:auto!important;
-    overflow:visible!important;margin:0!important;padding:0!important;page-break-inside:auto!important;break-inside:auto!important}
-  #printArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    overflow:visible!important;margin:0!important;padding:0!important;
+    page-break-inside:auto!important;break-inside:auto!important}
+  #printArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;max-width:100%!important}
   #printArea .rep{display:block!important;padding:0!important;margin:0!important;border-radius:0!important;background:#fff!important}
+  #printArea table{width:100%!important;max-width:100%!important}
+
   .rep-title{font-size:${S.title}}
   .rep-sub{font-size:${S.sub};margin-top:1px}
   .rep-rule{height:2px;margin:${S.rm}}
@@ -1100,7 +1130,7 @@ function applyReportCSS(){
 function setPrintMode(v){
   printMode=v;lsSet(LS.printMode,v);
   applyReportCSS();renderReport();
-  toast(v==='compact'?'Compact layout on':'Layout: '+(v==='port'?'A4 Portrait':'A4 Landscape'));
+  toast(v==='compact'?'📱 Compact Portrait on — page nahi katega':(v==='port'?'A4 Portrait':'A4 Landscape'));
 }
 function totBox(label,val,grand){
   return `<div class="tot${grand?' grand':''}"><b>${val}</b><span>${label}</span></div>`;
@@ -1188,14 +1218,14 @@ function printReport(){
 }
 function wordCSS(){
   return `<style>
-  @page{size:A4 landscape;margin:12mm}
+  @page{size:A4 portrait;margin:10mm}
   body{font-family:Arial,Helvetica,sans-serif;color:#0f172a}
   .rep{width:100%}
-  .rep-title{font-size:18pt;font-weight:bold}
-  .rep-sub{font-size:9pt;color:#555;margin-top:2pt}
-  .rep-rule{border-top:2pt solid #000;margin:6pt 0}
+  .rep-title{font-size:16pt;font-weight:bold}
+  .rep-sub{font-size:8pt;color:#555;margin-top:2pt}
+  .rep-rule{border-top:2pt solid #000;margin:5pt 0}
   .tot{border:1pt solid #999;padding:3pt;text-align:center;display:inline-block;width:23%;margin-right:.6%}
-  .tot b{display:block;font-size:13pt}
+  .tot b{display:block;font-size:12pt}
   .tot span{font-size:7pt;color:#555;text-transform:uppercase}
   .tot.grand{background:#000;color:#fff}
   .tot.grand b{color:#fff}.tot.grand span{color:#bbb}
@@ -1203,9 +1233,9 @@ function wordCSS(){
   .dh-date{font-size:12pt;font-weight:bold}
   .dh-meta{font-size:8pt;color:#555;border-bottom:1.5pt solid #000;padding-bottom:2pt}
   table{border-collapse:collapse;width:100%}
-  .cat-table th{border:.75pt solid #999;background:#eee;font-size:9pt;text-align:left;padding:2pt 4pt}
+  .cat-table th{border:.75pt solid #999;background:#eee;font-size:8.5pt;text-align:left;padding:2pt 4pt}
   .cat-table td{border:.75pt solid #ccc;padding:1pt 4pt;height:12pt}
-  .ord-item{font-weight:bold;font-size:10pt}
+  .ord-item{font-weight:bold;font-size:9.5pt}
   .ord-note{font-size:7.5pt;color:#666;font-weight:normal}
   </style>`;
 }
@@ -1375,7 +1405,7 @@ function restoreJSON(input){
         listSort=d.settings.listSort||'new';
         homePeriod=d.settings.homePeriod||'today';
         printCols=d.settings.printCols||3;
-        printMode=d.settings.printMode||'land';
+        printMode=d.settings.printMode||printMode;
       }
       saveOrders();saveCats();saveRem();saveTrash();
       lsSet(LS.lastCat,lastCat);lsSet(LS.seq,seqNo);lsSet(LS.beep,beepKey);lsSet(LS.beepVol,beepVol);
