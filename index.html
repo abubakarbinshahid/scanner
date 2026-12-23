@@ -1,1503 +1,1439 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a1020">
-<title>Order Manager v9.20</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order Manager v9.21</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:#0a1020;color:#e8eef7;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:84px;overflow-x:hidden}
-button,input,select,textarea{font-family:inherit}
-.topbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0d1526;border-bottom:1px solid #1d2b42;position:sticky;top:0;z-index:50}
-.brand{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}
-#verBadge{font-size:9.5px;font-weight:800;background:#1d4ed8;color:#dbeafe;padding:3px 7px;border-radius:20px}
-.spacer{flex:1}
-.iconbtn{width:40px;height:40px;border-radius:12px;background:#101a2c;border:1px solid #1d2b42;color:#e8eef7;font-size:17px;position:relative;display:grid;place-items:center;cursor:pointer}
-.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
-.hide{display:none!important}
-.wrap{max-width:640px;margin:0 auto;padding:12px}
-.card{background:#101a2c;border:1px solid #1d2b42;border-radius:14px;padding:12px;margin-bottom:12px}
-.cardhead{font-size:11px;font-weight:800;letter-spacing:.6px;color:#8ba0b8;margin-bottom:10px}
-.hint{font-size:11px;color:#8ba0b8;line-height:1.5}
-.tab{display:none}
-.tab.on{display:block}
-.quickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.qbtn{min-height:86px;border:0;border-radius:16px;color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.qbtn .qi{font-size:24px;line-height:1;font-style:normal}
-.qbtn .ql{font-size:12.5px;font-weight:800}
-.qbtn.blue{background:linear-gradient(160deg,#2f7bff,#1d4ed8)}
-.qbtn.green{background:linear-gradient(160deg,#16a34a,#0f8a44)}
-.qbtn.orange{background:linear-gradient(160deg,#f59e0b,#ea580c)}
-.qbadge{position:absolute;top:8px;right:8px;min-width:18px;height:18px;border-radius:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
-.pillrow{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:#16233a;border:1px solid #23324a;color:#cbd5e1;border-radius:20px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer}
-.pill.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:#101a2c;border:1px solid #1d2b42;border-radius:12px;padding:10px 3px;text-align:center}
-.stat b{display:block;font-size:20px;font-weight:800;color:#fff;line-height:1.1}
-.stat span{font-size:8.5px;font-weight:700;color:#8ba0b8;text-transform:uppercase;letter-spacing:.3px}
-.premcard{background:#1b1a14!important;border-color:#b45309!important}
-.prem-head{color:#f59e0b;font-size:12px;font-weight:800;margin-bottom:4px}
-.prem-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #3a2c12}
-.prem-num{font-size:16px;font-weight:800;color:#fff}
-.prem-when{color:#fbbf24;font-size:11px;font-weight:700}
-.prem-text{font-size:12px;color:#cbd5e1}
-.donebtn{background:#16a34a;border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}
-.catb-row{display:flex;align-items:center;gap:8px;padding:7px 0;cursor:pointer}
-.catb-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}
-.catb-name{font-size:12.5px;font-weight:700;width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto}
-.catb-track{flex:1;height:5px;border-radius:6px;background:#1c2940;overflow:hidden}
-.catb-fill{height:100%;border-radius:6px}
-.catb-count{width:26px;text-align:right;font-size:12.5px;font-weight:800;color:#fff;flex:0 0 auto}
-.rec-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #1d2b42;cursor:pointer}
-.rec-row:first-child{border-top:0}
-.rec-num{font-size:13px;font-weight:800;color:#fff}
-.rec-cat{font-size:10.5px;font-weight:700;color:#8ba0b8}
-.rec-chev{color:#475569;font-size:16px;margin-left:auto}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#0d1526;border-top:1px solid #1d2b42;display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
-.nb{background:0;border:0;color:#7c8fa8;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
-.nb i{font-size:18px;font-style:normal}
-.nb.on{color:#3b82f6}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:400;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
+body{background:#0b1220;color:#e6edf7;font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',Arial,sans-serif;font-size:14px;padding-bottom:84px;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0f172a;border-bottom:1px solid #1e2b45}
+.brand{font-weight:800;font-size:16px;letter-spacing:.3px}
+.brand b{color:#60a5fa}
+.view{display:none;padding:12px 12px 20px}
+.view.active{display:block}
+.card{background:#111c2f;border:1px solid #1e2b45;border-radius:14px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:12.5px;letter-spacing:.5px;color:#93a4bd;text-transform:uppercase;font-weight:800}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:0 0 auto;background:#16233a;border:1px solid #22304a;color:#a9bcd6;padding:7px 13px;border-radius:20px;font-size:12.5px;font-weight:700}
+.pills button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#111c2f;border:1px solid #1e2b45;border-radius:12px;padding:9px 5px;text-align:center}
+.stat .v{font-size:19px;font-weight:800;line-height:1.15}
+.stat .l{font-size:9.5px;color:#8fa3bf;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.stat.tot .v{color:#e6edf7}.stat.pk .v{color:#22d3ee}.stat.dp .v{color:#f59e0b}.stat.rt .v{color:#ef4444}
+.ord-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:#16233a;border:1px solid #22304a;margin-bottom:7px}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.ord-num{font-weight:800;font-size:14.5px}
+.ord-meta{font-size:11px;color:#8fa3bf;margin-top:1px}
+.ord-note{font-size:11px;color:#a9bcd6;margin-top:2px}
+.grow{flex:1;min-width:0;overflow:hidden}
+.icon-btn{background:#16233a;border:1px solid #22304a;color:#a9bcd6;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.btn{background:#2563eb;border:0;color:#fff;padding:10px 14px;border-radius:11px;font-weight:700;font-size:13.5px}
+.btn.danger{background:#dc2626}
+.btn.ghost{background:#16233a;border:1px solid #22304a;color:#a9bcd6}
+.btn.soft{background:#1d3a6b;color:#cfe1ff}
+.btn:active{transform:scale(.97)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fld{display:block;margin-bottom:10px;font-size:12px;color:#93a4bd;font-weight:700}
+.fld input,.fld select{width:100%;margin-top:5px;background:#0e1a2e;border:1px solid #22304a;color:#e6edf7;border-radius:10px;padding:10px 11px;font-size:14px;font-weight:600}
+.empty{font-size:12.5px;color:#7d90ab;text-align:center;padding:14px 8px;font-weight:600}
+.hint{font-size:11.5px;color:#7d90ab;font-weight:600}
+.catbar{margin-bottom:9px}
+.cb-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px}
+.cb-n{display:flex;align-items:center;gap:6px}
+.cb-track{height:7px;background:#0e1a2e;border-radius:5px;overflow:hidden}
+.cb-fill{height:100%;border-radius:5px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#0f172a;border-top:1px solid #1e2b45;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{background:none;border:0;color:#8fa3bf;padding:9px 2px 8px;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.nav button.active{color:#60a5fa}
+.nav button i{font-size:18px;font-style:normal;line-height:1}
+.nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:#ef4444;color:#fff;font-size:9px;font-weight:800;border-radius:9px;padding:1px 5px;min-width:16px;text-align:center}
+#modalHost{position:fixed;inset:0;background:rgba(3,8,18,.72);display:none;z-index:100;align-items:flex-end}
+#modalHost.open{display:flex}
+#modalSheet{background:#111c2f;border:1px solid #22304a;border-radius:16px 16px 0 0;padding:16px;width:100%;max-height:86vh;overflow:auto}
+#modalSheet h3{margin:0 0 12px;font-size:15px;font-weight:800}
+.sheet-msg{font-size:13px;color:#a9bcd6;margin-bottom:14px;line-height:1.5}
+.sheet-btns{display:grid;gap:8px;margin-top:6px}
+.rem-item{display:flex;align-items:center;gap:8px;padding:9px;border-radius:11px;background:#16233a;border:1px solid #22304a;margin-bottom:8px}
+#scanModal{position:fixed;inset:0;z-index:120;background:#0b1220;display:none;flex-direction:column;padding:10px 12px 16px;overflow:auto}
+#scanModal.open{display:flex}
+.scan-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.scan-title{flex:1;font-weight:800;font-size:15px;text-align:center}
+#camWrap{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid #22304a;margin-bottom:8px;flex:0 0 auto}
+#camWrap.lay1{height:210px}#camWrap.lay2{height:58vh}#camWrap.lay3{height:250px}#camWrap.lay4{height:130px}
+#cam{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.cam-frame{position:absolute;inset:16% 12%;border:2px solid rgba(96,165,250,.85);border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.22);pointer-events:none}
+.scan-res{background:#16233a;border:1px solid #22304a;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:8px;min-height:42px;display:flex;align-items:center}
+.scan-res.ok{background:#0e2f1e;border-color:#1c6b3f;color:#86efac}
+.scan-res.err{background:#3a1116;border-color:#7f1d1d;color:#fca5a5}
+.scan-cat-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.scan-cat-row label{font-size:12px;color:#93a4bd;font-weight:700;flex:0 0 auto}
+.scan-cat-row select{flex:1;background:#0e1a2e;border:1px solid #22304a;color:#e6edf7;border-radius:10px;padding:9px 10px;font-weight:700}
+.scan-manual{display:grid;grid-template-columns:1fr;gap:7px;margin-bottom:8px}
+.scan-manual input{background:#0e1a2e;border:1px solid #22304a;color:#e6edf7;border-radius:10px;padding:10px 11px;font-weight:600}
+.scan-recent{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.rchip{display:flex;align-items:center;gap:5px;background:#16233a;border:1px solid #22304a;border-radius:20px;padding:5px 6px 5px 11px;font-size:12px;font-weight:700}
+.rchip button{background:none;border:0;color:#ef4444;font-size:12px;font-weight:800;padding:0 3px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid #334155;color:#e6edf7;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:400;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.modal{position:fixed;inset:0;background:rgba(4,8,16,.82);z-index:100;display:none;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.sheet{background:#0f1a2e;border:1px solid #1d2b42;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:14px}
-.sheet-title{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.fld{width:100%;background:#16233a;border:1px solid #23324a;color:#e8eef7;border-radius:11px;padding:11px 12px;font-size:14px;outline:none;margin-bottom:10px}
-.fld:focus{border-color:#2563eb}
-.lbl{display:block;font-size:11px;font-weight:700;color:#8ba0b8;margin-bottom:5px}
-.btn{border:0;border-radius:11px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#2563eb}
-.btn.green{background:#16a34a}.btn.red{background:#dc2626}.btn.gray{background:#243045}.btn.orange{background:#ea580c}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap}
-#scanModal{align-items:stretch;background:#000}
-.scanwrap{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;height:100%;background:#0a1020}
-.scanhead{display:flex;align-items:center;gap:8px;padding:10px 12px}
-.scan-title{font-size:14px;font-weight:800;flex:1}
-.sbtn{width:38px;height:38px;border-radius:11px;background:#16233a;border:1px solid #23324a;color:#e8eef7;font-size:16px;cursor:pointer}
-.videoBox{position:relative;flex:1;background:#000;overflow:hidden;min-height:170px}
-.videoBox video{width:100%;height:100%;object-fit:cover;display:block}
-.reticle{position:absolute;left:10%;right:10%;top:32%;height:26%;border:2px solid #22c55e;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
-.scanres{padding:10px 12px;font-size:13px;font-weight:700;color:#93c5fd;min-height:44px}
-.scanres.ok{color:#4ade80}
-.scanres.err{color:#f87171}
-.scanres.warn{color:#fbbf24}
-.scanwrap.lay2 .videoBox{min-height:68vh}
-.scanwrap.lay3 .scanres{font-size:22px;font-weight:900;color:#fff;text-align:center;padding:14px 12px}
-.scanwrap.lay4 .videoBox{flex:0 0 40vh}
-.scanwrap.lay4 .reticle{border-color:#3b82f6}
-.rchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.rchip{display:flex;align-items:center;gap:6px;background:#16233a;border:1px solid #23324a;border-radius:20px;padding:5px 6px 5px 10px;font-size:12px;font-weight:800;color:#e2e8f0}
-.rchip .rcdot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.rchx{width:20px;height:20px;border-radius:50%;border:0;background:#22314a;color:#f87171;font-size:12px;font-weight:900;display:grid;place-items:center;cursor:pointer}
-.rchx:active{background:#dc2626;color:#fff}
+.rep-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.rep-toolbar select{background:#0e1a2e;border:1px solid #22304a;color:#e6edf7;border-radius:10px;padding:9px 10px;font-weight:700;flex:1;min-width:120px}
+.custom-box{display:none;gap:6px;align-items:center;flex:1 0 100%}
+.custom-box input{flex:1;background:#0e1a2e;border:1px solid #22304a;color:#e6edf7;border-radius:10px;padding:8px 9px;font-weight:600}
+.rep-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:#93a4bd;font-weight:700}
+.chk input{width:16px;height:16px}
+#repPage{margin-bottom:12px}
+.cat-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.cat-row input[type=color]{width:38px;height:38px;padding:0;border:1px solid #22304a;border-radius:10px;background:#0e1a2e;flex:0 0 auto}
+.cat-row input[type=text]{flex:1;background:#0e1a2e;border:1px solid #22304a;color:#e6edf7;border-radius:10px;padding:9px 10px;font-weight:700;min-width:0}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.pcol{width:28px;height:28px;border-radius:8px;border:2px solid transparent}
+.pcol.sel{border-color:#fff}
 #printArea{display:none}
 </style>
-<style id="reportStyle"></style>
+<style id="repCSS"></style>
+<style id="printCSS"></style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">🎁 Order Manager <span id="verBadge">v9.20</span></div>
-  <div class="spacer"></div>
-  <button class="iconbtn" onclick="openRemindersOverlay()">🔔<span class="badge hide" id="bellBadge">0</span></button>
-</div>
-
-<!-- HOME -->
-<div id="tab-home" class="tab on">
-  <div class="wrap">
-    <div class="quickrow">
-      <button class="qbtn blue" onclick="openScan()"><span class="qi">📷</span><span class="ql">Scan</span></button>
-      <button class="qbtn green" onclick="openManual()"><span class="qi">✚</span><span class="ql">Manual Add</span></button>
-      <button class="qbtn orange" onclick="openAddRem()"><span class="qi">⏰</span><span class="ql">Reminder</span><span class="qbadge hide" id="remQuickBadge">0</span></button>
-    </div>
-    <div class="card">
-      <div class="cardhead">📅 PERIOD</div>
-      <div class="pillrow" id="homePills"></div>
-    </div>
-    <div class="statgrid" id="homeStats"></div>
-    <div id="homePending"></div>
-    <div class="card">
-      <div class="cardhead">🏷 CATEGORY BREAKDOWN</div>
-      <div id="homeCats"></div>
-    </div>
-    <div class="card">
-      <div class="cardhead">🕐 RECENT ORDERS</div>
-      <div id="homeRecent"></div>
-    </div>
+<header class="topbar">
+  <div class="brand">Order <b>Manager</b></div>
+  <div>
+    <button class="icon-btn" onclick="openScan()" title="Scan">📷</button>
   </div>
-</div>
+</header>
 
-<!-- LIST -->
-<div id="tab-list" class="tab">
-  <div class="wrap">
-    <div class="card">
-      <input id="listSearch" class="fld" inputmode="text" placeholder="🔍 Search number / note / category..." oninput="onListSearch()">
-      <div class="btnrow">
-        <select id="listCatFilter" class="fld" style="flex:1;margin:0" onchange="listCatFilter=this.value;renderList()"></select>
-        <select id="listSortSel" class="fld" style="flex:1;margin:0" onchange="setListSort(this.value)"></select>
-      </div>
-      <div class="btnrow" style="margin-top:10px">
-        <button class="btn gray" style="flex:1" onclick="toggleSelMode()" id="selModeBtn">☑ Select</button>
-      </div>
-    </div>
-    <div class="card" style="padding:8px 12px">
-      <div class="cardhead" id="listCount" style="margin:6px 0">📋 0 orders</div>
-      <div id="listRows"></div>
-    </div>
-  </div>
-</div>
+<main id="views">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="pills" id="homePills"></div>
+    <div class="stats" id="homeStats"></div>
+    <div class="card" id="homeRem"></div>
+    <div class="card" id="homeCats"></div>
+    <div class="card" id="homeRecent"></div>
+  </section>
 
-<!-- REPORT -->
-<div id="tab-report" class="tab">
-  <div class="wrap">
-    <div class="card">
-      <div class="cardhead">📊 REPORT</div>
-      <label class="lbl">Kitne din ka report?</label>
-      <select id="repRange" class="fld" onchange="onRepRangeChange()">
+  <!-- LIST -->
+  <section id="view-list" class="view">
+    <div class="rep-toolbar">
+      <select id="listSort" onchange="setListSort(this.value)">
+        <option value="new">Naye pehle</option>
+        <option value="old">Purane pehle</option>
+        <option value="num">Order No (A→Z)</option>
+        <option value="cat">Category wise</option>
+      </select>
+      <select id="listFilter" onchange="renderList()"></select>
+    </div>
+    <div class="hint" id="listCount" style="margin-bottom:8px"></div>
+    <div id="listWrap"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="view-report" class="view">
+    <div class="rep-toolbar">
+      <select id="repRange" onchange="onRepRangeChange()">
         <option value="today">Aaj</option>
         <option value="yesterday">Kal</option>
-        <option value="3d">Aakhri 3 din</option>
-        <option value="7d">Aakhri 7 din</option>
-        <option value="30d">Aakhri 30 din</option>
-        <option value="custom">📅 Custom date (khud chunen)</option>
-        <option value="all">Sab orders</option>
+        <option value="week">Is Hafta</option>
+        <option value="month">Is Mahina</option>
+        <option value="year">Is Saal</option>
+        <option value="all">Sab</option>
+        <option value="custom">Custom range</option>
       </select>
-      <div id="repCustomBox" class="hide">
-        <label class="lbl">Date se (From)</label>
-        <input type="date" id="repFrom" class="fld" onchange="renderReport()">
-        <label class="lbl">Date tak (To)</label>
-        <input type="date" id="repTo" class="fld" onchange="renderReport()">
-      </div>
-      <label class="lbl">🖨 Print layout</label>
-      <select id="printModeSel" class="fld" onchange="setPrintMode(this.value)">
-        <option value="land">A4 Landscape — PC/laptop (sabse saaf)</option>
-        <option value="port">A4 Portrait — normal</option>
-        <option value="compact">📱 Compact Portrait — phone PDF ke liye (page nahi katta)</option>
-      </select>
-      <div class="btnrow">
-        <button class="btn" style="flex:1" onclick="printReport()">🖨 Print / PDF</button>
-        <button class="btn gray" onclick="exportWord()">📄 Word</button>
-        <button class="btn gray" onclick="exportCSV()">📊 CSV</button>
-      </div>
-      <div class="hint" style="margin-top:8px">
-        <b>Portrait me print karna ho</b> to <b>📱 Compact Portrait</b> chunen — font/rows chhote ho jate hain aur 4-5 columns bhi page me fit ho jate hain, page beech se nahi katta.<br>
-        PC par: Paper <b>A4</b> · Layout <b>Portrait</b> · Scale <b>90%</b> · Headers &amp; footers <b>OFF</b>.
+      <div class="custom-box" id="repCustomBox">
+        <input type="date" id="repFrom" onchange="renderReport()">
+        <span>–</span>
+        <input type="date" id="repTo" onchange="renderReport()">
       </div>
     </div>
-    <div id="reportArea"></div>
-  </div>
-</div>
+    <div class="rep-toolbar">
+      <select id="printModeSel" onchange="setPrintMode(this.value)"></select>
+      <label class="chk"><input type="checkbox" id="repNoteChk" onchange="setPrintNote(this.checked)"> Note bhi</label>
+    </div>
+    <div class="rep-btns">
+      <button class="btn" onclick="printReport()">🖨 Print</button>
+      <button class="btn soft" onclick="exportWord()">📄 Word</button>
+      <button class="btn soft" onclick="exportCSV()">📊 CSV</button>
+    </div>
+    <div id="repPage" class="rep-page"></div>
+  </section>
 
-<!-- SEARCH -->
-<div id="tab-search" class="tab">
-  <div class="wrap">
+  <!-- SEARCH -->
+  <section id="view-search" class="view">
     <div class="card">
-      <div class="cardhead">🔍 SEARCH</div>
-      <input id="searchInput" class="fld" type="text" inputmode="text" placeholder="Number, note ya category..." oninput="onSearchInput()">
-      <div style="display:flex;gap:8px">
-        <div style="flex:1">
-          <label class="lbl">Date se (From)</label>
-          <input type="date" id="sFrom" class="fld" onchange="renderSearch()">
-        </div>
-        <div style="flex:1">
-          <label class="lbl">Date tak (To)</label>
-          <input type="date" id="sTo" class="fld" onchange="renderSearch()">
-        </div>
+      <label class="fld">Search<input id="searchQ" type="text" inputmode="text" placeholder="Order no, category ya note" oninput="renderSearch()"></label>
+      <div class="row2">
+        <label class="fld">From<input type="date" id="sFrom" onchange="renderSearch()"></label>
+        <label class="fld">To<input type="date" id="sTo" onchange="renderSearch()"></label>
       </div>
-      <button class="btn gray" style="width:100%" onclick="clearSearchDates()">✕ Date filter hatao</button>
+      <button class="btn ghost" onclick="clearSearchDates()">Date filter clear</button>
     </div>
-    <div class="card" style="padding:8px 12px">
-      <div class="cardhead" id="searchCount" style="margin:6px 0">Results</div>
-      <div id="searchRows"></div>
-    </div>
-  </div>
-</div>
+    <div class="hint" id="searchCount" style="margin-bottom:8px"></div>
+    <div id="searchWrap"></div>
+  </section>
 
-<!-- SETTINGS -->
-<div id="tab-settings" class="tab">
-  <div class="wrap">
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
     <div class="card">
-      <div class="cardhead">🔊 SCANNER BEEP</div>
-      <label class="lbl">Beep sound</label>
-      <select id="beepSel" class="fld" onchange="setBeep(this.value)"></select>
-      <div class="hint" id="beepDesc"></div>
-      <label class="lbl" style="margin-top:10px">Volume <span id="beepVolLbl"></span></label>
-      <input type="range" id="beepVol" min="10" max="100" step="5" style="width:100%" oninput="setBeepVol(this.value)">
-      <div class="btnrow" style="margin-top:8px">
-        <button class="btn green" onclick="testBeepOk()">▶ Test OK</button>
-        <button class="btn red" onclick="testBeepErr()">▶ Test Error</button>
+      <h3>Backup / Restore</h3>
+      <div class="row2">
+        <button class="btn" onclick="backupJSON()">⬇ Backup</button>
+        <button class="btn soft" onclick="document.getElementById('restoreFile').click()">⬆ Restore</button>
       </div>
-      <div class="hint" style="margin-top:8px">Tip: phone ka media volume bhi full rakhen.</div>
+      <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="if(this.files[0]){restoreJSON(this.files[0]);this.value='';}">
     </div>
+
     <div class="card">
-      <div class="cardhead">📷 SCAN LAYOUT</div>
-      <div class="pillrow" id="layPills"></div>
+      <h3>Scanner Beep</h3>
+      <label class="fld">Beep sound
+        <select id="beepOkSel" onchange="setBeep(this.value)"></select>
+      </label>
+      <div class="fld">Volume: <span id="volVal">100%</span>
+        <input type="range" id="beepVolRng" min="0" max="100" value="100" oninput="setBeepVol(this.value/100)" style="padding:0;margin-top:8px">
+      </div>
+      <div class="row2">
+        <button class="btn soft" onclick="testBeepOk()">✔ Test OK</button>
+        <button class="btn soft" onclick="testBeepErr()">⚠ Test Error</button>
+      </div>
     </div>
+
     <div class="card">
-      <div class="cardhead">🏷 CATEGORIES</div>
+      <h3>Scanner Layout</h3>
+      <label class="fld">Camera view
+        <select id="scanLayoutSel" onchange="setScanLayout(this.value)">
+          <option value="lay1">Compact</option>
+          <option value="lay2">Full Screen</option>
+          <option value="lay3">Big Result</option>
+          <option value="lay4">Minimal</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>Categories</h3>
       <div id="catList"></div>
-      <div style="height:8px"></div>
-      <div class="btnrow">
-        <input id="newCatName" class="fld" style="flex:1;margin:0" inputmode="text" placeholder="Nayi category ka naam">
-        <button class="btn green" onclick="addCategory()">Add</button>
-      </div>
+      <button class="btn soft" onclick="addCatPrompt()" style="margin-top:8px">+ Nayi Category</button>
     </div>
+
     <div class="card">
-      <div class="cardhead">💾 BACKUP / RESTORE</div>
-      <div class="btnrow">
-        <button class="btn" style="flex:1" onclick="backupJSON()">⬇ Backup JSON</button>
-        <button class="btn gray" style="flex:1" onclick="document.getElementById('restoreFile').click()">⬆ Restore</button>
-      </div>
-      <input type="file" id="restoreFile" accept=".json,application/json" class="hide" onchange="restoreJSON(this)">
-      <div class="hint" style="margin-top:8px">Backup me orders, categories, reminders, trash sab kuch aa jata hy.</div>
-    </div>
-    <div class="card">
-      <div class="cardhead">🗑 TRASH (24 ghante)</div>
+      <h3>Trash (24 ghante)</h3>
       <div id="trashList"></div>
     </div>
-  </div>
-</div>
 
-<div class="bottomnav">
-  <button class="nb on" data-tab="home" onclick="switchTab('home')"><i>🏠</i>Home</button>
-  <button class="nb" data-tab="list" onclick="switchTab('list')"><i>📋</i>List</button>
-  <button class="nb" data-tab="report" onclick="switchTab('report')"><i>📊</i>Report</button>
-  <button class="nb" data-tab="search" onclick="switchTab('search')"><i>🔍</i>Search</button>
-  <button class="nb" data-tab="settings" onclick="switchTab('settings')"><i>⚙</i>Settings</button>
-</div>
+    <div class="card">
+      <h3>Data</h3>
+      <div class="hint" id="dataStats"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav">
+  <button data-tab="home" class="active" onclick="switchTab('home')"><i>🏠</i>Home<span class="badge" id="badgeRem" style="display:none">0</span></button>
+  <button data-tab="list" onclick="switchTab('list')"><i>📋</i>Orders</button>
+  <button data-tab="report" onclick="switchTab('report')"><i>📄</i>Report</button>
+  <button data-tab="search" onclick="switchTab('search')"><i>🔎</i>Search</button>
+  <button data-tab="settings" onclick="switchTab('settings')"><i>⚙️</i>Settings</button>
+</nav>
 
 <!-- SCAN MODAL -->
-<div class="modal" id="scanModal">
-  <div class="scanwrap lay1" id="scanWrap">
-    <div class="scanhead">
-      <div class="scan-title">📷 Scan</div>
-      <button class="sbtn" onclick="toggleTorch()">🔆</button>
-      <button class="sbtn" onclick="closeScan()">✕</button>
-    </div>
-    <div class="videoBox"><video id="cam" playsinline muted></video><div class="reticle"></div></div>
-    <div class="scanres" id="scanRes">Camera on kar raha hoon...</div>
-    <div style="padding:0 12px 8px;display:flex;gap:6px">
-      <select id="scanCat" class="fld" style="margin:0;flex:1;padding:9px 8px;font-size:12px" onchange="scanCat=this.value;lsSet(LS.lastCat,scanCat)"></select>
-      <input id="scanManual" class="fld" style="margin:0;flex:1;padding:9px 10px;font-size:13px" inputmode="text" placeholder="Number likhen" onkeydown="if(event.key==='Enter')scanManualAdd()">
-      <button class="btn green" style="padding:9px 12px" onclick="scanManualAdd()">Add</button>
-    </div>
-    <div class="hint" style="padding:0 12px 6px">Recent scans — galat scan ho to ✕ dabayein (order trash me jayega)</div>
-    <div class="rchips" id="recentChips"></div>
+<div id="scanModal">
+  <div class="scan-head">
+    <button class="icon-btn" onclick="closeScan()">✕</button>
+    <div class="scan-title">Scan Order</div>
+    <button class="icon-btn" onclick="toggleTorch()">🔦</button>
   </div>
+  <div id="camWrap" class="lay1">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="cam-frame"></div>
+  </div>
+  <div id="scanRes" class="scan-res">Camera on kar raha hun...</div>
+  <div class="scan-cat-row">
+    <label>Category</label>
+    <select id="scanCat" onchange="setScanCat(this.value)"></select>
+  </div>
+  <div class="scan-manual">
+    <input id="manualNum" type="text" inputmode="text" placeholder="Order No (manual)">
+    <input id="manualNote" type="text" inputmode="text" placeholder="Note (optional)">
+    <button class="btn" onclick="saveManual()">Add</button>
+  </div>
+  <div id="scanRecent" class="scan-recent"></div>
 </div>
 
-<!-- GENERIC SHEET -->
-<div class="modal" id="modalHost" onclick="if(event.target===this)closeSheet()">
-  <div class="sheet" id="modalSheet"></div>
-</div>
-
-<div id="printArea"></div>
+<div id="modalHost"><div id="modalSheet"></div></div>
 <div id="toast"></div>
+<div id="printArea" class="rep-page"></div>
 
 <script>
-/* ================= 1. CONST & STATE ================= */
-const VERSION='v9.20';
-const LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period',printMode:'om_print_mode'};
+/* ============ STORAGE KEYS (purane data ke saath compatible) ============ */
+var LS={orders:'om_orders',cats:'om_categories',lastCat:'om_last_cat',seq:'om_seq',trash:'om_trash',
+  rem:'om_reminders',printCols:'om_print_cols',scanLayout:'om_scan_layout',listSort:'om_list_sort',
+  beep:'om_scanner_beep',beepVol:'om_beep_vol',homePeriod:'om_home_period',printMode:'om_print_mode'};
 
-function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('⚠ Storage full — Settings se backup lein!');return false}}
-function safeSet(k,v){return lsSet(k,v)}
+function loadJSON(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);}
 
-const DEFAULT_CATS=[{id:'c1',name:'Today',color:'#3b82f6'},{id:'c2',name:'Packed',color:'#0891b2'},{id:'c3',name:'Dispatch Today',color:'#f59e0b'},{id:'c4',name:'Return Today',color:'#ef4444'},{id:'c5',name:'Replacement',color:'#8b5cf6'}];
-const CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#10b981','#ec4899','#f97316','#14b8a6','#6366f1','#84cc16','#eab308','#06b6d4','#a855f7','#f43f5e','#22c55e'];
+var DEFAULT_CATS=[
+  {name:'Today',color:'#3b82f6'},
+  {name:'Packed',color:'#0891b2'},
+  {name:'Dispatch Today',color:'#f59e0b'},
+  {name:'Return Today',color:'#ef4444'},
+  {name:'Replacement',color:'#8b5cf6'}
+];
+var CAT_PALETTE=['#3b82f6','#0891b2','#f59e0b','#ef4444','#8b5cf6','#22c55e','#ec4899','#14b8a6',
+                 '#f97316','#6366f1','#84cc16','#eab308','#06b6d4','#a855f7','#10b981','#64748b'];
 
-let orders=lsGet(LS.orders,[])||[];
-let cats=lsGet(LS.cats,null)||DEFAULT_CATS.slice();
-if(cats.length&&typeof cats[0]==='string')cats=cats.map((n,i)=>({id:'c'+(i+1),name:n,color:CAT_PALETTE[i%CAT_PALETTE.length]}));
-if(!cats.length)cats=DEFAULT_CATS.slice();
-let trash=lsGet(LS.trash,[])||[];
-let reminders=lsGet(LS.rem,[])||[];
-let lastCat=lsGet(LS.lastCat,cats[0].name);
-if(!cats.some(c=>c.name===lastCat))lastCat=cats[0].name;
-let seqNo=lsGet(LS.seq,0)||0;
-let printCols=lsGet(LS.printCols,3)||3;
-let scanLayout=lsGet(LS.scanLayout,1)||1;
-let listSort=lsGet(LS.listSort,'new')||'new';
-let beepKey=lsGet(LS.beep,'default')||'default';
-let beepVol=lsGet(LS.beepVol,100);if(!(beepVol>0))beepVol=100;
-let homePeriod=lsGet(LS.homePeriod,'today')||'today';
-let printMode=lsGet(LS.printMode,null)||((window.innerWidth<760)?'compact':'land');
-let currentTab='home';
-
-/* ================= 2. UTILS ================= */
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function toast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),ms||2000)}
-function p2(n){return n<10?'0'+n:''+n}
-function fmtD(ts){const d=new Date(ts);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()}
-function fmtT(ts){const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())}
-function fmtDT(ts){return fmtD(ts)+', '+fmtT(ts)}
-function ymd(ts){const d=new Date(ts);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
-function sameDay(ts){const a=new Date(ts),b=new Date();return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-function dayLabel(ts){const d=new Date(ts);return DOW[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
-function fmtWhen(ts){const d=new Date(ts);return d.getDate()+' '+MON[d.getMonth()]+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
-function catByName(n){return cats.find(c=>c.name===n)}
-function catColor(n){const c=catByName(n);return c?c.color:'#64748b'}
-function download(name,content,type){
-  try{
-    const b=new Blob([content],{type:type||'text/plain'});
-    const u=URL.createObjectURL(b);const a=document.createElement('a');
-    a.href=u;a.download=name;document.body.appendChild(a);a.click();
-    setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(u)},400);
-  }catch(e){toast('Download nahi ho saka')}
+function normalizePrintCols(v){
+  if(v&&typeof v==='object'&&!Array.isArray(v)) return {note:!!v.note};
+  return {note:false};
 }
-function saveOrders(){lsSet(LS.orders,orders)}
-function saveCats(){lsSet(LS.cats,cats)}
-function saveTrash(){lsSet(LS.trash,trash)}
-function saveRem(){lsSet(LS.rem,reminders)}
 
-/* ================= 3. ORDERS CRUD ================= */
-function isReturnCat(c){return /return/i.test(c||'')}
+var state={
+  orders:loadJSON(LS.orders,[]),
+  cats:loadJSON(LS.cats,null)||DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color};}),
+  lastCat:localStorage.getItem(LS.lastCat)||'Today',
+  seq:parseInt(localStorage.getItem(LS.seq)||'0',10)||0,
+  trash:loadJSON(LS.trash,[]),
+  rem:loadJSON(LS.rem,[]),
+  printCols:normalizePrintCols(loadJSON(LS.printCols,null)),
+  scanLayout:localStorage.getItem(LS.scanLayout)||'lay1',
+  listSort:localStorage.getItem(LS.listSort)||'new',
+  beep:localStorage.getItem(LS.beep)||'default',
+  beepVol:(function(){var v=localStorage.getItem(LS.beepVol);return v==null?1:(parseFloat(v)||0);})(),
+  homePeriod:localStorage.getItem(LS.homePeriod)||'today',
+  printMode:localStorage.getItem(LS.printMode)||((window.innerWidth<760)?'compact':'land')
+};
 
+function persist(){
+  saveJSON(LS.orders,state.orders);
+  saveJSON(LS.cats,state.cats);
+  saveJSON(LS.trash,state.trash);
+  saveJSON(LS.rem,state.rem);
+  saveJSON(LS.printCols,state.printCols);
+  try{
+    localStorage.setItem(LS.lastCat,state.lastCat);
+    localStorage.setItem(LS.seq,String(state.seq));
+    localStorage.setItem(LS.scanLayout,state.scanLayout);
+    localStorage.setItem(LS.listSort,state.listSort);
+    localStorage.setItem(LS.beep,state.beep);
+    localStorage.setItem(LS.beepVol,String(state.beepVol));
+    localStorage.setItem(LS.homePeriod,state.homePeriod);
+    localStorage.setItem(LS.printMode,state.printMode);
+  }catch(e){}
+}
+
+/* ============ HELPERS ============ */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad2(n){return String(n).padStart(2,'0');}
+function dayKey(ts){var d=new Date(ts);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function isoDate(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function sameDay(ts){var d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();}
+function fmtDT(ts){var d=new Date(ts);return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+function fmtD(str){if(!str)return '—';var p=str.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function dayLabel(k){
+  var p=k.split('-').map(Number);
+  var dt=new Date(p[0],p[1]-1,p[2]);
+  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var label=days[dt.getDay()]+', '+p[2]+' '+mon[p[1]-1]+' '+p[0];
+  if(k===dayKey(Date.now())) label='Aaj · '+label;
+  return label;
+}
+
+/* ---- NATURAL SORT (asli fix yahan hy) ---- */
+function natCmp(a,b){return String(a==null?'':a).localeCompare(String(b==null?'':b),undefined,{numeric:true,sensitivity:'base'});}
+function byNum(a,b){return natCmp(a.num,b.num)||(a.ts-b.ts);}
+function byTsAsc(a,b){return (a.ts-b.ts)||natCmp(a.num,b.num);}
+function byTsDesc(a,b){return (b.ts-a.ts)||natCmp(a.num,b.num);}
+
+/* ---- CATEGORY CLASSIFIERS ---- */
+function isReturnCat(name){return /return/i.test(name||'');}
+function isReplacementCat(name){return /replacement/i.test(name||'')||/\brep\b/i.test(name||'');}
+function isDispatchCat(name){return /dispatch/i.test(name||'');}
+function catColor(name){
+  var c=state.cats.filter(function(x){return x.name===name;})[0];
+  return c?c.color:'#64748b';
+}
+
+/* ============ DATA NORMALIZE ============ */
+function normalizeOrders(){
+  if(!Array.isArray(state.orders)) state.orders=[];
+  state.orders.forEach(function(o){
+    o.id=o.id||uid();
+    o.num=String(o.num==null?'':o.num);
+    o.cat=o.cat||'Today';
+    o.ts=Number(o.ts)||Date.now();
+    if(o.note==null) o.note='';
+  });
+  state.orders.sort(byTsAsc);
+  if(!Array.isArray(state.cats)||!state.cats.length) state.cats=DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color};});
+  state.cats=state.cats.map(function(c){
+    if(typeof c==='string') return {name:c,color:'#3b82f6'};
+    if(c&&c.name) return {name:String(c.name),color:c.color||'#3b82f6'};
+    return null;
+  }).filter(Boolean);
+  if(!state.cats.length) state.cats=DEFAULT_CATS.map(function(c){return {name:c.name,color:c.color};});
+  if(!Array.isArray(state.trash)) state.trash=[];
+  if(!Array.isArray(state.rem)) state.rem=[];
+}
+
+/* ============ ORDERS ============ */
 function addOrder(data){
-  const num=String(data.num==null?'':data.num).trim().replace(/^#/,'');
-  const cat=data.cat||lastCat;
-  const note=(data.note||'').trim();
-  const force=!!data.force;
-  if(num&&!force&&!isReturnCat(cat)){
-    const dup=orders.find(o=>String(o.num).toLowerCase()===num.toLowerCase());
-    if(dup)return {ok:false,msg:'Ye number pehle se mojod hy ('+dup.cat+')',dup:dup};
-  }
-  const order={id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:num||('L'+(++seqNo)),cat:cat,note:note,ts:Date.now()};
-  orders.unshift(order);
-  lastCat=cat;lsSet(LS.lastCat,lastCat);lsSet(LS.seq,seqNo);
-  saveOrders();
-  return {ok:true,order:order};
-}
+  var num=String(data.num||'').trim();
+  if(!num) return {ok:false,msg:'Order number khali hy'};
+  var cat=data.cat||'Today';
+  var note=String(data.note||'').trim();
 
-function deleteOrder(id){
-  const i=orders.findIndex(o=>o.id===id);
-  if(i<0)return;
-  const o=orders.splice(i,1)[0];
-  o.delAt=Date.now();
-  trash.unshift(o);
-  saveOrders();saveTrash();purgeTrash();
-}
-
-function purgeTrash(){
-  const cut=Date.now()-24*3600*1000;
-  const before=trash.length;
-  trash=trash.filter(t=>(t.delAt||0)>cut);
-  if(trash.length!==before)saveTrash();
-}
-
-function restoreFromTrash(id){
-  const i=trash.findIndex(t=>t.id===id);
-  if(i<0)return;
-  const o=trash.splice(i,1)[0];
-  delete o.delAt;
-  if(!isReturnCat(o.cat)&&orders.some(x=>String(x.num).toLowerCase()===String(o.num).toLowerCase())){
-    toast('Ye number pehle se mojod hy — phir bhi restore kiya');
-  }
-  orders.unshift(o);
-  saveOrders();saveTrash();
-  refreshAfterChange();
-  toast('↩ Order wapis aa gaya');
-}
-
-/* ================= 4. HOME ================= */
-const PERIOD_KEYS=['today','yesterday','week','month','year','all'];
-const PERIOD_LABELS={today:'Today',yesterday:'Yesterday',week:'Week',month:'Month',year:'Year',all:'All'};
-
-function periodRange(p){
-  const now=new Date();
-  const from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
-  const to=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
-  if(p==='yesterday'){from.setDate(from.getDate()-1);to.setDate(to.getDate()-1)}
-  else if(p==='week'){const dow=(from.getDay()+6)%7;from.setDate(from.getDate()-dow)}
-  else if(p==='month'){from.setDate(1)}
-  else if(p==='year'){from.setMonth(0,1)}
-  else if(p==='all'){from.setFullYear(2000,0,1)}
-  return {from:from.getTime(),to:to.getTime()};
-}
-function periodOrders(){
-  const r=periodRange(homePeriod);
-  return orders.filter(o=>o.ts>=r.from&&o.ts<=r.to);
-}
-function setHomePeriod(k){
-  homePeriod=k;lsSet(LS.homePeriod,k);renderHome();
-}
-
-function renderHome(){
-  renderPills();renderHomeStats();renderHomePendingReminders();renderHomeCats();renderHomeRecent();updateBadges();
-}
-function renderPills(){
-  const el=document.getElementById('homePills');if(!el)return;
-  el.innerHTML=PERIOD_KEYS.map(k=>`<button class="pill ${homePeriod===k?'on':''}" onclick="setHomePeriod('${k}')">${PERIOD_LABELS[k]}</button>`).join('');
-}
-function renderHomeStats(){
-  const list=periodOrders();
-  const total=list.length;
-  const packed=list.filter(o=>/pack/i.test(o.cat)).length;
-  const disp=list.filter(o=>/dispatch/i.test(o.cat)).length;
-  const ret=list.filter(o=>isReturnCat(o.cat)).length;
-  const el=document.getElementById('homeStats');
-  if(!el)return;
-  el.innerHTML=`
-    <div class="stat"><b>${total}</b><span>Total</span></div>
-    <div class="stat"><b>${packed}</b><span>Packed Pending</span></div>
-    <div class="stat"><b>${disp}</b><span>Dispatch</span></div>
-    <div class="stat"><b>${ret}</b><span>Return</span></div>`;
-}
-function shortWhen(r){
-  const t=r.snoozeUntil||r.at;const d=new Date(t);const n=new Date();
-  const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
-  const b=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
-  const diff=Math.round((b-a)/86400000);
-  if(diff===0)return 'ajj '+p2(d.getHours())+':'+p2(d.getMinutes());
-  if(diff===1)return 'kal';
-  return d.getDate()+' '+MON[d.getMonth()];
-}
-function renderHomePendingReminders(){
-  const el=document.getElementById('homePending');if(!el)return;
-  const list=activeReminders().slice().sort((a,b)=>(a.snoozeUntil||a.at)-(b.snoozeUntil||b.at));
-  if(!list.length){el.innerHTML='';return}
-  let h=`<div class="card premcard"><div class="prem-head">⏳ PENDING REMINDERS (${list.length})</div>`;
-  list.slice(0,4).forEach(r=>{
-    if(r.num){
-      h+=`<div class="prem-item">
-        <div style="flex:1;min-width:0">
-          <div class="prem-num">#${esc(r.num)} <span class="prem-when">${esc(shortWhen(r))}</span></div>
-          <div class="prem-text">📋 ${esc(r.text||'')}</div>
-        </div>
-        <button class="donebtn" onclick="reminderDoneItem('${r.id}')">✓ Done</button>
-      </div>`;
-    }else{
-      h+=`<div class="prem-item">
-        <div style="flex:1;min-width:0">
-          <div class="prem-text" style="font-size:13px;font-weight:700;color:#fff">${esc(r.text||'')}</div>
-          <div class="prem-when">⏰ ${esc(fmtWhen(r.snoozeUntil||r.at))}</div>
-        </div>
-        <button class="donebtn" onclick="reminderDoneItem('${r.id}')">✓ Done</button>
-      </div>`;
+  if(!data.force && !isReturnCat(cat)){
+    var dup=null;
+    for(var i=0;i<state.orders.length;i++){
+      if(String(state.orders[i].num)===num){dup=state.orders[i];break;}
     }
-  });
-  if(list.length>4)h+=`<div class="hint" style="padding-top:8px">+${list.length-4} aur reminders... (🔔 dabayein)</div>`;
-  h+='</div>';
-  el.innerHTML=h;
-}
-function renderHomeCats(){
-  const el=document.getElementById('homeCats');if(!el)return;
-  const list=periodOrders();
-  const counts=cats.map(c=>({c:c,n:list.filter(o=>o.cat===c.name).length}));
-  const max=Math.max(1,...counts.map(x=>x.n));
-  el.innerHTML=counts.map(x=>`
-    <div class="catb-row" onclick="jumpCat('${esc(x.c.name)}')">
-      <span class="catb-dot" style="background:${x.c.color}"></span>
-      <span class="catb-name">${esc(x.c.name)}</span>
-      <span class="catb-track"><span class="catb-fill" style="width:${x.n?Math.max(6,Math.round(x.n/max*100)):0}%;background:${x.c.color};display:block"></span></span>
-      <span class="catb-count">${x.n}</span>
-    </div>`).join('');
-}
-function jumpCat(name){
-  listCatFilter=name;
-  const sel=document.getElementById('listCatFilter');if(sel)sel.value=name;
-  switchTab('list');
-}
-function renderHomeRecent(){
-  const el=document.getElementById('homeRecent');if(!el)return;
-  const list=periodOrders().slice().sort((a,b)=>b.ts-a.ts).slice(0,5);
-  if(!list.length){el.innerHTML='<div class="hint">Is period me koi order nahi.</div>';return}
-  el.innerHTML=list.map(o=>`
-    <div class="rec-row" onclick="openDetail('${o.id}')">
-      <span class="catb-dot" style="background:${catColor(o.cat)}"></span>
-      <div style="flex:1;min-width:0">
-        <div class="rec-num">#${esc(o.num)}</div>
-        <div class="rec-cat">${esc(o.cat)} · ${fmtD(o.ts)} ${fmtT(o.ts).slice(0,5)}</div>
-      </div>
-      <span class="rec-chev">›</span>
-    </div>`).join('');
-}
-function updateBadges(){
-  const n=activeReminders().length;
-  const b=document.getElementById('bellBadge');const q=document.getElementById('remQuickBadge');
-  if(b){b.textContent=n;b.classList.toggle('hide',n===0)}
-  if(q){q.textContent=n;q.classList.toggle('hide',n===0)}
+    if(dup) return {ok:false,msg:'Duplicate — #'+num+' pehle add ho chuka hy ('+dup.cat+')',dup:dup};
+  }
+
+  var o={id:uid(),num:num,cat:cat,note:note,ts:Date.now()};
+  state.orders.push(o);
+  state.orders.sort(byTsAsc);
+  state.lastCat=cat;
+  var n=parseInt(num.replace(/\D+/g,''),10);
+  if(!isNaN(n)&&n>state.seq) state.seq=n;
+  persist();
+  checkRemindersHit(num);
+  return {ok:true,order:o};
 }
 
-/* ================= 5. LIST ================= */
-let listQuery='';
-let listCatFilter='__all';
-let selMode=false;
-let selIds=new Set();
-function onListSearch(){
-  clearTimeout(window._lst);
-  window._lst=setTimeout(()=>{listQuery=document.getElementById('listSearch').value.trim();renderList()},150);
+function moveToTrash(o){
+  state.orders=state.orders.filter(function(x){return x.id!==o.id;});
+  o.delAt=Date.now();
+  state.trash.push(o);
+  persist();
 }
-function setListSort(v){listSort=v;lsSet(LS.listSort,v);renderList()}
-function toggleSelMode(){
-  selMode=!selMode;selIds.clear();
-  const b=document.getElementById('selModeBtn');
-  if(b)b.textContent=selMode?'✕ Cancel Select':'☑ Select';
-  renderList();
+function deleteOrder(id){
+  var o=state.orders.filter(function(x){return x.id===id;})[0];
+  if(!o) return;
+  moveToTrash(o);
+  refreshUI();
+  toast('🗑 #'+o.num+' trash me chala gaya',1600);
 }
-function toggleSel(id){
-  if(selIds.has(id))selIds.delete(id);else selIds.add(id);
-  renderList();
+function restoreFromTrash(id){
+  var t=state.trash.filter(function(x){return x.id===id;})[0];
+  if(!t) return;
+  delete t.delAt;
+  state.trash=state.trash.filter(function(x){return x.id!==id;});
+  state.orders.push(t);
+  state.orders.sort(byTsAsc);
+  persist();
+  refreshUI();
+  toast('↩ #'+t.num+' restore ho gaya',1600);
 }
-function listRowsHTML(list){
-  if(!list.length)return '<div class="hint">Koi order nahi.</div>';
-  return list.map(o=>`
-    <div class="rec-row">
-      ${selMode?`<button class="rchx" style="background:${selIds.has(o.id)?'#2563eb':'#22314a'};color:#fff" onclick="event.stopPropagation();toggleSel('${o.id}')">${selIds.has(o.id)?'✓':''}</button>`:''}
-      <span class="catb-dot" style="background:${catColor(o.cat)}"></span>
-      <div style="flex:1;min-width:0" onclick="openDetail('${o.id}')">
-        <div class="rec-num">#${esc(o.num)}</div>
-        <div class="rec-cat">${esc(o.cat)} · ${fmtD(o.ts)} ${fmtT(o.ts).slice(0,5)}${o.note?' · '+esc(o.note):''}</div>
-      </div>
-      <span class="rec-chev" onclick="openDetail('${o.id}')">›</span>
-    </div>`).join('');
-}
-function renderList(){
-  const rows=document.getElementById('listRows');if(!rows)return;
-  let list=orders.slice();
-  if(listCatFilter!=='__all')list=list.filter(o=>o.cat===listCatFilter);
-  if(listQuery){
-    const q=listQuery.toLowerCase();
-    list=list.filter(o=>String(o.num).toLowerCase().includes(q)||String(o.note||'').toLowerCase().includes(q)||String(o.cat).toLowerCase().includes(q));
-  }
-  if(listSort==='new')list.sort((a,b)=>b.ts-a.ts);
-  else if(listSort==='old')list.sort((a,b)=>a.ts-b.ts);
-  else if(listSort==='num')list.sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
-  else list.sort((a,b)=>String(a.cat).localeCompare(String(b.cat))||b.ts-a.ts);
-
-  const cEl=document.getElementById('listCount');
-  if(cEl){
-    cEl.textContent='📋 '+list.length+' orders'+(selMode?' — '+selIds.size+' selected':'');
-  }
-  let bar='';
-  if(selMode&&selIds.size){
-    bar=`<div class="btnrow" style="padding:8px 0;border-top:1px solid #1d2b42">
-      <button class="btn" style="flex:1" onclick="batchTransfer()">➡ Transfer</button>
-      <button class="btn red" style="flex:1" onclick="batchDelete()">🗑 Delete</button>
-    </div>`;
-  }
-  rows.innerHTML=listRowsHTML(list)+bar;
-  const catSel=document.getElementById('listCatFilter');
-  if(catSel){
-    catSel.innerHTML='<option value="__all">Sab categories</option>'+cats.map(c=>`<option value="${esc(c.name)}" ${listCatFilter===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
-  }
-  const sortSel=document.getElementById('listSortSel');
-  if(sortSel){
-    sortSel.innerHTML=[['new','Naye pehle'],['old','Purane pehle'],['num','Number'],['cat','Category']]
-      .map(a=>`<option value="${a[0]}" ${listSort===a[0]?'selected':''}>${a[1]}</option>`).join('');
-  }
-}
-function batchDelete(){
-  if(!selIds.size)return;
-  if(!confirm(selIds.size+' orders trash me bhej dein?'))return;
-  [...selIds].forEach(id=>deleteOrder(id));
-  selIds.clear();
-  refreshAfterChange();toast('🗑 Trash me bhej diye');
-}
-function batchTransfer(){
-  if(!selIds.size)return;
-  const opts=cats.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
-  openSheet(`
-    <div class="sheet-title">➡ Transfer ${selIds.size} orders</div>
-    <label class="lbl">Nayi category</label>
-    <select id="bCat" class="fld">${opts}</select>
-    <div class="hint" style="margin-bottom:10px">Return category me transfer karne par purana record bhi rahega aur Return ka naya record add hoga.</div>
-    <button class="btn green" style="width:100%" onclick="doBatchTransfer()">Transfer karen</button>`);
-}
-function doBatchTransfer(){
-  const nc=document.getElementById('bCat').value;
-  const ids=[...selIds];
-  let added=0;
-  ids.forEach(id=>{
-    const o=orders.find(x=>x.id===id);if(!o)return;
-    if(isReturnCat(nc)&&orders.some(x=>x.id!==o.id&&String(x.num).toLowerCase()===String(o.num).toLowerCase())){
-      const r=addOrder({num:o.num,cat:nc,note:o.note});
-      if(r.ok)added++;
-    }else{o.cat=nc}
-  });
-  saveOrders();selIds.clear();selMode=false;
-  const b=document.getElementById('selModeBtn');if(b)b.textContent='☑ Select';
-  closeSheet();refreshAfterChange();
-  toast(added?('✔ '+added+' Return records add hue (original bhi rahe)'):'✔ Transfer ho gaya');
+function purgeTrash(){
+  var now=Date.now();
+  var before=state.trash.length;
+  state.trash=state.trash.filter(function(t){return now-(t.delAt||0)<86400000;});
+  if(state.trash.length!==before) persist();
 }
 
-/* ================= 6. DETAIL SHEET ================= */
-function openSheet(html){
-  const sh=document.getElementById('modalSheet');
-  sh.innerHTML=html;sh.scrollTop=0;
-  document.getElementById('modalHost').classList.add('open');
-}
-function closeSheet(){document.getElementById('modalHost').classList.remove('open')}
+/* ============ DUPLICATE HANDLING ============ */
+var pendingDup=null;
 
-function openDetail(id){
-  const o=orders.find(x=>x.id===id);if(!o)return;
-  const catOpts=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===o.cat?'selected':''}>${esc(c.name)}</option>`).join('');
-  openSheet(`
-    <div class="sheet-title">📦 #${esc(o.num)}</div>
-    <label class="lbl">Category</label>
-    <select id="dCat" class="fld">${catOpts}</select>
-    <label class="lbl">Remark / Note</label>
-    <input id="dNote" class="fld" type="text" inputmode="text" autocomplete="off" value="${esc(o.note||'')}" placeholder="Remark">
-    <div class="hint" style="margin-bottom:10px">Banaya gaya: ${fmtDT(o.ts)}</div>
-    <div class="btnrow">
-      <button class="btn green" style="flex:1" onclick="saveDetail('${o.id}')">💾 Save</button>
-      <button class="btn red" onclick="delFromDetail('${o.id}')">🗑 Delete</button>
-    </div>`);
-}
-function saveDetail(id){
-  const o=orders.find(x=>x.id===id);if(!o)return;
-  const nc=document.getElementById('dCat').value;
-  const nn=document.getElementById('dNote').value.trim();
-  if(isReturnCat(nc)&&orders.some(x=>x.id!==o.id&&String(x.num).toLowerCase()===String(o.num).toLowerCase())){
-    const r=addOrder({num:o.num,cat:nc,note:nn});
-    o.note=nn;
-    saveOrders();closeSheet();refreshAfterChange();
-    if(r.ok)toast('↩ Return record add ho gaya — purana bhi rahega');
-    return;
-  }
-  o.cat=nc;o.note=nn;
-  saveOrders();closeSheet();refreshAfterChange();
-  toast('✔ Save ho gaya');
-}
-function delFromDetail(id){
-  if(!confirm('Ye order trash me bhej dein?'))return;
-  deleteOrder(id);closeSheet();refreshAfterChange();toast('🗑 Trash me bhej diya');
-}
-
-/* ================= 7. SCAN ================= */
-let stream=null,detector=null,scanTimer=null,lastScanVal='',lastScanAt=0,torchOn=false,pendingDup=null,scanCat=lastCat,recentScans=[];
-
-function openScan(){
-  scanCat=lastCat;
-  const w=document.getElementById('scanWrap');
-  w.className='scanwrap lay'+(scanLayout||1);
-  renderScanCat();
-  document.getElementById('scanModal').classList.add('open');
-  setScanRes('Camera on kar raha hoon...','');
-  startCamera();
-}
-function renderScanCat(){
-  const s=document.getElementById('scanCat');if(!s)return;
-  s.innerHTML=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===scanCat?'selected':''}>${esc(c.name)}</option>`).join('');
-}
-function setScanRes(msg,cls){
-  const el=document.getElementById('scanRes');
-  el.textContent=msg;
-  el.className='scanres '+(cls||'');
-}
-async function createDetectorAsync(){
-  if(!('BarcodeDetector' in window))return null;
-  try{
-    const fmts=await window.BarcodeDetector.getSupportedFormats();
-    const want=['ean_13','ean_8','code_128','code_39','code_93','upc_a','upc_e','itf','codabar','qr_code'];
-    const use=want.filter(f=>fmts.includes(f));
-    return new window.BarcodeDetector({formats:use.length?use:undefined});
-  }catch(e){
-    try{return new window.BarcodeDetector()}catch(e2){return null}
-  }
-}
-async function startCamera(){
-  const v=document.getElementById('cam');
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-    v.srcObject=stream;await v.play();
-    torchOn=false;
-    detector=await createDetectorAsync();
-    if(!detector)setScanRes('BarcodeDetector support nahi — neeche number likh kar add karen','warn');
-    else setScanRes('Camera tayyar — barcode samne rakhen','');
-    startScanTick();
-  }catch(e){
-    setScanRes('Camera nahi chal saka: '+((e&&e.message)||e),'err');
-  }
-}
-function startScanTick(){
-  stopScanTick();
-  scanTimer=setInterval(async()=>{
-    const v=document.getElementById('cam');
-    const modal=document.getElementById('scanModal');
-    if(!detector||!v||!modal.classList.contains('open')||v.readyState<2)return;
-    try{
-      const codes=await detector.detect(v);
-      if(codes&&codes.length){
-        const val=String(codes[0].rawValue||'').trim();
-        if(val){
-          const now=Date.now();
-          if(val===lastScanVal&&now-lastScanAt<800)return;
-          lastScanVal=val;lastScanAt=now;
-          handleScan(val);
-        }
-      }
-    }catch(e){}
-  },180);
-}
-function stopScanTick(){if(scanTimer){clearInterval(scanTimer);scanTimer=null}}
-async function toggleTorch(){
-  try{
-    if(!stream)return;
-    const tr=stream.getVideoTracks()[0];
-    torchOn=!torchOn;
-    await tr.applyConstraints({advanced:[{torch:torchOn}]});
-  }catch(e){toast('Torch support nahi')}
-}
-function stopCamera(){
-  stopScanTick();
-  try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}catch(e){}
-  const v=document.getElementById('cam');if(v)v.srcObject=null;
-}
-function closeScan(){
-  stopCamera();
-  document.getElementById('scanModal').classList.remove('open');
-  refreshAfterChange();
-}
-function handleScan(val){
-  const num=String(val).replace(/^#/,'');
-  const res=addOrder({num:num,cat:scanCat});
-  if(res.ok){
-    playTones(BEEP_OPTIONS[beepKey].ok);vibrate(BEEP_OPTIONS[beepKey].vok);
-    setScanRes('✔ '+num+' → '+scanCat,'ok');
-    pushRecent(num,scanCat);
-    refreshAfterChange();
-    checkRemindersHit(num);
-  }else{
-    playTones(BEEP_OPTIONS[beepKey].err);vibrate(BEEP_OPTIONS[beepKey].verr);
-    setScanRes('⚠ '+res.msg,'err');
-    showPendingDup(res.dup,num);
-  }
-}
-function scanManualAdd(){
-  const el=document.getElementById('scanManual');
-  const v=el.value.trim();
-  if(!v)return;
-  el.value='';
-  handleScan(v);
-}
-function pushRecent(num,cat){
-  recentScans=recentScans.filter(r=>String(r.num).toLowerCase()!==String(num).toLowerCase());
-  recentScans.unshift({num:num,cat:cat});
-  if(recentScans.length>6)recentScans.length=6;
-  renderScanRecent();
-}
-function renderScanRecent(){
-  const el=document.getElementById('recentChips');if(!el)return;
-  el.innerHTML=recentScans.map((r,i)=>`<span class="rchip"><span class="rcdot" style="background:${catColor(r.cat)}"></span>#${esc(r.num)}<button class="rchx" onclick="deleteRecentScan(${i})">✕</button></span>`).join('');
-}
-function deleteRecentScan(i){
-  const r=recentScans[i];if(!r)return;
-  recentScans.splice(i,1);renderScanRecent();
-  const o=orders.find(x=>String(x.num).toLowerCase()===String(r.num).toLowerCase());
-  if(o){deleteOrder(o.id);refreshAfterChange();toast('🗑 Trash me bhej diya')}
-  else toast('Chip hata diya');
-}
-
-/* ⚠ DUPLICATE — same-day = sirf message (koi popup nahi), purane din = Return option */
 function showPendingDup(dup,num){
-  const nm=num||dup.num;
-
+  if(!dup) return;
+  var nm=num||dup.num;
   if(sameDay(dup.ts)){
-    /* AAJ hi ka order → sirf laal message, koi sheet/popup nahi */
     pendingDup=null;
     setScanRes('⚠ Duplicate — #'+nm+' aaj hi add ho chuka hy ('+dup.cat+')','err');
     return;
   }
-
-  /* Purane din ka order → ye asli Return hy */
-  pendingDup={dup:dup,num:num};
-  const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
-  openSheet(`
-    <div class="sheet-title">⚠ Duplicate number</div>
-    <div class="hint">#${esc(nm)} pehle se mojod hy — <b>${esc(dup.cat)}</b> me (${fmtDT(dup.ts)}).<br>Ye purane din ka order hy — agar wapis aaya hy to Return me add karen.</div>
-    <div style="height:12px"></div>
-    <button class="btn orange" style="width:100%;margin-bottom:8px" onclick="dupAddReturn()">↩ ${esc(retCat)} me add karen (purana bhi rahega)</button>
-    <button class="btn" style="width:100%;margin-bottom:8px" onclick="dupAddAnyway()">Phir bhi add karen</button>
-    <button class="btn gray" style="width:100%" onclick="clearPendingDup()">Cancel</button>`);
+  pendingDup={dup:dup,num:nm};
+  var retCat=(state.cats.filter(function(c){return isReturnCat(c.name);})[0]||{name:'Return Today'}).name;
+  openSheet('<h3>Purana Order Mila</h3>'
+    +'<div class="sheet-msg">#'+esc(nm)+' pehle add ho chuka hy<br><b>'+esc(dup.cat)+'</b> · '+fmtDT(dup.ts)+'</div>'
+    +'<div class="sheet-btns">'
+    +'<button class="btn danger" onclick="dupAddReturn()">Return me add karen ('+esc(retCat)+')</button>'
+    +'<button class="btn" onclick="dupAddAnyway()">Phir bhi add karen</button>'
+    +'<button class="btn ghost" onclick="clearPendingDup()">Cancel</button>'
+    +'</div>');
+}
+function clearPendingDup(){pendingDup=null;closeSheet();}
+function dupAddReturn(){
+  if(!pendingDup) return;
+  var num=pendingDup.num;
+  var retCat=(state.cats.filter(function(c){return isReturnCat(c.name);})[0]||{name:'Return Today'}).name;
+  var res=addOrder({num:num,cat:retCat,note:'Return of #'+num,force:true});
+  pendingDup=null;closeSheet();
+  if(res.ok){
+    setScanRes('✔ Return add — #'+num,'ok');
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].ok:[]);
+    refreshUI();
+    toast('✔ Return add ho gaya — #'+num,2200);
+  }
 }
 function dupAddAnyway(){
-  if(!pendingDup)return;
-  const nm=pendingDup.num;
-  const r=addOrder({num:nm,cat:scanCat,force:true});
-  clearPendingDup();
-  if(r.ok){setScanRes('✔ '+nm+' add ho gaya','ok');pushRecent(r.order.num,scanCat);refreshAfterChange()}
+  if(!pendingDup) return;
+  var num=pendingDup.num;
+  var cat=document.getElementById('scanCat')?document.getElementById('scanCat').value:state.lastCat;
+  var res=addOrder({num:num,cat:cat,force:true});
+  pendingDup=null;closeSheet();
+  if(res.ok){
+    setScanRes('✔ Add ho gaya — #'+num+' ('+cat+')','ok');
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].ok:[]);
+    pushRecent(num);
+    refreshUI();
+    toast('✔ #'+num+' add ho gaya',1800);
+  }
 }
-function dupAddReturn(){
-  if(!pendingDup)return;
-  const nm=pendingDup.num;
-  const retCat=(cats.find(c=>isReturnCat(c.name))||{name:'Return Today'}).name;
-  const r=addOrder({num:nm,cat:retCat});
-  clearPendingDup();
-  if(r.ok){setScanRes('↩ '+r.order.num+' → '+retCat,'ok');pushRecent(r.order.num,retCat);refreshAfterChange();toast('↩ Return me add ho gaya')}
-}
-function clearPendingDup(){pendingDup=null;closeSheet()}
 
-/* ================= 8. BEEP ================= */
-const BEEP_OPTIONS={
-  default:{name:'Default',desc:'2 × 2400Hz square — tez aur saaf',ok:[{f:2400,d:.07,t:'square',g:.9},{f:2400,d:.07,t:'square',g:.9}],err:[{f:900,d:.16,t:'sawtooth',g:.9},{f:600,d:.2,t:'sawtooth',g:.9}],vok:[35],verr:[60,50,60]},
-  loud:{name:'Triple Loud',desc:'3 × 2800Hz — sabse zyada shor',ok:[{f:2800,d:.06,t:'square',g:1},{f:2800,d:.06,t:'square',g:1},{f:2800,d:.09,t:'square',g:1}],err:[{f:1000,d:.14,t:'sawtooth',g:1},{f:700,d:.18,t:'sawtooth',g:1},{f:500,d:.22,t:'sawtooth',g:1}],vok:[30],verr:[60,40,60]},
-  single:{name:'Single',desc:'Ek 2500Hz beep',ok:[{f:2500,d:.1,t:'square',g:.9}],err:[{f:700,d:.25,t:'sawtooth',g:.9}],vok:[30],verr:[70]},
-  long:{name:'Long',desc:'2300Hz lambi beep',ok:[{f:2300,d:.45,t:'square',g:.9}],err:[{f:650,d:.5,t:'sawtooth',g:.9}],vok:[45],verr:[90]},
-  alarm:{name:'Alarm',desc:'Sawtooth sweep 900 ↔ 2600',ok:[{f:900,f2:2600,d:.22,t:'sawtooth',g:.9}],err:[{f:1400,f2:500,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
-  chime:{name:'Chime',desc:'Triangle 1400 → 1900 → 2500',ok:[{f:1400,d:.09,t:'triangle',g:.9},{f:1900,d:.09,t:'triangle',g:.9},{f:2500,d:.14,t:'triangle',g:.9}],err:[{f:1200,d:.1,t:'triangle',g:.9},{f:800,d:.2,t:'triangle',g:.9}],vok:[25],verr:[60]},
-  cash:{name:'Cash Register',desc:'3200/4200 ping + 250Hz thud',ok:[{f:3200,d:.06,t:'square',g:.8},{f:4200,d:.09,t:'square',g:.8},{f:250,d:.14,t:'sine',g:1}],err:[{f:400,d:.2,t:'square',g:.9}],vok:[30],verr:[70]},
-  robot:{name:'Robot',desc:'Sawtooth 2200 → 1200 × 2',ok:[{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9},{f:2200,f2:1200,d:.12,t:'sawtooth',g:.9}],err:[{f:900,f2:300,d:.3,t:'sawtooth',g:.9}],vok:[40],verr:[80]},
-  siren:{name:'Siren',desc:'Square 700 ↔ 2200 × 3',ok:[{f:700,f2:2200,d:.16,t:'square',g:.9},{f:2200,f2:700,d:.16,t:'square',g:.9},{f:700,f2:2200,d:.16,t:'square',g:.9}],err:[{f:300,f2:900,d:.3,t:'square',g:.9}],vok:[45],verr:[90]},
-  mute:{name:'Mute',desc:'Sirf vibration, koi awaaz nahi',ok:[],err:[],vok:[60],verr:[120]}
+/* ============ BEEP ============ */
+var BEEP_OPTIONS={
+  default:{label:'Normal Beep',ok:[[880,.08],[1320,.09]],err:[[300,.18]]},
+  loud:{label:'Loud Beep',ok:[[1040,.12],[1560,.12]],err:[[220,.3]]},
+  single:{label:'Single Ting',ok:[[1200,.12]],err:[[260,.25]]},
+  long:{label:'Long Beep',ok:[[900,.35]],err:[[240,.5]]},
+  alarm:{label:'Alarm',ok:[[1000,.1],[1000,.1],[1000,.1]],err:[[400,.15],[400,.15],[400,.15]]},
+  chime:{label:'Chime',ok:[[784,.1],[988,.12],[1319,.16]],err:[[392,.2],[294,.25]]},
+  cash:{label:'Cash Register',ok:[[1319,.06],[1568,.06],[2093,.14]],err:[[200,.2]]},
+  robot:{label:'Robot',ok:[[440,.07],[880,.07],[660,.1]],err:[[160,.2],[120,.2]]},
+  siren:{label:'Siren',ok:[[700,.12],[1100,.12],[700,.12]],err:[[500,.25],[300,.3]]},
+  mute:{label:'Mute (awaz band)',ok:[],err:[]}
 };
-let audioCtx=null;
-function ensureAudio(){
-  try{
-    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==='suspended')audioCtx.resume();
-    return audioCtx;
-  }catch(e){return null}
+var AC=null;
+function audioCtx(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(AC&&AC.state==='suspended'){try{AC.resume();}catch(e){}}
+  return AC;
 }
-function beepVolume(){return Math.max(.05,Math.min(1,beepVol/100))}
-function vibrate(pat){try{if(navigator.vibrate)navigator.vibrate(pat||50)}catch(e){}}
-function playTones(list){
-  if(!list||!list.length)return;
+function beepVolume(){var v=parseFloat(state.beepVol);if(isNaN(v))v=1;return Math.max(0,Math.min(1,v));}
+function playTones(tones){
+  if(!tones||!tones.length) return;
+  var ctx=audioCtx(); if(!ctx) return;
+  var vol=beepVolume(); if(vol<=0) return;
+  var comp=ctx.createDynamicsCompressor();
+  comp.threshold.value=-10; comp.knee.value=6; comp.ratio.value=12;
+  comp.attack.value=0.002; comp.release.value=0.12;
+  var master=ctx.createGain(); master.gain.value=vol*1.6;
+  master.connect(comp); comp.connect(ctx.destination);
+  var t=ctx.currentTime+0.01;
+  tones.forEach(function(pair){
+    var f=pair[0],d=pair[1];
+    var osc=ctx.createOscillator(),g=ctx.createGain();
+    osc.type='square'; osc.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.75,t+0.008);
+    g.gain.setValueAtTime(0.75,t+Math.max(0.02,d-0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    osc.connect(g); g.connect(master);
+    osc.start(t); osc.stop(t+d+0.02);
+    t+=d+0.03;
+  });
+}
+function vibrate(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function setBeep(k){state.beep=k;persist();audioCtx();}
+function setBeepVol(v){
+  state.beepVol=Math.max(0,Math.min(1,parseFloat(v)||0));
+  persist();
+  document.getElementById('volVal').textContent=Math.round(state.beepVol*100)+'%';
+}
+function testBeepOk(){playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].ok:[]);}
+function testBeepErr(){playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].err:[]);}
+
+/* ============ TOAST / SHEET ============ */
+var toastT=null;
+function toast(msg,ms){
+  ms=ms||1800;
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(function(){el.classList.remove('show');},ms);
+}
+function openSheet(html){
+  document.getElementById('modalSheet').innerHTML=html;
+  document.getElementById('modalHost').classList.add('open');
+}
+function closeSheet(){document.getElementById('modalHost').classList.remove('open');}
+document.getElementById('modalHost').addEventListener('click',function(e){
+  if(e.target===this){closeSheet();remOverlayOpen=false;}
+});
+
+/* ============ SCANNER ============ */
+var stream=null,detector=null,scanTimer=null,lastCode='',lastCodeAt=0,torchOn=false;
+var recentScans=[];
+
+function applyScanLayout(){
+  var w=document.getElementById('camWrap');
+  if(w) w.className=state.scanLayout||'lay1';
+}
+function setScanLayout(k){state.scanLayout=k;persist();applyScanLayout();}
+function setScanCat(v){state.lastCat=v;persist();}
+
+function renderScanCat(){
+  var s=document.getElementById('scanCat'); if(!s) return;
+  s.innerHTML=state.cats.map(function(c){return '<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>';}).join('');
+  if(state.cats.some(function(c){return c.name===state.lastCat;})) s.value=state.lastCat;
+  else s.value=state.cats[0]?state.cats[0].name:'Today';
+}
+
+function setScanRes(msg,cls){
+  var el=document.getElementById('scanRes'); if(!el) return;
+  el.textContent=msg; el.className='scan-res'+(cls?' '+cls:'');
+}
+
+async function openScan(){
+  document.getElementById('scanModal').classList.add('open');
+  renderScanCat(); renderScanRecent(); applyScanLayout();
+  document.getElementById('manualNum').value='';
+  document.getElementById('manualNote').value='';
+  setScanRes('Camera on kar raha hun...','');
+  await startCamera();
+}
+function closeScan(){
+  document.getElementById('scanModal').classList.remove('open');
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+  if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){} stream=null;}
+  var v=document.getElementById('cam');
+  try{v.pause();}catch(e){}
+  try{v.srcObject=null;}catch(e){}
+  torchOn=false;
+  clearTimeout(pendingDupTimer);
+}
+var pendingDupTimer=null;
+
+async function createDetectorAsync(){
+  if(!('BarcodeDetector' in window)) return null;
+  var want=['ean_13','ean_8','code_128','code_39','code_93','upc_a','upc_e','itf','codabar','qr_code'];
   try{
-    const ctx=ensureAudio();if(!ctx)return;
-    const master=ctx.createGain();
-    const comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-8;comp.knee.value=8;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.12;
-    master.connect(comp);comp.connect(ctx.destination);
-    master.gain.value=beepVolume();
-    let t=ctx.currentTime+.01;
-    list.forEach(n=>{
-      const o=ctx.createOscillator();const g=ctx.createGain();
-      o.type=n.t||'square';
-      o.frequency.setValueAtTime(n.f,t);
-      if(n.f2)o.frequency.exponentialRampToValueAtTime(n.f2,t+n.d);
-      const peak=n.g||1;
-      g.gain.setValueAtTime(.0001,t);
-      g.gain.exponentialRampToValueAtTime(peak,t+.008);
-      g.gain.setValueAtTime(peak,t+n.d*.72);
-      g.gain.exponentialRampToValueAtTime(.0001,t+n.d);
-      o.connect(g);g.connect(master);
-      o.start(t);o.stop(t+n.d+.02);
-      t+=n.d+(n.dl||.02);
+    var sup=await BarcodeDetector.getSupportedFormats();
+    var fm=want.filter(function(f){return sup.indexOf(f)>=0;});
+    return new BarcodeDetector({formats:fm.length?fm:sup});
+  }catch(e){
+    try{return new BarcodeDetector();}catch(e2){return null;}
+  }
+}
+
+async function startCamera(){
+  var v=document.getElementById('cam');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},
+      audio:false
     });
-    setTimeout(()=>{try{master.disconnect()}catch(e){}},3500);
+    v.srcObject=stream;
+    await v.play();
+    detector=await createDetectorAsync();
+    if(!detector){setScanRes('⚠ BarcodeDetector support nahi — manual add karen','err');return;}
+    setScanRes('Camera on — barcode samne rakhen','');
+    scanTimer=setInterval(tick,180);
+  }catch(e){
+    setScanRes('⚠ Camera nahi mila: '+(e&&e.message?e.message:'error'),'err');
+  }
+}
+
+async function tick(){
+  var v=document.getElementById('cam');
+  if(!detector||!v||v.readyState<2) return;
+  try{
+    var codes=await detector.detect(v);
+    if(codes&&codes.length){
+      var val=String(codes[0].rawValue||'').trim();
+      var now=Date.now();
+      if(val&&(val!==lastCode||now-lastCodeAt>800)){
+        lastCode=val;lastCodeAt=now;
+        handleScan(val);
+      }
+    }
   }catch(e){}
 }
-function testBeepOk(){ensureAudio();playTones(BEEP_OPTIONS[beepKey].ok);vibrate(BEEP_OPTIONS[beepKey].vok)}
-function testBeepErr(){ensureAudio();playTones(BEEP_OPTIONS[beepKey].err);vibrate(BEEP_OPTIONS[beepKey].verr)}
-function setBeep(k){
-  beepKey=k;lsSet(LS.beep,k);
-  const d=document.getElementById('beepDesc');
-  if(d)d.textContent=(BEEP_OPTIONS[k]||{}).desc||'';
-  testBeepOk();
-}
-function setBeepVol(v){
-  beepVol=+v||100;lsSet(LS.beepVol,beepVol);
-  const l=document.getElementById('beepVolLbl');if(l)l.textContent=beepVol+'%';
-  clearTimeout(window._bv);
-  window._bv=setTimeout(testBeepOk,220);
+
+async function toggleTorch(){
+  if(!stream){toast('Camera on nahi hy',1600);return;}
+  var track=stream.getVideoTracks()[0];
+  if(!track||!track.getCapabilities){toast('Torch support nahi',1600);return;}
+  try{
+    var caps=track.getCapabilities();
+    if(!caps.torch){toast('Is device me torch nahi',1600);return;}
+    torchOn=!torchOn;
+    await track.applyConstraints({advanced:[{torch:torchOn}]});
+  }catch(e){toast('Torch fail',1600);}
 }
 
-/* ================= 9. REMINDERS ================= */
-let remDelay=60;
-function activeReminders(){return reminders.filter(r=>!r.done)}
-function reminderDue(r){return (r.snoozeUntil||r.at)<=Date.now()}
-function reminderDoneItem(id){
-  const r=reminders.find(x=>x.id===id);if(!r)return;
-  r.done=true;r.doneAt=Date.now();saveRem();
-  closeSheet();refreshAfterChange();toast('✓ Reminder done');
+function handleScan(num){
+  num=String(num||'').trim();
+  if(!num) return;
+  var catEl=document.getElementById('scanCat');
+  var cat=(catEl&&catEl.value)?catEl.value:state.lastCat;
+  var res=addOrder({num:num,cat:cat,note:''});
+  pushRecent(num);
+  if(res.ok){
+    setScanRes('✔ Add ho gaya — #'+num+' ('+res.order.cat+')','ok');
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].ok:[]);
+    vibrate(60);
+  }else{
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].err:[]);
+    vibrate([40,60,40]);
+    setScanRes('⚠ '+res.msg,'err');
+    showPendingDup(res.dup,num);
+  }
+  refreshUI();
 }
-function snoozeReminder(id,mins){
-  const r=reminders.find(x=>x.id===id);if(!r)return;
-  r.snoozeUntil=Date.now()+mins*60000;saveRem();
-  closeSheet();refreshAfterChange();toast('⏰ '+mins+' min baad yaad dilayenge');
+
+function saveManual(){
+  var inp=document.getElementById('manualNum');
+  var num=(inp.value||'').trim();
+  if(!num){toast('Order number likhen',1800);return;}
+  var note=(document.getElementById('manualNote').value||'').trim();
+  var catEl=document.getElementById('scanCat');
+  var cat=(catEl&&catEl.value)?catEl.value:state.lastCat;
+  var res=addOrder({num:num,cat:cat,note:note});
+  if(res.ok){
+    inp.value='';
+    document.getElementById('manualNote').value='';
+    pushRecent(num);
+    setScanRes('✔ Add ho gaya — #'+num+' ('+cat+')','ok');
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].ok:[]);
+    vibrate(50);
+    toast('✔ #'+num+' add ho gaya ('+cat+')',1800);
+    refreshUI();
+  }else if(res.dup&&sameDay(res.dup.ts)){
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].err:[]);
+    vibrate([40,60,40]);
+    toast('⚠ Duplicate — #'+num+' aaj hi add ho chuka hy ('+res.dup.cat+')',2600);
+  }else if(res.dup){
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].err:[]);
+    setScanRes('⚠ '+res.msg,'err');
+    showPendingDup(res.dup,num);
+  }else{
+    playTones(BEEP_OPTIONS[state.beep]?BEEP_OPTIONS[state.beep].err:[]);
+    toast('⚠ '+res.msg,2000);
+  }
 }
+
+function pushRecent(num){
+  num=String(num);
+  recentScans=recentScans.filter(function(x){return x!==num;});
+  recentScans.unshift(num);
+  if(recentScans.length>6) recentScans.length=6;
+  renderScanRecent();
+}
+function renderScanRecent(){
+  var box=document.getElementById('scanRecent'); if(!box) return;
+  if(!recentScans.length){box.innerHTML='<div class="hint">Abhi koi scan nahi hua.</div>';return;}
+  box.innerHTML=recentScans.map(function(n,i){
+    return '<span class="rchip"><b>'+esc(n)+'</b><button onclick="deleteRecentScan('+i+')">✕</button></span>';
+  }).join('');
+}
+function deleteRecentScan(i){
+  var num=recentScans[i];
+  if(num==null) return;
+  recentScans.splice(i,1);
+  var idx=-1;
+  for(var k=state.orders.length-1;k>=0;k--){
+    if(String(state.orders[k].num)===String(num)){idx=k;break;}
+  }
+  if(idx>=0){
+    moveToTrash(state.orders[idx]);
+    toast('🗑 #'+num+' trash me chala gaya',1600);
+  }
+  renderScanRecent();
+  refreshUI();
+}
+
+/* ============ PERIODS ============ */
+var PERIOD_KEYS=['today','yesterday','week','month','year','all'];
+var PERIOD_LABELS={today:'Aaj',yesterday:'Kal',week:'Hafta',month:'Mahina',year:'Saal',all:'Sab'};
+
+function periodRange(p){
+  var now=new Date();
+  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999).getTime();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0).getTime();
+  var DAY=86400000;
+  if(p==='today') return {from:today,to:end,label:'Aaj'};
+  if(p==='yesterday') return {from:today-DAY,to:today-1,label:'Kal'};
+  if(p==='week'){
+    var dow=(now.getDay()+6)%7;
+    return {from:today-dow*DAY,to:end,label:'Is Hafta'};
+  }
+  if(p==='month') return {from:new Date(now.getFullYear(),now.getMonth(),1).getTime(),to:end,label:'Is Mahina'};
+  if(p==='year') return {from:new Date(now.getFullYear(),0,1).getTime(),to:end,label:'Is Saal'};
+  return {from:0,to:end,label:'Sab'};
+}
+function periodOrders(){
+  var r=periodRange(state.homePeriod);
+  return state.orders.filter(function(o){return o.ts>=r.from&&o.ts<=r.to;});
+}
+function setHomePeriod(k){state.homePeriod=k;persist();renderHome();}
+
+/* ============ HOME ============ */
+function renderHome(){
+  var pills=document.getElementById('homePills');
+  pills.innerHTML=PERIOD_KEYS.map(function(k){
+    return '<button class="'+(state.homePeriod===k?'active':'')+'" onclick="setHomePeriod(\''+k+'\')">'+PERIOD_LABELS[k]+'</button>';
+  }).join('');
+  renderHomeStats();
+  renderHomePendingReminders();
+  renderHomeCats();
+  renderHomeRecent();
+}
+
+function renderHomeStats(){
+  var list=periodOrders();
+  var total=list.length;
+  var packed=list.filter(function(o){return /pack/i.test(o.cat);}).length;
+  var dispatch=list.filter(function(o){return isDispatchCat(o.cat);}).length;
+  var ret=list.filter(function(o){return isReturnCat(o.cat);}).length;
+  document.getElementById('homeStats').innerHTML=
+    '<div class="stat tot"><div class="v">'+total+'</div><div class="l">Total</div></div>'
+   +'<div class="stat pk"><div class="v">'+packed+'</div><div class="l">Packed</div></div>'
+   +'<div class="stat dp"><div class="v">'+dispatch+'</div><div class="l">Dispatch</div></div>'
+   +'<div class="stat rt"><div class="v">'+ret+'</div><div class="l">Return</div></div>';
+}
+
+function renderHomeCats(){
+  var el=document.getElementById('homeCats');
+  var list=periodOrders();
+  var counts=[];
+  state.cats.forEach(function(c){
+    counts.push({name:c.name,color:c.color,n:list.filter(function(o){return o.cat===c.name;}).length});
+  });
+  list.forEach(function(o){
+    if(!counts.some(function(c){return c.name===o.cat;})){
+      counts.push({name:o.cat,color:'#64748b',n:list.filter(function(x){return x.cat===o.cat;}).length});
+    }
+  });
+  var rows=counts.filter(function(c){return c.n>0;}).sort(function(a,b){return b.n-a.n;});
+  var max=Math.max.apply(null,[1].concat(rows.map(function(r){return r.n;})));
+  el.innerHTML='<h3>Categories</h3>'+(rows.length?rows.map(function(r){
+    return '<div class="catbar"><div class="cb-top"><span class="cb-n"><span class="dot" style="background:'+r.color+'"></span>'+esc(r.name)+'</span><b>'+r.n+'</b></div>'
+      +'<div class="cb-track"><div class="cb-fill" style="width:'+Math.round(r.n/max*100)+'%;background:'+r.color+'"></div></div></div>';
+  }).join(''):'<div class="empty">Is period me koi order nahi.</div>');
+}
+
+function renderHomeRecent(){
+  var el=document.getElementById('homeRecent');
+  var list=state.orders.slice().sort(byTsDesc).slice(0,8);
+  el.innerHTML='<h3>Recent Orders</h3>'+(list.length?list.map(orderRowHTML).join(''):'<div class="empty">Koi order nahi.</div>');
+}
+
+function orderRowHTML(o){
+  return '<div class="ord-item">'
+   +'<span class="dot" style="background:'+catColor(o.cat)+'"></span>'
+   +'<div class="grow"><div class="ord-num">#'+esc(o.num)+'</div>'
+   +'<div class="ord-meta">'+esc(o.cat)+' · '+fmtDT(o.ts)+'</div>'
+   +(o.note?'<div class="ord-note">'+esc(o.note)+'</div>':'')
+   +'</div>'
+   +'<button class="icon-btn" onclick="deleteOrder(\''+o.id+'\')">🗑</button>'
+   +'</div>';
+}
+
+/* ============ REMINDERS ============ */
+function activeReminders(){return state.rem.filter(function(r){return !r.done;});}
+function reminderDue(r){return r.snoozeUntil||r.at||0;}
+function remIsDue(r){return !r.done&&reminderDue(r)<=Date.now();}
+
+function renderHomePendingReminders(){
+  var el=document.getElementById('homeRem');
+  var list=activeReminders().slice().sort(function(a,b){return reminderDue(a)-reminderDue(b);});
+  el.innerHTML='<h3>Reminders ('+list.length+')</h3>'+(list.length?list.map(function(r){
+    var due=remIsDue(r);
+    return '<div class="ord-item"><span class="dot" style="background:'+(due?'#ef4444':'#64748b')+'"></span>'
+      +'<div class="grow"><div class="ord-num">'+(r.num?'#'+esc(r.num):'Reminder')+'</div>'
+      +'<div class="ord-meta">'+(r.note?esc(r.note)+' · ':'')+(due?'Ab due hy':'Due: '+fmtDT(reminderDue(r)))+'</div></div>'
+      +'<button class="icon-btn" onclick="snoozeReminder(\''+r.id+'\',60)">+1h</button>'
+      +'<button class="icon-btn" onclick="reminderDoneItem(\''+r.id+'\')">✔</button></div>';
+  }).join(''):'<div class="empty">Koi reminder nahi.</div>');
+}
+
 function openAddRem(){
-  remDelay=60;
-  openSheet(`
-    <div class="sheet-title">⏰ Nayi Reminder</div>
-    <label class="lbl">Order number (optional)</label>
-    <input id="remNum" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 4707">
-    <label class="lbl">Remark</label>
-    <input id="remText" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="Wapis call karna hy...">
-    <label class="lbl">Kab yaad dilaye?</label>
-    <div class="pillrow" id="remWhen">
-      <button class="pill on" onclick="pickRemWhen(this,30)">30 min</button>
-      <button class="pill" onclick="pickRemWhen(this,60)">1 ghanta</button>
-      <button class="pill" onclick="pickRemWhen(this,'9am')">Kal 9 AM</button>
-    </div>
-    <div style="height:14px"></div>
-    <button class="btn green" style="width:100%" onclick="saveReminder()">💾 Save Reminder</button>`);
-}
-function pickRemWhen(btn,v){
-  remDelay=v;
-  document.querySelectorAll('#remWhen .pill').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
+  openSheet('<h3>Reminder add karen</h3>'
+   +'<label class="fld">Order No<input id="remNum" type="text" inputmode="text" placeholder="e.g. 12345"></label>'
+   +'<label class="fld">Remark<input id="remNote" type="text" inputmode="text" placeholder="Kuch bhi likhen"></label>'
+   +'<label class="fld">Kab<select id="remWhen">'
+   +'<option value="30">30 minute baad</option>'
+   +'<option value="60">1 ghanta baad</option>'
+   +'<option value="120">2 ghante baad</option>'
+   +'<option value="kal9">Kal 9:00 AM</option></select></label>'
+   +'<div class="sheet-btns">'
+   +'<button class="btn" onclick="saveReminder()">Save</button>'
+   +'<button class="btn ghost" onclick="closeSheet()">Cancel</button></div>');
 }
 function saveReminder(){
-  const num=document.getElementById('remNum').value.trim();
-  const text=document.getElementById('remText').value.trim();
-  if(!num&&!text){toast('Number ya remark likhen');return}
-  let at;
-  if(remDelay==='9am'){
-    const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);at=d.getTime();
-  }else at=Date.now()+remDelay*60000;
-  reminders.push({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),num:num,text:text,at:at,done:false});
-  saveRem();closeSheet();refreshAfterChange();toast('⏰ Reminder set ho gayi');
+  var num=(document.getElementById('remNum').value||'').trim();
+  var note=(document.getElementById('remNote').value||'').trim();
+  var w=document.getElementById('remWhen').value;
+  if(!num&&!note){toast('Number ya remark likhen',1800);return;}
+  var at;
+  if(w==='kal9'){
+    var d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);at=d.getTime();
+  }else{
+    at=Date.now()+parseInt(w,10)*60000;
+  }
+  state.rem.push({id:uid(),num:num,note:note,at:at,snoozeUntil:0,done:false});
+  persist();closeSheet();refreshUI();
+  toast('🔔 Reminder set ho gaya',1800);
 }
-function openRemindersOverlay(list){
-  let src=(list&&list.length)?list.slice():activeReminders().slice();
-  src.sort((a,b)=>(a.snoozeUntil||a.at)-(b.snoozeUntil||b.at));
-  if(!src.length){openSheet(`<div class="sheet-title">🔔 Reminders</div><div class="hint">Koi active reminder nahi.</div>`);return}
-  let h=`<div class="sheet-title">🔔 Reminders (${src.length})</div>`;
-  src.forEach(r=>{
-    const t=r.snoozeUntil||r.at;
-    h+=`<div class="prem-item">
-      <div style="flex:1;min-width:0">
-        ${r.num?`<div class="prem-num">#${esc(r.num)} <span class="prem-when">${reminderDue(r)?'abhi':''} ${esc(fmtWhen(t))}</span></div>`:''}
-        <div class="prem-text">${esc(r.text||'')}</div>
-      </div>
-      <div class="btnrow">
-        <button class="btn gray" style="padding:8px 10px;font-size:11px" onclick="snoozeReminder('${r.id}',60)">+1h</button>
-        <button class="donebtn" onclick="reminderDoneItem('${r.id}')">✓ Done</button>
-      </div>
-    </div>`;
-  });
-  openSheet(h);
+function snoozeReminder(id,min){
+  var r=state.rem.filter(function(x){return x.id===id;})[0];
+  if(!r) return;
+  r.snoozeUntil=Date.now()+min*60000;
+  persist();refreshUI();closeSheet();remOverlayOpen=false;
+  toast('⏰ '+min+' minute baad yaad dilaunga',1800);
+}
+function reminderDoneItem(id){
+  var r=state.rem.filter(function(x){return x.id===id;})[0];
+  if(!r) return;
+  r.done=true;r.doneAt=Date.now();
+  persist();refreshUI();closeSheet();remOverlayOpen=false;
+  toast('✔ Reminder complete',1600);
 }
 function checkRemindersHit(num){
-  if(!num)return;
-  let changed=false;
-  reminders.forEach(r=>{
-    if(!r.done&&r.num&&String(r.num).toLowerCase()===String(num).toLowerCase()){r.done=true;r.doneAt=Date.now();changed=true}
-  });
-  if(changed){saveRem();refreshAfterChange();toast('✓ Reminder complete — order wapis aa gaya')}
+  var hits=state.rem.filter(function(r){return !r.done&&String(r.num)===String(num);});
+  if(!hits.length) return;
+  hits.forEach(function(r){r.done=true;r.doneAt=Date.now();});
+  persist();
+  setTimeout(function(){toast('✔ Reminder complete — #'+num,2200);},300);
 }
-let lastRemPopup=0;
+
+var remOverlayOpen=false,remShownAt=0;
 function maybeShowOpenReminders(){
-  const due=activeReminders().filter(r=>reminderDue(r));
-  if(due.length&&Date.now()-lastRemPopup>120000){
-    lastRemPopup=Date.now();
-    openRemindersOverlay(due);
-    playTones(BEEP_OPTIONS[beepKey].err);vibrate([100,60,100]);
-  }
+  var due=activeReminders().filter(remIsDue);
+  if(!due.length){remOverlayOpen=false;return;}
+  if(remOverlayOpen) return;
+  if(Date.now()-remShownAt<5*60000) return;
+  remShownAt=Date.now();
+  remOverlayOpen=true;
+  openSheet('<h3>🔔 Reminders Due</h3>'+due.map(function(r){
+    return '<div class="rem-item"><span class="dot" style="background:#ef4444"></span>'
+      +'<div class="grow"><div class="ord-num">'+(r.num?'#'+esc(r.num):'Reminder')+'</div>'
+      +(r.note?'<div class="ord-note">'+esc(r.note)+'</div>':'')
+      +'<div class="ord-meta">Due: '+fmtDT(reminderDue(r))+'</div></div>'
+      +'<button class="btn soft" onclick="snoozeReminder(\''+r.id+'\',60)">+1h</button>'
+      +'<button class="btn" onclick="reminderDoneItem(\''+r.id+'\')">✔</button></div>';
+  }).join(''));
 }
 
-/* ================= 10. REPORT ================= */
-const REP_LABELS={today:'Aaj',yesterday:'Kal','3d':'Aakhri 3 din','7d':'Aakhri 7 din','30d':'Aakhri 30 din',all:'Sab orders'};
-function repRangeKey(){const s=document.getElementById('repRange');return s?s.value:'today'}
+/* ============ LIST ============ */
+function setListSort(v){state.listSort=v;persist();renderList();}
+function listOrdersSorted(){
+  var arr=state.orders.slice();
+  if(state.listSort==='old') arr.sort(byTsAsc);
+  else if(state.listSort==='num') arr.sort(function(a,b){return byNum(a,b);});
+  else if(state.listSort==='cat') arr.sort(function(a,b){return natCmp(a.cat,b.cat)||byNum(a,b);});
+  else arr.sort(byTsDesc);
+  return arr;
+}
+function renderListFilter(){
+  var s=document.getElementById('listFilter');
+  var cur=s.value;
+  s.innerHTML='<option value="">Sab categories</option>'+state.cats.map(function(c){
+    return '<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>';
+  }).join('');
+  if(state.cats.some(function(c){return c.name===cur;})) s.value=cur;
+}
+function renderList(){
+  var el=document.getElementById('listWrap');
+  var sortSel=document.getElementById('listSort');
+  if(sortSel) sortSel.value=state.listSort;
+  var arr=listOrdersSorted();
+  var f=document.getElementById('listFilter').value;
+  if(f) arr=arr.filter(function(o){return o.cat===f;});
+  document.getElementById('listCount').textContent=arr.length+' orders';
+  el.innerHTML=arr.length?arr.map(orderRowHTML).join(''):'<div class="empty">Koi order nahi.</div>';
+}
 
-function repRangeBounds(key){
-  const now=new Date();
-  let from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
-  let to=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
-  if(key==='yesterday'){
-    from.setDate(from.getDate()-1);
-    to=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1,23,59,59,999);
-  }else if(key==='3d'){from.setDate(from.getDate()-2)}
-  else if(key==='7d'){from.setDate(from.getDate()-6)}
-  else if(key==='30d'){from.setDate(from.getDate()-29)}
-  else if(key==='all'){from=new Date(2000,0,1,0,0,0,0)}
-  else if(key==='custom'){
-    const f=document.getElementById('repFrom'), t=document.getElementById('repTo');
-    const fv=f&&f.value?f.value:ymd(Date.now());
-    const tv=t&&t.value?t.value:ymd(Date.now());
-    from=new Date(fv+'T00:00:00');
-    to=new Date(tv+'T23:59:59');
-    if(isNaN(from.getTime()))from=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0,0);
-    if(isNaN(to.getTime()))to=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
+/* ============ REPORT ============ */
+function repRange(){
+  var sel=document.getElementById('repRange').value;
+  if(sel==='custom'){
+    var f=document.getElementById('repFrom').value;
+    var t=document.getElementById('repTo').value;
+    var from=f?new Date(f+'T00:00:00').getTime():0;
+    var to=t?new Date(t+'T23:59:59.999').getTime():Date.now()+86400000;
+    return {from:from,to:to,label:'Custom: '+fmtD(f)+' – '+fmtD(t)};
   }
-  return {from:from.getTime(),to:to.getTime()};
+  return periodRange(sel);
 }
 function onRepRangeChange(){
-  const k=repRangeKey();
-  const box=document.getElementById('repCustomBox');
-  if(box)box.classList.toggle('hide',k!=='custom');
-  if(k==='custom'){
-    const f=document.getElementById('repFrom'), t=document.getElementById('repTo');
-    if(f&&!f.value){const d=new Date();d.setDate(d.getDate()-6);f.value=ymd(d.getTime())}
-    if(t&&!t.value){t.value=ymd(Date.now())}
+  var sel=document.getElementById('repRange').value;
+  var box=document.getElementById('repCustomBox');
+  box.style.display=(sel==='custom')?'flex':'none';
+  if(sel==='custom'){
+    var f=document.getElementById('repFrom'),t=document.getElementById('repTo');
+    if(!f.value) f.value=isoDate(new Date(Date.now()-6*86400000));
+    if(!t.value) t.value=isoDate(new Date());
   }
   renderReport();
 }
+
 function countTotals(list){
-  let dispatch=0,rep=0,ret=0;
-  list.forEach(o=>{
-    if(isReturnCat(o.cat))ret++;
-    else if(/replacement/i.test(o.cat)||/\brep\b/i.test(o.cat))rep++;
-    else if(/dispatch/i.test(o.cat))dispatch++;
+  var dispatch=0,rep=0,ret=0;
+  list.forEach(function(o){
+    if(isReturnCat(o.cat)) ret++;
+    else if(isReplacementCat(o.cat)) rep++;
+    else if(isDispatchCat(o.cat)) dispatch++;
   });
-  return {dispatch:dispatch,rep:rep,ret:ret};
-}
-
-const REP_SCREEN_CSS=`
-.rep{background:#fff;color:#0f172a;padding:14px 13px;border-radius:14px}
-.rep *{box-sizing:border-box}
-.rep-title{font-size:19px;font-weight:900;letter-spacing:.2px;color:#0f172a;line-height:1.2}
-.rep-sub{font-size:10.5px;color:#64748b;margin-top:3px}
-.rep-rule{height:3px;background:#0f172a;border-radius:2px;margin:9px 0 11px}
-.tot-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
-.tot{border:1px solid #cbd5e1;border-radius:9px;padding:7px 3px;text-align:center;background:#f8fafc}
-.tot b{display:block;font-size:18px;font-weight:900;color:#0f172a;line-height:1.1}
-.tot span{display:block;font-size:8px;font-weight:800;letter-spacing:.4px;color:#64748b;text-transform:uppercase;margin-top:3px}
-.tot.grand{background:#0f172a;border-color:#0f172a}
-.tot.grand b{color:#fff}
-.tot.grand span{color:#94a3b8}
-.day-block{margin-bottom:14px}
-.day-block:last-child{margin-bottom:0}
-.day-head-tbl{width:100%;border-collapse:collapse}
-.dh-date{font-size:14px;font-weight:900;color:#0f172a;text-align:left;padding:0}
-.dh-meta{font-size:10px;font-weight:700;color:#64748b;text-align:left;padding:1px 0 4px;border-bottom:2px solid #0f172a}
-.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:7px}
-.cat-table th{background:#f1f5f9;border:1px solid #cbd5e1;font-size:11px;font-weight:800;color:#0f172a;text-align:left;padding:5px 6px;vertical-align:top;line-height:1.25}
-.cat-table td{border:1px solid #dbe3ec;padding:4px 6px;vertical-align:top;height:21px}
-.thdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.ord-item{font-size:12.5px;font-weight:800;line-height:1.15;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ord-note{font-size:8.5px;font-weight:600;color:#64748b}
-.rep-empty{font-size:11.5px;color:#64748b;padding:16px 0}
-`;
-
-function buildReportCSS(){
-  const m=printMode||'land';
-  const compact=(m==='compact');
-  const portrait=(m==='port'||m==='compact');
-  const page=portrait?'A4 portrait':'A4 landscape';
-  const marg=compact?'4mm 5mm':'6mm';
-
-  const S=compact?{
-    title:'11.5px',sub:'6.8px',rm:'4px 0 5px',totb:'11.5px',tots:'6px',totp:'3px 2px',
-    date:'9.5px',meta:'6.6px',th:'7px',thp:'1.2px 2.5px',tdp:'.4px 2.5px',tdh:'11px',
-    ord:'8.4px',ordl:'1.05',note:'6px',dbc:'5px'
-  }:{
-    title:'14.5px',sub:'8px',rm:'5px 0 7px',totb:'14px',tots:'7px',totp:'4px 2px',
-    date:'11.5px',meta:'7.5px',th:'8.5px',thp:'2px 4px',tdp:'1px 4px',tdh:'15px',
-    ord:'10.5px',ordl:'1.1',note:'7px',dbc:'7px'
-  };
-
-  return REP_SCREEN_CSS + `
-@media print{
-  @page{size:${page};margin:${marg}}
-  html,body{background:#fff!important;color:#0f172a!important;padding:0!important;margin:0!important;
-    width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;position:static!important}
-  body>*{display:none!important}
-  body>#printArea{display:block!important}
-  #printArea{display:block!important;position:static!important;width:auto!important;height:auto!important;
-    overflow:visible!important;margin:0!important;padding:0!important;
-    page-break-inside:auto!important;break-inside:auto!important}
-  #printArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;max-width:100%!important}
-  #printArea .rep{display:block!important;padding:0!important;margin:0!important;border-radius:0!important;background:#fff!important}
-  #printArea table{width:100%!important;max-width:100%!important}
-
-  .rep-title{font-size:${S.title}}
-  .rep-sub{font-size:${S.sub};margin-top:1px}
-  .rep-rule{height:2px;margin:${S.rm}}
-  .tot-strip{gap:4px;margin-bottom:8px}
-  .tot{padding:${S.totp};border-radius:6px}
-  .tot b{font-size:${S.totb}}
-  .tot span{font-size:${S.tots};margin-top:1px}
-  .dh-date{font-size:${S.date}}
-  .dh-meta{font-size:${S.meta};padding-bottom:3px}
-  .cat-table{margin-top:5px}
-  .cat-table th{font-size:${S.th};padding:${S.thp}}
-  .cat-table td{padding:${S.tdp};height:${S.tdh}}
-  .ord-item{font-size:${S.ord};line-height:${S.ordl}}
-  .ord-note{font-size:${S.note}}
-  .day-block{margin-bottom:${S.dbc}}
-  .day-block:last-child{margin-bottom:0}
-
-  #printArea .day-block,#printArea .day-head-tbl,#printArea .day-head-tbl tbody,#printArea .day-head-tbl tr,
-  #printArea .cat-table,#printArea .cat-table tbody,#printArea .cat-table thead,#printArea .cat-table tr,
-  #printArea .cat-table td,#printArea .cat-table th{page-break-inside:auto;break-inside:auto}
-  #printArea .cat-table tr,#printArea .day-head-tbl tr{page-break-inside:avoid;break-inside:avoid}
-  #printArea .day-head-tbl{page-break-after:avoid;break-after:avoid}
-  thead{display:table-header-group}
-  tfoot{display:table-footer-group}
-}
-`;
-}
-function applyReportCSS(){
-  const st=document.getElementById('reportStyle');
-  if(st)st.textContent=buildReportCSS();
-}
-function setPrintMode(v){
-  printMode=v;lsSet(LS.printMode,v);
-  applyReportCSS();renderReport();
-  toast(v==='compact'?'📱 Compact Portrait on — page nahi katega':(v==='port'?'A4 Portrait':'A4 Landscape'));
+  return {dispatch:dispatch,rep:rep,ret:ret,grand:dispatch+rep,total:list.length};
 }
 function totBox(label,val,grand){
-  return `<div class="tot${grand?' grand':''}"><b>${val}</b><span>${label}</span></div>`;
+  return '<div class="tot'+(grand?' grand':'')+'"><div class="tl">'+esc(label)+'</div><div class="tv">'+val+'</div></div>';
 }
-function repHTML(print){
-  const key=repRangeKey();
-  const b=repRangeBounds(key);
-  const list=orders.filter(o=>o.ts>=b.from&&o.ts<=b.to).slice().sort((a,c)=>a.ts-c.ts);
-  let label=REP_LABELS[key]||'Aaj';
-  if(key==='custom')label='Custom: '+fmtD(b.from)+' – '+fmtD(b.to);
-  const totals=countTotals(list);
 
-  const colCats=[];
-  cats.forEach(c=>{if(list.some(o=>o.cat===c.name))colCats.push(c)});
-  list.forEach(o=>{if(!colCats.some(c=>c.name===o.cat))colCats.push({name:o.cat,color:'#64748b'})});
-  const cols=colCats.length?colCats:[{name:'—',color:'#94a3b8'}];
-
-  const dayMap=new Map();
-  list.forEach(o=>{
-    const d=new Date(o.ts);d.setHours(0,0,0,0);
-    const k=d.getTime();
-    if(!dayMap.has(k))dayMap.set(k,[]);
-    dayMap.get(k).push(o);
-  });
-  const dayKeys=[...dayMap.keys()].sort((a,c)=>a-c);
-
-  let html=`<div class="rep-title">ORDER MANAGER — REPORT</div>
-    <div class="rep-sub">${esc(label)} · ${list.length} orders · ${fmtDT(Date.now())}</div>
-    <div class="rep-rule"></div>
-    <div class="tot-strip">
-      ${totBox('Dispatch',totals.dispatch)}
-      ${totBox('Replacement',totals.rep)}
-      ${totBox('Return',totals.ret)}
-      ${totBox('Grand Total',totals.dispatch+totals.rep,true)}
-    </div>`;
-
-  if(!dayKeys.length){
-    html+='<div class="rep-empty">Is range me koi order nahi.</div>';
+function reportHTML(){
+  var r=repRange();
+  var list=state.orders.filter(function(o){return o.ts>=r.from&&o.ts<=r.to;}).sort(byTsAsc);
+  var t=countTotals(list);
+  var h='';
+  h+='<div class="rep-title">ORDER MANAGER — REPORT</div>';
+  h+='<div class="rep-sub">'+esc(r.label)+' · '+list.length+' orders · '+fmtDT(Date.now())+'</div>';
+  h+='<div class="rep-rule"></div>';
+  h+='<div class="tot-strip">'
+    +totBox('Dispatch',t.dispatch)
+    +totBox('Replacement',t.rep)
+    +totBox('Return',t.ret)
+    +totBox('Grand Total',t.grand,true)
+    +'</div>';
+  if(!list.length){
+    h+='<div class="rep-empty">Is range me koi order nahi hy.</div>';
+    return h;
   }
 
-  dayKeys.forEach(k=>{
-    const items=dayMap.get(k);
-    const dt=countTotals(items);
-    const perCol=cols.map(c=>items.filter(o=>o.cat===c.name));
-    const maxN=Math.max(1,...perCol.map(a=>a.length));
-    let t=`<div class="day-block">
-      <table class="day-head-tbl"><tbody>
-        <tr><td class="dh-date">${dayLabel(k)}</td></tr>
-        <tr><td class="dh-meta">${items.length} orders · Dispatch ${dt.dispatch} · Replacement ${dt.rep} · Return ${dt.ret} · Grand Total ${dt.dispatch+dt.rep}</td></tr>
-      </tbody></table>`;
-    t+='<table class="cat-table"><thead><tr>';
-    cols.forEach((c,i)=>{
-      t+=`<th><span class="thdot" style="background:${c.color}"></span>${esc(c.name)} (${perCol[i].length})</th>`;
-    });
-    t+='</tr></thead><tbody>';
-    for(let r=0;r<maxN;r++){
-      t+='<tr>';
-      perCol.forEach(arr=>{
-        const o=arr[r];
-        if(o){
-          t+=`<td><div class="ord-item">#${esc(o.num)}${o.note?' <span class="ord-note">'+esc(o.note)+'</span>':''}</div></td>`;
-        }else{
-          t+='<td></td>';
-        }
-      });
-      t+='</tr>';
-    }
-    t+='</tbody></table></div>';
-    html+=t;
+  /* ---- GROUP BY DAY (sorted keys) ---- */
+  var days={};
+  list.forEach(function(o){
+    var k=dayKey(o.ts);
+    if(!days[k]) days[k]=[];
+    days[k].push(o);
   });
+  var keys=Object.keys(days).sort();
 
-  return `<div class="rep">${html}</div>`;
+  keys.forEach(function(k){
+    var items=days[k];
+    var dt=countTotals(items);
+
+    /* column order = Settings wali category order, phir unknown */
+    var present=[];
+    state.cats.forEach(function(c){
+      if(items.some(function(o){return o.cat===c.name;})) present.push(c.name);
+    });
+    items.forEach(function(o){
+      if(present.indexOf(o.cat)<0) present.push(o.cat);
+    });
+
+    /* ---- har column ke andar NUMERIC sort (asli fix) ---- */
+    var cols=present.map(function(cn){
+      var arr=items.filter(function(o){return o.cat===cn;}).sort(byNum);
+      return {name:cn,color:catColor(cn),items:arr};
+    });
+    var maxN=0;
+    cols.forEach(function(c){if(c.items.length>maxN)maxN=c.items.length;});
+
+    h+='<table class="day-head-tbl"><tr>'
+      +'<td class="dh-day">'+esc(dayLabel(k))+'</td>'
+      +'<td class="dh-meta">'+items.length+' orders · Dispatch '+dt.dispatch
+      +' · Replacement '+dt.rep+' · Return '+dt.ret+' · Grand Total '+dt.grand+'</td>'
+      +'</tr></table>';
+
+    h+='<table class="cat-table"><thead><tr>'
+      +cols.map(function(c){
+        return '<th><span class="thdot" style="background:'+c.color+'"></span>'+esc(c.name)+' ('+c.items.length+')</th>';
+      }).join('')
+      +'</tr></thead><tbody>';
+
+    for(var i=0;i<maxN;i++){
+      h+='<tr>';
+      for(var j=0;j<cols.length;j++){
+        var o=cols[j].items[i];
+        if(!o){h+='<td class="ord empty"></td>';continue;}
+        var noteHTML='';
+        if(state.printCols.note&&o.note) noteHTML='<div class="onote">'+esc(o.note)+'</div>';
+        h+='<td class="ord">'+esc(o.num)+noteHTML+'</td>';
+      }
+      h+='</tr>';
+    }
+    h+='</tbody></table>';
+  });
+  return h;
 }
+
 function renderReport(){
-  const el=document.getElementById('reportArea');if(!el)return;
-  applyReportCSS();
-  el.innerHTML=repHTML(false);
+  var el=document.getElementById('repPage');
+  if(!el) return;
+  el.innerHTML=reportHTML();
+}
+
+/* ============ PRINT / WORD / CSV ============ */
+var PRINT_MODES={
+  land:{label:'A4 Landscape (PC)',page:'A4 landscape',marg:'7mm 8mm',
+    sizes:{title:'17px',sub:'9px',tl:'7.5px',tv:'14px',day:'10.5px',meta:'8.5px',th:'8px',ord:'9.5px',tdh:'14px'}},
+  port:{label:'A4 Portrait',page:'A4 portrait',marg:'8mm 8mm',
+    sizes:{title:'15px',sub:'8.5px',tl:'7px',tv:'13px',day:'10px',meta:'8px',th:'7.6px',ord:'9px',tdh:'13px'}},
+  compact:{label:'Compact Portrait (Phone)',page:'A4 portrait',marg:'4mm 5mm',
+    sizes:{title:'11.5px',sub:'6.8px',tl:'6px',tv:'11px',day:'8.5px',meta:'7px',th:'7px',ord:'8.4px',tdh:'11px'}}
+};
+function renderPrintModeSel(){
+  var s=document.getElementById('printModeSel'); if(!s) return;
+  s.innerHTML=Object.keys(PRINT_MODES).map(function(k){
+    return '<option value="'+k+'">'+PRINT_MODES[k].label+'</option>';
+  }).join('');
+  if(!PRINT_MODES[state.printMode]) state.printMode='land';
+  s.value=state.printMode;
+}
+function setPrintMode(v){
+  if(!PRINT_MODES[v]) v='land';
+  state.printMode=v;persist();
+  var s=document.getElementById('printModeSel'); if(s) s.value=v;
+}
+function setPrintNote(chk){
+  state.printCols={note:!!chk};
+  persist();renderReport();
+}
+function buildPrintCSS(){
+  var m=PRINT_MODES[state.printMode]||PRINT_MODES.land;
+  var s=m.sizes;
+  return '@page{size:'+m.page+';margin:'+m.marg+'}\n'
+  +'@media print{\n'
+  +'html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important}\n'
+  +'body>*{display:none!important}\n'
+  +'body>#printArea{display:block!important;position:static!important;width:auto!important;max-width:none!important;'
+  +'margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}\n'
+  +'#printArea .rep-title{font-size:'+s.title+'}\n'
+  +'#printArea .rep-sub{font-size:'+s.sub+';margin-top:1px}\n'
+  +'#printArea .rep-rule{height:2px;margin:5px 0 7px}\n'
+  +'#printArea .tot-strip{gap:4px;margin:5px 0 8px}\n'
+  +'#printArea .tot{padding:3px 4px;border-radius:4px}\n'
+  +'#printArea .tot .tl{font-size:'+s.tl+'}\n'
+  +'#printArea .tot .tv{font-size:'+s.tv+'}\n'
+  +'#printArea .day-head-tbl{margin:7px 0 3px}\n'
+  +'#printArea .dh-day{font-size:'+s.day+'}\n'
+  +'#printArea .dh-meta{font-size:'+s.meta+'}\n'
+  +'#printArea .cat-table th{font-size:'+s.th+';padding:2px 3px}\n'
+  +'#printArea .cat-table td.ord{font-size:'+s.ord+';height:'+s.tdh+';padding:1px 3px}\n'
+  +'#printArea .thdot{width:5px;height:5px}\n'
+  +'#printArea .rep-empty{font-size:'+s.sub+'}\n'
+  +'#printArea, #printArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}\n'
+  +'#printArea table{page-break-inside:auto;break-inside:auto}\n'
+  +'#printArea tr{page-break-inside:avoid;break-inside:avoid}\n'
+  +'#printArea .day-head-tbl{page-break-after:avoid;break-after:avoid}\n'
+  +'#printArea thead{display:table-header-group}\n'
+  +'}';
 }
 function printReport(){
-  applyReportCSS();
-  const pa=document.getElementById('printArea');
-  pa.innerHTML=repHTML(true);
+  var pa=document.getElementById('printArea');
+  pa.innerHTML=reportHTML();
+  document.getElementById('printCSS').textContent=buildPrintCSS();
   void pa.offsetHeight;
   window.print();
 }
 function wordCSS(){
-  return `<style>
-  @page{size:A4 portrait;margin:10mm}
-  body{font-family:Arial,Helvetica,sans-serif;color:#0f172a}
-  .rep{width:100%}
-  .rep-title{font-size:16pt;font-weight:bold}
-  .rep-sub{font-size:8pt;color:#555;margin-top:2pt}
-  .rep-rule{border-top:2pt solid #000;margin:5pt 0}
-  .tot{border:1pt solid #999;padding:3pt;text-align:center;display:inline-block;width:23%;margin-right:.6%}
-  .tot b{display:block;font-size:12pt}
-  .tot span{font-size:7pt;color:#555;text-transform:uppercase}
-  .tot.grand{background:#000;color:#fff}
-  .tot.grand b{color:#fff}.tot.grand span{color:#bbb}
-  .day-block{margin-bottom:8pt}
-  .dh-date{font-size:12pt;font-weight:bold}
-  .dh-meta{font-size:8pt;color:#555;border-bottom:1.5pt solid #000;padding-bottom:2pt}
-  table{border-collapse:collapse;width:100%}
-  .cat-table th{border:.75pt solid #999;background:#eee;font-size:8.5pt;text-align:left;padding:2pt 4pt}
-  .cat-table td{border:.75pt solid #ccc;padding:1pt 4pt;height:12pt}
-  .ord-item{font-weight:bold;font-size:9.5pt}
-  .ord-note{font-size:7.5pt;color:#666;font-weight:normal}
-  </style>`;
+  return '@page{size:A4 portrait;margin:10mm}\nbody{margin:0;background:#fff}\n'+REP_SCREEN_CSS;
 }
 function exportWord(){
-  const body=repHTML(true);
-  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">'+wordCSS()+'</head><body>'+body+'</body></html>';
-  download('order-report-'+fmtD(Date.now()).replace(/\//g,'-')+'.doc',html,'application/msword');
-  toast('📄 Word file download ho gayi');
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">'
+   +'<head><meta charset="utf-8"><title>Order Report</title><style>'+wordCSS()+'</style></head>'
+   +'<body class="rep-page">'+reportHTML()+'</body></html>';
+  download('order-report-'+dayKey(Date.now())+'.doc',html,'application/msword');
+  toast('📄 Word file download ho gayi',2000);
 }
 function exportCSV(){
-  const b=repRangeBounds(repRangeKey());
-  const list=orders.filter(o=>o.ts>=b.from&&o.ts<=b.to).slice().sort((a,c)=>a.ts-c.ts);
-  let csv='\ufeffDate,Time,Number,Category,Note\n';
-  list.forEach(o=>{
-    csv+=[fmtD(o.ts),fmtT(o.ts),o.num,o.cat,(o.note||'')].map(f=>'"'+String(f).replace(/"/g,'""')+'"').join(',')+'\n';
+  var r=repRange();
+  var list=state.orders.filter(function(o){return o.ts>=r.from&&o.ts<=r.to;}).sort(byTsAsc);
+  var rows=[['Date','Time','Order No','Category','Note']];
+  list.forEach(function(o){
+    var d=new Date(o.ts);
+    rows.push([dayKey(o.ts),pad2(d.getHours())+':'+pad2(d.getMinutes()),o.num,o.cat,o.note||'']);
   });
-  download('orders-'+fmtD(Date.now()).replace(/\//g,'-')+'.csv',csv,'text/csv;charset=utf-8');
-  toast('📊 CSV download ho gaya');
+  var csv='\uFEFF'+rows.map(function(rw){
+    return rw.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');
+  }).join('\r\n');
+  download('order-report-'+dayKey(Date.now())+'.csv',csv,'text/csv;charset=utf-8');
+  toast('📊 CSV download ho gayi',2000);
+}
+function download(name,content,type){
+  try{
+    var blob=new Blob([content],{type:type});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},1500);
+  }catch(e){toast('⚠ Download fail: '+e.message,2400);}
 }
 
-/* ================= 11. SEARCH ================= */
-function onSearchInput(){
-  clearTimeout(window._srch);
-  window._srch=setTimeout(renderSearch,150);
-}
+/* ============ SEARCH ============ */
 function clearSearchDates(){
-  const f=document.getElementById('sFrom'), t=document.getElementById('sTo');
-  if(f)f.value=''; if(t)t.value='';
+  document.getElementById('sFrom').value='';
+  document.getElementById('sTo').value='';
   renderSearch();
 }
 function renderSearch(){
-  const inp=document.getElementById('searchInput');
-  const q=(inp?inp.value:'').trim().toLowerCase();
-  const fEl=document.getElementById('sFrom'), tEl=document.getElementById('sTo');
-  const fv=fEl?fEl.value:'';
-  const tv=tEl?tEl.value:'';
-  const rows=document.getElementById('searchRows');
-  const cnt=document.getElementById('searchCount');
-  if(!rows)return;
-  if(!q&&!fv&&!tv){
-    rows.innerHTML='<div class="hint">Number, note ya category likh kar search karen — ya date se filter karen.</div>';
-    if(cnt)cnt.textContent='Results';
-    return;
+  var q=(document.getElementById('searchQ').value||'').trim().toLowerCase();
+  var f=document.getElementById('sFrom').value;
+  var t=document.getElementById('sTo').value;
+  var from=f?new Date(f+'T00:00:00').getTime():0;
+  var to=t?new Date(t+'T23:59:59.999').getTime():Infinity;
+  var arr=state.orders.filter(function(o){return o.ts>=from&&o.ts<=to;});
+  if(q){
+    arr=arr.filter(function(o){
+      return String(o.num).toLowerCase().indexOf(q)>=0
+        || String(o.cat).toLowerCase().indexOf(q)>=0
+        || String(o.note||'').toLowerCase().indexOf(q)>=0;
+    });
   }
-  const fTs=fv?new Date(fv+'T00:00:00').getTime():null;
-  const tTs=tv?new Date(tv+'T23:59:59').getTime():null;
-  const res=orders.filter(o=>{
-    if(q&&!(String(o.num).toLowerCase().includes(q)||String(o.note||'').toLowerCase().includes(q)||String(o.cat).toLowerCase().includes(q)))return false;
-    if(fTs!=null&&o.ts<fTs)return false;
-    if(tTs!=null&&o.ts>tTs)return false;
-    return true;
-  }).sort((a,b)=>b.ts-a.ts).slice(0,200);
-  if(cnt)cnt.textContent='🔍 '+res.length+' results'+(fv||tv?' (date filter)':'');
-  rows.innerHTML=res.length?listRowsHTML(res):'<div class="hint">Kuch nahi mila.</div>';
+  arr.sort(byTsDesc);
+  var dateFilter=(f||t)?' (date filter)':'';
+  document.getElementById('searchCount').textContent=arr.length+' results'+dateFilter;
+  document.getElementById('searchWrap').innerHTML=arr.length
+    ?arr.map(orderRowHTML).join('')
+    :'<div class="empty">Koi result nahi.</div>';
 }
 
-/* ================= 12. SETTINGS ================= */
-function renderSettings(){
-  const bs=document.getElementById('beepSel');
-  if(bs){
-    bs.innerHTML=Object.keys(BEEP_OPTIONS).map(k=>`<option value="${k}" ${beepKey===k?'selected':''}>${BEEP_OPTIONS[k].name}</option>`).join('');
-    const d=document.getElementById('beepDesc');
-    if(d)d.textContent=(BEEP_OPTIONS[beepKey]||{}).desc||'';
+/* ============ SETTINGS: CATEGORIES ============ */
+function renderCatList(){
+  var el=document.getElementById('catList');
+  el.innerHTML=state.cats.map(function(c,i){
+    return '<div class="cat-row">'
+      +'<input type="color" value="'+c.color+'" onchange="setCatColor('+i+',this.value)">'
+      +'<input type="text" value="'+esc(c.name)+'" onchange="renameCat('+i+',this.value)">'
+      +'<button class="icon-btn" onclick="removeCat('+i+')">🗑</button>'
+      +'</div>';
+  }).join('');
+}
+function setCatColor(i,v){
+  if(!state.cats[i]) return;
+  state.cats[i].color=v;
+  persist();refreshUI();
+}
+function renameCat(i,val){
+  var nv=String(val||'').trim();
+  if(!state.cats[i]) return;
+  var old=state.cats[i].name;
+  if(!nv){toast('Naam khali nahi ho sakta',1800);renderCatList();return;}
+  if(nv===old) return;
+  if(state.cats.some(function(c,idx){return idx!==i&&c.name===nv;})){
+    toast('⚠ Ye naam pehle se hy',1800);renderCatList();return;
   }
-  const bv=document.getElementById('beepVol');
-  if(bv)bv.value=beepVol;
-  const bl=document.getElementById('beepVolLbl');
-  if(bl)bl.textContent=beepVol+'%';
+  state.orders.forEach(function(o){if(o.cat===old)o.cat=nv;});
+  state.trash.forEach(function(o){if(o.cat===old)o.cat=nv;});
+  state.cats[i].name=nv;
+  if(state.lastCat===old) state.lastCat=nv;
+  persist();refreshUI();
+  toast('✔ Category rename ho gayi',1600);
+}
+function removeCat(i){
+  var c=state.cats[i];
+  if(!c) return;
+  if(state.cats.length<=1){toast('Kam az kam ek category chahiye',1800);return;}
+  var n=state.orders.filter(function(o){return o.cat===c.name;}).length;
+  if(n>0){
+    if(!confirm('"'+c.name+'" me '+n+' orders hain. Category delete karne par ye orders trash me chale jayenge. Jari rakhen?')) return;
+    state.orders.filter(function(o){return o.cat===c.name;}).forEach(function(o){
+      state.orders=state.orders.filter(function(x){return x.id!==o.id;});
+      o.delAt=Date.now();
+      state.trash.push(o);
+    });
+  }
+  state.cats.splice(i,1);
+  if(state.lastCat===c.name) state.lastCat=state.cats[0].name;
+  persist();refreshUI();
+  toast('🗑 Category delete ho gayi',1800);
+}
+var newCatColor='#3b82f6';
+function addCatPrompt(){
+  newCatColor=CAT_PALETTE[0];
+  openSheet('<h3>Nayi Category</h3>'
+   +'<label class="fld">Naam<input id="newCatName" type="text" inputmode="text" placeholder="e.g. Hold"></label>'
+   +'<div class="fld">Color<div class="palette" id="newCatPal">'
+   +CAT_PALETTE.map(function(c,i){
+     return '<button class="pcol'+(i===0?' sel':'')+'" style="background:'+c+'" onclick="pickNewCatColor('+i+',this)"></button>';
+   }).join('')
+   +'</div></div>'
+   +'<div class="sheet-btns">'
+   +'<button class="btn" onclick="saveNewCat()">Save</button>'
+   +'<button class="btn ghost" onclick="closeSheet()">Cancel</button></div>');
+}
+function pickNewCatColor(i,btn){
+  newCatColor=CAT_PALETTE[i];
+  var all=document.querySelectorAll('#newCatPal .pcol');
+  for(var k=0;k<all.length;k++) all[k].classList.remove('sel');
+  if(btn) btn.classList.add('sel');
+}
+function saveNewCat(){
+  var nm=(document.getElementById('newCatName').value||'').trim();
+  if(!nm){toast('Naam likhen',1800);return;}
+  if(state.cats.some(function(c){return c.name===nm;})){toast('⚠ Ye naam pehle se hy',1800);return;}
+  state.cats.push({name:nm,color:newCatColor});
+  persist();closeSheet();refreshUI();
+  toast('✔ Category add ho gayi',1800);
+}
 
-  const lp=document.getElementById('layPills');
-  if(lp){
-    const names=['Compact','Full Screen','Big Result','Minimal'];
-    lp.innerHTML=names.map((n,i)=>`<button class="pill ${scanLayout===i+1?'on':''}" onclick="setScanLayout(${i+1})">${n}</button>`).join('');
-  }
+/* ============ SETTINGS: TRASH / DATA ============ */
+function renderTrash(){
+  purgeTrash();
+  var el=document.getElementById('trashList');
+  if(!state.trash.length){el.innerHTML='<div class="empty">Trash khali hy.</div>';return;}
+  el.innerHTML=state.trash.slice().sort(function(a,b){return (b.delAt||0)-(a.delAt||0);}).map(function(t){
+    var left=Math.max(0,86400000-(Date.now()-(t.delAt||0)));
+    var h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000);
+    return '<div class="ord-item"><span class="dot" style="background:'+catColor(t.cat)+'"></span>'
+      +'<div class="grow"><div class="ord-num">#'+esc(t.num)+'</div>'
+      +'<div class="ord-meta">'+esc(t.cat)+' · '+h+'h '+m+'m baqi</div></div>'
+      +'<button class="icon-btn" onclick="restoreFromTrash(\''+t.id+'\')">↩</button></div>';
+  }).join('');
+}
+function renderDataStats(){
+  var el=document.getElementById('dataStats'); if(!el) return;
+  el.innerHTML='Total orders: <b>'+state.orders.length+'</b> · Categories: <b>'+state.cats.length
+    +'</b> · Reminders: <b>'+activeReminders().length+'</b> · Trash: <b>'+state.trash.length+'</b>';
+}
 
-  const cl=document.getElementById('catList');
-  if(cl){
-    cl.innerHTML=cats.map(c=>{
-      const n=orders.filter(o=>o.cat===c.name).length;
-      return `<div class="catb-row" style="cursor:default">
-        <span class="catb-dot" style="background:${c.color}"></span>
-        <span class="catb-name">${esc(c.name)}</span>
-        <span class="catb-count" style="width:auto;margin-right:6px">${n}</span>
-        <button class="rchx" style="background:#22314a;color:#93c5fd" onclick="renameCategory('${c.id}')">✎</button>
-        <button class="rchx" onclick="deleteCategory('${c.id}')">🗑</button>
-      </div>`;
-    }).join('');
-  }
-
-  const tl=document.getElementById('trashList');
-  if(tl){
-    const left=trash.filter(t=>(t.delAt||0)>Date.now()-24*3600*1000);
-    if(!left.length){tl.innerHTML='<div class="hint">Trash khali hy.</div>';return}
-    tl.innerHTML=left.map(t=>{
-      const hrs=Math.max(0,Math.ceil(((t.delAt+24*3600*1000)-Date.now())/3600000));
-      return `<div class="rec-row" style="cursor:default">
-        <span class="catb-dot" style="background:${catColor(t.cat)}"></span>
-        <div style="flex:1;min-width:0">
-          <div class="rec-num">#${esc(t.num)}</div>
-          <div class="rec-cat">${esc(t.cat)} · ${hrs} ghante baad delete</div>
-        </div>
-        <button class="btn gray" style="padding:7px 10px;font-size:11px" onclick="restoreFromTrash('${t.id}')">↩ Restore</button>
-      </div>`;
-    }).join('');
-  }
-  const pm=document.getElementById('printModeSel');
-  if(pm)pm.value=printMode;
-}
-function setScanLayout(n){scanLayout=n;lsSet(LS.scanLayout,n);renderSettings()}
-function addCategory(){
-  const el=document.getElementById('newCatName');
-  const name=el.value.trim();
-  if(!name){toast('Naam likhen');return}
-  if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Ye category pehle se hy');return}
-  cats.push({id:'c'+Date.now().toString(36),name:name,color:CAT_PALETTE[cats.length%CAT_PALETTE.length]});
-  el.value='';saveCats();renderSettings();refreshAfterChange();toast('✔ Category add ho gayi');
-}
-function renameCategory(id){
-  const c=cats.find(x=>x.id===id);if(!c)return;
-  const nn=prompt('Naya naam:',c.name);
-  if(!nn||!nn.trim()||nn.trim()===c.name)return;
-  const newName=nn.trim();
-  if(cats.some(x=>x.id!==id&&x.name.toLowerCase()===newName.toLowerCase())){toast('Ye naam pehle se hy');return}
-  orders.forEach(o=>{if(o.cat===c.name)o.cat=newName});
-  trash.forEach(o=>{if(o.cat===c.name)o.cat=newName});
-  if(lastCat===c.name)lastCat=newName;
-  if(scanCat===c.name)scanCat=newName;
-  c.name=newName;
-  saveCats();saveOrders();saveTrash();lsSet(LS.lastCat,lastCat);
-  refreshAfterChange();renderSettings();toast('✔ Rename ho gaya');
-}
-function deleteCategory(id){
-  const c=cats.find(x=>x.id===id);if(!c)return;
-  if(cats.length<=1){toast('Aakhri category delete nahi ho sakti');return}
-  const n=orders.filter(o=>o.cat===c.name).length;
-  if(n){toast('Pehle is category ke '+n+' orders transfer ya delete karen');return}
-  if(!confirm('"'+c.name+'" delete karein?'))return;
-  cats=cats.filter(x=>x.id!==id);saveCats();renderSettings();refreshAfterChange();
-  toast('🗑 Category delete ho gayi');
-}
+/* ============ BACKUP / RESTORE ============ */
 function backupJSON(){
-  const data={app:'Order Manager',version:VERSION,exportedAt:Date.now(),
-    orders:orders,categories:cats,reminders:reminders,trash:trash,
-    settings:{lastCat:lastCat,seq:seqNo,beep:beepKey,beepVol:beepVol,scanLayout:scanLayout,listSort:listSort,homePeriod:homePeriod,printCols:printCols,printMode:printMode}};
-  download('order-manager-backup-'+fmtD(Date.now()).replace(/\//g,'-')+'.json',JSON.stringify(data,null,2),'application/json');
-  toast('⬇ Backup download ho gaya');
+  var data={
+    app:'Order Manager',version:'9.21',at:Date.now(),
+    orders:state.orders,
+    categories:state.cats,
+    reminders:state.rem,
+    trash:state.trash,
+    settings:{
+      lastCat:state.lastCat,seq:state.seq,beep:state.beep,beepVol:state.beepVol,
+      scanLayout:state.scanLayout,listSort:state.listSort,homePeriod:state.homePeriod,
+      printCols:state.printCols,printMode:state.printMode
+    }
+  };
+  download('order-manager-backup-'+dayKey(Date.now())+'.json',JSON.stringify(data,null,2),'application/json');
+  toast('⬇ Backup download ho gaya',2000);
 }
-function restoreJSON(input){
-  const f=input.files&&input.files[0];
-  if(!f)return;
-  const rd=new FileReader();
+function restoreJSON(file){
+  var rd=new FileReader();
   rd.onload=function(){
     try{
-      const d=JSON.parse(rd.result);
-      if(!d||!Array.isArray(d.orders)){toast('❌ Ye valid backup file nahi hy');return}
-      if(!confirm('Restore karen? Mojooda orders replace ho jayenge.'))return;
-      orders=d.orders;
-      if(Array.isArray(d.categories)&&d.categories.length)cats=d.categories.map((c,i)=>typeof c==='string'?{id:'c'+i,name:c,color:CAT_PALETTE[i%CAT_PALETTE.length]}:c);
-      reminders=Array.isArray(d.reminders)?d.reminders:[];
-      trash=Array.isArray(d.trash)?d.trash:[];
-      if(d.settings){
-        lastCat=d.settings.lastCat||cats[0].name;
-        seqNo=d.settings.seq||0;
-        beepKey=d.settings.beep||'default';
-        beepVol=d.settings.beepVol||100;
-        scanLayout=d.settings.scanLayout||1;
-        listSort=d.settings.listSort||'new';
-        homePeriod=d.settings.homePeriod||'today';
-        printCols=d.settings.printCols||3;
-        printMode=d.settings.printMode||printMode;
-      }
-      saveOrders();saveCats();saveRem();saveTrash();
-      lsSet(LS.lastCat,lastCat);lsSet(LS.seq,seqNo);lsSet(LS.beep,beepKey);lsSet(LS.beepVol,beepVol);
-      lsSet(LS.scanLayout,scanLayout);lsSet(LS.listSort,listSort);lsSet(LS.homePeriod,homePeriod);
-      lsSet(LS.printMode,printMode);
-      applyReportCSS();
-      refreshAfterChange();renderSettings();
-      toast('✔ Restore ho gaya');
-    }catch(e){toast('❌ File parh nahi saka')}
+      var d=JSON.parse(rd.result);
+      if(!d||!Array.isArray(d.orders)) throw new Error('Invalid backup file');
+      state.orders=d.orders;
+      if(Array.isArray(d.categories)) state.cats=d.categories;
+      if(Array.isArray(d.reminders)) state.rem=d.reminders;
+      if(Array.isArray(d.trash)) state.trash=d.trash;
+      var s=d.settings||{};
+      if(s.lastCat) state.lastCat=s.lastCat;
+      if(s.seq) state.seq=s.seq;
+      if(s.beep) state.beep=s.beep;
+      if(typeof s.beepVol==='number') state.beepVol=s.beepVol;
+      if(s.scanLayout) state.scanLayout=s.scanLayout;
+      if(s.listSort) state.listSort=s.listSort;
+      if(s.homePeriod) state.homePeriod=s.homePeriod;
+      if(s.printCols) state.printCols=normalizePrintCols(s.printCols);
+      if(s.printMode&&PRINT_MODES[s.printMode]) state.printMode=s.printMode;
+      normalizeOrders();
+      persist();
+      renderPrintModeSel();renderBeepSel();
+      document.getElementById('repNoteChk').checked=!!state.printCols.note;
+      refreshUI();
+      toast('✔ Restore ho gaya — '+state.orders.length+' orders',2400);
+    }catch(e){toast('⚠ File theek nahi: '+e.message,2800);}
   };
-  rd.readAsText(f);
-  input.value='';
+  rd.readAsText(file);
 }
 
-/* ================= 13. TABS & INIT ================= */
-function switchTab(name){
-  currentTab=name;
-  ['home','list','report','search','settings'].forEach(t=>{
-    const el=document.getElementById('tab-'+t);
-    if(el)el.classList.toggle('on',t===name);
-  });
-  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
-  if(name==='home')renderHome();
-  else if(name==='list')renderList();
-  else if(name==='report'){const pm=document.getElementById('printModeSel');if(pm)pm.value=printMode;renderReport()}
-  else if(name==='search')renderSearch();
-  else if(name==='settings')renderSettings();
+/* ============ NAV / REFRESH ============ */
+var currentTab='home';
+function switchTab(t){
+  currentTab=t;
+  var views=document.querySelectorAll('.view');
+  for(var i=0;i<views.length;i++) views[i].classList.toggle('active',views[i].id==='view-'+t);
+  var btns=document.querySelectorAll('.nav button');
+  for(var j=0;j<btns.length;j++) btns[j].classList.toggle('active',btns[j].getAttribute('data-tab')===t);
+  if(t==='report'){renderPrintModeSel();renderReport();}
+  if(t==='search') renderSearch();
+  if(t==='settings'){renderTrash();renderCatList();renderDataStats();}
   window.scrollTo(0,0);
 }
-function refreshAfterChange(){
-  saveOrders();updateBadges();renderHome();
-  if(currentTab==='list')renderList();
-  else if(currentTab==='report')renderReport();
-  else if(currentTab==='search')renderSearch();
-  else if(currentTab==='settings')renderSettings();
+function updateBadges(){
+  var due=activeReminders().filter(remIsDue).length;
+  var b=document.getElementById('badgeRem');
+  if(!b) return;
+  if(due>0){b.style.display='block';b.textContent=due;}
+  else b.style.display='none';
 }
-
-function openManual(){
-  const opts=cats.map(c=>`<option value="${esc(c.name)}" ${c.name===lastCat?'selected':''}>${esc(c.name)}</option>`).join('');
-  openSheet(`
-    <div class="sheet-title">✚ Manual Add</div>
-    <label class="lbl">Order number</label>
-    <input id="mNum" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 4707">
-    <label class="lbl">Category</label>
-    <select id="mCat" class="fld">${opts}</select>
-    <label class="lbl">Remark (optional)</label>
-    <input id="mNote" class="fld" type="text" inputmode="text" autocomplete="off" placeholder="Rep / note...">
-    <button class="btn green" style="width:100%" onclick="saveManual()">💾 Add Order</button>`);
-}
-function saveManual(){
-  const num=document.getElementById('mNum').value.trim();
-  const cat=document.getElementById('mCat').value;
-  const note=document.getElementById('mNote').value.trim();
-  if(!num){toast('Number likhen');return}
-  const res=addOrder({num:num,cat:cat,note:note});
-  if(res.ok){
-    closeSheet();refreshAfterChange();
-    toast('✔ #'+num+' add ho gaya');
-    checkRemindersHit(num);
-  }else{
-    if(sameDay(res.dup.ts)){
-      toast('⚠ Duplicate — #'+num+' aaj hi add ho chuka hy ('+res.dup.cat+')',2600);
-    }else{
-      showPendingDup(res.dup,num);
-    }
-  }
-}
-
-(function init(){
-  applyReportCSS();
-  const pm=document.getElementById('printModeSel');
-  if(pm)pm.value=printMode;
-
-  purgeTrash();
-  renderSettings();
+function refreshUI(){
+  renderScanCat();
+  renderListFilter();
   renderHome();
+  renderList();
+  renderReport();
+  renderSearch();
+  renderTrash();
+  renderCatList();
+  renderDataStats();
+  updateBadges();
+}
+
+/* ============ BEEP SELECT ============ */
+function renderBeepSel(){
+  var s=document.getElementById('beepOkSel'); if(!s) return;
+  s.innerHTML=Object.keys(BEEP_OPTIONS).map(function(k){
+    return '<option value="'+k+'">'+BEEP_OPTIONS[k].label+'</option>';
+  }).join('');
+  if(!BEEP_OPTIONS[state.beep]) state.beep='default';
+  s.value=state.beep;
+  var pct=Math.round(beepVolume()*100);
+  document.getElementById('beepVolRng').value=pct;
+  document.getElementById('volVal').textContent=pct+'%';
+}
+
+/* ============ REPORT PAGE CSS (screen + word) ============ */
+var REP_SCREEN_CSS=`
+.rep-page{background:#fff;color:#0b1220;border-radius:12px;padding:14px 14px 18px;font-family:'Segoe UI',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep-page .rep-title{font-size:16px;font-weight:800;text-align:center;letter-spacing:.4px;color:#0b1220}
+.rep-page .rep-sub{font-size:10px;color:#475569;text-align:center;margin-top:2px;font-weight:600}
+.rep-page .rep-rule{height:3px;background:#0b1220;border-radius:2px;margin:9px 0 10px}
+.rep-page .tot-strip{display:flex;gap:6px;margin:8px 0 12px}
+.rep-page .tot{flex:1;border:1px solid #cbd5e1;border-radius:7px;padding:5px 6px;text-align:center;background:#fff}
+.rep-page .tot .tl{font-size:7.5px;letter-spacing:.5px;color:#64748b;font-weight:800;text-transform:uppercase}
+.rep-page .tot .tv{font-size:15px;font-weight:800;color:#0b1220;line-height:1.2;margin-top:1px}
+.rep-page .tot.grand{background:#0b1220;border-color:#0b1220}
+.rep-page .tot.grand .tl{color:#cbd5e1}
+.rep-page .tot.grand .tv{color:#fff}
+.rep-page .day-head-tbl{width:100%;border-collapse:collapse;margin:10px 0 4px;page-break-after:avoid;break-after:avoid}
+.rep-page .dh-day{font-weight:800;font-size:11px;color:#0b1220;padding:3px 0;border-bottom:2px solid #0b1220;white-space:nowrap}
+.rep-page .dh-meta{text-align:right;font-size:8.5px;color:#334155;font-weight:700;border-bottom:2px solid #0b1220;padding:3px 0;white-space:nowrap}
+.rep-page .cat-table{width:100%;border-collapse:collapse;margin:0 0 10px;table-layout:fixed;page-break-inside:auto;break-inside:auto}
+.rep-page .cat-table th{font-size:8px;font-weight:800;color:#0b1220;border:1px solid #94a3b8;background:#f1f5f9;padding:3px 4px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-page .cat-table td.ord{border:1px solid #cbd5e1;font-weight:800;font-size:9.5px;color:#0b1220;padding:2px 4px;height:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.rep-page .cat-table td.ord.empty{background:#f8fafc}
+.rep-page .cat-table tr{page-break-inside:avoid;break-inside:avoid}
+.rep-page .cat-table thead{display:table-header-group}
+.rep-page .thdot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.rep-page .rep-empty{font-size:11px;color:#64748b;text-align:center;padding:16px 0;font-weight:700}
+.rep-page .onote{font-size:7px;font-weight:600;color:#475569;margin-top:1px}
+`;
+
+/* ============ INIT ============ */
+function init(){
+  document.getElementById('repCSS').textContent=REP_SCREEN_CSS;
+  normalizeOrders();
+  persist();
+  renderPrintModeSel();
+  renderBeepSel();
+  document.getElementById('repNoteChk').checked=!!state.printCols.note;
+  document.getElementById('scanLayoutSel').value=state.scanLayout||'lay1';
+  document.getElementById('listSort').value=state.listSort;
+  document.getElementById('repCustomBox').style.display='none';
+  refreshUI();
   switchTab('home');
 
-  document.addEventListener('click',function(){ensureAudio()},{once:true});
-
-  document.getElementById('scanModal').addEventListener('click',function(e){
-    if(e.target===this)closeScan();
-  });
-
-  setInterval(function(){
-    purgeTrash();
-    if(currentTab==='home')renderHome();
-    if(currentTab==='settings')renderSettings();
-    updateBadges();
-  },60000);
-
+  setInterval(maybeShowOpenReminders,60000);
+  setInterval(function(){purgeTrash();renderDataStats();},300000);
   document.addEventListener('visibilitychange',function(){
-    if(!document.hidden){
-      purgeTrash();
-      maybeShowOpenReminders();
-      refreshAfterChange();
-    }
+    if(!document.hidden){maybeShowOpenReminders();purgeTrash();}
   });
-  setTimeout(maybeShowOpenReminders,1500);
-})();
+  setTimeout(maybeShowOpenReminders,900);
+}
+init();
 </script>
 </body>
 </html>
