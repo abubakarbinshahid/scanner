@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1120">
-<title>Demo · Report — category-wise columns + synced totals</title>
+<title>Demo · Report — orders column-wise (one per line)</title>
 <style>
 :root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
 *{box-sizing:border-box}
@@ -57,12 +57,19 @@ h1{font-size:17px;margin:2px 0 4px}
 .day:first-of-type{border-top:0}
 .dhead{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;margin-bottom:2px}
 .dmeta{font-weight:600;color:#444}
-.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px}
+.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;align-items:start}
 .col{min-width:0;padding:0 4px}
 .col.isret{background:#fdf5f5;border-radius:4px}
-.cn{font-size:8.5px;font-weight:700;color:#5a6678;margin-bottom:1px;font-variant-numeric:tabular-nums}
-.nums{font-size:10px;line-height:1.35;color:#111;word-break:break-word;font-variant-numeric:tabular-nums}
-.nil{color:#aaa}
+.cn{font-size:8.5px;font-weight:700;color:#5a6678;margin-bottom:2px;font-variant-numeric:tabular-nums;
+  border-bottom:1px dotted #cfd8e8;padding-bottom:1px}
+
+/* orders: EK PER LINE, column me neeche */
+.nums{display:flex;flex-direction:column;gap:0;font-size:10px;line-height:1.22;
+  font-variant-numeric:tabular-nums}
+.on{padding:1px 0;border-bottom:1px dotted #e4e9f2;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.on:last-child{border-bottom:0}
+.nil{color:#aaa;font-size:10px}
 
 .foot{margin-top:14px;font-size:11.5px;color:var(--mut);line-height:1.5}
 
@@ -80,9 +87,9 @@ h1{font-size:17px;margin:2px 0 4px}
 <body>
 
 <header>
-  <h1>Issue 4 · Option 1 — Category-wise columns</h1>
-  <p class="sub">Har category ka apna column, aur uska total <b>usi column ke bilkul upar</b>.
-  Alag se sirf <b>Grand Total</b> (Return ke ilawa) aur <b>Return Total</b>. Auto-fit ON = hamesha ek page.</p>
+  <h1>Issue 4 · Option 1 — Orders column-wise</h1>
+  <p class="sub">Har category ka apna column + total usi ke upar. Aur us column me <b>har order apni
+  alag line par</b> (ek ke neeche ek) — comma wali row nahi.</p>
 
   <div class="ctrls">
     <label>Din
@@ -122,9 +129,9 @@ h1{font-size:17px;margin:2px 0 4px}
 </div>
 
 <footer class="foot">
-  Column header aur har din ke numbers <b>same grid</b> par hain — is liye total apne column ke
-  theek upar rehta hai, chahe 4 category ho ya 6. Return column halka laal, aur Return Total uske
-  ilawa alag box me. Print sirf page bhejta hai — controls nahi.
+  Header aur day-grid same <code>grid-template-columns</code> par hain — total apne column ke theek
+  upar rehta hai, 4 category ho ya 6. Numbers column me neeche ginte hain (ek per line), is liye
+  har order alag dikhta hai.
 </footer>
 
 <script>
@@ -187,7 +194,6 @@ function render(){
 
   var h='';
 
-  /* header: title + Grand/Return boxes */
   h+='<div class="rhead">'+
        '<div><div class="rtitle">Order Report</div>'+
        '<div class="rsub">'+from+(from!==to?' — '+to:'')+' · '+days.length+' din · '+
@@ -198,7 +204,6 @@ function render(){
        '</div>'+
      '</div>';
 
-  /* category header — har column ka total apne column ke upar */
   h+='<div class="cathead">';
   cats.forEach(function(cat,i){
     h+='<div class="ch'+(cat.r==='return'?' isret':'')+'">'+
@@ -208,7 +213,6 @@ function render(){
   });
   h+='</div>';
 
-  /* days */
   days.forEach(function(d){
     var dt=new Date(d.ts);
     h+='<div class="day">';
@@ -220,9 +224,12 @@ function render(){
       var list=d.items.filter(function(it){return it.ci===ci;})
                       .map(function(it){return it.num;})
                       .sort(function(a,b){return a-b;});
+      var body=list.length
+        ? list.map(function(n){return '<div class="on">'+n+'</div>';}).join('')
+        : '<span class="nil">—</span>';
       h+='<div class="col'+(cat.r==='return'?' isret':'')+'">'+
            '<div class="cn">'+list.length+'</div>'+
-           '<div class="nums">'+(list.length?list.join(', '):'<span class="nil">—</span>')+'</div>'+
+           '<div class="nums">'+body+'</div>'+
          '</div>';
     });
     h+='</div></div>';
@@ -274,7 +281,7 @@ $('dFit').onchange=function(){state.autoFit=this.checked;fit();};
 $('btnPrint').onclick=function(){
   fit();
   var pg=$('page');
-  void pg.offsetHeight;              // reflow force
+  void pg.offsetHeight;
   window.print();
 };
 
