@@ -13,68 +13,77 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 
 /* ---------- topbar ---------- */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
-  padding:11px 12px;background:rgba(11,17,32,.94);backdrop-filter:blur(8px);
+  padding:10px 12px;background:rgba(11,17,32,.94);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line)}
-.logo{width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+.logo{width:28px;height:28px;border-radius:8px;flex:0 0 auto;
   background:linear-gradient(135deg,#4f8cff,#a855f7);display:grid;place-items:center;
-  font-weight:800;font-size:13px;color:#fff}
+  font-weight:800;font-size:12px;color:#fff}
 .brand{flex:1;min-width:0}
-.brand b{display:block;font-size:14px;line-height:1.15}
-.brand span{display:block;font-size:10.5px;color:var(--mut);margin-top:1px}
-.tbtn{border:1px solid var(--line);background:#162238;color:#dce8ff;border-radius:10px;
-  padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.brand b{display:block;font-size:13.5px;line-height:1.15}
+.brand span{display:block;font-size:10px;color:var(--mut);margin-top:1px}
+.tbtn{border:1px solid var(--line);background:#162238;color:#dce8ff;border-radius:9px;
+  padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;flex:0 0 auto}
 .tbtn:active{transform:scale(.96)}
 .tbtn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
 
 /* ---------- page ---------- */
-.wrap{padding:12px 12px 0}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:11px;
+.wrap{padding:11px 12px 0}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:10px;
   scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pills button{flex:0 0 auto;background:#162238;border:1px solid var(--line);color:#b9c9e8;
-  padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
+  padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer}
 .pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 
-/* ---------- grid + LOCKED compact tile (70px) ---------- */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start;align-content:start}
-.tile{position:relative;height:70px;background:var(--card);border:1px solid var(--line);
-  border-radius:12px;padding:8px 8px 7px 12px;overflow:hidden;
+/* ---------- grid + LOCKED compact tile (62px) ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;align-content:start}
+.tile{position:relative;height:62px;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:7px 8px 6px 11px;overflow:hidden;
   display:flex;flex-direction:column;justify-content:flex-start;
   transition:transform .07s ease}
-.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#4f8cff)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--c,#4f8cff)}
 .tile.tap{cursor:pointer}
 .tile.tap:active{transform:scale(.97)}
 .tile.flat{cursor:default}
-.tname{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#d5e2fb;
+.tname{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#d5e2fb;
   line-height:1.15;min-width:0}
 .tname .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--c,#4f8cff);flex:0 0 auto}
-.role{font-size:8px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
+.role{font-size:7.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
   background:#233457;color:#a9c1ec;padding:1px 5px;border-radius:99px;flex:0 0 auto}
-.tnum{font-size:20px;font-weight:800;line-height:1;margin-top:4px;letter-spacing:-.2px;
+.tnum{font-size:18px;font-weight:800;line-height:1;margin-top:3px;letter-spacing:-.2px;
   font-variant-numeric:tabular-nums}
-.tsub{font-size:9.5px;color:var(--mut);margin-top:2px;line-height:1.2;
+.tsub{font-size:9px;color:var(--mut);margin-top:2px;line-height:1.15;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.gt{background:linear-gradient(135deg,#17284c,#121b2f);border-color:#2c4b88}
 .tile.gt::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
 .tile.ret{background:linear-gradient(135deg,#2a1620,#161a26);border-color:#4a2230}
 .tile.ret::before{background:#ef4444}
 .tile.ret .tnum{color:#ff8f8f}
-.tile.nonote{border-style:dashed;border-color:#3d4f7a}
+
+/* Dispatched · Bina Note — demo jaisa full-width dashed card */
+.tile.nonote{grid-column:1/-1;height:62px;flex-direction:row;align-items:center;
+  justify-content:space-between;gap:10px;border-style:dashed;border-color:#3d4f7a;
+  padding:7px 13px 7px 13px}
 .tile.nonote::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
+.tile.nonote .left{min-width:0}
+.tile.nonote .tname{font-size:11.5px}
+.tile.nonote .tnum{margin-top:0;font-size:22px;text-align:right}
+
 .tile.orphan{border-style:dashed;cursor:default}
 .tile.orphan::before{background:#64748b}
 
 /* ---------- sections ---------- */
 .sech{display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin:15px 2px 8px}
-.sech h2{font-size:12px;margin:0;color:#c9d8f5;letter-spacing:.3px;text-transform:uppercase;
+  margin:14px 2px 7px}
+.sech h2{font-size:11.5px;margin:0;color:#c9d8f5;letter-spacing:.3px;text-transform:uppercase;
   font-weight:800}
-.sech .side{font-size:10.5px;color:var(--mut)}
+.sech .side{font-size:10px;color:var(--mut)}
 
 /* ---------- reminders bar ---------- */
 .rem{display:flex;align-items:center;gap:9px;background:#16223a;border:1px solid #2b3f66;
-  border-radius:12px;padding:8px 11px;margin-top:11px;cursor:pointer}
+  border-radius:11px;padding:8px 11px;margin-top:10px;cursor:pointer}
 .rem:active{background:#1a2843}
 .rem .bell{font-size:14px}
 .rem .rt{flex:1;min-width:0;font-size:11.5px;color:#cfe0fb;white-space:nowrap;overflow:hidden;
@@ -82,9 +91,9 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 .rem .rc{font-size:10px;font-weight:800;background:#2a3b60;color:#bcd2f7;
   padding:3px 8px;border-radius:99px;flex:0 0 auto}
 
-.hint{font-size:11px;color:var(--mut);margin:9px 2px 0;line-height:1.45}
-.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:14px;
-  text-align:center;color:var(--mut);font-size:12.5px;height:auto}
+.hint{font-size:10.5px;color:var(--mut);margin:8px 2px 0;line-height:1.45}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:11px;padding:13px;
+  text-align:center;color:var(--mut);font-size:12px;height:auto}
 
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
@@ -270,11 +279,14 @@ function renderCats(){
   var rets=S.cats.filter(function(x){return x.role==='return';});
 
   var h='';
-  h+='<div class="tile nonote flat" title="Dispatched · Bina Note">'+
-       '<div class="tname"><span class="txt">Dispatched · Bina Note</span>'+
-         '<span class="role">scan+manual</span></div>'+
+  /* Dispatched · Bina Note — full width, demo jaisa, sirf "scan+manual" */
+  h+='<div class="tile nonote flat">'+
+       '<div class="left">'+
+         '<div class="tname"><span class="txt">Dispatched · Bina Note</span>'+
+           '<span class="role">scan+manual</span></div>'+
+         '<div class="tsub">'+lab+'</div>'+
+       '</div>'+
        '<div class="tnum">'+c.noNote+'</div>'+
-       '<div class="tsub">'+lab+' · note: '+c.withNote+'</div>'+
      '</div>';
 
   normal.forEach(function(cat){ h+=cardHTML(cat,c.map[cat.id]||0,lab); });
