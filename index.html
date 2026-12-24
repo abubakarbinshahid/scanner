@@ -6,9 +6,7 @@
 <meta name="theme-color" content="#0b1120">
 <title>Dashboard layout · Order Manager</title>
 <style>
-:root{
-  --bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff;
-}
+:root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
@@ -37,23 +35,25 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
   padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
 .pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 
-/* ---------- grid + locked v10 tile size ---------- */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;
-  padding:10px 10px 9px 13px;min-height:72px;overflow:hidden;
+/* ---------- grid + LOCKED compact tile (70px) ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start;align-content:start}
+.tile{position:relative;height:70px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:8px 8px 7px 12px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;
   transition:transform .07s ease}
 .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#4f8cff)}
 .tile.tap{cursor:pointer}
 .tile.tap:active{transform:scale(.97)}
 .tile.flat{cursor:default}
-.tname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;
-  color:#d5e2fb;line-height:1.2}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--c,#4f8cff);flex:0 0 auto}
-.role{font-size:8.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
-  background:#233457;color:#a9c1ec;padding:2px 5px;border-radius:99px}
-.tnum{font-size:22px;font-weight:800;line-height:1;margin-top:5px;letter-spacing:-.3px;
+.tname{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#d5e2fb;
+  line-height:1.15;min-width:0}
+.tname .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--c,#4f8cff);flex:0 0 auto}
+.role{font-size:8px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
+  background:#233457;color:#a9c1ec;padding:1px 5px;border-radius:99px;flex:0 0 auto}
+.tnum{font-size:20px;font-weight:800;line-height:1;margin-top:4px;letter-spacing:-.2px;
   font-variant-numeric:tabular-nums}
-.tsub{font-size:10px;color:var(--mut);margin-top:3px;line-height:1.25;
+.tsub{font-size:9.5px;color:var(--mut);margin-top:2px;line-height:1.2;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.gt{background:linear-gradient(135deg,#17284c,#121b2f);border-color:#2c4b88}
 .tile.gt::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
@@ -68,26 +68,23 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 /* ---------- sections ---------- */
 .sech{display:flex;align-items:center;justify-content:space-between;gap:8px;
   margin:15px 2px 8px}
-.sech h2{font-size:12.5px;margin:0;color:#c9d8f5;letter-spacing:.2px;
-  text-transform:uppercase;font-weight:800}
+.sech h2{font-size:12px;margin:0;color:#c9d8f5;letter-spacing:.3px;text-transform:uppercase;
+  font-weight:800}
 .sech .side{font-size:10.5px;color:var(--mut)}
-.ghost{background:transparent;border:1px solid var(--line);color:#a9bde0;font-size:11px;
-  padding:5px 9px;border-radius:9px;cursor:pointer}
-.ghost:active{background:#1a2742}
 
 /* ---------- reminders bar ---------- */
 .rem{display:flex;align-items:center;gap:9px;background:#16223a;border:1px solid #2b3f66;
-  border-radius:12px;padding:9px 11px;margin-top:11px;cursor:pointer}
+  border-radius:12px;padding:8px 11px;margin-top:11px;cursor:pointer}
 .rem:active{background:#1a2843}
-.rem .bell{font-size:15px}
-.rem .rt{flex:1;min-width:0;font-size:12px;color:#cfe0fb;white-space:nowrap;overflow:hidden;
+.rem .bell{font-size:14px}
+.rem .rt{flex:1;min-width:0;font-size:11.5px;color:#cfe0fb;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
-.rem .rc{font-size:10.5px;font-weight:800;background:#2a3b60;color:#bcd2f7;
+.rem .rc{font-size:10px;font-weight:800;background:#2a3b60;color:#bcd2f7;
   padding:3px 8px;border-radius:99px;flex:0 0 auto}
 
 .hint{font-size:11px;color:var(--mut);margin:9px 2px 0;line-height:1.45}
 .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:14px;
-  text-align:center;color:var(--mut);font-size:12.5px}
+  text-align:center;color:var(--mut);font-size:12.5px;height:auto}
 
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
@@ -125,8 +122,7 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
     <span class="side" id="catSide">8 orders</span>
   </div>
   <div class="grid" id="cats"></div>
-  <div class="hint">Card par tap karein → us category me 1 bina-note order add hoga (sirf demo test).
-  App me tap → us category ki list khulegi.</div>
+  <div class="hint">Card tap → us category me 1 bina-note order (sirf demo test). App me tap → category list.</div>
 
   <div id="retSec">
     <div class="sech">
@@ -149,7 +145,6 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 (function(){
 'use strict';
 
-var PALETTE=['#3b82f6','#22c55e','#f59e0b','#ef4444','#a855f7','#14b8a6','#ec4899','#eab308'];
 var ROLES={packed:'Packed',dispatch:'Dispatch',return:'Return',replacement:'Replacement'};
 var PERIODS=[['today','Aaj'],['yesterday','Kal'],['week','7 din'],['month','Mahina'],['all','Sab']];
 var PLABEL={today:'aaj',yesterday:'kal',week:'7 din',month:'is mahine',all:'sab time'};
@@ -241,22 +236,32 @@ function renderTiles(){
   var c=stats(),lab=PLABEL[S.period];
   $('tiles').innerHTML=
     '<div class="tile gt flat">'+
-      '<div class="tname">Grand Total</div>'+
+      '<div class="tname"><span class="txt">Grand Total</span></div>'+
       '<div class="tnum">'+c.exRet+'</div>'+
       '<div class="tsub">'+lab+' · Return ke ilawa</div></div>'+
     '<div class="tile ret flat">'+
-      '<div class="tname">Return Total</div>'+
+      '<div class="tname"><span class="txt">Return Total</span></div>'+
       '<div class="tnum">'+c.ret+'</div>'+
       '<div class="tsub">alag</div></div>';
 }
 
-function cardHTML(cat,n,lab,tap){
-  return '<div class="tile'+(tap?' tap':'')+'"'+(tap?' data-cat="'+cat.id+'"':'')+
-    ' style="--c:'+cat.color+'">'+
-    '<div class="tname"><span class="dot"></span>'+esc(cat.name)+
+function cardHTML(cat,n,lab){
+  return '<div class="tile tap" data-cat="'+cat.id+'" style="--c:'+cat.color+'" '+
+    'title="'+esc(cat.name)+'">'+
+    '<div class="tname"><span class="dot"></span><span class="txt">'+esc(cat.name)+'</span>'+
       (cat.role?'<span class="role">'+roleLabel(cat.role)+'</span>':'')+'</div>'+
     '<div class="tnum">'+n+'</div>'+
     '<div class="tsub">'+lab+'</div></div>';
+}
+
+function bindTiles(el){
+  el.querySelectorAll('.tile[data-cat]').forEach(function(node){
+    node.onclick=function(){
+      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
+      addOrder(id,'');
+      render();
+    };
+  });
 }
 
 function renderCats(){
@@ -265,19 +270,18 @@ function renderCats(){
   var rets=S.cats.filter(function(x){return x.role==='return';});
 
   var h='';
-  /* Dispatched · Bina Note — normal half-width tile, grid ke andar */
-  h+='<div class="tile nonote flat">'+
-       '<div class="tname">Dispatched · Bina Note'+
+  h+='<div class="tile nonote flat" title="Dispatched · Bina Note">'+
+       '<div class="tname"><span class="txt">Dispatched · Bina Note</span>'+
          '<span class="role">scan+manual</span></div>'+
        '<div class="tnum">'+c.noNote+'</div>'+
-       '<div class="tsub">'+lab+' · note ke sath: '+c.withNote+'</div>'+
+       '<div class="tsub">'+lab+' · note: '+c.withNote+'</div>'+
      '</div>';
 
-  normal.forEach(function(cat){ h+=cardHTML(cat,c.map[cat.id]||0,lab,true); });
+  normal.forEach(function(cat){ h+=cardHTML(cat,c.map[cat.id]||0,lab); });
 
   if(c.orphan){
     h+='<div class="tile orphan flat">'+
-         '<div class="tname">Bina category</div>'+
+         '<div class="tname"><span class="txt">Bina category</span></div>'+
          '<div class="tnum">'+c.orphan+'</div>'+
          '<div class="tsub">deleted category ke orders</div></div>';
   }
@@ -285,45 +289,25 @@ function renderCats(){
     h+='<div class="empty">Koi category nahi — Settings se add karein.</div>';
   }
 
-  var el=$('cats'); el.innerHTML=h;
-  el.querySelectorAll('.tile[data-cat]').forEach(function(node){
-    node.onclick=function(){
-      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
-      addOrder(id,'');
-      render();
-    };
-  });
+  var el=$('cats'); el.innerHTML=h; bindTiles(el);
 
   $('catSide').textContent=c.exRet+' orders';
 
   $('retSec').hidden=rets.length===0;
-  $('rets').innerHTML=rets.map(function(cat){
-    return cardHTML(cat,c.map[cat.id]||0,lab,true);
-  }).join('');
-  $('rets').querySelectorAll('.tile[data-cat]').forEach(function(node){
-    node.onclick=function(){
-      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
-      addOrder(id,'');
-      render();
-    };
-  });
-}
-
-function renderRem(){
-  $('remCnt').textContent='0';
-  $('remTxt').textContent='Koi reminder nahi — ＋ Add se lagayein';
+  var rel=$('rets');
+  rel.innerHTML=rets.map(function(cat){return cardHTML(cat,c.map[cat.id]||0,lab);}).join('');
+  bindTiles(rel);
 }
 
 function render(){
   renderPills();
   renderTiles();
   renderCats();
-  renderRem();
 }
 
-$('btnAdd').onclick=function(){ /* app me: openManual() sheet */ };
-$('btnScan').onclick=function(){ /* app me: openScan() */ };
-$('remBar').onclick=function(){ /* app me: openAddRem() */ };
+$('btnAdd').onclick=function(){};
+$('btnScan').onclick=function(){};
+$('remBar').onclick=function(){};
 
 seed();
 render();
