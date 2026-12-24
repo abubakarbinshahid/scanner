@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:var(--txt);
+body{margin:0 auto;max-width:720px;padding:0 0 92px;background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
 
 /* ---------- topbar ---------- */
@@ -22,7 +22,7 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 .brand b{display:block;font-size:13.5px;line-height:1.15}
 .brand span{display:block;font-size:10px;color:var(--mut);margin-top:1px}
 .tbtn{border:1px solid var(--line);background:#162238;color:#dce8ff;border-radius:9px;
-  padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;flex:0 0 auto}
+  padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;flex:0 0 auto}
 .tbtn:active{transform:scale(.96)}
 .tbtn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
 
@@ -62,10 +62,10 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 .tile.ret::before{background:#ef4444}
 .tile.ret .tnum{color:#ff8f8f}
 
-/* Scan + Manual card — full-width dashed */
+/* Scan + Manual — full-width dashed */
 .tile.scan{grid-column:1/-1;height:62px;flex-direction:row;align-items:center;
   justify-content:space-between;gap:10px;border-style:dashed;border-color:#3d4f7a;
-  padding:7px 13px 7px 13px}
+  padding:7px 13px}
 .tile.scan::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
 .tile.scan .left{min-width:0}
 .tile.scan .tname{font-size:12px;letter-spacing:.2px}
@@ -95,6 +95,22 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:11px;padding:13px;
   text-align:center;color:var(--mut);font-size:12px;height:auto}
 
+/* ---------- SCAN FAB (58px, bara) ---------- */
+.fab{position:fixed;right:16px;bottom:80px;z-index:40;width:58px;height:58px;
+  border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(135deg,#4f8cff,#7c5cff);
+  box-shadow:0 8px 22px rgba(79,140,255,.42), 0 0 0 4px rgba(79,140,255,.12);
+  color:#fff;font-size:25px;line-height:1;transition:transform .08s ease}
+.fab:active{transform:scale(.93)}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1.5px solid rgba(79,140,255,.35);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{
+  0%{transform:scale(.9);opacity:.75}
+  70%{transform:scale(1.28);opacity:0}
+  100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.fab::after{animation:none}}
+
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
   background:rgba(13,20,36,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
@@ -112,7 +128,6 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
   <div class="logo">OM</div>
   <div class="brand"><b>Order Manager</b><span>v11 · Offline · 12 orders aaj</span></div>
   <button class="tbtn acc" id="btnAdd">＋ Add</button>
-  <button class="tbtn" id="btnScan">📷</button>
 </header>
 
 <div class="wrap">
@@ -141,6 +156,8 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
     <div class="grid" id="rets"></div>
   </div>
 </div>
+
+<button class="fab" id="btnScan" aria-label="Scan">📷</button>
 
 <nav class="nav">
   <b class="on"><i>🏠</i>Home</b>
@@ -279,7 +296,6 @@ function renderCats(){
   var rets=S.cats.filter(function(x){return x.role==='return';});
 
   var h='';
-  /* Scan + Manual — full width dashed card */
   h+='<div class="tile scan flat">'+
        '<div class="left">'+
          '<div class="tname"><span class="txt">Scan + Manual</span></div>'+
