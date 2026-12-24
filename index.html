@@ -62,14 +62,14 @@ body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:v
 .tile.ret::before{background:#ef4444}
 .tile.ret .tnum{color:#ff8f8f}
 
-/* Dispatched · Bina Note — demo jaisa full-width dashed card */
-.tile.nonote{grid-column:1/-1;height:62px;flex-direction:row;align-items:center;
+/* Scan + Manual card — full-width dashed */
+.tile.scan{grid-column:1/-1;height:62px;flex-direction:row;align-items:center;
   justify-content:space-between;gap:10px;border-style:dashed;border-color:#3d4f7a;
   padding:7px 13px 7px 13px}
-.tile.nonote::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
-.tile.nonote .left{min-width:0}
-.tile.nonote .tname{font-size:11.5px}
-.tile.nonote .tnum{margin-top:0;font-size:22px;text-align:right}
+.tile.scan::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
+.tile.scan .left{min-width:0}
+.tile.scan .tname{font-size:12px;letter-spacing:.2px}
+.tile.scan .tnum{margin-top:0;font-size:22px;text-align:right}
 
 .tile.orphan{border-style:dashed;cursor:default}
 .tile.orphan::before{background:#64748b}
@@ -279,12 +279,11 @@ function renderCats(){
   var rets=S.cats.filter(function(x){return x.role==='return';});
 
   var h='';
-  /* Dispatched · Bina Note — full width, demo jaisa, sirf "scan+manual" */
-  h+='<div class="tile nonote flat">'+
+  /* Scan + Manual — full width dashed card */
+  h+='<div class="tile scan flat">'+
        '<div class="left">'+
-         '<div class="tname"><span class="txt">Dispatched · Bina Note</span>'+
-           '<span class="role">scan+manual</span></div>'+
-         '<div class="tsub">'+lab+'</div>'+
+         '<div class="tname"><span class="txt">Scan + Manual</span></div>'+
+         '<div class="tsub">'+lab+' · bina note</div>'+
        '</div>'+
        '<div class="tnum">'+c.noNote+'</div>'+
      '</div>';
