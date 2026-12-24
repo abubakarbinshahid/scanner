@@ -4,62 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1120">
-<title>Demo · Dashboard cards = categories</title>
+<title>Demo · Totals alag + Dispatch No-Note</title>
 <style>
-:root{
-  --bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff;
-}
+:root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:720px;padding:14px 14px 36px;background:var(--bg);color:var(--txt);
+body{margin:0 auto;max-width:720px;padding:14px 14px 40px;background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
-h1{font-size:18px;margin:2px 0 4px}
-h2{font-size:14px;margin:0;color:#c9d8f5;letter-spacing:.2px}
+h1{font-size:17.5px;margin:2px 0 4px}
+h2{font-size:13.5px;margin:0;color:#c9d8f5}
 .sub{margin:0;color:var(--mut);font-size:12.5px;line-height:1.45}
 .sec{margin-top:16px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sech-actions{display:flex;gap:6px}
 .pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pills button{flex:0 0 auto;background:#162238;border:1px solid var(--line);color:#b9c9e8;
   padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
 .pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:560px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:12px 12px 10px 14px;cursor:pointer;overflow:hidden;min-height:86px;
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:10px 10px 9px 13px;min-height:78px;overflow:hidden;cursor:pointer;
   transition:transform .07s ease,border-color .15s}
 .card:active{transform:scale(.975)}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#4f8cff)}
-.card.total{grid-column:1/-1;background:linear-gradient(135deg,#17284c,#121b2f);
-  border-color:#2c4b88;cursor:default}
-.card.total:active{transform:none}
-.card.total::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
+.card.flat{cursor:default}
+.card.flat:active{transform:none}
 .card.orphan{cursor:default;border-style:dashed}
 .card.orphan::before{background:#64748b}
-.cname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  font-size:12.5px;font-weight:700;color:#d5e2fb}
+.card.note{border-style:dashed;border-color:#3d4f7a}
+.card.note::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
+.cname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#d5e2fb}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}
-.role{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
-  background:#233457;color:#a9c1ec;padding:2px 6px;border-radius:99px}
-.cnum{font-size:30px;font-weight:800;line-height:1;margin-top:6px;letter-spacing:-.5px;
+.role{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  background:#233457;color:#a9c1ec;padding:2px 5px;border-radius:99px}
+.cnum{font-size:24px;font-weight:800;line-height:1;margin-top:6px;letter-spacing:-.3px;
   font-variant-numeric:tabular-nums}
-.card.total .cnum{font-size:36px}
-.csub{font-size:11px;color:var(--mut);margin-top:3px}
-.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;
-  padding:16px;text-align:center;color:var(--mut);font-size:12.5px}
-.hint{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.4}
-.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.sech-actions{display:flex;gap:6px}
+.csub{font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.3}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px;min-height:78px}
+.tlab{font-size:10.5px;font-weight:700;color:#b9c9e8;line-height:1.2;min-height:26px}
+.tnum{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin-top:4px}
+.tsub{font-size:10.5px;color:var(--mut);margin-top:3px}
+.tile.t-all{background:linear-gradient(135deg,#17284c,#121b2f);border-color:#2c4b88}
+.tile.t-ret{background:linear-gradient(135deg,#2a1620,#161a26);border-color:#4a2230}
+.tile.t-ret .tnum{color:#ff8f8f}
+.mini{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;border-radius:9px;
+  font-size:11px;padding:5px 6px;max-width:180px}
 .ghost{background:transparent;border:1px solid var(--line);color:#a9bde0;
   font-size:11.5px;padding:5px 9px;border-radius:9px;cursor:pointer}
 .ghost:active{background:#1a2742}
 .catlist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.crow{display:flex;align-items:center;gap:10px;background:var(--card);
-  border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.crow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:9px 10px}
 .swatch{width:12px;height:12px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.05)}
 .cinfo{flex:1;min-width:0}
 .cname2{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmeta{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-top:2px}
-.cmeta select{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;
-  border-radius:7px;font-size:11px;padding:2px 4px}
+.cmeta select{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;border-radius:7px;
+  font-size:11px;padding:2px 4px}
 .del{background:transparent;border:1px solid #3a2a3a;color:#ff8f8f;width:30px;height:30px;
   border-radius:9px;font-size:14px;cursor:pointer;flex:0 0 auto}
 .del:active{background:#3a2030}
@@ -67,39 +71,73 @@ h2{font-size:14px;margin:0;color:#c9d8f5;letter-spacing:.2px}
 .addform input{flex:1 1 150px;min-width:0;background:#0f1a2e;border:1px solid var(--line);
   color:var(--txt);border-radius:10px;padding:10px;font-size:13.5px;outline:none}
 .addform input:focus{border-color:var(--acc)}
-.addform select{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;
-  border-radius:10px;padding:0 6px;font-size:12.5px}
-.addform button{background:var(--acc);border:0;color:#fff;font-weight:700;
-  border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer}
+.addform select{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;border-radius:10px;
+  padding:0 6px;font-size:12.5px;max-width:170px}
+.addform button{background:var(--acc);border:0;color:#fff;font-weight:700;border-radius:10px;
+  padding:10px 14px;font-size:13px;cursor:pointer}
 .log{background:#0f182b;border:1px solid var(--line);border-radius:12px;padding:8px 10px;
   font-size:12px;color:#b9c9e8;min-height:44px;max-height:150px;overflow:auto;
   display:flex;flex-direction:column;gap:4px}
 .log .lt{color:#6f84ab;font-variant-numeric:tabular-nums;margin-right:6px}
-.foot{margin-top:16px;font-size:11.5px;color:var(--mut);line-height:1.45}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:14px;
+  text-align:center;color:var(--mut);font-size:12.5px}
+.hint{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.4}
 </style>
 </head>
 <body>
 
 <div>
-  <h1>Dashboard Cards — Demo</h1>
-  <p class="sub">Cards sirf <b>categories</b> se bante hain. Category add → naya card. Remove → card gayab.
-  Koi fixed Packed / Dispatch / Return tile nahi.</p>
+  <h1>Issue 3 — Totals alag + Dispatch No-Note</h1>
+  <p class="sub">Return apna alag total. Baqi sab ka grand total alag. Aur jo orders <b>bina note</b>
+  scan / manual add hote hain — unka Dispatch me alag card.</p>
 </div>
 
 <section class="sec">
   <div class="pills" id="pills"></div>
-  <div class="grid" id="cards"></div>
-  <div class="hint">Card par tap karein → us category me <b>aaj ka 1 order</b> add hoga (count badhta dekhein).</div>
+  <div class="grid3" id="totals"></div>
+</section>
+
+<section class="sec">
+  <div class="sech">
+    <h2>Dispatch</h2>
+    <select id="scopeSel" class="mini">
+      <option value="all">Bina-note: sab categories</option>
+      <option value="dispatch">Bina-note: sirf Dispatch</option>
+    </select>
+  </div>
+  <div class="grid2" id="disp"></div>
 </section>
 
 <section class="sec">
   <div class="sech">
     <h2>Categories</h2>
     <div class="sech-actions">
-      <button id="undoBtn" class="ghost" hidden>↩ Undo delete</button>
+      <button id="undoBtn" class="ghost" hidden>↩ Undo</button>
       <button id="resetBtn" class="ghost">↺ Reset</button>
     </div>
   </div>
+  <div class="grid" id="cards"></div>
+  <div class="hint">Card par tap → us category me aaj ka 1 order (bina note) add hoga.</div>
+
+  <div id="retSec" style="margin-top:12px">
+    <div class="sech"><h2>Return</h2><span class="role">alag</span></div>
+    <div class="grid" id="retCards"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2>Test order (scan / manual)</h2></div>
+  <form id="addOrderForm" class="addform">
+    <select id="oCats"></select>
+    <input id="oNote" placeholder="Note (khali = bina note)" autocomplete="off">
+    <button type="submit">＋ Add</button>
+  </form>
+  <div class="hint">Note khali chhod dein → woh order <b>Dispatch · Bina Note</b> me ginega.
+  Note likha → wahan nahi ginega.</div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2>Categories manage</h2></div>
   <div id="catList" class="catlist"></div>
   <form id="addForm" class="addform">
     <input id="newName" placeholder="Nayi category (e.g. Blocked)" maxlength="24" autocomplete="off">
@@ -113,11 +151,6 @@ h2{font-size:14px;margin:0;color:#c9d8f5;letter-spacing:.2px}
   <div id="log" class="log"></div>
 </section>
 
-<footer class="foot">
-  Note: Report ke totals (Dispatch / Replacement / Return / Grand Total) category ke
-  <b>Type</b> field se bante hain — wo alag cheez hai aur is demo me nahi badla.
-</footer>
-
 <script>
 (function(){
 'use strict';
@@ -126,21 +159,21 @@ var PALETTE=['#ff6b6b','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#14b8a
 var ROLES=[['','Normal'],['packed','Packed'],['dispatch','Dispatch'],['return','Return'],['replacement','Replacement']];
 var PERIODS=[['today','Aaj'],['yesterday','Kal'],['week','7 din'],['month','Mahina'],['all','Sab']];
 var PLABEL={today:'aaj',yesterday:'kal',week:'7 din',month:'is mahine',all:'sab time'};
-var DAY=86400000, H=3600000;
+var DAY=86400000,H=3600000;
 
-var S={cats:[],orders:[],nextId:1,nextNum:1001,period:'today',lastDel:null};
+var S={cats:[],orders:[],nextId:1,nextNum:2001,period:'today',scope:'all',lastDel:null};
 var logs=[];
 
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function catById(id){return S.cats.find(function(c){return c.id===id;});}
+function roleOf(id){var c=catById(id);return c?c.role:'';}
 function roleLabel(v){var m={packed:'Packed',dispatch:'Dispatch',return:'Return',replacement:'Replacement'};return m[v]||'Normal';}
-function log(msg){logs.unshift({ts:Date.now(),msg:msg});if(logs.length>20)logs.pop();}
-
-function addOrder(catId,ts){
-  var o={id:S.nextId++,num:String(S.nextNum++),catId:catId,ts:ts};
-  S.orders.push(o);
-  return o;
+function log(msg){logs.unshift({ts:Date.now(),msg:msg});if(logs.length>24)logs.pop();}
+function addOrder(catId,note,ts){
+  var o={id:S.nextId++,num:String(S.nextNum++),catId:catId,note:(note||'').trim(),ts:ts||Date.now()};
+  S.orders.push(o); return o;
 }
 
 function seed(){
@@ -151,46 +184,52 @@ function seed(){
     {id:4,name:'Return Today',color:'#ff6b6b',role:'return'},
     {id:5,name:'Replacement',color:'#a855f7',role:'replacement'}
   ];
-  S.nextId=6; S.nextNum=1001; S.orders=[]; S.period='today'; S.lastDel=null; logs=[];
+  S.nextId=6;S.nextNum=2001;S.orders=[];S.period='today';S.scope='all';S.lastDel=null;logs=[];
   var now=new Date();
   var sod=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  function mk(daysAgo,list){
-    if(daysAgo===0){
-      var span=Math.max(60000, Date.now()-sod);
-      list.forEach(function(cid,i){ addOrder(cid, sod+Math.round(span*(i+1)/(list.length+1))); });
-    }else{
-      var base=sod-daysAgo*DAY;
-      list.forEach(function(cid,i){ addOrder(cid, base+(9+i)*H); });
-    }
-  }
-  mk(0,[1,1,2,2,3,4]);
-  mk(1,[1,2,3,4,5]);
-  mk(2,[2,2,3]);
-  mk(3,[1,3,5]);
-  mk(6,[2,2,2,3]);
-  mk(12,[1,4,5]);
-  mk(20,[3,3]);
+  var span=Math.max(180000,Date.now()-sod);
+  var today=[[1,''],[1,''],[2,''],[2,'2 pcs extra'],[3,''],[3,''],[3,'urgent'],[4,''],[5,'']];
+  today.forEach(function(x,i){
+    addOrder(x[0],x[1],sod+Math.round(span*(i+1)/(today.length+1)));
+  });
+  var yest=[[1,''],[2,''],[3,''],[4,'damaged'],[5,'']];
+  yest.forEach(function(x,i){addOrder(x[0],x[1],sod-DAY+(9+i)*H);});
+  [[2,''],[3,''],[3,'']].forEach(function(x,i){addOrder(x[0],x[1],sod-2*DAY+(10+i)*H);});
+  [[3,''],[4,''],[2,'']].forEach(function(x,i){addOrder(x[0],x[1],sod-8*DAY+(11+i)*H);});
 }
 
 function range(p){
   var now=new Date();
   var sod=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  if(p==='today') return [sod, sod+DAY];
-  if(p==='yesterday') return [sod-DAY, sod];
-  if(p==='week') return [sod-6*DAY, sod+DAY];
-  if(p==='month'){ var m=new Date(now.getFullYear(),now.getMonth(),1).getTime(); return [m, sod+DAY]; }
-  return [0, Infinity];
+  if(p==='today') return [sod,sod+DAY];
+  if(p==='yesterday') return [sod-DAY,sod];
+  if(p==='week') return [sod-6*DAY,sod+DAY];
+  if(p==='month'){var m=new Date(now.getFullYear(),now.getMonth(),1).getTime();return [m,sod+DAY];}
+  return [0,Infinity];
+}
+function list(){
+  var r=range(S.period);
+  return S.orders.filter(function(o){return o.ts>=r[0]&&o.ts<r[1];});
 }
 
-function counts(){
-  var r=range(S.period), a=r[0], b=r[1];
-  var inR=S.orders.filter(function(o){return o.ts>=a&&o.ts<b;});
-  var map={};
-  inR.forEach(function(o){map[o.catId]=(map[o.catId]||0)+1;});
-  var ids=new Set(S.cats.map(function(c){return c.id;}));
-  var orphan=0;
-  inR.forEach(function(o){ if(!ids.has(o.catId)) orphan++; });
-  return {total:inR.length, map:map, orphan:orphan};
+function stats(){
+  var L=list(), map={}, orphan=0, ret=0, dispCat=0, noNote=0;
+  var ids={}; S.cats.forEach(function(c){ids[c.id]=true;});
+  L.forEach(function(o){
+    map[o.catId]=(map[o.catId]||0)+1;
+    if(!ids[o.catId]) orphan++;
+    var r=roleOf(o.catId);
+    if(r==='return') ret++;
+    if(r==='dispatch') dispCat++;
+    if(!o.note) noNote++;
+  });
+  var total=L.length;
+  var scoped=(S.scope==='dispatch')
+    ? L.filter(function(o){return roleOf(o.catId)==='dispatch';})
+    : L;
+  var scNo=scoped.filter(function(o){return !o.note;}).length;
+  return {total:total,ret:ret,exRet:total-ret,noNote:noNote,dispCat:dispCat,map:map,orphan:orphan,
+    scNo:scNo,scNote:scoped.length-scNo,scLen:scoped.length};
 }
 
 function renderPills(){
@@ -198,44 +237,73 @@ function renderPills(){
     return '<button data-p="'+p[0]+'" class="'+(S.period===p[0]?'on':'')+'">'+p[1]+'</button>';
   }).join('');
   $('pills').querySelectorAll('button').forEach(function(b){
-    b.onclick=function(){ S.period=b.dataset.p; render(); };
+    b.onclick=function(){S.period=b.dataset.p;render();};
+  });
+}
+
+function renderTotals(){
+  var c=stats(),lab=PLABEL[S.period];
+  $('totals').innerHTML=
+    '<div class="tile t-all"><div class="tlab">Grand Total · Sab</div>'+
+      '<div class="tnum">'+c.total+'</div><div class="tsub">'+lab+'</div></div>'+
+    '<div class="tile"><div class="tlab">Grand Total · Bina Return</div>'+
+      '<div class="tnum">'+c.exRet+'</div><div class="tsub">'+lab+'</div></div>'+
+    '<div class="tile t-ret"><div class="tlab">Return Total</div>'+
+      '<div class="tnum">'+c.ret+'</div><div class="tsub">alag</div></div>';
+}
+
+function renderDisp(){
+  var c=stats(),lab=PLABEL[S.period];
+  $('disp').innerHTML=
+    '<div class="card flat disp" style="--c:#f59e0b">'+
+      '<div class="cname"><span class="dot"></span>Dispatch (category)'+
+        '<span class="role">Dispatch</span></div>'+
+      '<div class="cnum">'+c.dispCat+'</div><div class="csub">'+lab+'</div></div>'+
+    '<div class="card flat note">'+
+      '<div class="cname">Dispatch · Bina Note<span class="role">no-note</span></div>'+
+      '<div class="cnum">'+c.scNo+'</div>'+
+      '<div class="csub">note ke sath: '+c.scNote+' · total '+c.scLen+'</div></div>';
+}
+
+function cardHTML(cat,n,lab){
+  var mode=cat.role==='return'?'':' data-cat="'+cat.id+'"';
+  return '<div class="card"'+(cat.role==='return'?'':' data-cat="'+cat.id+'"')+
+    ' style="--c:'+cat.color+'">'+
+    '<div class="cname"><span class="dot"></span>'+esc(cat.name)+
+      (cat.role?'<span class="role">'+roleLabel(cat.role)+'</span>':'')+'</div>'+
+    '<div class="cnum">'+n+'</div><div class="csub">'+lab+'</div></div>';
+}
+
+function bindCards(el){
+  el.querySelectorAll('.card[data-cat]').forEach(function(node){
+    node.onclick=function(){
+      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
+      var o=addOrder(id,'');
+      log('＋ Bina note: #'+o.num+' · '+cat.name);
+      render();
+    };
   });
 }
 
 function renderCards(){
-  var c=counts();
-  var lab=PLABEL[S.period];
+  var c=stats(),lab=PLABEL[S.period];
+  var normal=S.cats.filter(function(x){return x.role!=='return';});
+  var rets=S.cats.filter(function(x){return x.role==='return';});
+
   var h='';
-  h+='<div class="card total"><div class="cname">Grand Total</div><div class="cnum">'+c.total+
-     '</div><div class="csub">'+lab+' · sab categories</div></div>';
-  S.cats.forEach(function(cat){
-    var n=c.map[cat.id]||0;
-    h+='<div class="card" data-cat="'+cat.id+'" style="--c:'+cat.color+'">'+
-         '<div class="cname"><span class="dot"></span>'+esc(cat.name)+
-           (cat.role?'<span class="role">'+roleLabel(cat.role)+'</span>':'')+'</div>'+
-         '<div class="cnum">'+n+'</div>'+
-         '<div class="csub">'+lab+'</div>'+
-       '</div>';
-  });
+  normal.forEach(function(cat){h+=cardHTML(cat,c.map[cat.id]||0,lab);});
   if(c.orphan){
-    h+='<div class="card orphan"><div class="cname">Bina category</div><div class="cnum">'+c.orphan+
-       '</div><div class="csub">deleted category ke orders</div></div>';
+    h+='<div class="card orphan"><div class="cname">Bina category</div>'+
+       '<div class="cnum">'+c.orphan+'</div><div class="csub">deleted category ke orders</div></div>';
   }
-  if(!S.cats.length){
-    h+='<div class="empty">Koi category nahi — niche se add karein, card turant ban jayega.</div>';
+  if(!normal.length && !c.orphan){
+    h='<div class="empty">Koi category nahi — niche se add karein.</div>';
   }
-  var el=$('cards');
-  el.innerHTML=h;
-  el.querySelectorAll('.card[data-cat]').forEach(function(node){
-    node.onclick=function(){
-      var id=+node.dataset.cat;
-      var cat=catById(id); if(!cat) return;
-      var o=addOrder(id, Date.now());
-      S.period='today';
-      log('＋ Order #'+o.num+' · '+cat.name+' (aaj)');
-      render();
-    };
-  });
+  var el=$('cards'); el.innerHTML=h; bindCards(el);
+
+  $('retSec').hidden=rets.length===0;
+  var rh=rets.map(function(cat){return cardHTML(cat,c.map[cat.id]||0,lab);}).join('');
+  var rel=$('retCards'); rel.innerHTML=rh; bindCards(rel);
 }
 
 function renderCats(){
@@ -243,39 +311,44 @@ function renderCats(){
   S.orders.forEach(function(o){totals[o.catId]=(totals[o.catId]||0)+1;});
   var el=$('catList');
   if(!S.cats.length){
-    el.innerHTML='<div class="empty">Koi category nahi. Niche add karein — dashboard par turant card ban jayega.</div>';
+    el.innerHTML='<div class="empty">Koi category nahi.</div>';
   }else{
     el.innerHTML=S.cats.map(function(cat){
       return '<div class="crow">'+
         '<span class="swatch" style="background:'+cat.color+'"></span>'+
-        '<div class="cinfo">'+
-          '<div class="cname2">'+esc(cat.name)+'</div>'+
+        '<div class="cinfo"><div class="cname2">'+esc(cat.name)+'</div>'+
           '<div class="cmeta"><span>'+(totals[cat.id]||0)+' orders</span><span>·</span>'+
             '<select data-role="'+cat.id+'">'+
               ROLES.map(function(r){
                 return '<option value="'+r[0]+'"'+(cat.role===r[0]?' selected':'')+'>'+r[1]+'</option>';
               }).join('')+
-            '</select>'+
-          '</div>'+
-        '</div>'+
-        '<button class="del" data-del="'+cat.id+'" title="Delete category">✕</button>'+
-      '</div>';
+            '</select></div></div>'+
+        '<button class="del" data-del="'+cat.id+'">✕</button></div>';
     }).join('');
   }
   el.querySelectorAll('[data-role]').forEach(function(sel){
     sel.onchange=function(){
       var cat=catById(+sel.dataset.role);
-      if(cat){ cat.role=sel.value; render(); }
+      if(cat){cat.role=sel.value;log('✎ Type badla: '+cat.name+' → '+roleLabel(cat.role));render();}
     };
   });
   el.querySelectorAll('[data-del]').forEach(function(btn){
-    btn.onclick=function(){ delCat(+btn.dataset.del); };
+    btn.onclick=function(){delCat(+btn.dataset.del);};
   });
+}
+
+function renderOCats(){
+  var sel=$('oCats');
+  var cur=sel.value;
+  sel.innerHTML=S.cats.length?S.cats.map(function(c){
+    return '<option value="'+c.id+'">'+esc(c.name)+(c.role?' · '+roleLabel(c.role):'')+'</option>';
+  }).join(''):'<option value="">— koi category nahi —</option>';
+  if(cur && S.cats.some(function(c){return String(c.id)===String(cur);})) sel.value=cur;
 }
 
 function renderLog(){
   var el=$('log');
-  if(!logs.length){ el.innerHTML='<div style="color:#6f84ab">Abhi koi event nahi.</div>'; return; }
+  if(!logs.length){el.innerHTML='<div style="color:#6f84ab">Abhi koi event nahi.</div>';return;}
   el.innerHTML=logs.slice(0,8).map(function(l){
     var d=new Date(l.ts);
     var t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
@@ -290,53 +363,66 @@ function delCat(id){
   var n=S.orders.filter(function(o){return o.catId===id;}).length;
   S.lastDel={cat:cat,index:i};
   S.cats.splice(i,1);
-  log('✕ Category delete: '+cat.name+(n?' · '+n+' orders "Bina category" me':' · 0 orders'));
+  log('✕ Delete: '+cat.name+(n?' · '+n+' orders "Bina category" me':' · 0 orders'));
   render();
 }
-
 function undoDel(){
   if(!S.lastDel) return;
-  var cat=S.lastDel.cat, idx=S.lastDel.index;
-  S.cats.splice(Math.min(idx,S.cats.length),0,cat);
+  S.cats.splice(Math.min(S.lastDel.index,S.cats.length),0,S.lastDel.cat);
+  log('↩ Undo: '+S.lastDel.cat.name+' wapas');
   S.lastDel=null;
-  log('↩ Undo: '+cat.name+' wapas');
   render();
 }
 
 function render(){
   renderPills();
+  renderTotals();
+  renderDisp();
   renderCards();
   renderCats();
+  renderOCats();
   renderLog();
   $('undoBtn').hidden=!S.lastDel;
+  $('scopeSel').value=S.scope;
 }
 
-$('newRole').innerHTML=ROLES.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('');
+$('newRole').innerHTML=ROLES.map(function(r){
+  return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('');
+
+$('addOrderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var catId=+$('oCats').value;
+  if(!catId) return;
+  var note=$('oNote').value.trim();
+  var o=addOrder(catId,note);
+  var c=catById(catId);
+  log((note?'＋ Note ke sath: ':'＋ Bina note: ')+'#'+o.num+' · '+(c?c.name:'?'));
+  $('oNote').value='';
+  render();
+});
 
 $('addForm').addEventListener('submit',function(e){
   e.preventDefault();
-  var inp=$('newName');
-  var name=inp.value.trim();
+  var inp=$('newName'), name=inp.value.trim();
   if(!name) return;
   if(S.cats.some(function(c){return c.name.toLowerCase()===name.toLowerCase();})){
-    log('⚠ "'+name+'" pehle se hai — dobara add nahi hua');
-    render();
-    return;
+    log('⚠ "'+name+'" pehle se hai');render();return;
   }
   var used=new Set(S.cats.map(function(c){return c.color;}));
   var color=PALETTE.find(function(x){return !used.has(x);})||PALETTE[S.cats.length%PALETTE.length];
   var cat={id:S.nextId++,name:name,color:color,role:$('newRole').value};
   S.cats.push(cat);
   inp.value='';
-  log('＋ Category add: '+name+' → naya card turant');
+  log('＋ Category add: '+name+' ('+roleLabel(cat.role)+')');
   render();
 });
 
-$('resetBtn').onclick=function(){ seed(); log('↺ Reset · 5 categories, 26 sample orders'); render(); };
+$('scopeSel').onchange=function(){S.scope=this.value;render();};
 $('undoBtn').onclick=undoDel;
+$('resetBtn').onclick=function(){seed();log('↺ Reset');render();};
 
 seed();
-log('Demo ready · 5 categories, 26 sample orders');
+log('Demo ready · 9 aaj ke orders (2 note ke sath)');
 render();
 
 })();
