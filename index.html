@@ -25,7 +25,7 @@ h1{font-size:17px;margin:2px 0 4px}
 .btn.share:active{background:#12833d}
 .info{font-size:12px;color:#b9c9e8;background:#0f182b;border:1px solid var(--line);
   border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.55}
-.ok{color:#4ade80}.bad{color:#ff8f8f}.warn{color:#f59e0b}
+.ok{color:#4ade80}.bad{color:#ff8f8f}
 #pageWrap{overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0e1626}
 #page{position:relative;width:1078px;height:740px;background:#fff;color:#111;overflow:hidden;
   border:1px solid #cfd8e8;box-shadow:0 6px 22px rgba(0,0,0,.35)}
@@ -57,20 +57,20 @@ h1{font-size:17px;margin:2px 0 4px}
 
 .day{border-top:1px solid #d9dee8;padding:4px 0 3px}
 .day:first-of-type{border-top:0}
-.dhead{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;margin-bottom:2px}
-.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;align-items:start}
-.col{min-width:0;padding:0 4px}
-.col.isret{background:#fdf5f5;border-radius:4px}
-.cn{font-size:8.5px;font-weight:700;color:#5a6678;margin-bottom:2px;font-variant-numeric:tabular-nums;
-  border-bottom:1px dotted #cfd8e8;padding-bottom:1px}
-.nums{display:flex;flex-direction:column;gap:0;font-size:10px;line-height:1.22;
-  font-variant-numeric:tabular-nums}
-.on{padding:1px 0;border-bottom:1px dotted #e4e9f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.on:last-child{border-bottom:0}
-.nil{color:#aaa;font-size:10px}
+.dsep{font-size:9.5px;font-weight:800;color:#333;border-bottom:1px solid #e3e8f1;
+  padding:2px 0;margin-bottom:2px}
+.r{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;align-items:start}
+.cell{min-width:0;padding:0 3px}
+.cell.isret{background:#fdf5f5;border-radius:3px}
+.cntr .cell{padding-bottom:2px}
+.cn{display:block;font-size:8.5px;font-weight:700;color:#5a6678;border-bottom:1px dotted #cfd8e8;
+  padding-bottom:1px;margin-bottom:2px;font-variant-numeric:tabular-nums}
+.num{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nt{display:inline-block;font-size:8.5px;line-height:1.25;color:#8a5a00;background:#fff6df;
+  border:1px solid #f0dca8;border-radius:3px;padding:0 3px;margin:1px 0 1px 3px;
+  white-space:normal;overflow-wrap:anywhere;max-width:100%;vertical-align:top}
 
 .foot{margin-top:14px;font-size:11.5px;color:var(--mut);line-height:1.5}
-
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(90px);
   background:#1b2b48;border:1px solid var(--line);color:#e9effc;padding:10px 14px;border-radius:11px;
   font-size:12.5px;max-width:88vw;text-align:center;opacity:0;transition:.22s;z-index:50;
@@ -91,10 +91,10 @@ h1{font-size:17px;margin:2px 0 4px}
 <body>
 
 <header>
-  <h1>Issue 4 · Report — date line hataya + Share</h1>
-  <p class="sub">Category ke neeche uska total aur column count waisa hi. Din ki date/total wali
-  line hata di — date ab <b>report ke naam</b> me hai (<code>Order Report 12 Jan 2026</code>).
-  Print/Save ka naam wahi. <b>Share</b> se seedha share sheet khulti hai — file pehle save karne ki zaroorat nahi.</p>
+  <h1>Report — Note + Share (PDF / Word / Excel)</h1>
+  <p class="sub">Note wale order par number ke saath amber chip. <b>Share</b> ab sirf text nahi —
+  chuni hui format ki <b>file</b> banti hai aur seedha share hoti hai. Single din par date line nahi;
+  multi-day par har din ke upar chhoti date divider.</p>
 
   <div class="ctrls">
     <label>Din
@@ -102,12 +102,10 @@ h1{font-size:17px;margin:2px 0 4px}
         <option value="1" selected>1</option>
         <option value="3">3</option>
         <option value="7">7</option>
-        <option value="14">14</option>
       </select>
     </label>
     <label>Orders/din
       <select id="dPer">
-        <option value="10">10</option>
         <option value="20">20</option>
         <option value="30" selected>30</option>
         <option value="50">50</option>
@@ -121,13 +119,19 @@ h1{font-size:17px;margin:2px 0 4px}
       </select>
     </label>
     <label><input type="checkbox" id="dFit" checked> Auto-fit</label>
-    <label><input type="checkbox" id="dDhead"> Din ki date line</label>
   </div>
 
   <div class="ctrls">
-    <button class="btn" id="btnPrint">🖨 Print</button>
+    <label>Format
+      <select id="fmt">
+        <option value="pdf" selected>PDF</option>
+        <option value="doc">Word (.doc)</option>
+        <option value="xls">Excel (.xls)</option>
+      </select>
+    </label>
     <button class="btn share" id="btnShare">📤 Share</button>
     <button class="btn alt" id="btnSave">💾 Save</button>
+    <button class="btn" id="btnPrint">🖨 Print</button>
   </div>
 
   <div class="info" id="fitInfo"></div>
@@ -138,10 +142,12 @@ h1{font-size:17px;margin:2px 0 4px}
 </div>
 
 <footer class="foot">
-  <b>Share kaise kaam karta hai:</b> pehle file (
-  <code>Order Report 12 Jan 2026.txt</code>) ke sath native share sheet khulne ki koshish,
-  na chale to sirf text ke sath, aur agar phone/browser share support na kare to text clipboard me
-  copy ho jata hai (toast bata dega). Sab kuch ek tap me — file pehle save karna nahi padta.
+  <b>Share:</b> chuni hui format ki file banti hai (<code>Order Report 12 Jan 2026.pdf</code> /
+  <code>.doc</code> / <code>.xls</code>) aur <code>navigator.share</code> se seedha share sheet —
+  WhatsApp/Telegram/Mail me document ke roop me. Agar device file-share support na kare to file
+  khud save ho jati hai + toast. <b>Text share nahi hota.</b><br>
+  <b>Excel note:</b> Excel kabhi HTML-Excel kholte waqt “format differs” ka notice deta hai → <i>Yes</i>
+  dabayein, ya Google Sheets me seedha open karein.
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -160,13 +166,16 @@ var CATS=[
   {n:'Replacement',    r:'replacement', c:'#a855f7'},
   {n:'Blocked',        r:'',            c:'#64748b'}
 ];
+var NOTES=['urgent','2 pcs extra','gift wrap','COD','ring twice','fragile'];
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-var state={days:1, perDay:30, cats:5, autoFit:true, dhead:false};
-var LAST=null;
+var state={days:1, perDay:30, cats:5, autoFit:true, fmt:'pdf'};
+var CUR=null;
 
 function $(id){return document.getElementById(id);}
 function pad2(n){return (n<10?'0':'')+n;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function zeros(n){var a=[];for(var i=0;i<n;i++)a.push(0);return a;}
 function fmtDate(ts){
   var d=new Date(ts);
   return pad2(d.getDate())+' '+MON[d.getMonth()]+' '+d.getFullYear();
@@ -183,84 +192,105 @@ function toast(msg){
   var el=$('toast');
   el.textContent=msg; el.classList.add('on');
   clearTimeout(el._t);
-  el._t=setTimeout(function(){ el.classList.remove('on'); }, 2600);
+  el._t=setTimeout(function(){ el.classList.remove('on'); }, 2800);
 }
 
+/* ---------- data ---------- */
 function buildData(nc){
   var rnd=rng(9001+state.days*131+state.perDay*17+nc*29);
   var today=new Date(); today.setHours(0,0,0,0);
   var days=[], num=1001;
   for(var d=state.days-1; d>=0; d--){
     var ts=today.getTime()-d*DAY, items=[];
-    for(var i=0;i<state.perDay;i++) items.push({num:num++, ci:Math.floor(rnd()*nc)});
+    for(var i=0;i<state.perDay;i++){
+      var note='';
+      if(rnd()<0.16) note=NOTES[Math.floor(rnd()*NOTES.length)];
+      items.push({num:num++, ci:Math.floor(rnd()*nc), note:note});
+    }
     days.push({ts:ts, date:fmtDate(ts), items:items});
   }
   return days;
 }
 
-function render(){
-  var cats=CATS.slice(0,state.cats);
-  var nc=cats.length;
+function model(){
+  var cats=CATS.slice(0,state.cats), nc=cats.length;
   var days=buildData(nc);
-
-  var total=0, ret=0, catTot=new Array(nc).fill(0);
+  var catTot=zeros(nc), total=0, ret=0;
   days.forEach(function(d){
+    d.cols=cats.map(function(c,ci){
+      return d.items.filter(function(it){return it.ci===ci;})
+                    .sort(function(a,b){return a.num-b.num;});
+    });
     d.items.forEach(function(it){
       total++; catTot[it.ci]++;
       if(cats[it.ci].r==='return') ret++;
     });
   });
   var gt=total-ret;
-
   var label = days.length===1 ? days[0].date : (days[0].date+' - '+days[days.length-1].date);
+  return {cats:cats, days:days, catTot:catTot, total:total, ret:ret, gt:gt, label:label, nc:nc};
+}
 
-  LAST={cats:cats, days:days, catTot:catTot, total:total, ret:ret, gt:gt, label:label, nc:nc};
+function dayRows(d, nc){
+  var maxL=0;
+  for(var i=0;i<nc;i++) if(d.cols[i].length>maxL) maxL=d.cols[i].length;
+  var rows=[];
+  for(var r=0;r<maxL;r++){
+    var cells=[];
+    for(var c=0;c<nc;c++) cells.push(d.cols[c][r]||null);
+    rows.push(cells);
+  }
+  return rows;
+}
 
+/* ---------- preview ---------- */
+function render(){
+  var M=model();
   var h='';
-
   h+='<div class="rhead">'+
-       '<div><div class="rtitle">Order Report</div>'+
-       '<div class="rsub">'+label+(days.length>1?' · '+days.length+' din':'')+
-         ' · '+total+' orders</div></div>'+
-       '<div class="rsum">'+
-         '<div class="sbox gt"><span class="sl">Grand Total</span><b>'+gt+'</b></div>'+
-         '<div class="sbox ret"><span class="sl">Return Total</span><b>'+ret+'</b></div>'+
-       '</div>'+
-     '</div>';
+     '<div><div class="rtitle">Order Report</div>'+
+     '<div class="rsub">'+esc(M.label)+(M.days.length>1?' · '+M.days.length+' din':'')+
+       ' · '+M.total+' orders</div></div>'+
+     '<div class="rsum">'+
+       '<div class="sbox gt"><span class="sl">Grand Total</span><b>'+M.gt+'</b></div>'+
+       '<div class="sbox ret"><span class="sl">Return Total</span><b>'+M.ret+'</b></div>'+
+     '</div></div>';
 
   h+='<div class="cathead">';
-  cats.forEach(function(cat,i){
+  M.cats.forEach(function(cat,i){
     h+='<div class="ch'+(cat.r==='return'?' isret':'')+'">'+
-         '<div class="chn"><span class="dot" style="background:'+cat.c+'"></span>'+cat.n+'</div>'+
-         '<div class="chv">'+catTot[i]+'</div>'+
-       '</div>';
+         '<div class="chn"><span class="dot" style="background:'+cat.c+'"></span>'+esc(cat.n)+'</div>'+
+         '<div class="chv">'+M.catTot[i]+'</div></div>';
   });
   h+='</div>';
 
-  days.forEach(function(d){
-    var dt=new Date(d.ts);
+  M.days.forEach(function(d){
     h+='<div class="day">';
-    if(state.dhead){
-      h+='<div class="dhead"><span>'+DOW[dt.getDay()]+', '+d.date+'</span>'+
-         '<span>Total '+d.items.length+'</span></div>';
+    if(M.days.length>1) h+='<div class="dsep">'+esc(d.date)+'</div>';
+
+    h+='<div class="r cntr">';
+    for(var i=0;i<M.nc;i++){
+      h+='<div class="cell'+(M.cats[i].r==='return'?' isret':'')+'">'+
+           '<span class="cn">'+d.cols[i].length+'</span></div>';
     }
-    h+='<div class="cols">';
-    cats.forEach(function(cat,ci){
-      var list=d.items.filter(function(it){return it.ci===ci;})
-                      .map(function(it){return it.num;})
-                      .sort(function(a,b){return a-b;});
-      var body=list.length
-        ? list.map(function(n){return '<div class="on">'+n+'</div>';}).join('')
-        : '<span class="nil">—</span>';
-      h+='<div class="col'+(cat.r==='return'?' isret':'')+'">'+
-           '<div class="cn">'+list.length+'</div>'+
-           '<div class="nums">'+body+'</div>'+
-         '</div>';
+    h+='</div>';
+
+    dayRows(d, M.nc).forEach(function(cells){
+      h+='<div class="r">';
+      for(var c=0;c<M.nc;c++){
+        var it=cells[c];
+        h+='<div class="cell'+(M.cats[c].r==='return'?' isret':'')+'">'+
+           (it?('<span class="num">'+it.num+'</span>'+
+                (it.note?' <span class="nt">'+esc(it.note)+'</span>':'')) : '')+
+           '</div>';
+      }
+      h+='</div>';
     });
-    h+='</div></div>';
+    h+='</div>';
   });
 
-  $('pageInner').innerHTML='<div class="rep" style="--n:'+nc+'">'+h+'</div>';
+  $('pageInner').innerHTML='<div class="rep" style="--n:'+M.nc+'">'+h+'</div>';
+  CUR=M;
   fit();
   infoLine();
 }
@@ -271,7 +301,7 @@ function fit(){
   inner.style.transformOrigin='top left';
   if(!state.autoFit){
     inner.style.width='100%'; inner.style.transform='none';
-    LAST.scale=1; LAST.vis=inner.scrollHeight;
+    CUR.scale=1; CUR.vis=inner.scrollHeight; CUR.avail=avail;
     return;
   }
   var s=1;
@@ -285,127 +315,312 @@ function fit(){
   }
   inner.style.width=(100/s)+'%';
   inner.style.transform='scale('+s+')';
-  LAST.scale=s; LAST.vis=inner.scrollHeight*s; LAST.avail=avail;
+  CUR.scale=s; CUR.vis=inner.scrollHeight*s; CUR.avail=avail;
 }
 
-function infoLine(){
-  if(!LAST) return;
-  var avail=LAST.avail||PAGE_H;
-  var rounded=Math.round(LAST.vis||0);
-  var ok=rounded<=avail+0.5;
-  var parts=[];
-  parts.push('File: <b>'+reportFileName()+'</b>');
-  parts.push('Content <b>'+rounded+'px</b> / <b>'+avail+'px</b>');
-  parts.push(ok?'<b class="ok">FIT ✓</b>':'<b class="bad">OVERFLOW ✗</b>');
-  parts.push('Share: '+(navigator.share?'<b class="ok">✓</b>':'<b class="bad">✗</b>')+
-    ' · File share: '+(navigator.canShare && canFileShare()?'<b class="ok">✓</b>':'<b class="bad">✗</b>'));
-  $('fitInfo').innerHTML=parts.join(' · ');
+/* ---------- names ---------- */
+function fileNameFor(M){ return 'Order Report '+M.label; }
+function extOf(fmt){ return fmt==='pdf'?'pdf':(fmt==='doc'?'doc':'xls'); }
+
+/* ================= PDF (hand-built, no library) ================= */
+function pdfEsc(s){
+  s=String(s==null?'':s)
+    .replace(/·/g,'-').replace(/[–—]/g,'-')
+    .replace(/[^\x20-\x7E]/g,'?');
+  return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+}
+function pdfW(s,size,bold){
+  var w=0;
+  for(var i=0;i<s.length;i++){
+    var c=s.charAt(i), k;
+    if(c===' ') k=0.28;
+    else if(c>='0'&&c<='9') k=0.556;
+    else if(c>='A'&&c<='Z') k=0.66;
+    else if(c>='a'&&c<='z') k=0.5;
+    else k=0.34;
+    if(bold) k*=1.04;
+    w+=k*size;
+  }
+  return w;
+}
+function fitTxt(s,maxW,size,bold){
+  s=String(s==null?'':s);
+  if(pdfW(s,size,bold)<=maxW) return s;
+  var out='';
+  for(var i=0;i<s.length;i++){
+    var test=s.slice(0,i+1)+'.';
+    if(pdfW(test,size,bold)>maxW) break;
+    out=s.slice(0,i+1);
+  }
+  return (out||s.slice(0,1))+'.';
 }
 
-function canFileShare(){
-  try{
-    var f=new File(['x'],'Order Report.txt',{type:'text/plain'});
-    return navigator.canShare({files:[f]});
-  }catch(e){ return false; }
+function assemblePDF(contents){
+  var n=contents.length, objs=[], kids=[];
+  for(var i=0;i<n;i++) kids.push((5+i*2)+' 0 R');
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  for(var p=0;p<n;p++){
+    var po=5+p*2, co=6+p*2;
+    objs[po]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] '+
+      '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+co+' 0 R >>';
+    objs[co]='<< /Length '+contents[p].length+' >>\nstream\n'+contents[p]+'\nendstream';
+  }
+  var out='%PDF-1.4\n', offs=[], maxK=4+2*n;
+  for(var k=1;k<=maxK;k++){
+    if(!objs[k]) continue;
+    offs[k]=out.length;
+    out+=k+' 0 obj\n'+objs[k]+'\nendobj\n';
+  }
+  var xref=out.length;
+  out+='xref\n0 '+(maxK+1)+'\n0000000000 65535 f \n';
+  for(var j=1;j<=maxK;j++){
+    var o=offs[j]||0;
+    out+=('0000000000'+o).slice(-10)+' 00000 n \n';
+  }
+  out+='trailer\n<< /Size '+(maxK+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return out;
 }
 
-/* ---------- report name + text ---------- */
-function reportFileName(){
-  return 'Order Report '+(LAST?LAST.label:fmtDate(Date.now()));
-}
+function buildPDF(M){
+  var W=842, H=595, MG=26;
+  var gap=8, avail=W-2*MG;
+  var colW=(avail-gap*(M.nc-1))/M.nc;
+  var pages=[], ops=null, y=0;
 
-function reportText(){
-  if(!LAST) return '';
-  var L=LAST, out=[];
-  out.push(reportFileName());
-  out.push('Grand Total: '+L.gt+' | Return Total: '+L.ret+' | Orders: '+L.total);
-  out.push('');
-  out.push(L.cats.map(function(c,i){ return c.n+': '+L.catTot[i]; }).join(' | '));
-  out.push('');
-  L.days.forEach(function(d){
-    if(L.days.length>1) out.push('=== '+d.date+' ===');
-    L.cats.forEach(function(cat,ci){
-      var list=d.items.filter(function(it){return it.ci===ci;})
-                      .map(function(it){return it.num;})
-                      .sort(function(a,b){return a-b;});
-      out.push(cat.n+' ('+list.length+')');
-      out.push(list.length ? '  '+list.join('\n  ') : '  —');
+  function colX(i){ return MG+i*(colW+gap); }
+  function startPage(){ ops=[]; pages.push(ops); y=H-MG-14; }
+  function T(s,x,yy,size,bold,color){
+    ops.push((color||'0 g')+' BT '+(bold?'/F2':'/F1')+' '+size+' Tf 1 0 0 1 '+
+      x.toFixed(2)+' '+yy.toFixed(2)+' Tm ('+pdfEsc(s)+') Tj ET');
+  }
+  function L(x1,y1,x2,y2,w){
+    ops.push('0.45 g '+(w||0.6)+' w '+x1.toFixed(2)+' '+y1.toFixed(2)+' m '+
+      x2.toFixed(2)+' '+y2.toFixed(2)+' l S 0 g');
+  }
+  function colHead(){
+    for(var i=0;i<M.nc;i++){
+      T(fitTxt(M.cats[i].n,colW,8.5,true), colX(i), y, 8.5, true);
+      T(String(M.catTot[i]), colX(i), y-15, 13, true);
+    }
+    y-=23; L(MG,y,W-MG,y,0.8); y-=11;
+  }
+  function contHead(){
+    T('Order Report '+M.label+' (cont.)', MG, y, 8, false);
+    y-=13; colHead();
+  }
+
+  startPage();
+  T('Order Report', MG, y, 15, true);
+  T(M.label+(M.days.length>1?' - '+M.days.length+' din':'')+' - '+M.total+' orders',
+    MG, y-13, 8.5, false);
+  var gtS='Grand Total: '+M.gt, retS='Return Total: '+M.ret;
+  var wRet=pdfW(retS,12,true), wGt=pdfW(gtS,12,true);
+  T(retS, W-MG-wRet, y, 12, true, '0.72 0.12 0.12 rg');
+  T(gtS, W-MG-wRet-wGt-18, y, 12, true);
+  y-=20; L(MG,y,W-MG,y,1.2); y-=12; colHead();
+
+  var LH=11;
+  M.days.forEach(function(d){
+    if(M.days.length>1){
+      if(y-LH<MG+8){ startPage(); contHead(); }
+      T(d.date, MG, y, 8.5, true);
+      y-=5; L(MG,y,W-MG,y,0.4); y-=10;
+    }
+    var rows=dayRows(d, M.nc);
+    rows.forEach(function(cells){
+      if(y-LH<MG+8){ startPage(); contHead(); }
+      for(var c=0;c<M.nc;c++){
+        var it=cells[c];
+        if(!it) continue;
+        var s=String(it.num)+(it.note?' - '+it.note:'');
+        T(fitTxt(s,colW-2,8,false), colX(c), y, 8, false);
+      }
+      y-=LH;
     });
-    out.push('');
+    y-=3;
   });
-  return out.join('\n');
+
+  var contents=pages.map(function(o){
+    return o.join('\n').replace(/[^\x09\x0A\x0D\x20-\x7E]/g,'?');
+  });
+  return assemblePDF(contents);
 }
 
-/* ---------- print ---------- */
+/* ================= Word (.doc = HTML) ================= */
+function buildWord(M){
+  var name=fileNameFor(M);
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" '+
+    'xmlns:w="urn:schemas-microsoft-com:office:word" '+
+    'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">'+
+    '<title>'+esc(name)+'</title><style>'+
+    '@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1cm}'+
+    'body{font-family:Calibri,Arial,sans-serif;font-size:9pt;color:#111}'+
+    'p{margin:0 0 4pt}'+
+    '.ttl{font-size:16pt;font-weight:bold}'+
+    '.sub{font-size:9pt;color:#444}'+
+    '.tot{font-size:11pt;font-weight:bold;margin:8pt 0 6pt}'+
+    '.tot span{margin-right:16pt}'+
+    'table{border-collapse:collapse;width:100%}'+
+    'td,th{border:0.75pt solid #b9c3d3;padding:2pt 4pt;vertical-align:top;font-size:8.5pt}'+
+    'th{background:#eef3fb;font-weight:bold;font-size:9pt;text-align:left}'+
+    '.cn{color:#555;font-weight:bold}.num{font-weight:bold}'+
+    '.nt{color:#8a5a00;font-size:7.5pt}.dt{background:#f2f5fa;font-weight:bold}'+
+    '</style></head><body>';
+
+  h+='<p class="ttl">Order Report</p>';
+  h+='<p class="sub">'+esc(M.label+(M.days.length>1?' - '+M.days.length+' din':'')+
+     ' - '+M.total+' orders')+'</p>';
+  h+='<p class="tot"><span>Grand Total: '+M.gt+'</span><span>Return Total: '+M.ret+'</span></p>';
+
+  h+='<table><tr>';
+  for(var i=0;i<M.nc;i++) h+='<th>'+esc(M.cats[i].n)+'</th>';
+  h+='</tr><tr>';
+  for(var i2=0;i2<M.nc;i2++) h+='<td class="cn">'+M.catTot[i2]+'</td>';
+  h+='</tr>';
+
+  M.days.forEach(function(d){
+    if(M.days.length>1)
+      h+='<tr><td class="dt" colspan="'+M.nc+'">'+esc(d.date)+'</td></tr>';
+    h+='<tr>';
+    for(var i=0;i<M.nc;i++) h+='<td class="cn">'+d.cols[i].length+'</td>';
+    h+='</tr>';
+    dayRows(d, M.nc).forEach(function(cells){
+      h+='<tr>';
+      for(var c=0;c<M.nc;c++){
+        var it=cells[c];
+        h+='<td>'+(it?('<span class="num">'+it.num+'</span>'+
+             (it.note?' <span class="nt">'+esc(it.note)+'</span>':'')):'')+'</td>';
+      }
+      h+='</tr>';
+    });
+  });
+
+  h+='</table></body></html>';
+  return h;
+}
+
+/* ================= Excel (.xls = HTML table) ================= */
+function buildExcel(M){
+  var name=fileNameFor(M);
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" '+
+    'xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'+
+    '<title>'+esc(name)+'</title>'+
+    '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>'+
+    '<x:Name>Order Report</x:Name><x:WorksheetOptions><x:DisplayGridlines/>'+
+    '</x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->'+
+    '<style>td,th{font-family:Calibri,Arial;font-size:10pt;vertical-align:top}'+
+    '.ttl{font-size:15pt;font-weight:bold}.sub{font-size:9pt;color:#444}'+
+    '.hdr{background:#EAF1FB;font-weight:bold}.cnt{font-weight:bold;color:#555}'+
+    '.nt{color:#8A5A00;font-size:9pt}.dt{background:#F2F5FA;font-weight:bold}'+
+    '</style></head><body>';
+
+  h+='<table border="1" cellspacing="0" cellpadding="3">';
+  h+='<tr><td class="ttl" colspan="'+M.nc+'">Order Report</td></tr>';
+  h+='<tr><td class="sub" colspan="'+M.nc+'">'+esc(M.label+
+     (M.days.length>1?' - '+M.days.length+' din':'')+' - '+M.total+' orders')+'</td></tr>';
+  h+='<tr><td class="hdr" colspan="'+M.nc+'">Grand Total: '+M.gt+
+     '   |   Return Total: '+M.ret+'</td></tr>';
+  h+='<tr>';
+  for(var i=0;i<M.nc;i++) h+='<td class="hdr">'+esc(M.cats[i].n)+'</td>';
+  h+='</tr><tr>';
+  for(var i2=0;i2<M.nc;i2++) h+='<td class="cnt">'+M.catTot[i2]+'</td>';
+  h+='</tr>';
+
+  M.days.forEach(function(d){
+    if(M.days.length>1)
+      h+='<tr><td class="dt" colspan="'+M.nc+'">'+esc(d.date)+'</td></tr>';
+    h+='<tr>';
+    for(var i=0;i<M.nc;i++) h+='<td class="cnt">'+d.cols[i].length+'</td>';
+    h+='</tr>';
+    dayRows(d, M.nc).forEach(function(cells){
+      h+='<tr>';
+      for(var c=0;c<M.nc;c++){
+        var it=cells[c];
+        if(!it){ h+='<td></td>'; continue; }
+        if(it.note) h+='<td>'+it.num+' - '+esc(it.note)+'</td>';
+        else h+='<td>'+it.num+'</td>';
+      }
+      h+='</tr>';
+    });
+  });
+
+  h+='</table></body></html>';
+  return h;
+}
+
+/* ---------- file builders ---------- */
+function makeFile(M, fmt){
+  var base=fileNameFor(M), data, mime, name;
+  if(fmt==='pdf'){ data=buildPDF(M); mime='application/pdf'; name=base+'.pdf'; }
+  else if(fmt==='doc'){ data=buildWord(M); mime='application/msword'; name=base+'.doc'; }
+  else { data=buildExcel(M); mime='application/vnd.ms-excel'; name=base+'.xls'; }
+
+  var blob=new Blob([data],{type:mime});
+  try{ return new File([blob], name, {type:mime}); }
+  catch(e){ blob.name=name; return blob; }
+}
+
+function downloadFile(f){
+  var url=URL.createObjectURL(f);
+  var a=document.createElement('a');
+  a.href=url; a.download=f.name||'report';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2500);
+}
+
+/* ---------- info line ---------- */
+function infoLine(){
+  if(!CUR) return;
+  var nm=fileNameFor(CUR)+'.'+extOf(state.fmt);
+  var avail=CUR.avail||PAGE_H, vis=Math.round(CUR.vis||0);
+  var ok=vis<=avail+0.5;
+  var canFile=false;
+  try{
+    var probe=new File([new Blob(['x'])],'p.'+extOf(state.fmt),{type:'application/octet-stream'});
+    canFile = !!(navigator.canShare && navigator.canShare({files:[probe]}));
+  }catch(e){ canFile=false; }
+
+  $('fitInfo').innerHTML=
+    'File: <b>'+esc(nm)+'</b> · Content <b>'+vis+'px</b> / <b>'+avail+'px</b> · '+
+    (ok?'<b class="ok">FIT ✓</b>':'<b class="bad">OVERFLOW ✗</b>')+
+    ' · Share: '+(navigator.share?'<b class="ok">✓</b>':'<b class="bad">✗</b>')+
+    ' · File share: '+(canFile?'<b class="ok">✓</b>':'<b class="bad">✗</b>');
+}
+
+/* ---------- actions ---------- */
 function printReport(){
   fit();
   var old=document.title;
-  document.title=reportFileName();          // PDF/save me yahi naam aata hai
+  document.title=fileNameFor(CUR);
   var pg=$('page');
-  void pg.offsetHeight;                     // reflow force
+  void pg.offsetHeight;
   window.print();
   window.onafterprint=function(){ document.title=old; window.onafterprint=null; };
   setTimeout(function(){ if(document.title!==old) document.title=old; }, 3000);
 }
 
-/* ---------- save ---------- */
-function saveReport(){
-  var name=reportFileName()+'.txt';
-  var blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url; a.download=name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-  toast('Saved: '+name);
-}
-
-/* ---------- share ---------- */
 function shareReport(){
-  var name=reportFileName();
-  var text=reportText();
+  var f=makeFile(CUR, state.fmt);
+  var title=fileNameFor(CUR);
 
-  // 1) file ke sath share (agar browser support kare)
-  if(navigator.share && navigator.canShare){
+  if(navigator.share){
     try{
-      var f=new File([text], name+'.txt', {type:'text/plain'});
-      if(navigator.canShare({files:[f]})){
-        navigator.share({title:name, text:text, files:[f]})
-          .then(function(){ toast('Share ho gaya (file ke sath)'); })
-          .catch(function(e){
-            if(e && e.name==='AbortError') return;
-            shareText(name,text);
-          });
-        return;
-      }
+      if(navigator.canShare && !navigator.canShare({files:[f]})) throw new Error('nofile');
+      navigator.share({files:[f], title:title, text:title})
+        .then(function(){ toast('Share ho gaya: '+f.name); })
+        .catch(function(e){
+          if(e && e.name==='AbortError') return;
+          downloadFile(f);
+          toast('Share nahi hua — file save kar di: '+f.name);
+        });
+      return;
     }catch(e){ /* fall through */ }
   }
-  shareText(name,text);
-}
-
-function shareText(name,text){
-  // 2) sirf text share
-  if(navigator.share){
-    navigator.share({title:name, text:text})
-      .then(function(){ toast('Share ho gaya (text)'); })
-      .catch(function(e){
-        if(e && e.name==='AbortError') return;
-        copyFallback(text);
-      });
-    return;
-  }
-  copyFallback(text);
-}
-
-function copyFallback(text){
-  // 3) share support nahi → clipboard
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text)
-      .then(function(){ toast('Share support nahi — report clipboard me copy ho gayi'); })
-      .catch(function(){ toast('Share/copy available nahi — Save dabayein'); });
-  }else{
-    toast('Share/copy available nahi — Save dabayein');
-  }
+  downloadFile(f);
+  toast('Is device par file-share support nahi — file save kar di');
 }
 
 /* ---------- controls ---------- */
@@ -413,11 +628,15 @@ $('dDays').onchange=function(){state.days=+this.value;render();};
 $('dPer').onchange=function(){state.perDay=+this.value;render();};
 $('dCats').onchange=function(){state.cats=+this.value;render();};
 $('dFit').onchange=function(){state.autoFit=this.checked;fit();infoLine();};
-$('dDhead').onchange=function(){state.dhead=this.checked;render();};
+$('fmt').onchange=function(){state.fmt=this.value;infoLine();};
 
-$('btnPrint').onclick=printReport;
-$('btnSave').onclick=saveReport;
 $('btnShare').onclick=shareReport;
+$('btnSave').onclick=function(){
+  var f=makeFile(CUR,state.fmt);
+  downloadFile(f);
+  toast('Saved: '+f.name);
+};
+$('btnPrint').onclick=printReport;
 
 render();
 })();
