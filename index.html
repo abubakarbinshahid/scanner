@@ -4,404 +4,260 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1120">
-<title>Demo · Totals + Dispatched Bina Note</title>
+<title>Demo · Report page fit (Issue 4)</title>
 <style>
 :root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:720px;padding:14px 14px 40px;background:var(--bg);color:var(--txt);
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1180px;padding:14px 14px 40px;background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
-h1{font-size:17.5px;margin:2px 0 4px}
-h2{font-size:13.5px;margin:0;color:#c9d8f5}
+h1{font-size:17px;margin:2px 0 4px}
 .sub{margin:0;color:var(--mut);font-size:12.5px;line-height:1.45}
-.sec{margin-top:16px}
-.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.sech-actions{display:flex;gap:6px}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
-.pills::-webkit-scrollbar{display:none}
-.pills button{flex:0 0 auto;background:#162238;border:1px solid var(--line);color:#b9c9e8;
-  padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
-.pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;
-  padding:10px 10px 9px 13px;min-height:78px;overflow:hidden;cursor:pointer;
-  transition:transform .07s ease,border-color .15s}
-.card:active{transform:scale(.975)}
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#4f8cff)}
-.card.flat{cursor:default}
-.card.flat:active{transform:none}
-.card.orphan{cursor:default;border-style:dashed}
-.card.orphan::before{background:#64748b}
-.card.note{border-style:dashed;border-color:#3d4f7a}
-.card.note::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
-.cname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#d5e2fb}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}
-.role{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
-  background:#233457;color:#a9c1ec;padding:2px 5px;border-radius:99px}
-.cnum{font-size:24px;font-weight:800;line-height:1;margin-top:6px;letter-spacing:-.3px;
-  font-variant-numeric:tabular-nums}
-.csub{font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.3}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px;min-height:78px}
-.tlab{font-size:10.5px;font-weight:700;color:#b9c9e8;line-height:1.2;min-height:26px}
-.tnum{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin-top:4px}
-.tsub{font-size:10.5px;color:var(--mut);margin-top:3px}
-.tile.t-all{background:linear-gradient(135deg,#17284c,#121b2f);border-color:#2c4b88}
-.tile.t-ret{background:linear-gradient(135deg,#2a1620,#161a26);border-color:#4a2230}
-.tile.t-ret .tnum{color:#ff8f8f}
-.ghost{background:transparent;border:1px solid var(--line);color:#a9bde0;
-  font-size:11.5px;padding:5px 9px;border-radius:9px;cursor:pointer}
-.ghost:active{background:#1a2742}
-.catlist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.crow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
-  border-radius:12px;padding:9px 10px}
-.swatch{width:12px;height:12px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.05)}
-.cinfo{flex:1;min-width:0}
-.cname2{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmeta{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-top:2px}
-.cmeta select{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;border-radius:7px;
-  font-size:11px;padding:2px 4px}
-.del{background:transparent;border:1px solid #3a2a3a;color:#ff8f8f;width:30px;height:30px;
-  border-radius:9px;font-size:14px;cursor:pointer;flex:0 0 auto}
-.del:active{background:#3a2030}
-.addform{display:flex;gap:6px;flex-wrap:wrap}
-.addform input{flex:1 1 150px;min-width:0;background:#0f1a2e;border:1px solid var(--line);
-  color:var(--txt);border-radius:10px;padding:10px;font-size:13.5px;outline:none}
-.addform input:focus{border-color:var(--acc)}
-.addform select{background:#0f1a2e;border:1px solid var(--line);color:#b9c9e8;border-radius:10px;
-  padding:0 6px;font-size:12.5px;max-width:170px}
-.addform button{background:var(--acc);border:0;color:#fff;font-weight:700;border-radius:10px;
-  padding:10px 14px;font-size:13px;cursor:pointer}
-.log{background:#0f182b;border:1px solid var(--line);border-radius:12px;padding:8px 10px;
-  font-size:12px;color:#b9c9e8;min-height:44px;max-height:150px;overflow:auto;
-  display:flex;flex-direction:column;gap:4px}
-.log .lt{color:#6f84ab;font-variant-numeric:tabular-nums;margin-right:6px}
-.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:14px;
-  text-align:center;color:var(--mut);font-size:12.5px}
-.hint{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.4}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.ctrls label{font-size:12px;color:#b9c9e8;display:flex;align-items:center;gap:6px}
+.ctrls select{background:#0f1a2e;border:1px solid var(--line);color:#e9effc;border-radius:9px;
+  padding:6px 8px;font-size:12.5px}
+.ctrls input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
+.btn{background:var(--acc);border:0;color:#fff;font-weight:700;border-radius:10px;
+  padding:9px 14px;font-size:13px;cursor:pointer}
+.btn:active{opacity:.85}
+.info{font-size:12px;color:#b9c9e8;background:#0f182b;border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.5}
+.ok{color:#4ade80}.bad{color:#ff8f8f}
+#pageWrap{overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0e1626}
+#page{position:relative;width:1078px;height:740px;background:#fff;color:#111;overflow:hidden;
+  border:1px solid #cfd8e8;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#pageInner{position:absolute;left:0;top:0;width:100%;transform-origin:top left}
+
+/* ---------- report (paper) ---------- */
+.rep{color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  border-bottom:2px solid #111;padding-bottom:4px}
+.rtitle{font-size:19px;font-weight:800;letter-spacing:.2px}
+.rsub{font-size:11px;color:#444}
+.totrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 0;padding-bottom:3px}
+.tbox{border:1px solid #c3ccdb;border-radius:6px;padding:4px 8px;background:#f6f8fc}
+.tbox.gt{background:#eaf1ff;border-color:#8fb0e8}
+.tl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5a6678}
+.tv{font-size:19px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.day{border-top:1px solid #d9dee8;padding:4px 0 3px}
+.dhead{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;margin-bottom:2px}
+.dmeta{font-weight:600;color:#444}
+.cols{display:flex;gap:7px}
+.col{flex:1 1 0;min-width:0}
+.ct{display:flex;justify-content:space-between;gap:4px;font-size:9.5px;font-weight:700;
+  border-bottom:1px solid #c9d2e0;padding-bottom:1px;margin-bottom:2px;color:#222}
+.nums{font-size:10px;line-height:1.38;color:#111;word-break:break-word;font-variant-numeric:tabular-nums}
+.nil{color:#aaa}
+
+.foot{margin-top:14px;font-size:11.5px;color:var(--mut);line-height:1.5}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 landscape;margin:6mm}
+  html,body{background:#fff;margin:0;padding:0;max-width:none}
+  body>*{display:none!important}
+  #pageWrap{display:block!important;overflow:visible!important;border:0!important;padding:0!important;
+    margin:0!important;background:#fff!important;border-radius:0!important;width:auto!important;height:auto!important}
+  #pageWrap #page{width:285mm;height:196mm;border:0!important;box-shadow:none!important;margin:0!important}
+}
 </style>
 </head>
 <body>
 
-<div>
-  <h1>Issue 3 — Totals + Dispatched Bina Note</h1>
-  <p class="sub">Grand Total (Return ke ilawa) alag, Return Total alag.
-  Aur <b>Dispatched · Bina Note</b> me wo sab orders jo scan ya manual add hue aur unke sath note nahi.</p>
+<header>
+  <h1>Issue 4 — Report print page (auto-fit)</h1>
+  <p class="sub">Report ki height har din badalti hai. Auto-fit ON par hamesha ek page.
+  OFF kar ke <b>Print test</b> dabayein → purana masla (toota hua / extra page) wapas.</p>
+
+  <div class="ctrls">
+    <label>Din
+      <select id="dDays">
+        <option value="1">1</option>
+        <option value="3">3</option>
+        <option value="7" selected>7</option>
+        <option value="14">14</option>
+        <option value="30">30</option>
+      </select>
+    </label>
+    <label>Orders/din
+      <select id="dPer">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30" selected>30</option>
+        <option value="50">50</option>
+        <option value="80">80</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="dFit" checked> Auto-fit</label>
+    <button class="btn" id="btnPrint">🖨 Print test</button>
+  </div>
+
+  <div class="info" id="fitInfo"></div>
+</header>
+
+<div id="pageWrap">
+  <div id="page"><div id="pageInner"></div></div>
 </div>
 
-<section class="sec">
-  <div class="pills" id="pills"></div>
-  <div class="grid2" id="totals"></div>
-</section>
-
-<section class="sec">
-  <div class="sech"><h2>Dispatch</h2><span class="role">scan + manual</span></div>
-  <div id="disp"></div>
-  <div class="hint">Sirf woh orders ginte hain jinme note nahi — chahe scan se aaye ya manual add ho.</div>
-</section>
-
-<section class="sec">
-  <div class="sech">
-    <h2>Categories</h2>
-    <div class="sech-actions">
-      <button id="undoBtn" class="ghost" hidden>↩ Undo</button>
-      <button id="resetBtn" class="ghost">↺ Reset</button>
-    </div>
-  </div>
-  <div class="grid" id="cards"></div>
-  <div class="hint">Card par tap → us category me aaj ka 1 order (bina note) add hoga.</div>
-
-  <div id="retSec" style="margin-top:12px">
-    <div class="sech"><h2>Return</h2><span class="role">alag</span></div>
-    <div class="grid" id="retCards"></div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="sech"><h2>Test order (scan / manual)</h2></div>
-  <form id="addOrderForm" class="addform">
-    <select id="oCats"></select>
-    <input id="oNote" placeholder="Note (khali = bina note)" autocomplete="off">
-    <button type="submit">＋ Add</button>
-  </form>
-  <div class="hint">Note khali chhod dein → order <b>Dispatched · Bina Note</b> me ginega.
-  Note likha → wahan nahi ginega.</div>
-</section>
-
-<section class="sec">
-  <div class="sech"><h2>Categories manage</h2></div>
-  <div id="catList" class="catlist"></div>
-  <form id="addForm" class="addform">
-    <input id="newName" placeholder="Nayi category (e.g. Blocked)" maxlength="24" autocomplete="off">
-    <select id="newRole" title="Type"></select>
-    <button type="submit">＋ Add</button>
-  </form>
-</section>
-
-<section class="sec">
-  <h2>Log</h2>
-  <div id="log" class="log"></div>
-</section>
+<footer class="foot">
+  Preview ko side me scroll karein (A4 landscape 285×196mm ke barabar). Print par sirf page
+  jayega — controls nahi. Auto-fit print se thik pehle dobara chalta hai, phir
+  <code>void page.offsetHeight</code> ke baad <code>print()</code>.
+</footer>
 
 <script>
 (function(){
 'use strict';
 
-var PALETTE=['#ff6b6b','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#14b8a6','#eab308','#6366f1','#f97316'];
-var ROLES=[['','Normal'],['packed','Packed'],['dispatch','Dispatch'],['return','Return'],['replacement','Replacement']];
-var PERIODS=[['today','Aaj'],['yesterday','Kal'],['week','7 din'],['month','Mahina'],['all','Sab']];
-var PLABEL={today:'aaj',yesterday:'kal',week:'7 din',month:'is mahine',all:'sab time'};
-var DAY=86400000,H=3600000;
-
-var S={cats:[],orders:[],nextId:1,nextNum:2001,period:'today',lastDel:null};
-var logs=[];
+var DAY=86400000;
+var PAGE_H=740;                 // 196mm @96dpi (print area)
+var CATS=[
+  {n:'Today',          r:''},
+  {n:'Packed',         r:'packed'},
+  {n:'Dispatch Today', r:'dispatch'},
+  {n:'Return Today',   r:'return'},
+  {n:'Replacement',    r:'replacement'}
+];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var state={days:7, perDay:30, autoFit:true};
 
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(m){
-  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
-function catById(id){return S.cats.find(function(c){return c.id===id;});}
-function roleOf(id){var c=catById(id);return c?c.role:'';}
-function roleLabel(v){var m={packed:'Packed',dispatch:'Dispatch',return:'Return',replacement:'Replacement'};return m[v]||'Normal';}
-function log(msg){logs.unshift({ts:Date.now(),msg:msg});if(logs.length>24)logs.pop();}
-function addOrder(catId,note,ts){
-  var o={id:S.nextId++,num:String(S.nextNum++),catId:catId,note:(note||'').trim(),ts:ts||Date.now()};
-  S.orders.push(o); return o;
+function pad2(n){return (n<10?'0':'')+n;}
+function rng(seed){
+  return function(){
+    seed=seed+0x6D2B79F5|0;
+    var t=Math.imul(seed^seed>>>15,1|seed);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function tbox(l,v,gt){
+  return '<div class="tbox'+(gt?' gt':'')+'"><div class="tl">'+l+'</div><div class="tv">'+v+'</div></div>';
 }
 
-function seed(){
-  S.cats=[
-    {id:1,name:'Today',color:'#3b82f6',role:''},
-    {id:2,name:'Packed',color:'#22c55e',role:'packed'},
-    {id:3,name:'Dispatch Today',color:'#f59e0b',role:'dispatch'},
-    {id:4,name:'Return Today',color:'#ff6b6b',role:'return'},
-    {id:5,name:'Replacement',color:'#a855f7',role:'replacement'}
-  ];
-  S.nextId=6;S.nextNum=2001;S.orders=[];S.period='today';S.lastDel=null;logs=[];
-  var now=new Date();
-  var sod=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  var span=Math.max(180000,Date.now()-sod);
-  var today=[[1,''],[1,''],[2,''],[2,'2 pcs extra'],[3,''],[3,''],[3,'urgent'],[4,''],[5,'']];
-  today.forEach(function(x,i){
-    addOrder(x[0],x[1],sod+Math.round(span*(i+1)/(today.length+1)));
-  });
-  var yest=[[1,''],[2,''],[3,''],[4,'damaged'],[5,'']];
-  yest.forEach(function(x,i){addOrder(x[0],x[1],sod-DAY+(9+i)*H);});
-  [[2,''],[3,''],[3,'']].forEach(function(x,i){addOrder(x[0],x[1],sod-2*DAY+(10+i)*H);});
-  [[3,''],[4,''],[2,'']].forEach(function(x,i){addOrder(x[0],x[1],sod-8*DAY+(11+i)*H);});
-}
-
-function range(p){
-  var now=new Date();
-  var sod=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  if(p==='today') return [sod,sod+DAY];
-  if(p==='yesterday') return [sod-DAY,sod];
-  if(p==='week') return [sod-6*DAY,sod+DAY];
-  if(p==='month'){var m=new Date(now.getFullYear(),now.getMonth(),1).getTime();return [m,sod+DAY];}
-  return [0,Infinity];
-}
-function list(){
-  var r=range(S.period);
-  return S.orders.filter(function(o){return o.ts>=r[0]&&o.ts<r[1];});
-}
-
-function stats(){
-  var L=list(), map={}, orphan=0, ret=0, noNote=0, withNote=0;
-  var ids={}; S.cats.forEach(function(c){ids[c.id]=true;});
-  L.forEach(function(o){
-    map[o.catId]=(map[o.catId]||0)+1;
-    if(!ids[o.catId]) orphan++;
-    if(roleOf(o.catId)==='return') ret++;
-    if(!o.note) noNote++; else withNote++;
-  });
-  var total=L.length;
-  return {total:total,ret:ret,exRet:total-ret,noNote:noNote,withNote:withNote,map:map,orphan:orphan};
-}
-
-function renderPills(){
-  $('pills').innerHTML=PERIODS.map(function(p){
-    return '<button data-p="'+p[0]+'" class="'+(S.period===p[0]?'on':'')+'">'+p[1]+'</button>';
-  }).join('');
-  $('pills').querySelectorAll('button').forEach(function(b){
-    b.onclick=function(){S.period=b.dataset.p;render();};
-  });
-}
-
-function renderTotals(){
-  var c=stats(),lab=PLABEL[S.period];
-  $('totals').innerHTML=
-    '<div class="tile t-all"><div class="tlab">Grand Total</div>'+
-      '<div class="tnum">'+c.exRet+'</div><div class="tsub">'+lab+' · Return ke ilawa</div></div>'+
-    '<div class="tile t-ret"><div class="tlab">Return Total</div>'+
-      '<div class="tnum">'+c.ret+'</div><div class="tsub">alag</div></div>';
-}
-
-function renderDisp(){
-  var c=stats(),lab=PLABEL[S.period];
-  $('disp').innerHTML=
-    '<div class="card flat note">'+
-      '<div class="cname">Dispatched · Bina Note<span class="role">scan + manual</span></div>'+
-      '<div class="cnum">'+c.noNote+'</div>'+
-      '<div class="csub">'+lab+' · sab categories · note ke sath: '+c.withNote+'</div>'+
-    '</div>';
-}
-
-function cardHTML(cat,n,lab){
-  return '<div class="card"'+(cat.role==='return'?'':' data-cat="'+cat.id+'"')+
-    ' style="--c:'+cat.color+'">'+
-    '<div class="cname"><span class="dot"></span>'+esc(cat.name)+
-      (cat.role?'<span class="role">'+roleLabel(cat.role)+'</span>':'')+'</div>'+
-    '<div class="cnum">'+n+'</div><div class="csub">'+lab+'</div></div>';
-}
-
-function bindCards(el){
-  el.querySelectorAll('.card[data-cat]').forEach(function(node){
-    node.onclick=function(){
-      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
-      var o=addOrder(id,'');
-      log('＋ Bina note: #'+o.num+' · '+cat.name);
-      render();
-    };
-  });
-}
-
-function renderCards(){
-  var c=stats(),lab=PLABEL[S.period];
-  var normal=S.cats.filter(function(x){return x.role!=='return';});
-  var rets=S.cats.filter(function(x){return x.role==='return';});
-
-  var h='';
-  normal.forEach(function(cat){h+=cardHTML(cat,c.map[cat.id]||0,lab);});
-  if(c.orphan){
-    h+='<div class="card orphan"><div class="cname">Bina category</div>'+
-       '<div class="cnum">'+c.orphan+'</div><div class="csub">deleted category ke orders</div></div>';
+function buildData(){
+  var rnd=rng(9001+state.days*131+state.perDay*17);
+  var today=new Date(); today.setHours(0,0,0,0);
+  var days=[], num=1001;
+  for(var d=state.days-1; d>=0; d--){
+    var ts=today.getTime()-d*DAY;
+    var items=[];
+    for(var i=0;i<state.perDay;i++){
+      items.push({num:num++, ci:Math.floor(rnd()*CATS.length)});
+    }
+    days.push({ts:ts, items:items});
   }
-  if(!normal.length && !c.orphan){
-    h='<div class="empty">Koi category nahi — niche se add karein.</div>';
-  }
-  var el=$('cards'); el.innerHTML=h; bindCards(el);
-
-  $('retSec').hidden=rets.length===0;
-  var rh=rets.map(function(cat){return cardHTML(cat,c.map[cat.id]||0,lab);}).join('');
-  var rel=$('retCards'); rel.innerHTML=rh; bindCards(rel);
-}
-
-function renderCats(){
-  var totals={};
-  S.orders.forEach(function(o){totals[o.catId]=(totals[o.catId]||0)+1;});
-  var el=$('catList');
-  if(!S.cats.length){
-    el.innerHTML='<div class="empty">Koi category nahi.</div>';
-  }else{
-    el.innerHTML=S.cats.map(function(cat){
-      return '<div class="crow">'+
-        '<span class="swatch" style="background:'+cat.color+'"></span>'+
-        '<div class="cinfo"><div class="cname2">'+esc(cat.name)+'</div>'+
-          '<div class="cmeta"><span>'+(totals[cat.id]||0)+' orders</span><span>·</span>'+
-            '<select data-role="'+cat.id+'">'+
-              ROLES.map(function(r){
-                return '<option value="'+r[0]+'"'+(cat.role===r[0]?' selected':'')+'>'+r[1]+'</option>';
-              }).join('')+
-            '</select></div></div>'+
-        '<button class="del" data-del="'+cat.id+'">✕</button></div>';
-    }).join('');
-  }
-  el.querySelectorAll('[data-role]').forEach(function(sel){
-    sel.onchange=function(){
-      var cat=catById(+sel.dataset.role);
-      if(cat){cat.role=sel.value;log('✎ Type badla: '+cat.name+' → '+roleLabel(cat.role));render();}
-    };
-  });
-  el.querySelectorAll('[data-del]').forEach(function(btn){
-    btn.onclick=function(){delCat(+btn.dataset.del);};
-  });
-}
-
-function renderOCats(){
-  var sel=$('oCats');
-  var cur=sel.value;
-  sel.innerHTML=S.cats.length?S.cats.map(function(c){
-    return '<option value="'+c.id+'">'+esc(c.name)+(c.role?' · '+roleLabel(c.role):'')+'</option>';
-  }).join(''):'<option value="">— koi category nahi —</option>';
-  if(cur && S.cats.some(function(c){return String(c.id)===String(cur);})) sel.value=cur;
-}
-
-function renderLog(){
-  var el=$('log');
-  if(!logs.length){el.innerHTML='<div style="color:#6f84ab">Abhi koi event nahi.</div>';return;}
-  el.innerHTML=logs.slice(0,8).map(function(l){
-    var d=new Date(l.ts);
-    var t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-    return '<div><span class="lt">'+t+'</span>'+esc(l.msg)+'</div>';
-  }).join('');
-}
-
-function delCat(id){
-  var i=S.cats.findIndex(function(c){return c.id===id;});
-  if(i<0) return;
-  var cat=S.cats[i];
-  var n=S.orders.filter(function(o){return o.catId===id;}).length;
-  S.lastDel={cat:cat,index:i};
-  S.cats.splice(i,1);
-  log('✕ Delete: '+cat.name+(n?' · '+n+' orders "Bina category" me':' · 0 orders'));
-  render();
-}
-function undoDel(){
-  if(!S.lastDel) return;
-  S.cats.splice(Math.min(S.lastDel.index,S.cats.length),0,S.lastDel.cat);
-  log('↩ Undo: '+S.lastDel.cat.name+' wapas');
-  S.lastDel=null;
-  render();
+  return days;
 }
 
 function render(){
-  renderPills();
-  renderTotals();
-  renderDisp();
-  renderCards();
-  renderCats();
-  renderOCats();
-  renderLog();
-  $('undoBtn').hidden=!S.lastDel;
+  var days=buildData();
+  var tot={total:0,disp:0,rep:0,ret:0};
+
+  days.forEach(function(d){
+    d.items.forEach(function(it){
+      var r=CATS[it.ci].r;
+      tot.total++;
+      if(r==='dispatch')tot.disp++;
+      else if(r==='replacement')tot.rep++;
+      else if(r==='return')tot.ret++;
+    });
+  });
+  var gt=tot.disp+tot.rep;
+
+  function fd(ts){var d=new Date(ts);return pad2(d.getDate())+' '+MON[d.getMonth()]+' '+d.getFullYear();}
+  var from=fd(days[0].ts), to=fd(days[days.length-1].ts);
+
+  var h='';
+  h+='<div class="rhead"><div class="rtitle">Order Report</div>'+
+     '<div class="rsub">'+from+(from!==to?' — '+to:'')+' · '+
+     days.length+' din · '+tot.total+' orders</div></div>';
+
+  h+='<div class="totrow">'+
+      tbox('Dispatch',tot.disp)+tbox('Replacement',tot.rep)+
+      tbox('Return',tot.ret)+tbox('Grand Total',gt,true)+
+     '</div>';
+
+  days.forEach(function(d){
+    var dt=new Date(d.ts);
+    var c={disp:0,rep:0,ret:0};
+    d.items.forEach(function(it){
+      var r=CATS[it.ci].r;
+      if(r==='dispatch')c.disp++;
+      else if(r==='replacement')c.rep++;
+      else if(r==='return')c.ret++;
+    });
+    h+='<div class="day">';
+    h+='<div class="dhead"><span>'+DOW[dt.getDay()]+', '+pad2(dt.getDate())+' '+
+       MON[dt.getMonth()]+' '+dt.getFullYear()+'</span>'+
+       '<span class="dmeta">Total '+d.items.length+' · Dispatch '+c.disp+
+       ' · Replacement '+c.rep+' · Return '+c.ret+'</span></div>';
+    h+='<div class="cols">';
+    CATS.forEach(function(cat,ci){
+      var list=d.items.filter(function(it){return it.ci===ci;})
+        .map(function(it){return it.num;})
+        .sort(function(a,b){return a-b;});
+      h+='<div class="col"><div class="ct"><span>'+cat.n+'</span><span>'+
+         list.length+'</span></div><div class="nums">'+
+         (list.length?list.join(', '):'<span class="nil">—</span>')+'</div></div>';
+    });
+    h+='</div></div>';
+  });
+
+  $('pageInner').innerHTML='<div class="rep">'+h+'</div>';
+  fit();
 }
 
-$('newRole').innerHTML=ROLES.map(function(r){
-  return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('');
+/* ---------- auto-fit ---------- */
+function info(scale, vis, avail){
+  var ok=vis<=avail+0.5;
+  var extra=(scale<0.62&&ok)?' · <span style="color:#f59e0b">text chhota ho raha hai</span>':'';
+  $('fitInfo').innerHTML='Content <b>'+Math.round(vis)+'px</b> · Available <b>'+avail+'px</b> · '+
+    'Scale <b>'+scale.toFixed(2)+'</b> · '+
+    (ok?'<b class="ok">FIT ✓ ek page</b>':'<b class="bad">OVERFLOW ✗ — page tootega</b>')+extra;
+}
 
-$('addOrderForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var catId=+$('oCats').value;
-  if(!catId) return;
-  var note=$('oNote').value.trim();
-  var o=addOrder(catId,note);
-  var c=catById(catId);
-  log((note?'＋ Note ke sath: ':'＋ Bina note: ')+'#'+o.num+' · '+(c?c.name:'?'));
-  $('oNote').value='';
-  render();
-});
+function fit(){
+  var inner=$('pageInner'), avail=PAGE_H;
+  inner.style.transformOrigin='top left';
 
-$('addForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var inp=$('newName'), name=inp.value.trim();
-  if(!name) return;
-  if(S.cats.some(function(c){return c.name.toLowerCase()===name.toLowerCase();})){
-    log('⚠ "'+name+'" pehle se hai');render();return;
+  if(!state.autoFit){
+    inner.style.width='100%';
+    inner.style.transform='none';
+    var h0=inner.scrollHeight;
+    info(1,h0,avail);
+    return;
   }
-  var used=new Set(S.cats.map(function(c){return c.color;}));
-  var color=PALETTE.find(function(x){return !used.has(x);})||PALETTE[S.cats.length%PALETTE.length];
-  var cat={id:S.nextId++,name:name,color:color,role:$('newRole').value};
-  S.cats.push(cat);
-  inp.value='';
-  log('＋ Category add: '+name+' ('+roleLabel(cat.role)+')');
-  render();
-});
 
-$('undoBtn').onclick=undoDel;
-$('resetBtn').onclick=function(){seed();log('↺ Reset');render();};
+  var s=1;
+  for(var i=0;i<10;i++){
+    inner.style.width=(100/s)+'%';
+    inner.style.transform='scale('+s+')';
+    var hh=inner.scrollHeight*s;
+    if(hh<=avail+0.5) break;
+    s=s*(avail/hh)*0.99;                 // thoda extra squeeze (safety)
+    if(s<0.38){ s=0.38; break; }
+  }
+  inner.style.width=(100/s)+'%';
+  inner.style.transform='scale('+s+')';
+  var finalVis=inner.scrollHeight*s;
+  info(s,finalVis,avail);
+}
 
-seed();
-log('Demo ready · 9 aaj ke orders (7 bina note)');
+/* ---------- controls ---------- */
+$('dDays').onchange=function(){state.days=+this.value;render();};
+$('dPer').onchange=function(){state.perDay=+this.value;render();};
+$('dFit').onchange=function(){state.autoFit=this.checked;fit();};
+
+$('btnPrint').onclick=function(){
+  fit();                               // print se thik pehle dobara naapo
+  var pg=$('page');
+  void pg.offsetHeight;                // layout reflow force (warna purani height ke sath print hota hai)
+  window.print();
+};
+
 render();
-
 })();
 </script>
 </body>
