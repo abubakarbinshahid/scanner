@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Scanner Fix — Demo</title>
+<title>Scanner Fix — Demo v2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -15,28 +15,32 @@ button{cursor:pointer}
 .ib{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(120,160,255,.18);color:#b9c9e2;font-size:15px;display:grid;place-items:center}
 .wrap{padding:12px;max-width:560px;margin:0 auto}
 
-/* camera */
-#camWrap{position:relative;height:210px;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(120,160,255,.22);margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#camWrap{position:relative;height:210px;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(120,160,255,.22);margin-bottom:10px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 #cam{width:100%;height:100%;object-fit:cover;display:block}
 .fr{position:absolute;inset:18% 10%;border:2px solid rgba(96,165,250,.85);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.26);pointer-events:none}
 .laser{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#60a5fa,#a78bfa,transparent);box-shadow:0 0 16px #60a5fa;animation:lz 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes lz{0%{top:18%}50%{top:80%}100%{top:18%}}
 
-/* BIG result */
+.live{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lv{flex:1;min-width:96px;background:rgba(255,255,255,.04);border:1px solid rgba(120,160,255,.14);border-radius:11px;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#9fb2d0}
+.lv b{color:#e8eefb;font-size:13px}
+
 .bigres{background:linear-gradient(165deg,#18273f,#0c1626);border:1px solid rgba(120,160,255,.18);border-radius:20px;padding:18px 14px;margin-bottom:12px;min-height:168px;display:flex;flex-direction:column;justify-content:center;transition:.2s}
 .bigres.pend{border-color:#8a6a15;background:linear-gradient(165deg,#3a2c08,#1c1504)}
 .bigres.ok{border-color:#1c6b3f;background:linear-gradient(165deg,#0f3a23,#08251a);box-shadow:0 0 34px rgba(34,197,94,.22)}
-.bst{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8ea3c4}
+.bigres.bad{border-color:#7f1d1d;background:linear-gradient(165deg,#3a1116,#240a0d)}
+.bst{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8ea3c4;text-align:center}
 .bigres.pend .bst{color:#fbbf24}
 .bigres.ok .bst{color:#86efac}
+.bigres.bad .bst{color:#fca5a5}
 .bnum{font-size:clamp(30px,11vw,58px);font-weight:800;line-height:1.05;text-align:center;letter-spacing:.5px;margin:12px 0 6px;word-break:break-all;font-variant-numeric:tabular-nums}
 .bigres.pend .bnum{color:#fcd34d}
 .bigres.ok .bnum{color:#86efac;text-shadow:0 0 28px rgba(34,197,94,.55)}
+.bigres.bad .bnum{color:#fca5a5}
 .bnum.pop{animation:pop .34s ease}
 @keyframes pop{0%{transform:scale(.62);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-.bmeta{text-align:center;font-size:11.5px;font-weight:800;color:#7f93b3;letter-spacing:.4px}
+.bmeta{text-align:center;font-size:11.5px;font-weight:800;color:#7f93b3;letter-spacing:.4px;word-break:break-word}
 
-/* options */
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .o{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#8ea3c4}
 .o select{background:rgba(6,12,24,.8);border:1px solid rgba(120,160,255,.18);color:#e8eefb;border-radius:11px;padding:9px 10px;font-weight:700;font-size:13px;letter-spacing:0;text-transform:none}
@@ -46,14 +50,15 @@ button{cursor:pointer}
 .btn:active{transform:scale(.98)}
 .btn.soft{background:rgba(96,165,250,.14);color:#bfdbfe;box-shadow:none;border:1px solid rgba(96,165,250,.28)}
 
-/* diag + log */
 details.diag{background:rgba(255,255,255,.035);border:1px solid rgba(120,160,255,.14);border-radius:14px;padding:11px 13px;margin-bottom:12px}
 details.diag summary{font-size:12.5px;font-weight:800;color:#bfdbfe;cursor:pointer;outline:none}
 .dtxt{margin-top:10px;font-size:12px;line-height:1.7;color:#a9bcd6;font-weight:700}
 .dtxt b{color:#e8eefb}
+.dtxt code{background:#0e1a2e;padding:1px 5px;border-radius:5px;font-size:11px}
+
 .logbox{background:#04070d;border:1px solid #16233a;border-radius:14px;padding:11px}
-.lh{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#5c7191;margin-bottom:8px}
-#log{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto}
+.lh{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#5c7191;margin-bottom:8px;display:flex;justify-content:space-between}
+#log{display:flex;flex-direction:column;gap:6px;max-height:250px;overflow:auto}
 .ln{display:flex;gap:7px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;word-break:break-word}
 .ln .tm{color:#4d5f7d;flex:0 0 auto}
 .ln .mk{flex:0 0 auto;font-weight:800}
@@ -70,7 +75,7 @@ details.diag summary{font-size:12.5px;font-weight:800;color:#bfdbfe;cursor:point
 
 <header class="bar">
   <button class="ib" onclick="stopCam()">✕</button>
-  <div class="bt">Scanner Fix — Demo</div>
+  <div class="bt">Scanner Fix — Demo v2</div>
   <button class="ib" onclick="toggleTorch()">🔦</button>
 </header>
 
@@ -81,8 +86,14 @@ details.diag summary{font-size:12.5px;font-weight:800;color:#bfdbfe;cursor:point
     <div class="laser"></div>
   </div>
 
+  <div class="live">
+    <div class="lv">Frames<br><b id="lvF">0</b></div>
+    <div class="lv">Detections<br><b id="lvD">0</b></div>
+    <div class="lv">Detector<br><b id="lvS">—</b></div>
+  </div>
+
   <div id="bigRes" class="bigres">
-    <div class="bst"><span id="bIc">◉</span><span id="bSt">Camera on ho raha hy…</span></div>
+    <div class="bst"><span id="bIc">◉</span><span id="bSt">Camera on karne ke liye niche button dabayen</span></div>
     <div class="bnum" id="bNum">—</div>
     <div class="bmeta" id="bMeta"></div>
   </div>
@@ -90,16 +101,16 @@ details.diag summary{font-size:12.5px;font-weight:800;color:#bfdbfe;cursor:point
   <div class="opts">
     <label class="o">Confirm frames
       <select id="selCF" onchange="setCF(this.value)">
-        <option value="1">1 (fast)</option>
+        <option value="1">1 (turant)</option>
         <option value="2" selected>2 (safe)</option>
         <option value="3">3 (safest)</option>
       </select>
     </label>
     <label class="o">Formats
       <select id="selFmt" onchange="setFmt(this.value)">
-        <option value="safe" selected>EAN / UPC only</option>
-        <option value="plus128">+ Code 128</option>
-        <option value="all">Sab (QR sameta)</option>
+        <option value="all" selected>Sab (default)</option>
+        <option value="plus128">EAN / UPC + Code128</option>
+        <option value="safe">Sirf EAN / UPC</option>
       </select>
     </label>
     <label class="chk"><input type="checkbox" id="ckSum" checked onchange="USE_CHECKSUM=this.checked"> Checksum check (EAN/UPC)</label>
@@ -109,20 +120,17 @@ details.diag summary{font-size:12.5px;font-weight:800;color:#bfdbfe;cursor:point
   <button class="btn soft" onclick="runSim()">🧪 Simulate test (bina camera)</button>
 
   <details class="diag">
-    <summary>Kya masla tha? (detail)</summary>
+    <summary>Pichli baar scan kyun nahi hua? (wajah)</summary>
     <div class="dtxt">
-      <b>1) Pehla frame hi accept</b> — blurry/aadha barcode pe 1 digit galat decode hota hy. Ab 2/3 frames me wahi number aaye tab accept.<br>
-      <b>2) Checksum check nahi</b> — EAN-13 / EAN-8 / UPC-A me check digit hota hy; galat number 10 me se 9 baar isi se pakda jata hy.<br>
-      <b>3) Formats khule hue the</b> — Code39 / ITF / Codabar / QR enabled hone se aadhe barcode pe false match hota hy. Default ab sirf EAN/UPC (+Code128).<br>
-      <b>4) Frame me do barcode</b> — pehle <code>codes[0]</code> (background wala) utha leta tha. Ab sabse bara bounding box chuna jata hy.<br>
-      <b>5) Partial read</b> — 12-digit (aadha) read bhi accept ho jata tha. Ab length strict.<br>
-      <b>+ Focus continuous + 1920×1080</b> → blur kam.<br>
-      <b>+ Number ab bara</b> — clamp(30px…58px).
+      <b>1) Format filter</b> — pichle demo me default <code>EAN/UPC only</code> tha. Order labels par aksar <code>code_128</code> / <code>code_39</code> hota hy → wo filter me chup-chap reject ho raha tha. <b>Ab default "Sab" hy.</b><br>
+      <b>2) Confirm window</b> — pehle 900ms tha, detector kabhi 1 second me sirf ek dafa pakadta hy. <b>Ab 1500ms.</b><br>
+      <b>3) In-app browser</b> — agar file WhatsApp / Facebook ke andar khuli ho to camera ya <code>BarcodeDetector</code> block ho jata hy. <b>Chrome me kholein.</b><br>
+      <b>4) Live counters</b> — neeche <code>Frames / Detections / Detector</code> dekhen. Agar Frames barh rahe hain magar Detections 0 hy → camera chal raha hy, bas barcode theek angle/roshni me nahi.
     </div>
   </details>
 
   <div class="logbox">
-    <div class="lh">Live log</div>
+    <div class="lh"><span>Live log</span><span id="logCount">0</span></div>
     <div id="log"></div>
   </div>
 </main>
@@ -135,10 +143,11 @@ var FMT_SETS={
   all:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code']
 };
 var PRIO=['ean_13','upc_a','ean_8','upc_e','code_128','code_39','code_93','itf','codabar','qr_code'];
-var allowed=FMT_SETS.safe.slice();
-var CF=2, USE_CHECKSUM=true;
+var allowed=FMT_SETS.all.slice();   /* <-- default SAB formats (yahi chhupa masla tha) */
+var CF=2, USE_CHECKSUM=true, CAND_WIN=1500;
 
-var stream=null, detector=null, tickT=null, torchOn=false;
+var stream=null, detector=null, tickT=null, liveT=null, torchOn=false;
+var frames=0, detCount=0, logTotal=0;
 var cand=null, lastAccVal='', lastAccAt=0;
 var logSeen={};
 
@@ -146,52 +155,52 @@ var logSeen={};
 function ean13ok(s){
   if(!/^\d{13}$/.test(s)) return false;
   var sum=0;
-  for(var i=0;i<12;i++) sum += (+s[i])*(i%2===0?1:3);
-  return ((10-(sum%10))%10) === (+s[12]);
+  for(var i=0;i<12;i++) sum+=(+s[i])*(i%2===0?1:3);
+  return ((10-(sum%10))%10)===(+s[12]);
 }
 function ean8ok(s){
   if(!/^\d{8}$/.test(s)) return false;
   var sum=0;
-  for(var i=0;i<7;i++) sum += (+s[i])*(i%2===0?3:1);
-  return ((10-(sum%10))%10) === (+s[7]);
+  for(var i=0;i<7;i++) sum+=(+s[i])*(i%2===0?3:1);
+  return ((10-(sum%10))%10)===(+s[7]);
 }
 function upcaok(s){
   if(!/^\d{12}$/.test(s)) return false;
   var sum=0;
-  for(var i=0;i<11;i++) sum += (+s[i])*(i%2===0?3:1);
-  return ((10-(sum%10))%10) === (+s[11]);
+  for(var i=0;i<11;i++) sum+=(+s[i])*(i%2===0?3:1);
+  return ((10-(sum%10))%10)===(+s[11]);
 }
 
-/* ---------- validation ---------- */
+/* ---------- validate ---------- */
 function validate(raw,fmt){
   var s=String(raw==null?'':raw).trim();
   if(!s) return {ok:false,why:'value khali'};
 
   if(fmt==='ean_13'){
-    if(!/^\d{13}$/.test(s)) return {ok:false,why:'EAN-13 → 13 digits chahiye (mila '+s.length+')'};
+    if(!/^\d{13}$/.test(s)) return {ok:false,why:'EAN-13 ko 13 digits chahiye (mila '+s.length+')'};
     if(USE_CHECKSUM && !ean13ok(s)) return {ok:false,why:'EAN-13 checksum galat'};
     return {ok:true,val:s};
   }
   if(fmt==='ean_8'){
-    if(!/^\d{8}$/.test(s)) return {ok:false,why:'EAN-8 → 8 digits chahiye (mila '+s.length+')'};
+    if(!/^\d{8}$/.test(s)) return {ok:false,why:'EAN-8 ko 8 digits chahiye (mila '+s.length+')'};
     if(USE_CHECKSUM && !ean8ok(s)) return {ok:false,why:'EAN-8 checksum galat'};
     return {ok:true,val:s};
   }
   if(fmt==='upc_a'){
     var t=s;
     if(t.length===13 && t[0]==='0') t=t.slice(1);
-    if(!/^\d{12}$/.test(t)) return {ok:false,why:'UPC-A → 12 digits chahiye (mila '+t.length+')'};
+    if(!/^\d{12}$/.test(t)) return {ok:false,why:'UPC-A ko 12 digits chahiye (mila '+t.length+')'};
     if(USE_CHECKSUM && !upcaok(t)) return {ok:false,why:'UPC-A checksum galat'};
     return {ok:true,val:t};
   }
   if(fmt==='upc_e'){
-    if(!/^\d{6,8}$/.test(s)) return {ok:false,why:'UPC-E → 6–8 digits (mila '+s.length+')'};
+    if(!/^\d{6,8}$/.test(s)) return {ok:false,why:'UPC-E ko 6–8 digits chahiye (mila '+s.length+')'};
     return {ok:true,val:s};
   }
   if(fmt==='qr_code'){
     return s.length>=2?{ok:true,val:s}:{ok:false,why:'QR khali'};
   }
-  /* text formats: code_128 / code_39 / code_93 / itf / codabar / unknown */
+  /* code_128 / code_39 / code_93 / itf / codabar / unknown */
   if(!/^[\x21-\x7E]+$/.test(s)) return {ok:false,why:'ajeeb characters'};
   if((s.match(/\d/g)||[]).length<3) return {ok:false,why:'bohot kam digits'};
   return {ok:true,val:s};
@@ -201,12 +210,13 @@ function validate(raw,fmt){
 function setBig(state,num,meta){
   var el=document.getElementById('bigRes');
   var n=document.getElementById('bNum');
-  el.classList.remove('ok','pend');
+  el.classList.remove('ok','pend','bad');
   if(state==='ok') el.classList.add('ok');
   else if(state==='pend') el.classList.add('pend');
-  if(num!=null){ n.textContent=num; }
+  else if(state==='bad') el.classList.add('bad');
+  if(num!=null) n.textContent=num;
   document.getElementById('bMeta').textContent=meta||'';
-  document.getElementById('bIc').textContent=(state==='ok')?'✔':(state==='pend'?'◌':'◉');
+  document.getElementById('bIc').textContent=(state==='ok')?'✔':(state==='pend'?'◌':(state==='bad'?'✕':'◉'));
 }
 function popNum(){
   var n=document.getElementById('bNum');
@@ -220,7 +230,7 @@ function logLine(kind,text,key){
   key=key||text;
   var now=Date.now();
   var k=kind+'|'+key;
-  if(logSeen[k] && now-logSeen[k]<1500) return false;
+  if(logSeen[k] && now-logSeen[k]<1200) return false;
   logSeen[k]=now;
   var box=document.getElementById('log');
   var d=document.createElement('div');
@@ -230,8 +240,14 @@ function logLine(kind,text,key){
     +'<span class="tx"></span>';
   d.querySelector('.tx').textContent=text;
   box.insertBefore(d,box.firstChild);
-  while(box.children.length>40) box.removeChild(box.lastChild);
+  while(box.children.length>60) box.removeChild(box.lastChild);
+  logTotal++;
+  document.getElementById('logCount').textContent=logTotal;
   return true;
+}
+function updateLive(){
+  document.getElementById('lvF').textContent=frames;
+  document.getElementById('lvD').textContent=detCount;
 }
 
 /* ---------- sound ---------- */
@@ -255,8 +271,8 @@ function beep(freqs){
 }
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 
-/* ---------- core logic (same for camera + simulate) ---------- */
-function handleCode(raw,fmt,area){
+/* ---------- core ---------- */
+function handleCode(raw,fmt){
   var vv=validate(raw,fmt);
   if(!vv.ok){
     var logged=logLine('bad',String(raw)+' · '+(fmt||'?')+' · '+vv.why);
@@ -266,7 +282,7 @@ function handleCode(raw,fmt,area){
   var now=Date.now();
   if(vv.val===lastAccVal && now-lastAccAt<2500) return false;
 
-  if(cand && cand.val===vv.val && now-cand.t<=900){
+  if(cand && cand.val===vv.val && now-cand.t<=CAND_WIN){
     cand.n++; cand.t=now;
   }else{
     cand={val:vv.val,fmt:fmt||'',n:1,t:now};
@@ -276,11 +292,10 @@ function handleCode(raw,fmt,area){
     accept(vv.val,fmt||'');
     cand=null;
     return true;
-  }else{
-    setBig('pend',vv.val,fmt+' · confirming '+cand.n+'/'+CF);
-    logLine('warn',String(vv.val)+' · '+(fmt||'?')+' · confirm '+cand.n+'/'+CF, 'c'+vv.val+cand.n);
-    return true;
   }
+  setBig('pend',vv.val,(fmt||'?')+' · confirming '+cand.n+'/'+CF);
+  logLine('warn',String(vv.val)+' · '+(fmt||'?')+' · confirm '+cand.n+'/'+CF,'c'+vv.val+cand.n);
+  return true;
 }
 function accept(val,fmt){
   lastAccVal=val; lastAccAt=Date.now();
@@ -301,14 +316,25 @@ async function buildDetector(){
     var sup=await BarcodeDetector.getSupportedFormats();
     var fm=allowed.filter(function(f){return sup.indexOf(f)>=0;});
     if(!fm.length) fm=sup.slice();
+    document.getElementById('lvS').textContent=fm.length+' fmt';
     return new BarcodeDetector({formats:fm});
   }catch(e){
-    try{ return new BarcodeDetector(); }catch(e2){ return null; }
+    try{ document.getElementById('lvS').textContent='basic'; return new BarcodeDetector(); }
+    catch(e2){ return null; }
   }
 }
 async function startCam(){
   var v=document.getElementById('cam');
-  setBig('',null,'');
+  if(!('BarcodeDetector' in window)){
+    setBig('bad','—','Is browser me BarcodeDetector nahi — Chrome me kholein');
+    logLine('bad','BarcodeDetector support nahi','nobd');
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setBig('bad','—','Camera API nahi — HTTPS ya Chrome me kholein');
+    logLine('bad','getUserMedia nahi','nogum');
+    return;
+  }
   document.getElementById('bSt').textContent='Camera on ho raha hy…';
   try{
     stream=await navigator.mediaDevices.getUserMedia({
@@ -317,28 +343,31 @@ async function startCam(){
     });
     v.srcObject=stream;
     await v.play();
-    /* focus continuous (agar support ho) */
     try{
       var tr=stream.getVideoTracks()[0];
       await tr.applyConstraints({advanced:[{focusMode:'continuous'}]});
     }catch(e){}
     detector=await buildDetector();
     if(!detector){
-      setBig('','—','BarcodeDetector support nahi — Simulate test dabayen');
+      setBig('bad','—','Detector banaya nahi ja saka');
       return;
     }
-    setBig('',null,'');
+    frames=0; detCount=0; updateLive();
     document.getElementById('bSt').textContent='Camera on — barcode samne rakhen';
     document.getElementById('btnStart').style.display='none';
     if(tickT) clearInterval(tickT);
-    tickT=setInterval(tick,160);
+    tickT=setInterval(tick,150);
+    if(liveT) clearInterval(liveT);
+    liveT=setInterval(updateLive,500);
+    logLine('warn','Camera ON · formats: '+allowed.join(', '));
   }catch(e){
-    setBig('','—','Camera nahi mila: '+(e&&e.message?e.message:'error'));
+    setBig('bad','—','Camera nahi mila: '+(e&&e.message?e.message:'error'));
     logLine('bad','Camera error: '+(e&&e.message?e.message:'error'),'camerr');
   }
 }
 function stopCam(){
   if(tickT){clearInterval(tickT);tickT=null;}
+  if(liveT){clearInterval(liveT);liveT=null;}
   if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){} stream=null;}
   var v=document.getElementById('cam');
   try{v.pause();}catch(e){}
@@ -349,29 +378,35 @@ function stopCam(){
 async function tick(){
   var v=document.getElementById('cam');
   if(!detector||!v||v.readyState<2) return;
+  frames++;
   var codes;
   try{ codes=await detector.detect(v); }catch(e){ return; }
   if(!codes||!codes.length) return;
+  detCount++;
 
-  /* filter + sort: sabse bara box pehle, phir priority */
-  var list=codes.filter(function(c){
-    return !c.format || allowed.indexOf(c.format)>=0;
-  });
-  if(!list.length) return;
-  list.sort(function(a,b){
+  /* sabse bara box pehle, phir format priority */
+  var list=codes.slice().sort(function(a,b){
     var d=areaOf(b)-areaOf(a);
     if(d!==0) return d;
     var pa=PRIO.indexOf(a.format), pb=PRIO.indexOf(b.format);
     if(pa<0) pa=99; if(pb<0) pb=99;
     return pa-pb;
   });
-  /* pehla valid candidate process karo */
+
   for(var i=0;i<list.length;i++){
     var c=list[i];
-    var vv=validate(c.rawValue,c.format||'');
-    if(vv.ok){ handleCode(c.rawValue,c.format||'',areaOf(c)); return; }
-    /* invalid ko log karo (ek hi dafa per 1.5s) */
-    var logged=logLine('bad',String(c.rawValue)+' · '+(c.format||'?')+' · '+vv.why);
+    var fmt=c.format||'';
+    var raw=String(c.rawValue||'');
+    if(fmt && allowed.indexOf(fmt)<0){
+      logLine('warn',raw+' · '+fmt+' · format dropdown me OFF','off'+fmt+raw);
+      continue;
+    }
+    var vv=validate(raw,fmt);
+    if(vv.ok){
+      handleCode(raw,fmt);
+      return;
+    }
+    var logged=logLine('bad',raw+' · '+(fmt||'?')+' · '+vv.why);
     if(logged && i===0){ beep([[260,.18]]); vib([30,50,30]); }
   }
 }
@@ -390,9 +425,9 @@ async function toggleTorch(){
 /* ---------- options ---------- */
 function setCF(v){ CF=Math.max(1,parseInt(v,10)||2); cand=null; logLine('warn','Confirm frames = '+CF); }
 function setFmt(v){
-  allowed=(FMT_SETS[v]||FMT_SETS.safe).slice();
-  logLine('warn','Formats: '+allowed.join(', '));
+  allowed=(FMT_SETS[v]||FMT_SETS.all).slice();
   cand=null;
+  logLine('warn','Formats: '+allowed.join(', '));
   if(stream){ buildDetector().then(function(d){ if(d) detector=d; }); }
 }
 
@@ -404,24 +439,22 @@ function runSim(){
   var seq=[
     {v:'5901234123450', f:'ean_13',  w:0},
     {v:'5901234123',    f:'ean_13',  w:420},
-    {v:'5901234123457', f:'ean_13',  w:840},
-    {v:'5901234123457', f:'ean_13',  w:1180},
-    {v:'4006381333931', f:'ean_8',   w:1700},   /* ean_8 format par 13 digits → reject */
-    {v:'4006381333931', f:'ean_13',  w:2050},
-    {v:'4006381333931', f:'ean_13',  w:2400}
+    {v:'5901234123457', f:'code_128',w:780},
+    {v:'5901234123457', f:'code_128',w:1050},
+    {v:'ORD12345',      f:'code_39', w:1650},
+    {v:'ORD12345',      f:'code_39', w:1900}
   ];
   seq.forEach(function(s){
-    setTimeout(function(){ handleCode(s.v,s.f,0); },s.w);
+    setTimeout(function(){ handleCode(s.v,s.f); },s.w);
   });
   setTimeout(function(){
     document.getElementById('bSt').textContent='Simulate mukammal';
-  },2900);
+  },2700);
 }
 
 /* ---------- init ---------- */
-setBig('','—','Start…');
-document.getElementById('bSt').textContent='Camera on ho raha hy…';
-startCam();
+setBig('','—','');
+document.getElementById('bSt').textContent='Camera on karne ke liye niche button dabayen';
 </script>
 </body>
 </html>
