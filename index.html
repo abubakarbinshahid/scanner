@@ -4,640 +4,328 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1120">
-<title>Order Report</title>
+<title>Dashboard layout · Order Manager</title>
 <style>
-:root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:1180px;padding:14px 14px 40px;background:var(--bg);color:var(--txt);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
-h1{font-size:17px;margin:2px 0 4px}
-.sub{margin:0;color:var(--mut);font-size:12.5px;line-height:1.45}
-.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
-.ctrls label{font-size:12px;color:#b9c9e8;display:flex;align-items:center;gap:6px}
-.ctrls select{background:#0f1a2e;border:1px solid var(--line);color:#e9effc;border-radius:9px;
-  padding:6px 8px;font-size:12.5px}
-.ctrls input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
-.btn{background:var(--acc);border:0;color:#fff;font-weight:700;border-radius:10px;
-  padding:9px 14px;font-size:13px;cursor:pointer}
-.btn:active{opacity:.85}
-.btn.alt{background:#1b2b48;border:1px solid var(--line)}
-.btn.share{background:#16a34a}
-.btn.share:active{background:#12833d}
-.info{font-size:12px;color:#b9c9e8;background:#0f182b;border:1px solid var(--line);
-  border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.55}
-.ok{color:#4ade80}.bad{color:#ff8f8f}
-#pageWrap{overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0e1626}
-#page{position:relative;width:1078px;height:740px;background:#fff;color:#111;overflow:hidden;
-  border:1px solid #cfd8e8;box-shadow:0 6px 22px rgba(0,0,0,.35)}
-#pageInner{position:absolute;left:0;top:0;width:100%;transform-origin:top left}
-
-/* ---------- report (paper) ---------- */
-.rep{color:#111;--n:5;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
-  border-bottom:2px solid #111;padding-bottom:4px}
-.rtitle{font-size:19px;font-weight:800;letter-spacing:.2px}
-.rsub{font-size:11px;color:#444;margin-top:1px}
-.rsum{display:flex;gap:6px}
-.sbox{border:1px solid #c3ccdb;border-radius:6px;padding:3px 9px;background:#f6f8fc;text-align:right}
-.sbox.gt{background:#eaf1ff;border-color:#8fb0e8}
-.sbox.ret{background:#fdeeee;border-color:#e8b0b0}
-.sl{display:block;font-size:8.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5a6678}
-.sbox b{font-size:18px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-
-.cathead{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;
-  border-top:1.5px solid #111;border-bottom:1.5px solid #111;padding:4px 0;margin-top:6px}
-.ch{min-width:0;padding:1px 4px}
-.ch.isret{background:#fdeeee;border-radius:4px}
-.chn{font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:4px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chv{font-size:20px;font-weight:800;line-height:1.05;margin-top:1px;font-variant-numeric:tabular-nums}
-.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
-
-.day{border-top:1px solid #d9dee8;padding:4px 0 3px}
-.day:first-of-type{border-top:0}
-.dsep{font-size:9.5px;font-weight:800;color:#333;border-bottom:1px solid #e3e8f1;
-  padding:2px 0;margin-bottom:2px}
-.r{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;align-items:start}
-.cell{min-width:0;padding:0 3px}
-.cell.isret{background:#fdf5f5;border-radius:3px}
-.cntr .cell{padding-bottom:2px}
-.cn{display:block;font-size:8.5px;font-weight:700;color:#5a6678;border-bottom:1px dotted #cfd8e8;
-  padding-bottom:1px;margin-bottom:2px;font-variant-numeric:tabular-nums}
-.num{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nt{display:inline-block;font-size:8.5px;line-height:1.25;color:#8a5a00;background:#fff6df;
-  border:1px solid #f0dca8;border-radius:3px;padding:0 3px;margin:1px 0 1px 3px;
-  white-space:normal;overflow-wrap:anywhere;max-width:100%;vertical-align:top}
-
-.foot{margin-top:14px;font-size:11.5px;color:var(--mut);line-height:1.5}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(90px);
-  background:#1b2b48;border:1px solid var(--line);color:#e9effc;padding:10px 14px;border-radius:11px;
-  font-size:12.5px;max-width:88vw;text-align:center;opacity:0;transition:.22s;z-index:50;
-  box-shadow:0 8px 26px rgba(0,0,0,.5);pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ---------- print ---------- */
-@media print{
-  @page{size:A4 landscape;margin:6mm}
-  html,body{background:#fff;margin:0;padding:0;max-width:none}
-  body>*{display:none!important}
-  #pageWrap{display:block!important;overflow:visible!important;border:0!important;padding:0!important;
-    margin:0!important;background:#fff!important;border-radius:0!important;width:auto!important;height:auto!important}
-  #pageWrap #page{width:285mm;height:196mm;border:0!important;box-shadow:none!important;margin:0!important}
+:root{
+  --bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff;
 }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:720px;padding:0 0 88px;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+
+/* ---------- topbar ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:11px 12px;background:rgba(11,17,32,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.logo{width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,#4f8cff,#a855f7);display:grid;place-items:center;
+  font-weight:800;font-size:13px;color:#fff}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:14px;line-height:1.15}
+.brand span{display:block;font-size:10.5px;color:var(--mut);margin-top:1px}
+.tbtn{border:1px solid var(--line);background:#162238;color:#dce8ff;border-radius:10px;
+  padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.tbtn:active{transform:scale(.96)}
+.tbtn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* ---------- page ---------- */
+.wrap{padding:12px 12px 0}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:11px;
+  scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:0 0 auto;background:#162238;border:1px solid var(--line);color:#b9c9e8;
+  padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
+.pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* ---------- grid + locked v10 tile size ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:10px 10px 9px 13px;min-height:72px;overflow:hidden;
+  transition:transform .07s ease}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#4f8cff)}
+.tile.tap{cursor:pointer}
+.tile.tap:active{transform:scale(.97)}
+.tile.flat{cursor:default}
+.tname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;
+  color:#d5e2fb;line-height:1.2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c,#4f8cff);flex:0 0 auto}
+.role{font-size:8.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  background:#233457;color:#a9c1ec;padding:2px 5px;border-radius:99px}
+.tnum{font-size:22px;font-weight:800;line-height:1;margin-top:5px;letter-spacing:-.3px;
+  font-variant-numeric:tabular-nums}
+.tsub{font-size:10px;color:var(--mut);margin-top:3px;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.gt{background:linear-gradient(135deg,#17284c,#121b2f);border-color:#2c4b88}
+.tile.gt::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
+.tile.ret{background:linear-gradient(135deg,#2a1620,#161a26);border-color:#4a2230}
+.tile.ret::before{background:#ef4444}
+.tile.ret .tnum{color:#ff8f8f}
+.tile.nonote{border-style:dashed;border-color:#3d4f7a}
+.tile.nonote::before{background:linear-gradient(180deg,#4f8cff,#a855f7)}
+.tile.orphan{border-style:dashed;cursor:default}
+.tile.orphan::before{background:#64748b}
+
+/* ---------- sections ---------- */
+.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:15px 2px 8px}
+.sech h2{font-size:12.5px;margin:0;color:#c9d8f5;letter-spacing:.2px;
+  text-transform:uppercase;font-weight:800}
+.sech .side{font-size:10.5px;color:var(--mut)}
+.ghost{background:transparent;border:1px solid var(--line);color:#a9bde0;font-size:11px;
+  padding:5px 9px;border-radius:9px;cursor:pointer}
+.ghost:active{background:#1a2742}
+
+/* ---------- reminders bar ---------- */
+.rem{display:flex;align-items:center;gap:9px;background:#16223a;border:1px solid #2b3f66;
+  border-radius:12px;padding:9px 11px;margin-top:11px;cursor:pointer}
+.rem:active{background:#1a2843}
+.rem .bell{font-size:15px}
+.rem .rt{flex:1;min-width:0;font-size:12px;color:#cfe0fb;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.rem .rc{font-size:10.5px;font-weight:800;background:#2a3b60;color:#bcd2f7;
+  padding:3px 8px;border-radius:99px;flex:0 0 auto}
+
+.hint{font-size:11px;color:var(--mut);margin:9px 2px 0;line-height:1.45}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:14px;
+  text-align:center;color:var(--mut);font-size:12.5px}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
+  background:rgba(13,20,36,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:6px 4px 8px}
+.nav b{flex:1;text-align:center;font-size:10px;font-weight:600;color:#7f93b8;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer}
+.nav b i{font-size:16px;font-style:normal;line-height:1}
+.nav b.on{color:var(--acc)}
+.nav b.on i{filter:drop-shadow(0 0 6px rgba(79,140,255,.6))}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Report — Note + Share (PDF / Word / Excel)</h1>
-  <p class="sub">Note wale order par number ke saath amber chip. <b>Share</b> ab sirf text nahi —
-  chuni hui format ki <b>file</b> banti hai aur seedha share hoti hai. Single din par date line nahi;
-  multi-day par har din ke upar chhoti date divider.</p>
-
-  <div class="ctrls">
-    <label>Din
-      <select id="dDays">
-        <option value="1" selected>1</option>
-        <option value="3">3</option>
-        <option value="7">7</option>
-      </select>
-    </label>
-    <label>Orders/din
-      <select id="dPer">
-        <option value="20">20</option>
-        <option value="30" selected>30</option>
-        <option value="50">50</option>
-      </select>
-    </label>
-    <label>Categories
-      <select id="dCats">
-        <option value="4">4</option>
-        <option value="5" selected>5</option>
-        <option value="6">6</option>
-      </select>
-    </label>
-    <label><input type="checkbox" id="dFit" checked> Auto-fit</label>
-  </div>
-
-  <div class="ctrls">
-    <label>Format
-      <select id="fmt">
-        <option value="pdf" selected>PDF</option>
-        <option value="doc">Word (.doc)</option>
-        <option value="xls">Excel (.xls)</option>
-      </select>
-    </label>
-    <button class="btn share" id="btnShare">📤 Share</button>
-    <button class="btn alt" id="btnSave">💾 Save</button>
-    <button class="btn" id="btnPrint">🖨 Print</button>
-  </div>
-
-  <div class="info" id="fitInfo"></div>
+<header class="top">
+  <div class="logo">OM</div>
+  <div class="brand"><b>Order Manager</b><span>v11 · Offline · 12 orders aaj</span></div>
+  <button class="tbtn acc" id="btnAdd">＋ Add</button>
+  <button class="tbtn" id="btnScan">📷</button>
 </header>
 
-<div id="pageWrap">
-  <div id="page"><div id="pageInner"></div></div>
+<div class="wrap">
+  <div class="pills" id="pills"></div>
+
+  <div class="grid" id="tiles"></div>
+
+  <div class="rem" id="remBar">
+    <span class="bell">🔔</span>
+    <span class="rt" id="remTxt">Koi reminder nahi — ＋ Add se lagayein</span>
+    <span class="rc" id="remCnt">0</span>
+  </div>
+
+  <div class="sech">
+    <h2>Categories</h2>
+    <span class="side" id="catSide">8 orders</span>
+  </div>
+  <div class="grid" id="cats"></div>
+  <div class="hint">Card par tap karein → us category me 1 bina-note order add hoga (sirf demo test).
+  App me tap → us category ki list khulegi.</div>
+
+  <div id="retSec">
+    <div class="sech">
+      <h2>Return</h2>
+      <span class="side">alag</span>
+    </div>
+    <div class="grid" id="rets"></div>
+  </div>
 </div>
 
-<footer class="foot">
-  <b>Share:</b> chuni hui format ki file banti hai (<code>Order Report 12 Jan 2026.pdf</code> /
-  <code>.doc</code> / <code>.xls</code>) aur <code>navigator.share</code> se seedha share sheet —
-  WhatsApp/Telegram/Mail me document ke roop me. Agar device file-share support na kare to file
-  khud save ho jati hai + toast. <b>Text share nahi hota.</b><br>
-  <b>Excel note:</b> Excel kabhi HTML-Excel kholte waqt “format differs” ka notice deta hai → <i>Yes</i>
-  dabayein, ya Google Sheets me seedha open karein.
-</footer>
-
-<div class="toast" id="toast"></div>
+<nav class="nav">
+  <b class="on"><i>🏠</i>Home</b>
+  <b><i>📋</i>List</b>
+  <b><i>📄</i>Report</b>
+  <b><i>🔍</i>Search</b>
+  <b><i>⚙️</i>Settings</b>
+</nav>
 
 <script>
 (function(){
 'use strict';
 
-var DAY=86400000;
-var PAGE_H=740;                 // 196mm @96dpi
-var CATS=[
-  {n:'Today',          r:'',            c:'#3b82f6'},
-  {n:'Packed',         r:'packed',      c:'#22c55e'},
-  {n:'Dispatch Today', r:'dispatch',    c:'#f59e0b'},
-  {n:'Return Today',   r:'return',      c:'#ef4444'},
-  {n:'Replacement',    r:'replacement', c:'#a855f7'},
-  {n:'Blocked',        r:'',            c:'#64748b'}
-];
-var NOTES=['urgent','2 pcs extra','gift wrap','COD','ring twice','fragile'];
-var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-var state={days:1, perDay:30, cats:5, autoFit:true, fmt:'pdf'};
-var CUR=null;
+var PALETTE=['#3b82f6','#22c55e','#f59e0b','#ef4444','#a855f7','#14b8a6','#ec4899','#eab308'];
+var ROLES={packed:'Packed',dispatch:'Dispatch',return:'Return',replacement:'Replacement'};
+var PERIODS=[['today','Aaj'],['yesterday','Kal'],['week','7 din'],['month','Mahina'],['all','Sab']];
+var PLABEL={today:'aaj',yesterday:'kal',week:'7 din',month:'is mahine',all:'sab time'};
+var DAY=86400000,H=3600000;
+
+var S={cats:[],orders:[],nextId:1,nextNum:3001,period:'today'};
 
 function $(id){return document.getElementById(id);}
-function pad2(n){return (n<10?'0':'')+n;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
-function zeros(n){var a=[];for(var i=0;i<n;i++)a.push(0);return a;}
-function fmtDate(ts){
-  var d=new Date(ts);
-  return pad2(d.getDate())+' '+MON[d.getMonth()]+' '+d.getFullYear();
-}
-function rng(seed){
-  return function(){
-    seed=seed+0x6D2B79F5|0;
-    var t=Math.imul(seed^seed>>>15,1|seed);
-    t=t+Math.imul(t^t>>>7,61|t)^t;
-    return ((t^t>>>14)>>>0)/4294967296;
-  };
-}
-function toast(msg){
-  var el=$('toast');
-  el.textContent=msg; el.classList.add('on');
-  clearTimeout(el._t);
-  el._t=setTimeout(function(){ el.classList.remove('on'); }, 2800);
+function catById(id){return S.cats.find(function(c){return c.id===id;});}
+function roleOf(id){var c=catById(id);return c?c.role:'';}
+function roleLabel(v){return ROLES[v]||'Normal';}
+function addOrder(catId,note,ts){
+  var o={id:S.nextId++,num:String(S.nextNum++),catId:catId,note:(note||'').trim(),
+    ts:ts||Date.now()};
+  S.orders.push(o); return o;
 }
 
-/* ---------- data ---------- */
-function buildData(nc){
-  var rnd=rng(9001+state.days*131+state.perDay*17+nc*29);
-  var today=new Date(); today.setHours(0,0,0,0);
-  var days=[], num=1001;
-  for(var d=state.days-1; d>=0; d--){
-    var ts=today.getTime()-d*DAY, items=[];
-    for(var i=0;i<state.perDay;i++){
-      var note='';
-      if(rnd()<0.16) note=NOTES[Math.floor(rnd()*NOTES.length)];
-      items.push({num:num++, ci:Math.floor(rnd()*nc), note:note});
-    }
-    days.push({ts:ts, date:fmtDate(ts), items:items});
-  }
-  return days;
-}
-
-function model(){
-  var cats=CATS.slice(0,state.cats), nc=cats.length;
-  var days=buildData(nc);
-  var catTot=zeros(nc), total=0, ret=0;
-  days.forEach(function(d){
-    d.cols=cats.map(function(c,ci){
-      return d.items.filter(function(it){return it.ci===ci;})
-                    .sort(function(a,b){return a.num-b.num;});
-    });
-    d.items.forEach(function(it){
-      total++; catTot[it.ci]++;
-      if(cats[it.ci].r==='return') ret++;
-    });
+function seed(){
+  S.cats=[
+    {id:1,name:'Today',          color:'#3b82f6',role:''},
+    {id:2,name:'Packed',         color:'#22c55e',role:'packed'},
+    {id:3,name:'Dispatch Today', color:'#f59e0b',role:'dispatch'},
+    {id:4,name:'Return Today',   color:'#ef4444',role:'return'},
+    {id:5,name:'Replacement',    color:'#a855f7',role:'replacement'}
+  ];
+  S.nextId=6; S.nextNum=3001; S.orders=[]; S.period='today';
+  var now=new Date();
+  var sod=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  var span=Math.max(240000,Date.now()-sod);
+  var today=[
+    [1,''],[1,''],[2,''],[2,'2 pcs extra'],[3,''],[3,'urgent'],[3,''],
+    [4,''],[5,''],[5,'gift wrap'],[1,''],[2,'']
+  ];
+  today.forEach(function(x,i){
+    addOrder(x[0],x[1],sod+Math.round(span*(i+1)/(today.length+1)));
   });
-  var gt=total-ret;
-  var label = days.length===1 ? days[0].date : (days[0].date+' - '+days[days.length-1].date);
-  return {cats:cats, days:days, catTot:catTot, total:total, ret:ret, gt:gt, label:label, nc:nc};
+  [[1,''],[2,''],[3,''],[4,'damaged'],[5,'']].forEach(function(x,i){
+    addOrder(x[0],x[1],sod-DAY+(9+i)*H);
+  });
+  [[2,''],[3,''],[3,'']].forEach(function(x,i){
+    addOrder(x[0],x[1],sod-2*DAY+(10+i)*H);
+  });
+  [[3,''],[4,''],[2,'']].forEach(function(x,i){
+    addOrder(x[0],x[1],sod-8*DAY+(11+i)*H);
+  });
 }
 
-function dayRows(d, nc){
-  var maxL=0;
-  for(var i=0;i<nc;i++) if(d.cols[i].length>maxL) maxL=d.cols[i].length;
-  var rows=[];
-  for(var r=0;r<maxL;r++){
-    var cells=[];
-    for(var c=0;c<nc;c++) cells.push(d.cols[c][r]||null);
-    rows.push(cells);
-  }
-  return rows;
+function range(p){
+  var now=new Date();
+  var sod=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  if(p==='today') return [sod,sod+DAY];
+  if(p==='yesterday') return [sod-DAY,sod];
+  if(p==='week') return [sod-6*DAY,sod+DAY];
+  if(p==='month'){var m=new Date(now.getFullYear(),now.getMonth(),1).getTime();return [m,sod+DAY];}
+  return [0,Infinity];
+}
+function list(){
+  var r=range(S.period);
+  return S.orders.filter(function(o){return o.ts>=r[0]&&o.ts<r[1];});
 }
 
-/* ---------- preview ---------- */
-function render(){
-  var M=model();
+function stats(){
+  var L=list(), map={}, orphan=0, ret=0, noNote=0, withNote=0;
+  var ids={}; S.cats.forEach(function(c){ids[c.id]=true;});
+  L.forEach(function(o){
+    map[o.catId]=(map[o.catId]||0)+1;
+    if(!ids[o.catId]) orphan++;
+    if(roleOf(o.catId)==='return') ret++;
+    if(!o.note) noNote++; else withNote++;
+  });
+  var total=L.length;
+  return {total:total,ret:ret,exRet:total-ret,noNote:noNote,withNote:withNote,
+          map:map,orphan:orphan};
+}
+
+function renderPills(){
+  $('pills').innerHTML=PERIODS.map(function(p){
+    return '<button data-p="'+p[0]+'" class="'+(S.period===p[0]?'on':'')+'">'+
+      p[1]+'</button>';
+  }).join('');
+  $('pills').querySelectorAll('button').forEach(function(b){
+    b.onclick=function(){S.period=b.dataset.p;render();};
+  });
+}
+
+function renderTiles(){
+  var c=stats(),lab=PLABEL[S.period];
+  $('tiles').innerHTML=
+    '<div class="tile gt flat">'+
+      '<div class="tname">Grand Total</div>'+
+      '<div class="tnum">'+c.exRet+'</div>'+
+      '<div class="tsub">'+lab+' · Return ke ilawa</div></div>'+
+    '<div class="tile ret flat">'+
+      '<div class="tname">Return Total</div>'+
+      '<div class="tnum">'+c.ret+'</div>'+
+      '<div class="tsub">alag</div></div>';
+}
+
+function cardHTML(cat,n,lab,tap){
+  return '<div class="tile'+(tap?' tap':'')+'"'+(tap?' data-cat="'+cat.id+'"':'')+
+    ' style="--c:'+cat.color+'">'+
+    '<div class="tname"><span class="dot"></span>'+esc(cat.name)+
+      (cat.role?'<span class="role">'+roleLabel(cat.role)+'</span>':'')+'</div>'+
+    '<div class="tnum">'+n+'</div>'+
+    '<div class="tsub">'+lab+'</div></div>';
+}
+
+function renderCats(){
+  var c=stats(),lab=PLABEL[S.period];
+  var normal=S.cats.filter(function(x){return x.role!=='return';});
+  var rets=S.cats.filter(function(x){return x.role==='return';});
+
   var h='';
-  h+='<div class="rhead">'+
-     '<div><div class="rtitle">Order Report</div>'+
-     '<div class="rsub">'+esc(M.label)+(M.days.length>1?' · '+M.days.length+' din':'')+
-       ' · '+M.total+' orders</div></div>'+
-     '<div class="rsum">'+
-       '<div class="sbox gt"><span class="sl">Grand Total</span><b>'+M.gt+'</b></div>'+
-       '<div class="sbox ret"><span class="sl">Return Total</span><b>'+M.ret+'</b></div>'+
-     '</div></div>';
+  /* Dispatched · Bina Note — normal half-width tile, grid ke andar */
+  h+='<div class="tile nonote flat">'+
+       '<div class="tname">Dispatched · Bina Note'+
+         '<span class="role">scan+manual</span></div>'+
+       '<div class="tnum">'+c.noNote+'</div>'+
+       '<div class="tsub">'+lab+' · note ke sath: '+c.withNote+'</div>'+
+     '</div>';
 
-  h+='<div class="cathead">';
-  M.cats.forEach(function(cat,i){
-    h+='<div class="ch'+(cat.r==='return'?' isret':'')+'">'+
-         '<div class="chn"><span class="dot" style="background:'+cat.c+'"></span>'+esc(cat.n)+'</div>'+
-         '<div class="chv">'+M.catTot[i]+'</div></div>';
-  });
-  h+='</div>';
+  normal.forEach(function(cat){ h+=cardHTML(cat,c.map[cat.id]||0,lab,true); });
 
-  M.days.forEach(function(d){
-    h+='<div class="day">';
-    if(M.days.length>1) h+='<div class="dsep">'+esc(d.date)+'</div>';
+  if(c.orphan){
+    h+='<div class="tile orphan flat">'+
+         '<div class="tname">Bina category</div>'+
+         '<div class="tnum">'+c.orphan+'</div>'+
+         '<div class="tsub">deleted category ke orders</div></div>';
+  }
+  if(!normal.length && !c.orphan){
+    h+='<div class="empty">Koi category nahi — Settings se add karein.</div>';
+  }
 
-    h+='<div class="r cntr">';
-    for(var i=0;i<M.nc;i++){
-      h+='<div class="cell'+(M.cats[i].r==='return'?' isret':'')+'">'+
-           '<span class="cn">'+d.cols[i].length+'</span></div>';
-    }
-    h+='</div>';
-
-    dayRows(d, M.nc).forEach(function(cells){
-      h+='<div class="r">';
-      for(var c=0;c<M.nc;c++){
-        var it=cells[c];
-        h+='<div class="cell'+(M.cats[c].r==='return'?' isret':'')+'">'+
-           (it?('<span class="num">'+it.num+'</span>'+
-                (it.note?' <span class="nt">'+esc(it.note)+'</span>':'')) : '')+
-           '</div>';
-      }
-      h+='</div>';
-    });
-    h+='</div>';
+  var el=$('cats'); el.innerHTML=h;
+  el.querySelectorAll('.tile[data-cat]').forEach(function(node){
+    node.onclick=function(){
+      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
+      addOrder(id,'');
+      render();
+    };
   });
 
-  $('pageInner').innerHTML='<div class="rep" style="--n:'+M.nc+'">'+h+'</div>';
-  CUR=M;
-  fit();
-  infoLine();
-}
+  $('catSide').textContent=c.exRet+' orders';
 
-/* ---------- auto-fit ---------- */
-function fit(){
-  var inner=$('pageInner'), avail=PAGE_H;
-  inner.style.transformOrigin='top left';
-  if(!state.autoFit){
-    inner.style.width='100%'; inner.style.transform='none';
-    CUR.scale=1; CUR.vis=inner.scrollHeight; CUR.avail=avail;
-    return;
-  }
-  var s=1;
-  for(var i=0;i<10;i++){
-    inner.style.width=(100/s)+'%';
-    inner.style.transform='scale('+s+')';
-    var hh=inner.scrollHeight*s;
-    if(hh<=avail+0.5) break;
-    s=s*(avail/hh)*0.99;
-    if(s<0.38){ s=0.38; break; }
-  }
-  inner.style.width=(100/s)+'%';
-  inner.style.transform='scale('+s+')';
-  CUR.scale=s; CUR.vis=inner.scrollHeight*s; CUR.avail=avail;
-}
-
-/* ---------- names ---------- */
-function fileNameFor(M){ return 'Order Report '+M.label; }
-function extOf(fmt){ return fmt==='pdf'?'pdf':(fmt==='doc'?'doc':'xls'); }
-
-/* ================= PDF (hand-built, no library) ================= */
-function pdfEsc(s){
-  s=String(s==null?'':s)
-    .replace(/·/g,'-').replace(/[–—]/g,'-')
-    .replace(/[^\x20-\x7E]/g,'?');
-  return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
-}
-function pdfW(s,size,bold){
-  var w=0;
-  for(var i=0;i<s.length;i++){
-    var c=s.charAt(i), k;
-    if(c===' ') k=0.28;
-    else if(c>='0'&&c<='9') k=0.556;
-    else if(c>='A'&&c<='Z') k=0.66;
-    else if(c>='a'&&c<='z') k=0.5;
-    else k=0.34;
-    if(bold) k*=1.04;
-    w+=k*size;
-  }
-  return w;
-}
-function fitTxt(s,maxW,size,bold){
-  s=String(s==null?'':s);
-  if(pdfW(s,size,bold)<=maxW) return s;
-  var out='';
-  for(var i=0;i<s.length;i++){
-    var test=s.slice(0,i+1)+'.';
-    if(pdfW(test,size,bold)>maxW) break;
-    out=s.slice(0,i+1);
-  }
-  return (out||s.slice(0,1))+'.';
-}
-
-function assemblePDF(contents){
-  var n=contents.length, objs=[], kids=[];
-  for(var i=0;i<n;i++) kids.push((5+i*2)+' 0 R');
-  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
-  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
-  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
-  for(var p=0;p<n;p++){
-    var po=5+p*2, co=6+p*2;
-    objs[po]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] '+
-      '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+co+' 0 R >>';
-    objs[co]='<< /Length '+contents[p].length+' >>\nstream\n'+contents[p]+'\nendstream';
-  }
-  var out='%PDF-1.4\n', offs=[], maxK=4+2*n;
-  for(var k=1;k<=maxK;k++){
-    if(!objs[k]) continue;
-    offs[k]=out.length;
-    out+=k+' 0 obj\n'+objs[k]+'\nendobj\n';
-  }
-  var xref=out.length;
-  out+='xref\n0 '+(maxK+1)+'\n0000000000 65535 f \n';
-  for(var j=1;j<=maxK;j++){
-    var o=offs[j]||0;
-    out+=('0000000000'+o).slice(-10)+' 00000 n \n';
-  }
-  out+='trailer\n<< /Size '+(maxK+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
-  return out;
-}
-
-function buildPDF(M){
-  var W=842, H=595, MG=26;
-  var gap=8, avail=W-2*MG;
-  var colW=(avail-gap*(M.nc-1))/M.nc;
-  var pages=[], ops=null, y=0;
-
-  function colX(i){ return MG+i*(colW+gap); }
-  function startPage(){ ops=[]; pages.push(ops); y=H-MG-14; }
-  function T(s,x,yy,size,bold,color){
-    ops.push((color||'0 g')+' BT '+(bold?'/F2':'/F1')+' '+size+' Tf 1 0 0 1 '+
-      x.toFixed(2)+' '+yy.toFixed(2)+' Tm ('+pdfEsc(s)+') Tj ET');
-  }
-  function L(x1,y1,x2,y2,w){
-    ops.push('0.45 g '+(w||0.6)+' w '+x1.toFixed(2)+' '+y1.toFixed(2)+' m '+
-      x2.toFixed(2)+' '+y2.toFixed(2)+' l S 0 g');
-  }
-  function colHead(){
-    for(var i=0;i<M.nc;i++){
-      T(fitTxt(M.cats[i].n,colW,8.5,true), colX(i), y, 8.5, true);
-      T(String(M.catTot[i]), colX(i), y-15, 13, true);
-    }
-    y-=23; L(MG,y,W-MG,y,0.8); y-=11;
-  }
-  function contHead(){
-    T('Order Report '+M.label+' (cont.)', MG, y, 8, false);
-    y-=13; colHead();
-  }
-
-  startPage();
-  T('Order Report', MG, y, 15, true);
-  T(M.label+(M.days.length>1?' - '+M.days.length+' din':'')+' - '+M.total+' orders',
-    MG, y-13, 8.5, false);
-  var gtS='Grand Total: '+M.gt, retS='Return Total: '+M.ret;
-  var wRet=pdfW(retS,12,true), wGt=pdfW(gtS,12,true);
-  T(retS, W-MG-wRet, y, 12, true, '0.72 0.12 0.12 rg');
-  T(gtS, W-MG-wRet-wGt-18, y, 12, true);
-  y-=20; L(MG,y,W-MG,y,1.2); y-=12; colHead();
-
-  var LH=11;
-  M.days.forEach(function(d){
-    if(M.days.length>1){
-      if(y-LH<MG+8){ startPage(); contHead(); }
-      T(d.date, MG, y, 8.5, true);
-      y-=5; L(MG,y,W-MG,y,0.4); y-=10;
-    }
-    var rows=dayRows(d, M.nc);
-    rows.forEach(function(cells){
-      if(y-LH<MG+8){ startPage(); contHead(); }
-      for(var c=0;c<M.nc;c++){
-        var it=cells[c];
-        if(!it) continue;
-        var s=String(it.num)+(it.note?' - '+it.note:'');
-        T(fitTxt(s,colW-2,8,false), colX(c), y, 8, false);
-      }
-      y-=LH;
-    });
-    y-=3;
+  $('retSec').hidden=rets.length===0;
+  $('rets').innerHTML=rets.map(function(cat){
+    return cardHTML(cat,c.map[cat.id]||0,lab,true);
+  }).join('');
+  $('rets').querySelectorAll('.tile[data-cat]').forEach(function(node){
+    node.onclick=function(){
+      var id=+node.dataset.cat, cat=catById(id); if(!cat) return;
+      addOrder(id,'');
+      render();
+    };
   });
-
-  var contents=pages.map(function(o){
-    return o.join('\n').replace(/[^\x09\x0A\x0D\x20-\x7E]/g,'?');
-  });
-  return assemblePDF(contents);
 }
 
-/* ================= Word (.doc = HTML) ================= */
-function buildWord(M){
-  var name=fileNameFor(M);
-  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" '+
-    'xmlns:w="urn:schemas-microsoft-com:office:word" '+
-    'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">'+
-    '<title>'+esc(name)+'</title><style>'+
-    '@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1cm}'+
-    'body{font-family:Calibri,Arial,sans-serif;font-size:9pt;color:#111}'+
-    'p{margin:0 0 4pt}'+
-    '.ttl{font-size:16pt;font-weight:bold}'+
-    '.sub{font-size:9pt;color:#444}'+
-    '.tot{font-size:11pt;font-weight:bold;margin:8pt 0 6pt}'+
-    '.tot span{margin-right:16pt}'+
-    'table{border-collapse:collapse;width:100%}'+
-    'td,th{border:0.75pt solid #b9c3d3;padding:2pt 4pt;vertical-align:top;font-size:8.5pt}'+
-    'th{background:#eef3fb;font-weight:bold;font-size:9pt;text-align:left}'+
-    '.cn{color:#555;font-weight:bold}.num{font-weight:bold}'+
-    '.nt{color:#8a5a00;font-size:7.5pt}.dt{background:#f2f5fa;font-weight:bold}'+
-    '</style></head><body>';
-
-  h+='<p class="ttl">Order Report</p>';
-  h+='<p class="sub">'+esc(M.label+(M.days.length>1?' - '+M.days.length+' din':'')+
-     ' - '+M.total+' orders')+'</p>';
-  h+='<p class="tot"><span>Grand Total: '+M.gt+'</span><span>Return Total: '+M.ret+'</span></p>';
-
-  h+='<table><tr>';
-  for(var i=0;i<M.nc;i++) h+='<th>'+esc(M.cats[i].n)+'</th>';
-  h+='</tr><tr>';
-  for(var i2=0;i2<M.nc;i2++) h+='<td class="cn">'+M.catTot[i2]+'</td>';
-  h+='</tr>';
-
-  M.days.forEach(function(d){
-    if(M.days.length>1)
-      h+='<tr><td class="dt" colspan="'+M.nc+'">'+esc(d.date)+'</td></tr>';
-    h+='<tr>';
-    for(var i=0;i<M.nc;i++) h+='<td class="cn">'+d.cols[i].length+'</td>';
-    h+='</tr>';
-    dayRows(d, M.nc).forEach(function(cells){
-      h+='<tr>';
-      for(var c=0;c<M.nc;c++){
-        var it=cells[c];
-        h+='<td>'+(it?('<span class="num">'+it.num+'</span>'+
-             (it.note?' <span class="nt">'+esc(it.note)+'</span>':'')):'')+'</td>';
-      }
-      h+='</tr>';
-    });
-  });
-
-  h+='</table></body></html>';
-  return h;
+function renderRem(){
+  $('remCnt').textContent='0';
+  $('remTxt').textContent='Koi reminder nahi — ＋ Add se lagayein';
 }
 
-/* ================= Excel (.xls = HTML table) ================= */
-function buildExcel(M){
-  var name=fileNameFor(M);
-  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" '+
-    'xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'+
-    '<title>'+esc(name)+'</title>'+
-    '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>'+
-    '<x:Name>Order Report</x:Name><x:WorksheetOptions><x:DisplayGridlines/>'+
-    '</x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->'+
-    '<style>td,th{font-family:Calibri,Arial;font-size:10pt;vertical-align:top}'+
-    '.ttl{font-size:15pt;font-weight:bold}.sub{font-size:9pt;color:#444}'+
-    '.hdr{background:#EAF1FB;font-weight:bold}.cnt{font-weight:bold;color:#555}'+
-    '.nt{color:#8A5A00;font-size:9pt}.dt{background:#F2F5FA;font-weight:bold}'+
-    '</style></head><body>';
-
-  h+='<table border="1" cellspacing="0" cellpadding="3">';
-  h+='<tr><td class="ttl" colspan="'+M.nc+'">Order Report</td></tr>';
-  h+='<tr><td class="sub" colspan="'+M.nc+'">'+esc(M.label+
-     (M.days.length>1?' - '+M.days.length+' din':'')+' - '+M.total+' orders')+'</td></tr>';
-  h+='<tr><td class="hdr" colspan="'+M.nc+'">Grand Total: '+M.gt+
-     '   |   Return Total: '+M.ret+'</td></tr>';
-  h+='<tr>';
-  for(var i=0;i<M.nc;i++) h+='<td class="hdr">'+esc(M.cats[i].n)+'</td>';
-  h+='</tr><tr>';
-  for(var i2=0;i2<M.nc;i2++) h+='<td class="cnt">'+M.catTot[i2]+'</td>';
-  h+='</tr>';
-
-  M.days.forEach(function(d){
-    if(M.days.length>1)
-      h+='<tr><td class="dt" colspan="'+M.nc+'">'+esc(d.date)+'</td></tr>';
-    h+='<tr>';
-    for(var i=0;i<M.nc;i++) h+='<td class="cnt">'+d.cols[i].length+'</td>';
-    h+='</tr>';
-    dayRows(d, M.nc).forEach(function(cells){
-      h+='<tr>';
-      for(var c=0;c<M.nc;c++){
-        var it=cells[c];
-        if(!it){ h+='<td></td>'; continue; }
-        if(it.note) h+='<td>'+it.num+' - '+esc(it.note)+'</td>';
-        else h+='<td>'+it.num+'</td>';
-      }
-      h+='</tr>';
-    });
-  });
-
-  h+='</table></body></html>';
-  return h;
+function render(){
+  renderPills();
+  renderTiles();
+  renderCats();
+  renderRem();
 }
 
-/* ---------- file builders ---------- */
-function makeFile(M, fmt){
-  var base=fileNameFor(M), data, mime, name;
-  if(fmt==='pdf'){ data=buildPDF(M); mime='application/pdf'; name=base+'.pdf'; }
-  else if(fmt==='doc'){ data=buildWord(M); mime='application/msword'; name=base+'.doc'; }
-  else { data=buildExcel(M); mime='application/vnd.ms-excel'; name=base+'.xls'; }
+$('btnAdd').onclick=function(){ /* app me: openManual() sheet */ };
+$('btnScan').onclick=function(){ /* app me: openScan() */ };
+$('remBar').onclick=function(){ /* app me: openAddRem() */ };
 
-  var blob=new Blob([data],{type:mime});
-  try{ return new File([blob], name, {type:mime}); }
-  catch(e){ blob.name=name; return blob; }
-}
-
-function downloadFile(f){
-  var url=URL.createObjectURL(f);
-  var a=document.createElement('a');
-  a.href=url; a.download=f.name||'report';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 2500);
-}
-
-/* ---------- info line ---------- */
-function infoLine(){
-  if(!CUR) return;
-  var nm=fileNameFor(CUR)+'.'+extOf(state.fmt);
-  var avail=CUR.avail||PAGE_H, vis=Math.round(CUR.vis||0);
-  var ok=vis<=avail+0.5;
-  var canFile=false;
-  try{
-    var probe=new File([new Blob(['x'])],'p.'+extOf(state.fmt),{type:'application/octet-stream'});
-    canFile = !!(navigator.canShare && navigator.canShare({files:[probe]}));
-  }catch(e){ canFile=false; }
-
-  $('fitInfo').innerHTML=
-    'File: <b>'+esc(nm)+'</b> · Content <b>'+vis+'px</b> / <b>'+avail+'px</b> · '+
-    (ok?'<b class="ok">FIT ✓</b>':'<b class="bad">OVERFLOW ✗</b>')+
-    ' · Share: '+(navigator.share?'<b class="ok">✓</b>':'<b class="bad">✗</b>')+
-    ' · File share: '+(canFile?'<b class="ok">✓</b>':'<b class="bad">✗</b>');
-}
-
-/* ---------- actions ---------- */
-function printReport(){
-  fit();
-  var old=document.title;
-  document.title=fileNameFor(CUR);
-  var pg=$('page');
-  void pg.offsetHeight;
-  window.print();
-  window.onafterprint=function(){ document.title=old; window.onafterprint=null; };
-  setTimeout(function(){ if(document.title!==old) document.title=old; }, 3000);
-}
-
-function shareReport(){
-  var f=makeFile(CUR, state.fmt);
-  var title=fileNameFor(CUR);
-
-  if(navigator.share){
-    try{
-      if(navigator.canShare && !navigator.canShare({files:[f]})) throw new Error('nofile');
-      navigator.share({files:[f], title:title, text:title})
-        .then(function(){ toast('Share ho gaya: '+f.name); })
-        .catch(function(e){
-          if(e && e.name==='AbortError') return;
-          downloadFile(f);
-          toast('Share nahi hua — file save kar di: '+f.name);
-        });
-      return;
-    }catch(e){ /* fall through */ }
-  }
-  downloadFile(f);
-  toast('Is device par file-share support nahi — file save kar di');
-}
-
-/* ---------- controls ---------- */
-$('dDays').onchange=function(){state.days=+this.value;render();};
-$('dPer').onchange=function(){state.perDay=+this.value;render();};
-$('dCats').onchange=function(){state.cats=+this.value;render();};
-$('dFit').onchange=function(){state.autoFit=this.checked;fit();infoLine();};
-$('fmt').onchange=function(){state.fmt=this.value;infoLine();};
-
-$('btnShare').onclick=shareReport;
-$('btnSave').onclick=function(){
-  var f=makeFile(CUR,state.fmt);
-  downloadFile(f);
-  toast('Saved: '+f.name);
-};
-$('btnPrint').onclick=printReport;
-
+seed();
 render();
 })();
 </script>
