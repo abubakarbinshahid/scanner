@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1120">
-<title>Demo · Report page fit (Issue 4)</title>
+<title>Demo · Report — category-wise columns + synced totals</title>
 <style>
 :root{--bg:#0b1120;--card:#141e33;--line:#243352;--txt:#e9effc;--mut:#8fa2c4;--acc:#4f8cff}
 *{box-sizing:border-box}
@@ -12,7 +12,7 @@ body{margin:0 auto;max-width:1180px;padding:14px 14px 40px;background:var(--bg);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
 h1{font-size:17px;margin:2px 0 4px}
 .sub{margin:0;color:var(--mut);font-size:12.5px;line-height:1.45}
-.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 8px}
 .ctrls label{font-size:12px;color:#b9c9e8;display:flex;align-items:center;gap:6px}
 .ctrls select{background:#0f1a2e;border:1px solid var(--line);color:#e9effc;border-radius:9px;
   padding:6px 8px;font-size:12.5px}
@@ -29,24 +29,39 @@ h1{font-size:17px;margin:2px 0 4px}
 #pageInner{position:absolute;left:0;top:0;width:100%;transform-origin:top left}
 
 /* ---------- report (paper) ---------- */
-.rep{color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+.rep{color:#111;--n:5;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
   border-bottom:2px solid #111;padding-bottom:4px}
 .rtitle{font-size:19px;font-weight:800;letter-spacing:.2px}
-.rsub{font-size:11px;color:#444}
-.totrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 0;padding-bottom:3px}
-.tbox{border:1px solid #c3ccdb;border-radius:6px;padding:4px 8px;background:#f6f8fc}
-.tbox.gt{background:#eaf1ff;border-color:#8fb0e8}
-.tl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5a6678}
-.tv{font-size:19px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.rsub{font-size:11px;color:#444;margin-top:1px}
+.rsum{display:flex;gap:6px}
+.sbox{border:1px solid #c3ccdb;border-radius:6px;padding:3px 9px;background:#f6f8fc;text-align:right}
+.sbox.gt{background:#eaf1ff;border-color:#8fb0e8}
+.sbox.ret{background:#fdeeee;border-color:#e8b0b0}
+.sl{display:block;font-size:8.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5a6678}
+.sbox b{font-size:18px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+
+/* category header — bilkul day columns ke upar, same grid */
+.cathead{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;
+  border-top:1.5px solid #111;border-bottom:1.5px solid #111;padding:4px 0;margin-top:6px}
+.ch{min-width:0;padding:1px 4px}
+.ch.isret{background:#fdeeee;border-radius:4px}
+.chn{font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chv{font-size:20px;font-weight:800;line-height:1.05;margin-top:1px;font-variant-numeric:tabular-nums}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+
 .day{border-top:1px solid #d9dee8;padding:4px 0 3px}
+.day:first-of-type{border-top:0}
 .dhead{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;margin-bottom:2px}
 .dmeta{font-weight:600;color:#444}
-.cols{display:flex;gap:7px}
-.col{flex:1 1 0;min-width:0}
-.ct{display:flex;justify-content:space-between;gap:4px;font-size:9.5px;font-weight:700;
-  border-bottom:1px solid #c9d2e0;padding-bottom:1px;margin-bottom:2px;color:#222}
-.nums{font-size:10px;line-height:1.38;color:#111;word-break:break-word;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px}
+.col{min-width:0;padding:0 4px}
+.col.isret{background:#fdf5f5;border-radius:4px}
+.cn{font-size:8.5px;font-weight:700;color:#5a6678;margin-bottom:1px;font-variant-numeric:tabular-nums}
+.nums{font-size:10px;line-height:1.35;color:#111;word-break:break-word;font-variant-numeric:tabular-nums}
 .nil{color:#aaa}
 
 .foot{margin-top:14px;font-size:11.5px;color:var(--mut);line-height:1.5}
@@ -65,9 +80,9 @@ h1{font-size:17px;margin:2px 0 4px}
 <body>
 
 <header>
-  <h1>Issue 4 — Report print page (auto-fit)</h1>
-  <p class="sub">Report ki height har din badalti hai. Auto-fit ON par hamesha ek page.
-  OFF kar ke <b>Print test</b> dabayein → purana masla (toota hua / extra page) wapas.</p>
+  <h1>Issue 4 · Option 1 — Category-wise columns</h1>
+  <p class="sub">Har category ka apna column, aur uska total <b>usi column ke bilkul upar</b>.
+  Alag se sirf <b>Grand Total</b> (Return ke ilawa) aur <b>Return Total</b>. Auto-fit ON = hamesha ek page.</p>
 
   <div class="ctrls">
     <label>Din
@@ -88,6 +103,13 @@ h1{font-size:17px;margin:2px 0 4px}
         <option value="80">80</option>
       </select>
     </label>
+    <label>Categories
+      <select id="dCats">
+        <option value="4">4</option>
+        <option value="5" selected>5</option>
+        <option value="6">6</option>
+      </select>
+    </label>
     <label><input type="checkbox" id="dFit" checked> Auto-fit</label>
     <button class="btn" id="btnPrint">🖨 Print test</button>
   </div>
@@ -100,9 +122,9 @@ h1{font-size:17px;margin:2px 0 4px}
 </div>
 
 <footer class="foot">
-  Preview ko side me scroll karein (A4 landscape 285×196mm ke barabar). Print par sirf page
-  jayega — controls nahi. Auto-fit print se thik pehle dobara chalta hai, phir
-  <code>void page.offsetHeight</code> ke baad <code>print()</code>.
+  Column header aur har din ke numbers <b>same grid</b> par hain — is liye total apne column ke
+  theek upar rehta hai, chahe 4 category ho ya 6. Return column halka laal, aur Return Total uske
+  ilawa alag box me. Print sirf page bhejta hai — controls nahi.
 </footer>
 
 <script>
@@ -112,15 +134,16 @@ h1{font-size:17px;margin:2px 0 4px}
 var DAY=86400000;
 var PAGE_H=740;                 // 196mm @96dpi (print area)
 var CATS=[
-  {n:'Today',          r:''},
-  {n:'Packed',         r:'packed'},
-  {n:'Dispatch Today', r:'dispatch'},
-  {n:'Return Today',   r:'return'},
-  {n:'Replacement',    r:'replacement'}
+  {n:'Today',          r:'',            c:'#3b82f6'},
+  {n:'Packed',         r:'packed',      c:'#22c55e'},
+  {n:'Dispatch Today', r:'dispatch',    c:'#f59e0b'},
+  {n:'Return Today',   r:'return',      c:'#ef4444'},
+  {n:'Replacement',    r:'replacement', c:'#a855f7'},
+  {n:'Blocked',        r:'',            c:'#64748b'}
 ];
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-var state={days:7, perDay:30, autoFit:true};
+var state={days:7, perDay:30, cats:5, autoFit:true};
 
 function $(id){return document.getElementById(id);}
 function pad2(n){return (n<10?'0':'')+n;}
@@ -132,80 +155,80 @@ function rng(seed){
     return ((t^t>>>14)>>>0)/4294967296;
   };
 }
-function tbox(l,v,gt){
-  return '<div class="tbox'+(gt?' gt':'')+'"><div class="tl">'+l+'</div><div class="tv">'+v+'</div></div>';
-}
 
-function buildData(){
-  var rnd=rng(9001+state.days*131+state.perDay*17);
+function buildData(nc){
+  var rnd=rng(9001+state.days*131+state.perDay*17+nc*29);
   var today=new Date(); today.setHours(0,0,0,0);
   var days=[], num=1001;
   for(var d=state.days-1; d>=0; d--){
-    var ts=today.getTime()-d*DAY;
-    var items=[];
-    for(var i=0;i<state.perDay;i++){
-      items.push({num:num++, ci:Math.floor(rnd()*CATS.length)});
-    }
+    var ts=today.getTime()-d*DAY, items=[];
+    for(var i=0;i<state.perDay;i++) items.push({num:num++, ci:Math.floor(rnd()*nc)});
     days.push({ts:ts, items:items});
   }
   return days;
 }
 
 function render(){
-  var days=buildData();
-  var tot={total:0,disp:0,rep:0,ret:0};
+  var cats=CATS.slice(0,state.cats);
+  var nc=cats.length;
+  var days=buildData(nc);
 
+  var total=0, ret=0, catTot=new Array(nc).fill(0);
   days.forEach(function(d){
     d.items.forEach(function(it){
-      var r=CATS[it.ci].r;
-      tot.total++;
-      if(r==='dispatch')tot.disp++;
-      else if(r==='replacement')tot.rep++;
-      else if(r==='return')tot.ret++;
+      total++; catTot[it.ci]++;
+      if(cats[it.ci].r==='return') ret++;
     });
   });
-  var gt=tot.disp+tot.rep;
+  var gt=total-ret;
 
   function fd(ts){var d=new Date(ts);return pad2(d.getDate())+' '+MON[d.getMonth()]+' '+d.getFullYear();}
   var from=fd(days[0].ts), to=fd(days[days.length-1].ts);
 
   var h='';
-  h+='<div class="rhead"><div class="rtitle">Order Report</div>'+
-     '<div class="rsub">'+from+(from!==to?' — '+to:'')+' · '+
-     days.length+' din · '+tot.total+' orders</div></div>';
 
-  h+='<div class="totrow">'+
-      tbox('Dispatch',tot.disp)+tbox('Replacement',tot.rep)+
-      tbox('Return',tot.ret)+tbox('Grand Total',gt,true)+
+  /* header: title + Grand/Return boxes */
+  h+='<div class="rhead">'+
+       '<div><div class="rtitle">Order Report</div>'+
+       '<div class="rsub">'+from+(from!==to?' — '+to:'')+' · '+days.length+' din · '+
+         total+' orders</div></div>'+
+       '<div class="rsum">'+
+         '<div class="sbox gt"><span class="sl">Grand Total</span><b>'+gt+'</b></div>'+
+         '<div class="sbox ret"><span class="sl">Return Total</span><b>'+ret+'</b></div>'+
+       '</div>'+
      '</div>';
 
+  /* category header — har column ka total apne column ke upar */
+  h+='<div class="cathead">';
+  cats.forEach(function(cat,i){
+    h+='<div class="ch'+(cat.r==='return'?' isret':'')+'">'+
+         '<div class="chn"><span class="dot" style="background:'+cat.c+'"></span>'+cat.n+'</div>'+
+         '<div class="chv">'+catTot[i]+'</div>'+
+       '</div>';
+  });
+  h+='</div>';
+
+  /* days */
   days.forEach(function(d){
     var dt=new Date(d.ts);
-    var c={disp:0,rep:0,ret:0};
-    d.items.forEach(function(it){
-      var r=CATS[it.ci].r;
-      if(r==='dispatch')c.disp++;
-      else if(r==='replacement')c.rep++;
-      else if(r==='return')c.ret++;
-    });
     h+='<div class="day">';
     h+='<div class="dhead"><span>'+DOW[dt.getDay()]+', '+pad2(dt.getDate())+' '+
        MON[dt.getMonth()]+' '+dt.getFullYear()+'</span>'+
-       '<span class="dmeta">Total '+d.items.length+' · Dispatch '+c.disp+
-       ' · Replacement '+c.rep+' · Return '+c.ret+'</span></div>';
+       '<span class="dmeta">Total '+d.items.length+'</span></div>';
     h+='<div class="cols">';
-    CATS.forEach(function(cat,ci){
+    cats.forEach(function(cat,ci){
       var list=d.items.filter(function(it){return it.ci===ci;})
-        .map(function(it){return it.num;})
-        .sort(function(a,b){return a-b;});
-      h+='<div class="col"><div class="ct"><span>'+cat.n+'</span><span>'+
-         list.length+'</span></div><div class="nums">'+
-         (list.length?list.join(', '):'<span class="nil">—</span>')+'</div></div>';
+                      .map(function(it){return it.num;})
+                      .sort(function(a,b){return a-b;});
+      h+='<div class="col'+(cat.r==='return'?' isret':'')+'">'+
+           '<div class="cn">'+list.length+'</div>'+
+           '<div class="nums">'+(list.length?list.join(', '):'<span class="nil">—</span>')+'</div>'+
+         '</div>';
     });
     h+='</div></div>';
   });
 
-  $('pageInner').innerHTML='<div class="rep">'+h+'</div>';
+  $('pageInner').innerHTML='<div class="rep" style="--n:'+nc+'">'+h+'</div>';
   fit();
 }
 
@@ -223,10 +246,8 @@ function fit(){
   inner.style.transformOrigin='top left';
 
   if(!state.autoFit){
-    inner.style.width='100%';
-    inner.style.transform='none';
-    var h0=inner.scrollHeight;
-    info(1,h0,avail);
+    inner.style.width='100%'; inner.style.transform='none';
+    info(1, inner.scrollHeight, avail);
     return;
   }
 
@@ -236,24 +257,24 @@ function fit(){
     inner.style.transform='scale('+s+')';
     var hh=inner.scrollHeight*s;
     if(hh<=avail+0.5) break;
-    s=s*(avail/hh)*0.99;                 // thoda extra squeeze (safety)
+    s=s*(avail/hh)*0.99;
     if(s<0.38){ s=0.38; break; }
   }
   inner.style.width=(100/s)+'%';
   inner.style.transform='scale('+s+')';
-  var finalVis=inner.scrollHeight*s;
-  info(s,finalVis,avail);
+  info(s, inner.scrollHeight*s, avail);
 }
 
 /* ---------- controls ---------- */
 $('dDays').onchange=function(){state.days=+this.value;render();};
 $('dPer').onchange=function(){state.perDay=+this.value;render();};
+$('dCats').onchange=function(){state.cats=+this.value;render();};
 $('dFit').onchange=function(){state.autoFit=this.checked;fit();};
 
 $('btnPrint').onclick=function(){
-  fit();                               // print se thik pehle dobara naapo
+  fit();
   var pg=$('page');
-  void pg.offsetHeight;                // layout reflow force (warna purani height ke sath print hota hai)
+  void pg.offsetHeight;              // reflow force
   window.print();
 };
 
